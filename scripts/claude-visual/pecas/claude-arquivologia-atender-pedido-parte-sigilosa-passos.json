@@ -1,0 +1,44 @@
+{
+  "skill": "claude-steps",
+  "card": {
+    "id": "claude-arquivologia-atender-pedido-parte-sigilosa-passos",
+    "kind": "exemplo",
+    "title": "Pedido de documento com parte sigilosa",
+    "area": "arquivologia",
+    "topic": "arq_info",
+    "sub": "Compartilhamento seguro de informações institucionais",
+    "alt": "Exemplo resolvido em seis passos para atender a um pedido de acesso a relatório que tem uma página sigilosa.",
+    "caption": "Localize, confira a restrição, oculte só o necessário, entregue o resto e registre.",
+    "order": 11,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Caso fictício",
+        "p": "Um cidadão pede um relatório de 10 páginas. A página 7 traz informação classificada como reservada. O que fazer?",
+        "steps": [
+          "Confira o pedido: precisa ter identificação e dizer o que se quer. Não pergunte o motivo (art. 10).",
+          "Localize o relatório pelo número, no índice ou no sistema.",
+          "Verifique a restrição: só a página 7 está classificada, e o prazo ainda não venceu.",
+          "Oculte a parte sigilosa, sem mexer no original.",
+          "Entregue as outras páginas e informe que há parte restrita (art. 7º, § 2º).",
+          "Registre o que saiu, quando e para quem. Erro comum: negar o relatório inteiro por causa de uma página."
+        ]
+      },
+      {
+        "h": "Confira",
+        "p": "A resposta está certa se o cidadão recebeu tudo o que é público, soube que há parte restrita e pode recorrer em 10 dias (art. 15)."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Compartilhamento seguro de informações institucionais",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Lei nº 12.527/2011 (LAI), texto atualizado da Câmara dos Deputados",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2011/lei-12527-18-novembro-2011-611802-normaatualizada-pl.html",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

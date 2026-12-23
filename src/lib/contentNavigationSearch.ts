@@ -3,6 +3,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import { normalizeNavigationText } from "./navigationSearch";
 import type { ContentHit } from "./contentSearchLocal";
+import { isPanelOnly } from "./panelOnly";
 
 export { areaContentHits, localContentHits, type ContentHit } from "./contentSearchLocal";
 
@@ -34,6 +35,7 @@ export async function fetchContentHits(query: string): Promise<ContentHit[]> {
         .limit(5),
     ]);
     for (const row of materials.data ?? []) {
+      if (isPanelOnly(row.discipline)) continue; // a aula do painel é a fonte única
       hits.push({
         key: `material:${row.slug}`,
         label: row.title,

@@ -92,7 +92,7 @@ test('PC-AC curriculum links avoid unrelated legal subjects and resolve both tar
   assert.equal(findPcAcStudyResource('Arquivologia')?.courseId,'arquivologia');
   assert.equal(findPcAcStudyResource('Noções de Administração')?.courseId,'administracao-geral');
   assert.equal(findPcAcStudyResource('Direito Administrativo'),undefined);
-  assert.match(pcAcStudyResourceUrl('arquivologia'),/guia=arquivologia/);
+  assert.equal(pcAcStudyResourceUrl('arquivologia'),'/dashboard/painel-investigador?d=arquivologia');
 });
 test('PC-AC editorial source validation rejects credentials, impersonators and unlisted documents', () => {
   const { isPcAcOfficialStudySource, PCAC_OFFICIAL_EDITAL, DASP_1938_CAMARA } = compile('src/lib/pcAcStudySources.ts', () => {throw new Error('Unexpected dependency');});

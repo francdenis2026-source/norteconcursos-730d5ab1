@@ -1,3 +1,5 @@
+import { isPanelOnly } from "@/lib/panelOnly";
+import { ARQ_PROVAS } from "@/data/arquivologiaCobranca";
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import {
@@ -220,18 +222,20 @@ function DisciplineItem({
   onOrder: (order: Order) => void;
 }) {
   const isAcre = row.key === "realidade-acre";
+  /** Fonte única: as aulas ficam no Painel do Investigador, já em ordem de cobrança. */
+  const inPanel = isPanelOnly(row.name);
   const bloco = investigadorBlockMeta(row.place?.block ?? 3);
   const [section, setSection] = React.useState<Section>("assuntos");
   const [filter, setFilter] = React.useState("");
   const pct = row.total ? Math.round((100 * row.seen) / row.total) : 0;
   const charged = React.useMemo<ChargedTopic[] | null>(() => {
-    if (!focus || !row.place) return null;
+    if (!focus || !row.place || inPanel) return null;
     const charges = focus.rank(row.name, row.topics.map((t) => t.label));
     return charges.some((c) => c.level || c.priority) ? row.topics.map((t, i) => ({ ...t, charge: charges[i] })) : null;
-  }, [focus, row]);
+  }, [focus, row, inPanel]);
   const editalCharges = React.useMemo(() => (focus && row.place ? focus.rank(row.name, row.place.topics) : null), [focus, row]);
   const grouped = !!charged && order === "cobrados";
-  const topics = React.useMemo<ChargedTopic[]>(() => (grouped ? byCharge(charged) : studyOrder(charged ?? row.topics)), [grouped, charged, row]);
+  const topics = React.useMemo<ChargedTopic[]>(() => (grouped ? byCharge(charged) : inPanel ? row.topics : studyOrder(charged ?? row.topics)), [grouped, charged, row, inPanel]);
   const pool = charged?.find((t) => t.charge)?.charge?.pool ?? 0;
   const next = topics.flatMap((t) => t.slugs).find((x) => !read.has(x));
   const weight = row.place && focus?.weights.get(row.place.id);
@@ -248,7 +252,7 @@ function DisciplineItem({
           { id: "atual" as Section, label: "Atualidades", icon: Newspaper, n: acreNewsCount },
           { id: "videos" as Section, label: "Vídeos", icon: PlayCircle },
         ]
-      : row.direct
+      : row.direct || inPanel
         ? []
         : [{ id: "aulas" as Section, label: "Aulas", icon: PlayCircle }]),
   ];
@@ -274,7 +278,7 @@ function DisciplineItem({
               </Link>
             ) : row.total > 0 ? null : (
               <button type="button" className="lx-go" onClick={row.open}>
-                Abrir disciplina <ArrowRight aria-hidden="true" />
+                {inPanel ? "Abrir as aulas" : "Abrir disciplina"} <ArrowRight aria-hidden="true" />
               </button>
             )}
             <button type="button" onClick={() => onQuestions(row.name)}>
@@ -319,7 +323,9 @@ function DisciplineItem({
               <>
                 {row.place && row.topics.length > 1 && (
                   <div className="mb-focus">
-                    {charged && focus ? (
+                    {inPanel ? (
+                      <p><b>Ordem de cobrança</b>: do assunto com mais itens ao de menos, em {ARQ_PROVAS.length} provas de 2025 e 2026. Cada assunto abre a aula do Painel do Investigador.</p>
+                    ) : charged && focus ? (
                       <>
                         <p>
                           <b>{focus.cargo}</b>

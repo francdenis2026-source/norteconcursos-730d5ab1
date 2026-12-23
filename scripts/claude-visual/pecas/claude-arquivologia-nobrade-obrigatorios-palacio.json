@@ -1,0 +1,74 @@
+{
+  "skill": "claude-memorypalace",
+  "card": {
+    "id": "claude-arquivologia-nobrade-obrigatorios-palacio",
+    "kind": "historia",
+    "title": "Os 7 obrigatórios da NOBRADE em casa",
+    "area": "arquivologia",
+    "topic": "arq_desc",
+    "sub": "Recuperação da informação arquivística",
+    "alt": "Palácio da memória com sete locais, da porta à janela, um para cada elemento obrigatório da NOBRADE.",
+    "caption": "Código, título, data, nível, dimensão e suporte, produtor, condições de acesso.",
+    "order": 1,
+    "generatedWith": "claude"
+  },
+  "desenho": {
+    "tipo": "palacio",
+    "apoio": "Percorra a casa de olhos fechados, na mesma ordem.",
+    "locais": [
+      {
+        "local": "Porta",
+        "icone": "porta",
+        "cena": "Só abre com um código comprido, digitado na maçaneta.",
+        "item": "Código de referência"
+      },
+      {
+        "local": "Sala",
+        "icone": "sofa",
+        "cena": "No sofá, uma faixa enorme traz o nome da casa.",
+        "item": "Título"
+      },
+      {
+        "local": "Quarto",
+        "icone": "cama",
+        "cena": "A cama está coberta de folhinhas de calendário.",
+        "item": "Data(s)"
+      },
+      {
+        "local": "Garagem",
+        "icone": "garagem",
+        "cena": "Um elevador para carros mostra andares de 0 a 5.",
+        "item": "Nível de descrição"
+      },
+      {
+        "local": "Banheiro",
+        "icone": "chuveiro",
+        "cena": "Do chuveiro cai uma fita métrica sobre pilhas de papel.",
+        "item": "Dimensão e suporte"
+      },
+      {
+        "local": "Varanda",
+        "icone": "jardim",
+        "cena": "O dono da casa planta documentos e assina cada vaso.",
+        "item": "Nome(s) do(s) produtor(es)"
+      },
+      {
+        "local": "Janela",
+        "icone": "janela",
+        "cena": "Um guarda só deixa olhar quem mostra a permissão.",
+        "item": "Condições de acesso (níveis 0 e 1)"
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Recuperação da informação arquivística",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "NOBRADE, Norma Brasileira de Descrição Arquivística, CONARQ, 2006",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/nobrade.pdf",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

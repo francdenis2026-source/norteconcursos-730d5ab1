@@ -2,6 +2,7 @@
 import { searchLaws } from "./lawFinder";
 import { DISCIPLINE_BRIDGES, SUBJECT_GUIDES } from "./materialAreas";
 import { normalizeNavigationText } from "./navigationSearch";
+import { panelOnlyLink } from "./panelOnly";
 
 export interface ContentHit {
   key: string;
@@ -20,6 +21,11 @@ export function localContentHits(query: string): ContentHit[] {
   const hits: ContentHit[] = [];
   for (const bridge of DISCIPLINE_BRIDGES) {
     if (!normalizeNavigationText(bridge.name).includes(text)) continue;
+    const panel = panelOnlyLink(bridge.name);
+    if (panel) {
+      hits.push({ key: `disciplina:${bridge.name}`, label: bridge.name, hint: "Disciplina · Aulas do Painel do Investigador", kind: "disciplina", href: "/dashboard/painel-investigador", search: { d: panel.d } });
+      continue;
+    }
     hits.push({
       key: `disciplina:${bridge.name}`,
       label: bridge.name,

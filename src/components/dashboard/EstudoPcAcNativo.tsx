@@ -53,6 +53,7 @@ const official = pcAcVerticalCargos.find(c => c.id === "investigador")?.blocks.f
 type Topico = {
   id: string;
   nome: string;
+  titulo?: string;
   edital?: string;
   prio?: string;
   motivo?: string;
@@ -320,7 +321,10 @@ export function EstudoPcAcNativo({ area, topic }: { area: string | undefined; to
   useEffect(() => {
     let vivo = true;
     void import("@/data/estudoPcAcConteudo.json").then((m) => {
-      if (vivo) setDados(alignArquivologia(m.default as unknown as Conteudo));
+      if (vivo) {
+        const base = alignArquivologia(m.default as unknown as Conteudo);
+        setDados({ ...base, subjects: base.subjects.map((s) => (s.topics ? { ...s, topics: s.topics.map((t) => ({ ...t, nome: t.titulo ?? t.nome })) } : s)) });
+      }
     }).catch(() => { if (vivo) setFalha(true); });
     return () => {
       vivo = false;

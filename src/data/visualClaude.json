@@ -104,6 +104,587 @@
     "image": "/media/visuais/claude/claude-analise-relatorio-palacio.svg"
   },
   {
+    "id": "claude-arquivologia-acesso-sigilo-quiz",
+    "kind": "interativo",
+    "title": "Acesso e sigilo: quatro situações",
+    "area": "arquivologia",
+    "topic": "arq_info",
+    "sub": "Controle de acesso documental",
+    "alt": "Painel com quatro questões inéditas de cinco alternativas sobre autorização de acesso, prazo de sigilo, informação pessoal e documento com parte sigilosa.",
+    "caption": "Questões inéditas com casos fictícios. Leia o caso e diga primeiro qual regra está em jogo.",
+    "order": 9,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Questão 1: quem pode ver",
+        "p": "Um servidor entra no sistema com a própria senha e consegue abrir um processo sigiloso sem relação com seu trabalho. Qual controle falhou?",
+        "items": [
+          "A) A identificação",
+          "B) A autenticação",
+          "C) A autorização",
+          "D) A indexação",
+          "E) A classificação arquivística"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "C. A senha confirmou quem ele é (autenticação), mas a permissão era ampla demais. Para informação classificada, a LAI pede necessidade de conhecer e credenciamento (art. 25, § 1º)."
+          }
+        ]
+      },
+      {
+        "h": "Questão 2: início do prazo",
+        "p": "Uma informação produzida em 2022 foi classificada como secreta em 2024. O prazo máximo de sigilo termina em:",
+        "items": [
+          "A) 2027",
+          "B) 2029",
+          "C) 2032",
+          "D) 2039",
+          "E) 2037"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "E. Secreta: 15 anos contados da produção (art. 24, § 1º). 2022 + 15 = 2037. A letra D conta da classificação, que é a troca clássica."
+          }
+        ]
+      },
+      {
+        "h": "Questão 3: informação pessoal",
+        "p": "Sobre a informação pessoal relativa à intimidade e à vida privada, é correto afirmar que o acesso:",
+        "items": [
+          "A) é restrito por prazo máximo de 100 anos, sem depender de classificação",
+          "B) só é restrito se ela for classificada como reservada",
+          "C) é sempre público após 25 anos",
+          "D) é vedado até à própria pessoa",
+          "E) nunca pode ser autorizado a terceiros"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "A. É o art. 31, § 1º, I. A própria pessoa tem acesso, e terceiros podem ter com previsão legal ou consentimento expresso (inciso II)."
+          }
+        ]
+      },
+      {
+        "h": "Questão 4: parte sigilosa",
+        "p": "Um relatório público tem um anexo classificado como reservado. Diante de um pedido de acesso, o órgão deve:",
+        "items": [
+          "A) negar o relatório inteiro",
+          "B) exigir que o cidadão explique o motivo",
+          "C) esperar o fim do sigilo do anexo",
+          "D) fornecer a parte não sigilosa, com a outra ocultada",
+          "E) entregar tudo, pois a publicidade é a regra"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "D. O art. 7º, § 2º, assegura o acesso à parte não sigilosa por certidão, extrato ou cópia com ocultação. Exigir motivo é vedado (art. 10, § 3º)."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "claude-arquivologia-atender-pedido-parte-sigilosa-passos",
+    "kind": "exemplo",
+    "title": "Pedido de documento com parte sigilosa",
+    "area": "arquivologia",
+    "topic": "arq_info",
+    "sub": "Compartilhamento seguro de informações institucionais",
+    "alt": "Exemplo resolvido em seis passos para atender a um pedido de acesso a relatório que tem uma página sigilosa.",
+    "caption": "Localize, confira a restrição, oculte só o necessário, entregue o resto e registre.",
+    "order": 11,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Caso fictício",
+        "p": "Um cidadão pede um relatório de 10 páginas. A página 7 traz informação classificada como reservada. O que fazer?",
+        "steps": [
+          "Confira o pedido: precisa ter identificação e dizer o que se quer. Não pergunte o motivo (art. 10).",
+          "Localize o relatório pelo número, no índice ou no sistema.",
+          "Verifique a restrição: só a página 7 está classificada, e o prazo ainda não venceu.",
+          "Oculte a parte sigilosa, sem mexer no original.",
+          "Entregue as outras páginas e informe que há parte restrita (art. 7º, § 2º).",
+          "Registre o que saiu, quando e para quem. Erro comum: negar o relatório inteiro por causa de uma página."
+        ]
+      },
+      {
+        "h": "Confira",
+        "p": "A resposta está certa se o cidadão recebeu tudo o que é público, soube que há parte restrita e pode recorrer em 10 dias (art. 15)."
+      }
+    ]
+  },
+  {
+    "id": "claude-arquivologia-cem-anos-teto-postit",
+    "kind": "postit",
+    "title": "100 anos é o teto, não a regra",
+    "area": "arquivologia",
+    "topic": "arq_info",
+    "sub": "Proteção de documentos sigilosos",
+    "alt": "Post-it lembrando que a informação pessoal tem acesso restrito por prazo máximo de 100 anos, sem depender de classificação, com possibilidade de acesso autorizado.",
+    "caption": "Informação pessoal: restrição de até 100 anos, e a própria pessoa sempre pode ver.",
+    "order": 10,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Leu “100 anos”? Confira",
+        "items": [
+          "É prazo máximo, contado da produção (art. 31).",
+          "Não precisa de ato de classificação.",
+          "A pessoa a quem a informação se refere tem acesso."
+        ],
+        "alert": "“Fica sob sigilo por 100 anos” está errado: a lei diz “pelo prazo máximo de”."
+      }
+    ]
+  },
+  {
+    "id": "claude-arquivologia-confiavel-autentico-integro-comparativo",
+    "kind": "tabela",
+    "title": "Confiável, autêntico ou íntegro?",
+    "area": "arquivologia",
+    "topic": "arq_dig",
+    "sub": "Autenticidade, integridade e confiabilidade da informação",
+    "alt": "Quadro que compara confiabilidade, autenticidade e integridade pela pergunta que respondem, pelo momento em que se apoiam e por um exemplo de falha.",
+    "caption": "Confiabilidade nasce na produção; autenticidade se mantém na custódia; integridade é não ter sido modificado.",
+    "order": 6,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "A pergunta que separa os três",
+        "table": {
+          "head": [
+            "Critério",
+            "Confiabilidade",
+            "Autenticidade",
+            "Integridade"
+          ],
+          "rows": [
+            [
+              "Pergunta",
+              "O conteúdo sustenta o fato?",
+              "É o que diz ser?",
+              "Foi modificado?"
+            ],
+            [
+              "Onde se apoia",
+              "Na produção",
+              "Na transmissão, preservação e custódia",
+              "Na origem, no trânsito e no destino"
+            ],
+            [
+              "Exemplo de falha",
+              "Formulário incompleto",
+              "Documento forjado",
+              "Arquivo alterado no envio"
+            ],
+            [
+              "O que ajuda",
+              "Procedimento de produção controlado",
+              "Custódia e metadados",
+              "Comparação de hash"
+            ]
+          ]
+        },
+        "alert": "Um documento pode ser autêntico e trazer informação errada. Autêntico não quer dizer verdadeiro."
+      },
+      {
+        "h": "Como não confundir (caso fictício)",
+        "p": "Um relatório ficou sem assinatura e sem data, mas foi guardado sem nenhuma alteração. Está íntegro, e a confiabilidade é baixa."
+      }
+    ]
+  },
+  {
+    "id": "claude-arquivologia-descarte-papel-digitalizado-fluxo",
+    "kind": "fluxograma",
+    "title": "Digitalizou: pode descartar o papel?",
+    "area": "arquivologia",
+    "topic": "arq_dig",
+    "sub": "Digitalização de documentos",
+    "alt": "Fluxograma com três decisões antes de descartar o original em papel em órgão público: requisitos cumpridos, valor histórico e tabela de temporalidade.",
+    "caption": "Requisitos cumpridos, sem valor histórico e tabela observada: só então se fala em descarte.",
+    "order": 7,
+    "generatedWith": "claude",
+    "image": "/media/visuais/claude/claude-arquivologia-descarte-papel-digitalizado-fluxo.svg"
+  },
+  {
+    "id": "claude-arquivologia-descricao-arquivistica-mapa",
+    "kind": "esquema",
+    "title": "Descrição arquivística em um mapa",
+    "area": "arquivologia",
+    "topic": "arq_desc",
+    "sub": "Recuperação da informação arquivística",
+    "alt": "Mapa mental com quatro ramos da descrição arquivística: para que serve, instrumentos de pesquisa, NOBRADE e o que não é.",
+    "caption": "Descrever é representar o acervo para que ele seja encontrado.",
+    "order": 5,
+    "generatedWith": "claude",
+    "image": "/media/visuais/claude/claude-arquivologia-descricao-arquivistica-mapa.svg"
+  },
+  {
+    "id": "claude-arquivologia-documento-digital-conceitual",
+    "kind": "esquema",
+    "title": "Documento digital: quem se liga a quem",
+    "area": "arquivologia",
+    "topic": "arq_dig",
+    "sub": "Conceitos fundamentais de documentos digitais",
+    "alt": "Mapa conceitual: o documento digital pode ser nato-digital ou digitalizado; o SIGAD controla o documento digital e atende aos requisitos do e-ARQ Brasil.",
+    "caption": "Nato-digital e digitalizado são os dois tipos de documento digital.",
+    "order": 8,
+    "generatedWith": "claude",
+    "image": "/media/visuais/claude/claude-arquivologia-documento-digital-conceitual.svg"
+  },
+  {
+    "id": "claude-arquivologia-documentos-digitais-revisao",
+    "kind": "checklist",
+    "title": "Revisão ativa: documentos digitais",
+    "area": "arquivologia",
+    "topic": "arq_dig",
+    "sub": "Metadados, versões e rastreabilidade documental",
+    "alt": "Revisão ativa com cinco perguntas sobre documentos digitais, habilidades para marcar e plano de retomada.",
+    "caption": "Responda antes de abrir. O que errar volta amanhã.",
+    "order": 9,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Primeiro, de memória",
+        "p": "Escreva por um minuto o que lembra. Depois responda e anote: certeza, dúvida ou chute.",
+        "qa": [
+          {
+            "q": "Qual é o contrário de documento digitalizado?",
+            "a": "Nato-digital, o que já nasceu em meio digital. Os dois são documentos digitais."
+          },
+          {
+            "q": "O que o SIGAD tem e o GED nem sempre tem?",
+            "a": "A abordagem arquivística: plano de classificação, controle de prazos e destinação ao longo do ciclo de vida."
+          },
+          {
+            "q": "O e-ARQ Brasil é um programa?",
+            "a": "Não. É um modelo de requisitos para os sistemas. A versão 2 é de 2022."
+          },
+          {
+            "q": "O que a trilha de auditoria registra?",
+            "a": "As intervenções, ou tentativas, no documento e no sistema: quem, quando e o quê."
+          },
+          {
+            "q": "Backup é preservação digital?",
+            "a": "Não. Ele recupera uma cópia, mas não resolve a obsolescência de formatos e equipamentos."
+          }
+        ]
+      },
+      {
+        "h": "Já consigo",
+        "check": [
+          "Separar confiabilidade, autenticidade e integridade",
+          "Dizer quando o papel digitalizado pode ser descartado",
+          "Diferenciar metadado e termo de indexação"
+        ]
+      },
+      {
+        "h": "Retomada",
+        "items": [
+          "Errou: refaça amanhã.",
+          "Ficou em dúvida: refaça em 3 dias.",
+          "Acertou com certeza: refaça em 7 dias."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "claude-arquivologia-fases-gestao-idades-resumo",
+    "kind": "resumo",
+    "title": "Fases da gestão não são as três idades",
+    "area": "arquivologia",
+    "topic": "arq_gest",
+    "sub": "Gestão documental",
+    "alt": "Resumo em três blocos que separa as fases da gestão de documentos das três idades do arquivo, com um caso e um alerta.",
+    "caption": "Fase diz o que se faz; idade diz em que etapa de uso e guarda o documento está.",
+    "order": 21,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Dois grupos de três nomes",
+        "table": {
+          "head": [
+            "Fases da gestão",
+            "Três idades"
+          ],
+          "rows": [
+            [
+              "Produção",
+              "Corrente"
+            ],
+            [
+              "Utilização",
+              "Intermediária"
+            ],
+            [
+              "Destinação",
+              "Permanente"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "O que cada grupo responde",
+        "items": [
+          "Fases da gestão: o que se faz com o documento.",
+          "Idades: em que etapa de uso e guarda ele está.",
+          "As linhas da tabela não se correspondem uma a uma."
+        ]
+      },
+      {
+        "h": "Na lei",
+        "p": "A gestão de documentos, no art. 3º da Lei 8.159/1991, trata da produção, tramitação, uso, avaliação e arquivamento em fase corrente e intermediária, visando à eliminação ou ao recolhimento para guarda permanente.",
+        "alert": "Se a questão disser que as fases da gestão são corrente, intermediária e permanente, está errada: ela trocou os grupos."
+      }
+    ]
+  },
+  {
+    "id": "claude-arquivologia-instrumentos-pesquisa-cidade-analogia",
+    "kind": "comparativo",
+    "title": "Achar um documento é como achar uma casa",
+    "area": "arquivologia",
+    "topic": "arq_desc",
+    "sub": "Recuperação da informação arquivística",
+    "alt": "Analogia entre conhecer uma cidade e consultar um arquivo, com quatro correspondências e o ponto em que a comparação falha.",
+    "caption": "Mapa turístico é o guia; relação das casas do bairro é o inventário; ficha de cada casa é o catálogo.",
+    "order": 4,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "A mesma relação",
+        "p": "Quem chega a uma cidade começa pelo mapa geral, depois olha um bairro e só então procura uma casa. No arquivo, a busca também vai do geral ao particular.",
+        "table": {
+          "head": [
+            "",
+            "Na analogia",
+            "No conceito"
+          ],
+          "rows": [
+            [
+              "Visão geral",
+              "Mapa turístico da cidade",
+              "Guia"
+            ],
+            [
+              "Um conjunto",
+              "Relação das casas do bairro",
+              "Inventário de um fundo"
+            ],
+            [
+              "Uma a uma",
+              "Ficha de cada casa",
+              "Catálogo"
+            ],
+            [
+              "Como localizar",
+              "Lista de moradores com endereço",
+              "Índice"
+            ]
+          ]
+        },
+        "alert": "Onde a analogia falha: as casas de um bairro podem não ter relação entre si. Os documentos de um fundo têm: vieram das atividades do mesmo produtor."
+      }
+    ]
+  },
+  {
+    "id": "claude-arquivologia-instrumentos-pesquisa-flashcards",
+    "kind": "flashcard",
+    "title": "Instrumentos de pesquisa",
+    "area": "arquivologia",
+    "topic": "arq_desc",
+    "sub": "Recuperação da informação arquivística",
+    "alt": "Quatro flashcards sobre guia, inventário, catálogo e repertório, com pergunta na frente e resposta no verso.",
+    "caption": "Guia: visão geral. Inventário: um fundo. Catálogo: cada documento. Repertório: seleção.",
+    "order": 3,
+    "generatedWith": "claude",
+    "image": "/media/visuais/claude/claude-arquivologia-instrumentos-pesquisa-flashcards.svg",
+    "back": "/media/visuais/claude/claude-arquivologia-instrumentos-pesquisa-flashcards-verso.svg"
+  },
+  {
+    "id": "claude-arquivologia-lai-prazos-infografico",
+    "kind": "resumo",
+    "title": "Lei de Acesso à Informação em números",
+    "area": "arquivologia",
+    "topic": "arq_info",
+    "sub": "Proteção de documentos sigilosos",
+    "alt": "Infográfico com os prazos máximos de sigilo de 25, 15 e 5 anos, o teto de 100 anos para informação pessoal e os três passos para contar o prazo.",
+    "caption": "Reservada 5, secreta 15, ultrassecreta 25 anos, contados da produção da informação.",
+    "order": 6,
+    "generatedWith": "claude",
+    "image": "/media/visuais/claude/claude-arquivologia-lai-prazos-infografico.svg"
+  },
+  {
+    "id": "claude-arquivologia-microfilmagem-digitalizacao-comparativo",
+    "kind": "comparativo",
+    "title": "Microfilmagem ou digitalização?",
+    "area": "arquivologia",
+    "topic": "arq_pres",
+    "sub": "Medidas preventivas de conservação de documentos",
+    "alt": "Quadro que compara microfilmagem e digitalização pelo resultado, pela leitura, pelo risco e pela norma citada.",
+    "caption": "Microfilme é filme; digitalização gera arquivo digital.",
+    "order": 21,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "O produto decide",
+        "table": {
+          "head": [
+            "Critério",
+            "Microfilmagem",
+            "Digitalização"
+          ],
+          "rows": [
+            [
+              "Resultado",
+              "Imagem muito reduzida em filme",
+              "Arquivo digital"
+            ],
+            [
+              "Como se lê",
+              "Lente de ampliação e luz",
+              "Computador e programa"
+            ],
+            [
+              "Risco típico",
+              "Degradação do filme",
+              "Obsolescência de formato e equipamento"
+            ],
+            [
+              "Decreto 10.278/2020",
+              "Não se aplica (art. 2º, parágrafo único)",
+              "Define técnica e requisitos"
+            ]
+          ]
+        },
+        "alert": "As duas poupam o original do manuseio, e nenhuma autoriza eliminá-lo por si só."
+      },
+      {
+        "h": "Como não confundir",
+        "p": "Pergunte: o resultado é um filme ou um arquivo de computador?"
+      }
+    ]
+  },
+  {
+    "id": "claude-arquivologia-nobrade-niveis-camadas",
+    "kind": "resumo",
+    "title": "Os níveis de descrição da NOBRADE",
+    "area": "arquivologia",
+    "topic": "arq_desc",
+    "sub": "Recuperação da informação arquivística",
+    "alt": "Diagrama em cinco camadas com os níveis de descrição da NOBRADE, do fundo ao item documental, com exemplo fictício em cada um.",
+    "caption": "Do geral ao particular: acervo, fundo, seção, série, dossiê, item.",
+    "order": 2,
+    "generatedWith": "claude",
+    "image": "/media/visuais/claude/claude-arquivologia-nobrade-niveis-camadas.svg"
+  },
+  {
+    "id": "claude-arquivologia-nobrade-obrigatorios-palacio",
+    "kind": "historia",
+    "title": "Os 7 obrigatórios da NOBRADE em casa",
+    "area": "arquivologia",
+    "topic": "arq_desc",
+    "sub": "Recuperação da informação arquivística",
+    "alt": "Palácio da memória com sete locais, da porta à janela, um para cada elemento obrigatório da NOBRADE.",
+    "caption": "Código, título, data, nível, dimensão e suporte, produtor, condições de acesso.",
+    "order": 1,
+    "generatedWith": "claude",
+    "image": "/media/visuais/claude/claude-arquivologia-nobrade-obrigatorios-palacio.svg"
+  },
+  {
+    "id": "claude-arquivologia-pedido-acesso-linha",
+    "kind": "linha",
+    "title": "Pedido de acesso: do protocolo ao recurso",
+    "area": "arquivologia",
+    "topic": "arq_info",
+    "sub": "Compartilhamento seguro de informações institucionais",
+    "alt": "Linha do tempo de um pedido de acesso à informação: pedido sem motivo, acesso imediato, resposta em até 20 dias, prorrogação de 10 dias, recurso em 10 dias e decisão em 5 dias.",
+    "caption": "Imediato; se não der, 20 dias mais 10. Negou, recurso em 10 e decisão em 5.",
+    "order": 7,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Os prazos da Lei 12.527/2011",
+        "items": [
+          "Pedido: identificação e o que se quer; é vedado exigir o motivo (art. 10)",
+          "Na hora: acesso imediato, se a informação estiver disponível (art. 11)",
+          "Até 20 dias: resposta, quando o acesso imediato não é possível",
+          "Mais 10 dias: prorrogação, com justificativa expressa",
+          "Até 10 dias: recurso, contados da ciência da negativa (art. 15)",
+          "Até 5 dias: a autoridade superior se manifesta sobre o recurso"
+        ],
+        "alert": "A banca troca os números: 20 mais 10 é para responder; 10 e 5 são do recurso."
+      }
+    ]
+  },
+  {
+    "id": "claude-arquivologia-proveniencia-pertinencia-postit",
+    "kind": "postit",
+    "title": "Proveniência ou pertinência?",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Princípios arquivísticos",
+    "alt": "Post-it que separa o princípio da proveniência, que respeita a origem, do princípio da pertinência, que reclassifica por assunto.",
+    "caption": "Proveniência olha a origem; pertinência olha o tema.",
+    "order": 21,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Quem ou sobre o quê?",
+        "items": [
+          "Proveniência: quem produziu. Fundos de origens diferentes não se misturam.",
+          "Pertinência: sobre o que fala. Reclassificaria tudo por assunto, sem olhar a origem."
+        ],
+        "alert": "“Reunir documentos de vários órgãos por tratarem do mesmo tema” descreve a pertinência, não a proveniência."
+      }
+    ]
+  },
+  {
+    "id": "claude-arquivologia-sigilo-art24-explicado",
+    "kind": "lei",
+    "title": "Art. 24 da LAI: graus e prazos de sigilo",
+    "area": "arquivologia",
+    "topic": "arq_info",
+    "sub": "Proteção de documentos sigilosos",
+    "alt": "Explicação do art. 24 da Lei 12.527/2011, com a regra dos três graus, um exemplo e um contraexemplo.",
+    "caption": "O prazo é um teto, conta da produção e termina sozinho.",
+    "order": 8,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "A regra",
+        "p": "A informação em poder dos órgãos públicos pode ser classificada como ultrassecreta, secreta ou reservada, conforme o teor e se for imprescindível à segurança da sociedade ou do Estado."
+      },
+      {
+        "h": "O que o artigo define",
+        "items": [
+          "Prazos máximos: 25, 15 e 5 anos, a partir da data de produção (§ 1º).",
+          "Pode-se fixar um evento como fim do sigilo, desde que ocorra antes do prazo máximo (§ 3º).",
+          "Terminado o prazo ou ocorrido o evento, o acesso é público automaticamente (§ 4º).",
+          "Na escolha do grau, vale o critério menos restritivo possível (§ 5º)."
+        ]
+      },
+      {
+        "h": "Exemplo (caso fictício)",
+        "p": "Plano produzido em 10/03/2024 e classificado como reservado em 10/09/2024. O prazo máximo termina em 10/03/2029, porque conta da produção."
+      },
+      {
+        "h": "Contraexemplo (caso fictício)",
+        "p": "Uma ficha com dados de saúde de um servidor não foi classificada em grau nenhum. Mesmo assim, o acesso é restrito: é informação pessoal, do art. 31, e não do art. 24.",
+        "alert": "“Confidencial” não é grau da LAI. São só três."
+      },
+      {
+        "h": "Confira se entendeu",
+        "qa": [
+          {
+            "q": "Informação produzida em 2020 e classificada como ultrassecreta em 2021. Sem renovação, até quando pode ir o sigilo?",
+            "a": "Até 2045: 25 anos contados da produção, em 2020."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "claude-arquivologia-transferencia-recolhimento-comparativo",
     "kind": "comparativo",
     "title": "Transferência e recolhimento de documentos",

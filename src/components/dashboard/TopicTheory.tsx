@@ -2,7 +2,8 @@ import { PanelTools } from "@/components/dashboard/PanelTools";
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { MaterialPrintButton } from "@/components/study/MaterialPrint";
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { isPanelOnly } from "@/lib/panelOnly";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BookOpen, CalendarClock, Check, ChartColumn, Dumbbell, FlaskConical, Layers, LayoutGrid, Library, Lightbulb, ListChecks, ListTree, Map as MapIcon, NotebookPen, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, RectangleVertical, RotateCcw, Target, TriangleAlert } from "lucide-react";
 import type { TheoryPart } from "@/lib/theoryParts";
@@ -13,6 +14,7 @@ import { canonicalSubject } from "@/lib/subjects";
 import { disciplineTheme } from "@/lib/disciplineTheme";
 import { plannedPractice } from "@/lib/plannedStudy";
 
+const LessonMedia = lazy(() => import("@/components/dashboard/LessonMedia").then((m) => ({ default: m.LessonMedia })));
 const fold = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const STOP = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "em", "no", "na", "com", "para", "por", "os", "as"]);
 const words = (v: string) => fold(v).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w));
@@ -119,7 +121,9 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
   };
   const to = (s: number) => ({ d: search.d, a: search.a, s }) as never;
   const train = { d: search.d, a: search.a, v: "treino", s: at } as never;
-  const related = useRelatedMaterials(subject, title);
+  /** Disciplina com fonte única: no lugar de outros textos, entram as peças visuais e os vídeos do assunto. */
+  const ownMedia = isPanelOnly(subject);
+  const related = useRelatedMaterials(ownMedia ? undefined : subject, title);
   const seen = ids.filter(id => read.has(id)).length;
   const complete = read.has(ids[at] ?? "");
   // Em telas estreitas só um painel por vez, para sobrar espaço de leitura.
@@ -215,6 +219,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
                   <i className="ir-num">{at + 2 + i}</i><span><strong>{p.label}</strong><small>{teaser(p)}</small></span><ArrowRight aria-hidden="true" />
                 </Link>)}
               </nav>}
+              {ownMedia && (full || at === parts.length - 1) && <Suspense fallback={null}><LessonMedia topicId={search.a} variant="end" /></Suspense>}
               <div className="ir-foot"><MaterialSignature /></div>
             </div>
           </article>
@@ -242,15 +247,16 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
               {questions ? <dl className="ir-stats"><div><dt>Total</dt><dd>{questions}</dd></div><div><dt>Feitas</dt><dd>{done ?? "—"}</dd></div><div><dt>Acerto</dt><dd>{done ? `${Math.round(100 * (right ?? 0) / done)}%` : "—"}</dd></div></dl>
                 : <p>Nenhuma questão nesta origem.</p>}
             </section>
+            {ownMedia && <Suspense fallback={null}><LessonMedia topicId={search.a} variant="rail" /></Suspense>}
             {related.length > 0 && <section><h3><i><Library aria-hidden="true" /></i> Material relacionado</h3><ul>{related.map(m => <li key={m.slug}><Link to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}<ArrowRight aria-hidden="true" /></Link></li>)}</ul></section>}
             <section><h3><i><MapIcon aria-hidden="true" /></i> Continue estudando</h3><nav className="ir-links" aria-label="Atalhos da plataforma">
               <Link data-hue="blue" to="/dashboard/estudo-pc-acre" search={{ area: localDiscipline, topic: search.a, leitura: "continua" }}><BookOpen aria-hidden="true" /> Aula contínua</Link>
               {subject && <Link data-hue="green" to="/dashboard/question-trainer" search={plannedPractice(subject, title) as never}><Dumbbell aria-hidden="true" /> Treinador</Link>}
-              <Link data-hue="violet" to="/dashboard/flashcards"><Layers aria-hidden="true" /> Flashcards</Link>
+              <Link data-hue="violet" to="/dashboard/flashcards" search={(ownMedia ? { area: "arquivologia", assunto: search.a } : {}) as never}><Layers aria-hidden="true" /> Flashcards</Link>
               <Link data-hue="red" to="/dashboard/errors"><RotateCcw aria-hidden="true" /> Meus erros</Link>
               <Link data-hue="gold" to="/dashboard/mapa-idecan"><MapIcon aria-hidden="true" /> Mapa IDECAN</Link>
               <Link data-hue="orange" to="/dashboard/plano-estudo-pcac"><CalendarClock aria-hidden="true" /> Plano de estudo</Link>
-              <Link data-hue="blue" to="/dashboard/library"><Library aria-hidden="true" /> Biblioteca</Link>
+              {!ownMedia && <Link data-hue="blue" to="/dashboard/library"><Library aria-hidden="true" /> Biblioteca</Link>}
             </nav></section>
           </div>
         </aside>}

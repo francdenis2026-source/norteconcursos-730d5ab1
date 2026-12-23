@@ -10,7 +10,8 @@ import { acreDate } from "@/lib/acreTime";
 import { matchesTopicFilter, scopedTopic, topicLabels } from "@/lib/filterTaxonomy";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { disciplineTheme, themeStyle } from "@/lib/disciplineTheme";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { panelOnlyLink } from "@/lib/panelOnly";
 import {
   ArrowRight,
   BookMarked,
@@ -81,6 +82,10 @@ function guiaDisciplineName(guia?: string): string | undefined {
 
 export const Route = createFileRoute("/dashboard/library/")({
   component: LibraryIndex,
+  beforeLoad: ({ search }) => {
+    const panel = panelOnlyLink(search.guia, search.q) ?? panelOnlyLink(search.discipline, search.q);
+    if (panel) throw redirect({ to: "/dashboard/painel-investigador", search: panel as never, replace: true });
+  },
   validateSearch: (
     s: Record<string, unknown>,
   ): {

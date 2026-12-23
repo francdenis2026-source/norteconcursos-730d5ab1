@@ -1,0 +1,37 @@
+{
+  "skill": "claude-sticky-notes",
+  "card": {
+    "id": "claude-arquivologia-cem-anos-teto-postit",
+    "kind": "postit",
+    "title": "100 anos é o teto, não a regra",
+    "area": "arquivologia",
+    "topic": "arq_info",
+    "sub": "Proteção de documentos sigilosos",
+    "alt": "Post-it lembrando que a informação pessoal tem acesso restrito por prazo máximo de 100 anos, sem depender de classificação, com possibilidade de acesso autorizado.",
+    "caption": "Informação pessoal: restrição de até 100 anos, e a própria pessoa sempre pode ver.",
+    "order": 10,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Leu “100 anos”? Confira",
+        "items": [
+          "É prazo máximo, contado da produção (art. 31).",
+          "Não precisa de ato de classificação.",
+          "A pessoa a quem a informação se refere tem acesso."
+        ],
+        "alert": "“Fica sob sigilo por 100 anos” está errado: a lei diz “pelo prazo máximo de”."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Proteção de documentos sigilosos",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Lei nº 12.527/2011 (LAI), texto atualizado da Câmara dos Deputados",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2011/lei-12527-18-novembro-2011-611802-normaatualizada-pl.html",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

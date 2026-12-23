@@ -53,7 +53,7 @@ export const STUDY_TOPIC_NAMES: Record<string, string> = {
   "cont_contas": "Contas contábeis (patrimoniais e de resultado)",
   "cont_mov": "Análise de movimentações financeiras",
   "cont_banco": "Sistema bancário e operações financeiras",
-  "arq_desc": "Descrição, classificação e avaliação (NOBRADE, SIGAD)",
+  "arq_desc": "Descrição e instrumentos de pesquisa",
   "arq_ciclo": "Ciclo de vida dos documentos (três idades)",
   "arq_info": "Gestão da informação arquivística (acesso, sigilo)",
   "arq_conc": "Conceitos fundamentais",

@@ -7,6 +7,10 @@ export const ARQ_GESTAO_TEORIA = `
 <p><b>Objetivo:</b> acompanhar um documento desde a produção ou entrada até a destinação, distinguindo as operações, os métodos de arquivamento e os instrumentos de gestão. O item 3 do edital contempla seis subitens.</p>
 <h3>3.1 Produção, recebimento, registro e tramitação</h3>
 <p>A Lei 8.159/1991, art. 3º, associa gestão de documentos às operações de produção, movimentação, utilização, avaliação e arquivamento nas idades corrente e intermediária, com vistas à eliminação ou recolhimento permanente. Em termos didáticos, organize o ciclo de gestão em produção, utilização e destinação.</p>
+<table class="t"><caption>Dois grupos de três que a banca troca</caption><thead><tr><th>Fases da gestão de documentos</th><th>Três idades do arquivo</th></tr></thead><tbody>
+<tr><td>Produção</td><td>Corrente</td></tr><tr><td>Utilização</td><td>Intermediária</td></tr><tr><td>Destinação</td><td>Permanente</td></tr>
+</tbody></table>
+<p>As linhas não se correspondem uma a uma: a tabela só mostra os nomes de cada grupo. As fases dizem <b>o que se faz</b> com o documento; as idades dizem <b>em que etapa de uso e guarda</b> ele está. A gestão, no conceito legal, alcança as idades corrente e intermediária.</p>
 <table class="t"><thead><tr><th>Operação</th><th>Para que serve</th><th>Exemplo fictício</th></tr></thead><tbody>
 <tr><td>Produção</td><td>Criar o registro necessário à atividade, com forma e contexto definidos.</td><td>Elaborar um relatório administrativo.</td></tr>
 <tr><td>Recebimento</td><td>Identificar a entrada e conferir o documento segundo o procedimento aplicável.</td><td>Receber um requerimento com seus anexos.</td></tr>

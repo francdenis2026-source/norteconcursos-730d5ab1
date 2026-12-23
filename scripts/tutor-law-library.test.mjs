@@ -86,7 +86,7 @@ test('Content search respects active publication, server page caps and failed re
  const pages=[[{id:'a',body_md:'assunto'}],[{id:'b',body_md:'lei'}],[]];
  const offsets=[];
  const query={select(){return this},eq(field,value){assert.equal(field,'content_status');assert.equal(value,'active');return this},order(){return this},range(start){offsets.push(start);return Promise.resolve(fail?{error:Error('failed'),data:null}:{error:null,data:pages[start]})}};
- const store=load('src/lib/studyMaterials.ts',{'@/lib/subjects':sharedSubjects,'@/lib/userStorage':{},'@tanstack/react-query':{},'@/integrations/supabase/client':{supabase:{from:table=>{assert.equal(table,'study_materials');return query}}}});
+ const store=load('src/lib/studyMaterials.ts',{'@/lib/subjects':sharedSubjects,'@/lib/userStorage':{},'@tanstack/react-query':{},'./panelOnly':{isPanelOnly:()=>false},'@/integrations/supabase/client':{supabase:{from:table=>{assert.equal(table,'study_materials');return query}}}});
  const rows=await store.fetchLibrarySearchContent();
  assert.equal(rows.length,2);assert.deepEqual(offsets,[0,1,2]);
  fail=true;await assert.rejects(store.fetchLibrarySearchContent(),/failed/);

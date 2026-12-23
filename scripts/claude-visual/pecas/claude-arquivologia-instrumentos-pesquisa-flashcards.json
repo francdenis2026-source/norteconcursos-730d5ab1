@@ -1,0 +1,49 @@
+{
+  "skill": "claude-flashcards",
+  "card": {
+    "id": "claude-arquivologia-instrumentos-pesquisa-flashcards",
+    "kind": "flashcard",
+    "title": "Instrumentos de pesquisa",
+    "area": "arquivologia",
+    "topic": "arq_desc",
+    "sub": "Recuperação da informação arquivística",
+    "alt": "Quatro flashcards sobre guia, inventário, catálogo e repertório, com pergunta na frente e resposta no verso.",
+    "caption": "Guia: visão geral. Inventário: um fundo. Catálogo: cada documento. Repertório: seleção.",
+    "order": 3,
+    "generatedWith": "claude"
+  },
+  "desenho": {
+    "tipo": "cartao",
+    "apoio": "Diga o nome do instrumento antes de virar.",
+    "cartoes": [
+      {
+        "frente": "Qual dá informações gerais sobre os fundos de um arquivo?",
+        "verso": "Guia."
+      },
+      {
+        "frente": "Qual descreve as unidades de arquivamento de um fundo ou parte dele?",
+        "verso": "Inventário."
+      },
+      {
+        "frente": "Qual descreve documentos um a um, por tema, data, nome ou lugar?",
+        "verso": "Catálogo."
+      },
+      {
+        "frente": "Qual detalha documentos selecionados por critério prévio?",
+        "verso": "Repertório.",
+        "dica": "alguém escolheu os documentos"
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Recuperação da informação arquivística",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Dicionário Brasileiro de Terminologia Arquivística, Arquivo Nacional, 2005",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/dicionrio_de_terminologia_arquivistica.pdf",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

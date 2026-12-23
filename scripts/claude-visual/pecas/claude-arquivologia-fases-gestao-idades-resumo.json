@@ -1,0 +1,69 @@
+{
+  "skill": "claude-summary",
+  "card": {
+    "id": "claude-arquivologia-fases-gestao-idades-resumo",
+    "kind": "resumo",
+    "title": "Fases da gestão não são as três idades",
+    "area": "arquivologia",
+    "topic": "arq_gest",
+    "sub": "Gestão documental",
+    "alt": "Resumo em três blocos que separa as fases da gestão de documentos das três idades do arquivo, com um caso e um alerta.",
+    "caption": "Fase diz o que se faz; idade diz em que etapa de uso e guarda o documento está.",
+    "order": 21,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Dois grupos de três nomes",
+        "table": {
+          "head": [
+            "Fases da gestão",
+            "Três idades"
+          ],
+          "rows": [
+            [
+              "Produção",
+              "Corrente"
+            ],
+            [
+              "Utilização",
+              "Intermediária"
+            ],
+            [
+              "Destinação",
+              "Permanente"
+            ]
+          ]
+        }
+      },
+      {
+        "h": "O que cada grupo responde",
+        "items": [
+          "Fases da gestão: o que se faz com o documento.",
+          "Idades: em que etapa de uso e guarda ele está.",
+          "As linhas da tabela não se correspondem uma a uma."
+        ]
+      },
+      {
+        "h": "Na lei",
+        "p": "A gestão de documentos, no art. 3º da Lei 8.159/1991, trata da produção, tramitação, uso, avaliação e arquivamento em fase corrente e intermediária, visando à eliminação ou ao recolhimento para guarda permanente.",
+        "alert": "Se a questão disser que as fases da gestão são corrente, intermediária e permanente, está errada: ela trocou os grupos."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Gestão documental",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Lei nº 8.159/1991, texto atualizado da Câmara dos Deputados",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/1991/lei-8159-8-janeiro-1991-322180-normaatualizada-pl.html",
+      "conferidoEm": "2026-12-23"
+    },
+    {
+      "titulo": "Dicionário Brasileiro de Terminologia Arquivística, Arquivo Nacional, 2005",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/dicionrio_de_terminologia_arquivistica.pdf",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

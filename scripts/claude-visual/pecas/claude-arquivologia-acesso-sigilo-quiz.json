@@ -1,0 +1,101 @@
+{
+  "skill": "claude-quizboard",
+  "card": {
+    "id": "claude-arquivologia-acesso-sigilo-quiz",
+    "kind": "interativo",
+    "title": "Acesso e sigilo: quatro situações",
+    "area": "arquivologia",
+    "topic": "arq_info",
+    "sub": "Controle de acesso documental",
+    "alt": "Painel com quatro questões inéditas de cinco alternativas sobre autorização de acesso, prazo de sigilo, informação pessoal e documento com parte sigilosa.",
+    "caption": "Questões inéditas com casos fictícios. Leia o caso e diga primeiro qual regra está em jogo.",
+    "order": 9,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Questão 1: quem pode ver",
+        "p": "Um servidor entra no sistema com a própria senha e consegue abrir um processo sigiloso sem relação com seu trabalho. Qual controle falhou?",
+        "items": [
+          "A) A identificação",
+          "B) A autenticação",
+          "C) A autorização",
+          "D) A indexação",
+          "E) A classificação arquivística"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "C. A senha confirmou quem ele é (autenticação), mas a permissão era ampla demais. Para informação classificada, a LAI pede necessidade de conhecer e credenciamento (art. 25, § 1º)."
+          }
+        ]
+      },
+      {
+        "h": "Questão 2: início do prazo",
+        "p": "Uma informação produzida em 2022 foi classificada como secreta em 2024. O prazo máximo de sigilo termina em:",
+        "items": [
+          "A) 2027",
+          "B) 2029",
+          "C) 2032",
+          "D) 2039",
+          "E) 2037"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "E. Secreta: 15 anos contados da produção (art. 24, § 1º). 2022 + 15 = 2037. A letra D conta da classificação, que é a troca clássica."
+          }
+        ]
+      },
+      {
+        "h": "Questão 3: informação pessoal",
+        "p": "Sobre a informação pessoal relativa à intimidade e à vida privada, é correto afirmar que o acesso:",
+        "items": [
+          "A) é restrito por prazo máximo de 100 anos, sem depender de classificação",
+          "B) só é restrito se ela for classificada como reservada",
+          "C) é sempre público após 25 anos",
+          "D) é vedado até à própria pessoa",
+          "E) nunca pode ser autorizado a terceiros"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "A. É o art. 31, § 1º, I. A própria pessoa tem acesso, e terceiros podem ter com previsão legal ou consentimento expresso (inciso II)."
+          }
+        ]
+      },
+      {
+        "h": "Questão 4: parte sigilosa",
+        "p": "Um relatório público tem um anexo classificado como reservado. Diante de um pedido de acesso, o órgão deve:",
+        "items": [
+          "A) negar o relatório inteiro",
+          "B) exigir que o cidadão explique o motivo",
+          "C) esperar o fim do sigilo do anexo",
+          "D) fornecer a parte não sigilosa, com a outra ocultada",
+          "E) entregar tudo, pois a publicidade é a regra"
+        ],
+        "qa": [
+          {
+            "q": "Qual alternativa você marcou?",
+            "a": "D. O art. 7º, § 2º, assegura o acesso à parte não sigilosa por certidão, extrato ou cópia com ocultação. Exigir motivo é vedado (art. 10, § 3º)."
+          }
+        ]
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Controle de acesso documental",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Lei nº 12.527/2011 (LAI), texto atualizado da Câmara dos Deputados",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2011/lei-12527-18-novembro-2011-611802-normaatualizada-pl.html",
+      "conferidoEm": "2026-12-23"
+    },
+    {
+      "titulo": "e-ARQ Brasil, versão 2, CONARQ, 2022",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/EARQV203MAI2022.pdf",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

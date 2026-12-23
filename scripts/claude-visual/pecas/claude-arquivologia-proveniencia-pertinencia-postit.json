@@ -1,0 +1,36 @@
+{
+  "skill": "claude-sticky-notes",
+  "card": {
+    "id": "claude-arquivologia-proveniencia-pertinencia-postit",
+    "kind": "postit",
+    "title": "Proveniência ou pertinência?",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Princípios arquivísticos",
+    "alt": "Post-it que separa o princípio da proveniência, que respeita a origem, do princípio da pertinência, que reclassifica por assunto.",
+    "caption": "Proveniência olha a origem; pertinência olha o tema.",
+    "order": 21,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Quem ou sobre o quê?",
+        "items": [
+          "Proveniência: quem produziu. Fundos de origens diferentes não se misturam.",
+          "Pertinência: sobre o que fala. Reclassificaria tudo por assunto, sem olhar a origem."
+        ],
+        "alert": "“Reunir documentos de vários órgãos por tratarem do mesmo tema” descreve a pertinência, não a proveniência."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Princípios arquivísticos",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Dicionário Brasileiro de Terminologia Arquivística, Arquivo Nacional, 2005",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/dicionrio_de_terminologia_arquivistica.pdf",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

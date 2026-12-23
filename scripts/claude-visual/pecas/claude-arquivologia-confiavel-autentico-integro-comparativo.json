@@ -1,0 +1,75 @@
+{
+  "skill": "claude-compare",
+  "card": {
+    "id": "claude-arquivologia-confiavel-autentico-integro-comparativo",
+    "kind": "tabela",
+    "title": "Confiável, autêntico ou íntegro?",
+    "area": "arquivologia",
+    "topic": "arq_dig",
+    "sub": "Autenticidade, integridade e confiabilidade da informação",
+    "alt": "Quadro que compara confiabilidade, autenticidade e integridade pela pergunta que respondem, pelo momento em que se apoiam e por um exemplo de falha.",
+    "caption": "Confiabilidade nasce na produção; autenticidade se mantém na custódia; integridade é não ter sido modificado.",
+    "order": 6,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "A pergunta que separa os três",
+        "table": {
+          "head": [
+            "Critério",
+            "Confiabilidade",
+            "Autenticidade",
+            "Integridade"
+          ],
+          "rows": [
+            [
+              "Pergunta",
+              "O conteúdo sustenta o fato?",
+              "É o que diz ser?",
+              "Foi modificado?"
+            ],
+            [
+              "Onde se apoia",
+              "Na produção",
+              "Na transmissão, preservação e custódia",
+              "Na origem, no trânsito e no destino"
+            ],
+            [
+              "Exemplo de falha",
+              "Formulário incompleto",
+              "Documento forjado",
+              "Arquivo alterado no envio"
+            ],
+            [
+              "O que ajuda",
+              "Procedimento de produção controlado",
+              "Custódia e metadados",
+              "Comparação de hash"
+            ]
+          ]
+        },
+        "alert": "Um documento pode ser autêntico e trazer informação errada. Autêntico não quer dizer verdadeiro."
+      },
+      {
+        "h": "Como não confundir (caso fictício)",
+        "p": "Um relatório ficou sem assinatura e sem data, mas foi guardado sem nenhuma alteração. Está íntegro, e a confiabilidade é baixa."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Autenticidade, integridade e confiabilidade da informação",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "e-ARQ Brasil, versão 2, CONARQ, 2022",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/EARQV203MAI2022.pdf",
+      "conferidoEm": "2026-12-23"
+    },
+    {
+      "titulo": "Lei nº 12.527/2011 (LAI), texto atualizado da Câmara dos Deputados",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2011/lei-12527-18-novembro-2011-611802-normaatualizada-pl.html",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

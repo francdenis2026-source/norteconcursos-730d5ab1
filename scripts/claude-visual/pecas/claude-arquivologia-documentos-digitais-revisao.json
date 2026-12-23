@@ -1,0 +1,80 @@
+{
+  "skill": "claude-review",
+  "card": {
+    "id": "claude-arquivologia-documentos-digitais-revisao",
+    "kind": "checklist",
+    "title": "Revisão ativa: documentos digitais",
+    "area": "arquivologia",
+    "topic": "arq_dig",
+    "sub": "Metadados, versões e rastreabilidade documental",
+    "alt": "Revisão ativa com cinco perguntas sobre documentos digitais, habilidades para marcar e plano de retomada.",
+    "caption": "Responda antes de abrir. O que errar volta amanhã.",
+    "order": 9,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Primeiro, de memória",
+        "p": "Escreva por um minuto o que lembra. Depois responda e anote: certeza, dúvida ou chute.",
+        "qa": [
+          {
+            "q": "Qual é o contrário de documento digitalizado?",
+            "a": "Nato-digital, o que já nasceu em meio digital. Os dois são documentos digitais."
+          },
+          {
+            "q": "O que o SIGAD tem e o GED nem sempre tem?",
+            "a": "A abordagem arquivística: plano de classificação, controle de prazos e destinação ao longo do ciclo de vida."
+          },
+          {
+            "q": "O e-ARQ Brasil é um programa?",
+            "a": "Não. É um modelo de requisitos para os sistemas. A versão 2 é de 2022."
+          },
+          {
+            "q": "O que a trilha de auditoria registra?",
+            "a": "As intervenções, ou tentativas, no documento e no sistema: quem, quando e o quê."
+          },
+          {
+            "q": "Backup é preservação digital?",
+            "a": "Não. Ele recupera uma cópia, mas não resolve a obsolescência de formatos e equipamentos."
+          }
+        ]
+      },
+      {
+        "h": "Já consigo",
+        "check": [
+          "Separar confiabilidade, autenticidade e integridade",
+          "Dizer quando o papel digitalizado pode ser descartado",
+          "Diferenciar metadado e termo de indexação"
+        ]
+      },
+      {
+        "h": "Retomada",
+        "items": [
+          "Errou: refaça amanhã.",
+          "Ficou em dúvida: refaça em 3 dias.",
+          "Acertou com certeza: refaça em 7 dias."
+        ]
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Documentos digitais",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "e-ARQ Brasil, versão 2, CONARQ, 2022",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/EARQV203MAI2022.pdf",
+      "conferidoEm": "2026-12-23"
+    },
+    {
+      "titulo": "Decreto nº 10.278/2020, Diário Oficial da União",
+      "url": "https://www.in.gov.br/en/web/dou/-/decreto-n-10.278-de-18-de-marco-de-2020-248810105",
+      "conferidoEm": "2026-12-23"
+    },
+    {
+      "titulo": "Dicionário Brasileiro de Terminologia Arquivística, Arquivo Nacional, 2005",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/dicionrio_de_terminologia_arquivistica.pdf",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

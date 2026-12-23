@@ -1,3 +1,4 @@
+import { ARQ_ORDEM, ARQ_PRIORIDADE, ARQ_ROTULO, isArqTopic } from "@/data/arquivologiaCobranca";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import { TRAINER_ANSWER_SAVED } from "@/lib/trainerAnswerQueue";
 import { PanelTools } from "@/components/dashboard/PanelTools";
@@ -47,7 +48,7 @@ const TIER = { maxima: "Prioridade máxima", alta: "Alta incidência", media: "M
 const TIER_ORDER = ["maxima", "alta", "media", "baixa", "sem"] as const;
 const PRIO_TIER: Record<string, Tier> = { maxima: "maxima", alta: "alta", media: "media", "média": "media", baixa: "baixa" };
 type Tier = keyof typeof TIER;
-type Local = { id: string; nome: string; teoria?: string; item?: string; prio?: string; motivo?: string; macete?: string };
+type Local = { id: string; nome: string; titulo?: string; teoria?: string; item?: string; prio?: string; motivo?: string; macete?: string };
 const TREINO: Record<string, string> = {
   port: "Língua Portuguesa", rl: "Raciocínio Lógico", info: "Noções de Informática", acre: "Realidade do Acre",
   const: "Direito Constitucional", dadm: "Direito Administrativo", penal: "Direito Penal e Processual Penal", leginst: "Legislação Institucional",
@@ -243,6 +244,7 @@ const labelsOf = (q: Question): string[] => {
 };
 
 type Sub = { items: Question[]; id: string; text: string; lesson: Local | null; idecan: number; outras: number; autorais: number; provas: number; score: number; tier: Tier };
+const tierName = (r: Sub) => r.id.startsWith("+") ? "Complementar" : isArqTopic(r.id) ? ARQ_ROTULO[ARQ_PRIORIDADE[r.id]] : TIER[r.tier];
 type DiscData = { subs: Sub[]; idecan: number; outras: number; autorais: number };
 
 function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
@@ -266,12 +268,19 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
     const { idecan, outras, autorais } = totals(qs);
     const provas = new Set(qs.filter((q) => originOf(q) !== "authored").map((q) => q.contest)).size;
     const score = 2 * idecan + outras + 0.5 * autorais + (idecan + outras ? 3 * provas : 0);
-    return { items: qs, id: lesson.id, text: lesson.nome, lesson, idecan, outras, autorais, provas, score, tier: "sem" as Tier };
+    return { items: qs, id: lesson.id, text: lesson.titulo ?? lesson.nome, lesson, idecan, outras, autorais, provas, score, tier: "sem" as Tier };
   });
   const ranked = subs.filter((r) => r.score > 0 && !r.id.endsWith("_pending") && !r.id.startsWith("+")).sort((a, b) => b.score - a.score);
   for (const r of subs) {
     const i = ranked.indexOf(r);
     r.tier = i >= 0 ? (i / ranked.length < 0.15 ? "maxima" : i / ranked.length < 0.4 ? "alta" : i / ranked.length < 0.7 ? "media" : "baixa") : PRIO_TIER[r.lesson?.prio ?? ""] ?? "sem";
+  }
+  // Arquivologia segue a contagem feita nas provas de 2025 e 2026, não o tamanho do banco de questões.
+  if (lid === "arquivologia") {
+    const place = (id: string) => (isArqTopic(id) ? ARQ_ORDEM.indexOf(id) : ARQ_ORDEM.length);
+    for (const r of subs) if (isArqTopic(r.id)) r.tier = ARQ_PRIORIDADE[r.id];
+    subs.sort((a, b) => place(a.id) - place(b.id) || b.score - a.score);
+    return { subs, ...totals(pool) };
   }
   subs.sort((a, b) => b.score - a.score || (a.lesson?.nome ?? "").localeCompare(b.lesson?.nome ?? "", "pt-BR"));
   return { subs, ...totals(pool) };
@@ -425,7 +434,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       return {
         id: d.id, name: d.name, subject: TREINO[d.lid] ?? d.name, icon: DISC_ICON[d.lid] ?? BookOpen, material: MATERIAL[d.lid],
         exam: d.qs, topicsCount: d.count, history: d.idecan + d.outras, authored: d.autorais,
-        topics: subs.map((r) => ({ id: r.id, text: r.text, tier: r.tier, tierLabel: r.id.startsWith("+") ? "Complementar" : TIER[r.tier], weight: Math.round((100 * r.score) / max), questions: r.items.length, history: r.idecan + r.outras, hasTheory: !!r.lesson?.teoria, ...answered(r.items) })),
+        topics: subs.map((r) => ({ id: r.id, text: r.text, tier: r.tier, tierLabel: tierName(r), weight: Math.round((100 * r.score) / max), questions: r.items.length, history: r.idecan + r.outras, hasTheory: !!r.lesson?.teoria, ...answered(r.items) })),
         ...answered(subs.flatMap((r) => r.items)),
       };
     }),
@@ -439,7 +448,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
     return (
       <div className="pnl" data-view={row ? "lesson" : "steps"}>
         {!row && <Bar crumb={disc.name} />}
-        {row ? <TopicStudy key={userId + ":" + disc.id + ":" + row.id} entry={entry} row={row} tierLabel={row.id.startsWith("+") ? "Complementar" : TIER[row.tier]} stats={entry.topics[at] ?? { done: null, right: null }}
+        {row ? <TopicStudy key={userId + ":" + disc.id + ":" + row.id} entry={entry} row={row} tierLabel={tierName(row)} stats={entry.topics[at] ?? { done: null, right: null }}
           disc={{ id: disc.id, key: disc.block.key, lid: disc.lid }} subject={TREINO[disc.lid] ?? disc.name} origin={origin} userId={userId} syncing={syncing} training={training} part={part} />
           : <DisciplineContents key={disc.id} disc={entry} block={block} originFilter={filter} syncing={syncing} outline={outline} />}
       </div>

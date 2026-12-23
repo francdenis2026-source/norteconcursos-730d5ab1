@@ -257,20 +257,16 @@ export const ESTUDO_PCAC_INDEX: Record<string, { id: string; title: string }[]> 
  "estatistica": [],
  "arquivologia": [
   {
+   "id": "arq_gest",
+   "title": "Gestão documental"
+  },
+  {
    "id": "arq_conc",
    "title": "Conceitos fundamentais"
   },
   {
    "id": "arq_ciclo",
    "title": "Ciclo de vida dos documentos (três idades)"
-  },
-  {
-   "id": "arq_gest",
-   "title": "Gestão documental"
-  },
-  {
-   "id": "arq_desc",
-   "title": "Descrição, classificação e avaliação (NOBRADE, SIGAD)"
   },
   {
    "id": "arq_pres",
@@ -283,6 +279,10 @@ export const ESTUDO_PCAC_INDEX: Record<string, { id: string; title: string }[]> 
   {
    "id": "arq_info",
    "title": "Gestão da informação arquivística (acesso, sigilo)"
+  },
+  {
+   "id": "arq_desc",
+   "title": "Descrição e instrumentos de pesquisa"
   }
  ],
  "ti": [

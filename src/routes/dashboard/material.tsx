@@ -45,6 +45,7 @@ import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import { PCAC_EXAM_DATE } from "@/lib/pcAcreStudyPlan";
 import { LAW_ROWS, searchLaws } from "@/lib/lawFinder";
 import { SUBJECT_GUIDES, disciplineBridge } from "@/lib/materialAreas";
+import { panelOnlyLink } from "@/lib/panelOnly";
 import { ESTUDO_PCAC_INDEX } from "@/data/estudoPcAcIndex";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
 import { looseMatch } from "@/lib/tolerantWords";
@@ -355,8 +356,9 @@ function MaterialHub() {
       icon: GUIDE_ICONS[guide.id] ?? BookOpen,
       summary: guide.text,
       block: pcacBlockOf(guide.name),
-      open: () =>
-        void navigate({
+      open: () => panelOnlyLink(guide.name)
+        ? void navigate({ to: "/dashboard/painel-investigador", search: panelOnlyLink(guide.name) as never })
+        : void navigate({
           to: "/dashboard/library",
           search: { collection: "subjects", guia: guide.id } as never,
           hash: "materiais-atualizados-pcac",

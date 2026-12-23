@@ -3,23 +3,15 @@ import { ARQ_FUNDAMENTOS_TEORIA } from "./arquivologiaFundamentos.ts";
 import { ARQ_CICLO_TEORIA } from "./arquivologiaCiclo.ts";
 import { ARQ_GESTAO_TEORIA } from "./arquivologiaGestao.ts";
 import { ARQ_PRESERVACAO_TEORIA } from "./arquivologiaPreservacao.ts";
-/** Suplementos editoriais vinculados ao Anexo do edital PC-AC 001/2026, pp. 49–50.
- * Contagens de questões autorais PC-AC por rótulo exato do banco em 21/12/2026, não frequência estimada de prova.
+import { ARQ_DIGITAIS_TEORIA } from "./arquivologiaDigitais.ts";
+import { ARQ_ACESSO_TEORIA } from "./arquivologiaAcesso.ts";
+import { ARQ_DESCRICAO_TEORIA } from "./arquivologiaDescricao.ts";
+import { ARQ_ORDEM, arqMotivo, isArqTopic } from "./arquivologiaCobranca.ts";
+
+/** Fonte única das aulas de Arquivologia, vinculadas ao Anexo do edital PC-AC 001/2026, pp. 49–50.
+ * O texto antigo em estudoPcAcConteudo.json não é mostrado: ficou só para reconhecer leituras já marcadas.
  */
-const supplements: Record<string, { teoria: string; motivo: string }> = {
-  "arq_dig": {
-    "teoria": "<h3>Foco no edital de Investigador</h3><p>Itens 5.1–5.6: documento nato-digital e digitalizado não são sinônimos. Autenticidade pressupõe identidade e integridade; confiabilidade diz respeito à capacidade de representar os fatos que documenta, considerando a produção. Metadados registram contexto, conteúdo, estrutura e eventos; indexação aplica termos de recuperação. Controle de versões registra mudanças e relações; rastreabilidade permite reconstruir eventos. O e-ARQ Brasil v2 é modelo de requisitos do SIGAD, não um software. Backup não substitui preservação.</p><div class=\"exemplo\"><b>Aplicação prática:</b> Um relatório eletrônico recebe correções e precisa permanecer recuperável. Registre versões autorizadas, contexto, autoria, eventos, acessos e vínculo com a classificação.</div><p><b>Distinção-chave:</b> Backup não equivale a preservação digital. Hash ajuda a verificar integridade, não prova tudo sozinho.</p><details><summary>Teste de recuperação: Um arquivo íntegro é necessariamente confiável?</summary><p>Não. Integridade é ausência de alteração indevida; confiabilidade relaciona-se à representação e produção.</p></details>",
-    "motivo": "13 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN; priorize o edital oficial."
-  },
-  "arq_info": {
-    "teoria": "<h3>Foco no edital de Investigador</h3><p>Itens 6.1–6.5: a organização de acervo físico vincula código e localização; no digital, identificadores, metadados, índices e permissões. Busca textual não substitui classificação contextual. Controle de acesso distingue autenticação de autorização, aplica permissões e trilhas de auditoria. Compartilhe somente o conteúdo passível de acesso, pela via adequada e com registro quando aplicável. Sigilo, dados pessoais e acesso são conceitos distintos; priorize o procedimento de recuperação e disponibilização, não apenas decorar prazos legais.</p><div class=\"exemplo\"><b>Aplicação prática:</b> Uma solicitação exige localizar processo com informação pessoal e encaminhar parte autorizada. Localize pelo índice, confira permissões e restrições, disponibilize a parte permitida por meio seguro.</div><p><b>Distinção-chave:</b> Acesso não significa divulgação irrestrita; controle de acesso não é sinônimo de sigilo automático.</p><details><summary>Teste de recuperação: Encontrar um documento autoriza divulgar todo seu conteúdo?</summary><p>Não. Recuperação localiza; disponibilização depende das regras e permissões aplicáveis.</p></details>",
-    "motivo": "22 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN; priorize o edital oficial."
-  },
-  "arq_desc": {
-    "teoria": "<h3>Foco no edital de Investigador</h3><p>Complemento dos itens 3.3, 3.5, 3.6, 5.3–5.4 e 6.1–6.2: classificação, avaliação, descrição e SIGAD são operações distintas. NOBRADE e microfilmagem são aprofundamentos correlatos, não blocos explicitamente nomeados no edital de Investigador. Priorize o plano de classificação, tabela de temporalidade, gestão informatizada e recuperação. Descrição apoia recuperação e não é exclusiva do arquivo permanente.</p><div class=\"exemplo\"><b>Aplicação prática:</b> Um processo precisa ser localizado rapidamente anos depois. Classifique-o pela atividade (plano de classificação), avalie o prazo e a destinação (tabela de temporalidade) e descreva-o com um instrumento de pesquisa adequado (guia, inventário ou catálogo) para facilitar a busca futura.</div><p><b>Distinção-chave:</b> Classificar organiza pela função; avaliar decide prazo e destino; descrever cria o instrumento que permite achar. As três são etapas da gestão documental, não sinônimos.</p><details><summary>Teste de recuperação: SIGAD e GED são a mesma coisa?</summary><p>Não. O SIGAD exige classificação, controle de temporalidade e gestão arquivística do documento; o GED apenas gerencia imagens e documentos, sem essa lógica.</p></details>",
-    "motivo": "Complemento de gestão documental, documentos digitais e recuperação. 12 questões autorais PC-AC ativas neste grupo; não são histórico de prova IDECAN."
-  }
-};
+const posicao = (id: string) => (isArqTopic(id) ? ARQ_ORDEM.indexOf(id) : ARQ_ORDEM.length);
 export function alignArquivologia<T extends { subjects: { id: string; topics?: { id: string; teoria?: string; motivo?: string }[] }[] }>(data: T): T {
   return { ...data, subjects: data.subjects.map(subject => subject.id !== "arquivologia" ? {
     ...subject, topics: subject.topics?.map(topic => topic.teoria ? { ...topic, teoria: addVisuals(topic.id, topic.teoria) } : topic)
@@ -28,7 +20,7 @@ export function alignArquivologia<T extends { subjects: { id: string; topics?: {
       if (topic.id === "arq_conc") return {
         ...topic, item: "1", edital: "1.1–1.3: natureza, finalidade e funções; princípios arquivísticos; classificação dos documentos.",
         teoria: ARQ_FUNDAMENTOS_TEORIA,
-        motivo: "25 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN.",
+        motivo: arqMotivo(topic.id),
         macete: "Origem = proveniência; arranjo = ordem original; relações = organicidade. CONARQ é o órgão central do SINAR.",
         exemplo: "Relatório de fiscalização: gênero textual, espécie relatório, tipo relatório de fiscalização; PDF é formato, não suporte.",
         receita: "Identifique o produtor e a atividade; preserve as relações e a origem; determine o critério de classificação antes de responder."
@@ -36,7 +28,7 @@ export function alignArquivologia<T extends { subjects: { id: string; topics?: {
       if (topic.id === "arq_ciclo") return {
         ...topic, item: "2", edital: "2.1–2.2: ciclo de vida dos documentos e teoria das três idades.",
         teoria: ARQ_CICLO_TEORIA,
-        motivo: "18 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN.",
+        motivo: arqMotivo(topic.id),
         macete: "Transferência: ao intermediário. Recolhimento: ao permanente. Nem todo documento percorre três idades.",
         exemplo: "Em uma tabela fictícia, 2 anos no corrente e 3 no intermediário a partir do encerramento resultam em 5 anos. Não são prazos legais.",
         receita: "Identifique uso e classe; confira prazo, evento de contagem e destinação na tabela; observe os requisitos legais."
@@ -44,7 +36,7 @@ export function alignArquivologia<T extends { subjects: { id: string; topics?: {
       if (topic.id === "arq_gest") return {
         ...topic, item: "3", edital: "3.1–3.6: produção, recebimento, registro, tramitação; protocolo; classificação, organização; métodos; avaliação, destinação e temporalidade.",
         teoria: ARQ_GESTAO_TEORIA,
-        motivo: "20 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN.",
+        motivo: arqMotivo(topic.id),
         macete: "Classificação contextualiza; ordenação sequencia; protocolo controla; tabela define prazos e destino.",
         exemplo: "Dígito-terminal: em 12-34-56, compare primeiro 56, depois 34 e depois 12.",
         receita: "Identifique o contexto, registre e acompanhe, organize conforme plano e método; confira tabela, prazos, destinação e requisitos."
@@ -52,21 +44,36 @@ export function alignArquivologia<T extends { subjects: { id: string; topics?: {
       if (topic.id === "arq_pres") return {
         ...topic, item: "4", edital: "4.1–4.2: acondicionamento, armazenamento e medidas preventivas de conservação.",
         teoria: ARQ_PRESERVACAO_TEORIA,
-        motivo: "14 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN.",
+        motivo: arqMotivo(topic.id),
         macete: "Invólucro protege; armazenamento guarda; preservação planeja e conserva; restauração intervém quando indicada.",
         exemplo: "Infiltração é risco físico, podendo favorecer fungos (biológicos). Comunique a equipe técnica e não improvise tratamento.",
         receita: "Identifique o risco, monitore condições adequadas ao suporte, acondicione e armazene corretamente; acione especialistas quando necessário."
       };
-      const item = supplements[topic.id];
-      if (!item) return topic;
-      const original = (topic.teoria ?? "")
-        .replace("NOBRADE, fase permanente", "NOBRADE, descrição em diferentes fases")
-        .replace("medidas diretas no acervo (higienização, acondicionamento, monitoramento)", "medidas que reduzem riscos, como acondicionamento, monitoramento ambiental e manuseio adequado")
-        .replace("<b>Integridade:</b> não foi alterado.", "<b>Integridade:</b> não sofreu alteração indevida.");
-      const intro = original.indexOf("</p>");
-      const split = intro < 0 ? 0 : intro + 4;
-      const teoria = addVisuals(topic.id, original.slice(0, split) + item.teoria + original.slice(split));
-      return { ...topic, teoria, motivo: item.motivo };
-    })
+      if (topic.id === "arq_dig") return {
+        ...topic, item: "5", edital: "5.1–5.6: documentos digitais; digitalização; SIGAD; metadados e indexação; autenticidade, integridade e confiabilidade; versões e rastreabilidade.",
+        teoria: ARQ_DIGITAIS_TEORIA,
+        motivo: arqMotivo(topic.id),
+        macete: "Confiável nasce na produção; autêntico se mantém na custódia. Digitalizado também é digital.",
+        exemplo: "Boletim com informação falsa, guardado sem alteração: pode ser autêntico e íntegro, embora o fato não seja verdadeiro.",
+        receita: "Pergunte se o documento nasceu digital ou foi convertido; confira requisitos da digitalização; separe produção, custódia e alteração antes de escolher a qualidade."
+      };
+      if (topic.id === "arq_info") return {
+        ...topic, item: "6", edital: "6.1–6.5: acervos físicos e digitais; recuperação; controle de acesso; documentos sigilosos; compartilhamento seguro.",
+        teoria: ARQ_ACESSO_TEORIA,
+        motivo: arqMotivo(topic.id),
+        macete: "Reservada 5, secreta 15, ultrassecreta 25 anos, contados da produção. Informação pessoal: no máximo 100 anos.",
+        exemplo: "Relatório com uma página sigilosa: entregam-se as demais, com ocultação da parte restrita.",
+        receita: "Localize; confira se há sigilo ou dado pessoal; veja quem pode acessar; compartilhe só a parte permitida e registre."
+      };
+      if (topic.id === "arq_desc") return {
+        ...topic, titulo: "Descrição e instrumentos de pesquisa", item: "6.2", edital: "Apoio ao item 6.2 (recuperação da informação arquivística). A NOBRADE não é citada pelo edital.",
+        teoria: ARQ_DESCRICAO_TEORIA,
+        motivo: arqMotivo(topic.id),
+        macete: "Guia dá a visão geral; inventário, o fundo; catálogo, cada documento; repertório, a seleção; índice, o endereço.",
+        exemplo: "Quem não conhece o acervo começa pelo guia; quem procura um nome específico vai ao índice.",
+        receita: "Veja se o instrumento fala do acervo, de um fundo, de documentos individuais ou de uma seleção; depois escolha o nome."
+      };
+      return topic;
+    }).sort((a, b) => posicao(a.id) - posicao(b.id))
   }) };
 }

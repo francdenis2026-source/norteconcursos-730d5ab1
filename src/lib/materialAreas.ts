@@ -33,8 +33,8 @@ export const SUBJECT_GUIDES: SubjectGuide[] = [
   {
     id: "arquivologia",
     name: "Arquivologia",
-    text: "Gestão de documentos e arquivos",
-    lessons: 16,
+    text: "Aulas do edital, em ordem de cobrança, com vídeos e peças visuais",
+    lessons: 7,
     contestNote: "Oficial Investigador; Noções de Arquivologia para Papiloscopista",
   },
   {
@@ -52,8 +52,9 @@ export const SUBJECT_GUIDES: SubjectGuide[] = [
     contestNote: "Aprofundamento; verificar pertinência no edital",
   },
 ];
+// Arquivologia tem uma única fonte de teoria: as aulas do Painel do Investigador (ver panelOnly.ts).
 export const subjectGuideUrl = (id: SubjectGuide["id"]) =>
-  `/dashboard/library?collection=subjects&guia=${id}#materiais-atualizados-pcac`;
+  id === "arquivologia" ? "/dashboard/painel-investigador?d=arquivologia" : `/dashboard/library?collection=subjects&guia=${id}#materiais-atualizados-pcac`;
 
 /**
  * Ponte por disciplina entre as três teorias que coexistem (etapa 7, sem apagar nada):

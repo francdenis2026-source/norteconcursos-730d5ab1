@@ -279,13 +279,13 @@
 .floating-schedule__fab-ring svg { position: relative; width: 20px; height: 20px; color: var(--fsw-ink); }
 .floating-schedule[data-state="estudando"] .floating-schedule__fab-ring { animation: fsw-pulse 2.6s ease-in-out infinite; }
 .floating-schedule__fab-caption {
-  max-width: 68px;
+  max-width: 116px; /* cabe "faltam 1h30" sem cortar */
   padding: 1px 8px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--fsw-glass) 92%, black 8%);
   border: 1px solid var(--fsw-line);
   color: color-mix(in srgb, var(--fsw-accent) 85%, var(--fsw-ink) 15%);
-  font-size: 9.5px;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1.5;
   white-space: nowrap;

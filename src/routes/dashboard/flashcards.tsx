@@ -55,7 +55,7 @@ function FlashcardsArea() {
   const s = Route.useSearch();
   const [mode, setMode] = React.useState<Mode>(s.planned || s.subject || s.topic ? "deck" : "visual");
   const sw = <ModeSwitch mode={mode} onMode={setMode} />;
-  return mode === "visual" ? <VisualCardsHub modeSwitch={sw} /> : <FlashcardsPage modeSwitch={sw} />;
+  return mode === "visual" ? <VisualCardsHub key={`${s.area}:${s.assunto}:${s.peca}`} modeSwitch={sw} initialArea={s.area} initialTopic={s.assunto} initialPiece={s.peca} /> : <FlashcardsPage modeSwitch={sw} />;
 }
 
 export const Route = createFileRoute("/dashboard/flashcards")({
@@ -65,7 +65,14 @@ export const Route = createFileRoute("/dashboard/flashcards")({
     planned?: string | undefined;
     subject?: string | undefined;
     topic?: string | undefined;
+    /** Estudo visual já aberto na área, no assunto ou em uma peça. */
+    area?: string | undefined;
+    assunto?: string | undefined;
+    peca?: string | undefined;
   } => ({
+    area: typeof s["area"] === "string" ? s["area"] : undefined,
+    assunto: typeof s["assunto"] === "string" ? s["assunto"] : undefined,
+    peca: typeof s["peca"] === "string" ? s["peca"] : undefined,
     planned: s["planned"] === "1" ? "1" : undefined,
     subject: typeof s["subject"] === "string" ? s["subject"] : undefined,
     topic: typeof s["topic"] === "string" ? s["topic"] : undefined,

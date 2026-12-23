@@ -1,0 +1,40 @@
+{
+  "skill": "claude-timeline",
+  "card": {
+    "id": "claude-arquivologia-pedido-acesso-linha",
+    "kind": "linha",
+    "title": "Pedido de acesso: do protocolo ao recurso",
+    "area": "arquivologia",
+    "topic": "arq_info",
+    "sub": "Compartilhamento seguro de informações institucionais",
+    "alt": "Linha do tempo de um pedido de acesso à informação: pedido sem motivo, acesso imediato, resposta em até 20 dias, prorrogação de 10 dias, recurso em 10 dias e decisão em 5 dias.",
+    "caption": "Imediato; se não der, 20 dias mais 10. Negou, recurso em 10 e decisão em 5.",
+    "order": 7,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Os prazos da Lei 12.527/2011",
+        "items": [
+          "Pedido: identificação e o que se quer; é vedado exigir o motivo (art. 10)",
+          "Na hora: acesso imediato, se a informação estiver disponível (art. 11)",
+          "Até 20 dias: resposta, quando o acesso imediato não é possível",
+          "Mais 10 dias: prorrogação, com justificativa expressa",
+          "Até 10 dias: recurso, contados da ciência da negativa (art. 15)",
+          "Até 5 dias: a autoridade superior se manifesta sobre o recurso"
+        ],
+        "alert": "A banca troca os números: 20 mais 10 é para responder; 10 e 5 são do recurso."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Compartilhamento seguro de informações institucionais",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Lei nº 12.527/2011 (LAI), texto atualizado da Câmara dos Deputados",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2011/lei-12527-18-novembro-2011-611802-normaatualizada-pl.html",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

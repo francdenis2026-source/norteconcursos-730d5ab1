@@ -1,10 +1,13 @@
 import { RailHead, useRail } from "@/components/library/RailHead";
 import { INVESTIGATOR_LOCAL_IDS } from "@/lib/investigatorStudyRoutes";
-import { useMemo, useState, type ReactNode } from "react";
+import { lazy, Suspense, useMemo, useState, type ReactNode } from "react";
+import { isPanelOnly } from "@/lib/panelOnly";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BookOpen, BookOpenText, ChevronDown, ChevronRight, CircleCheck, FileText, Layers, ListChecks, Search, X, type LucideIcon } from "lucide-react";
 import "@/styles/investigator-desk.css";
 import "@/styles/library-explorer.css";
+
+const LessonMedia = lazy(() => import("@/components/dashboard/LessonMedia").then((m) => ({ default: m.LessonMedia })));
 
 export type DeskTopic = { id: string; text: string; tier: string; tierLabel: string; weight: number; questions: number; history: number; hasTheory: boolean; done: number | null; right: number | null };
 export type DeskDiscipline = {
@@ -189,7 +192,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
               <div className="lx-acts">
                 {topic.hasTheory && <Link className="lx-go" to="/dashboard/painel-investigador" search={link({})}>Abrir a aula <ArrowRight aria-hidden="true" /></Link>}
                 {topic.questions > 0 && <Link className={topic.hasTheory ? undefined : "lx-go"} to="/dashboard/painel-investigador" search={link({ v: "treino" })}><ListChecks aria-hidden="true" /> {topic.done ? "Continuar o treino" : "Treinar questões"}</Link>}
-                <Link to="/dashboard/flashcards" search={{} as never}><Layers aria-hidden="true" /> Estudo visual</Link>
+                <Link to="/dashboard/flashcards" search={(isPanelOnly(disc.name) && !isExtra(topic) ? { area: "arquivologia", assunto: topic.id } : {}) as never}><Layers aria-hidden="true" /> Estudo visual</Link>
               </div>
               </header>
               <details className="lx-fold mb-why" open={why} onToggle={(e) => setWhy(e.currentTarget.open)}>
@@ -206,6 +209,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
                   </ol>
                 </details>
               ) : <TheoryShelf disc={disc} except={topic.id} />}
+              {isPanelOnly(disc.name) && !isExtra(topic) && <Suspense fallback={null}><LessonMedia key={topic.id} topicId={topic.id} variant="desk" /></Suspense>}
               <aside className="lx-scene" aria-label="Próximo passo">
                 <div>
                   <p>{topic.questions && !topic.done ? "Leia a aula e resolva as primeiras questões em seguida." : "Erros viram revisão: volte a eles antes do próximo conteúdo."}</p>

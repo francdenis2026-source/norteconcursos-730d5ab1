@@ -1,0 +1,73 @@
+{
+  "skill": "claude-mindmap",
+  "card": {
+    "id": "claude-arquivologia-descricao-arquivistica-mapa",
+    "kind": "esquema",
+    "title": "Descrição arquivística em um mapa",
+    "area": "arquivologia",
+    "topic": "arq_desc",
+    "sub": "Recuperação da informação arquivística",
+    "alt": "Mapa mental com quatro ramos da descrição arquivística: para que serve, instrumentos de pesquisa, NOBRADE e o que não é.",
+    "caption": "Descrever é representar o acervo para que ele seja encontrado.",
+    "order": 5,
+    "generatedWith": "claude"
+  },
+  "desenho": {
+    "tipo": "mapa",
+    "apoio": "Do objetivo à norma.",
+    "centro": "Descrição arquivística",
+    "ramos": [
+      {
+        "titulo": "Para que serve",
+        "folhas": [
+          "Representar o acervo",
+          "Localizar documentos",
+          "Explicar o contexto"
+        ]
+      },
+      {
+        "titulo": "Instrumentos",
+        "folhas": [
+          "Guia e inventário",
+          "Catálogo e repertório",
+          "Índice"
+        ]
+      },
+      {
+        "titulo": "NOBRADE",
+        "folhas": [
+          "8 áreas, 28 elementos",
+          "7 obrigatórios",
+          "6 níveis principais"
+        ]
+      },
+      {
+        "titulo": "Não confunda",
+        "folhas": [
+          "Classificar: função",
+          "Avaliar: prazo e destino"
+        ]
+      }
+    ],
+    "nota": {
+      "titulo": "Atenção ao edital",
+      "texto": "A NOBRADE não é citada pelo nome. Estude como apoio à recuperação da informação (item 6.2)."
+    }
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Recuperação da informação arquivística",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "NOBRADE, Norma Brasileira de Descrição Arquivística, CONARQ, 2006",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/nobrade.pdf",
+      "conferidoEm": "2026-12-23"
+    },
+    {
+      "titulo": "Dicionário Brasileiro de Terminologia Arquivística, Arquivo Nacional, 2005",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/dicionrio_de_terminologia_arquivistica.pdf",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

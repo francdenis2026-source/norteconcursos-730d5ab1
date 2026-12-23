@@ -1,0 +1,59 @@
+{
+  "skill": "claude-explain",
+  "card": {
+    "id": "claude-arquivologia-sigilo-art24-explicado",
+    "kind": "lei",
+    "title": "Art. 24 da LAI: graus e prazos de sigilo",
+    "area": "arquivologia",
+    "topic": "arq_info",
+    "sub": "Proteção de documentos sigilosos",
+    "alt": "Explicação do art. 24 da Lei 12.527/2011, com a regra dos três graus, um exemplo e um contraexemplo.",
+    "caption": "O prazo é um teto, conta da produção e termina sozinho.",
+    "order": 8,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "A regra",
+        "p": "A informação em poder dos órgãos públicos pode ser classificada como ultrassecreta, secreta ou reservada, conforme o teor e se for imprescindível à segurança da sociedade ou do Estado."
+      },
+      {
+        "h": "O que o artigo define",
+        "items": [
+          "Prazos máximos: 25, 15 e 5 anos, a partir da data de produção (§ 1º).",
+          "Pode-se fixar um evento como fim do sigilo, desde que ocorra antes do prazo máximo (§ 3º).",
+          "Terminado o prazo ou ocorrido o evento, o acesso é público automaticamente (§ 4º).",
+          "Na escolha do grau, vale o critério menos restritivo possível (§ 5º)."
+        ]
+      },
+      {
+        "h": "Exemplo (caso fictício)",
+        "p": "Plano produzido em 10/03/2024 e classificado como reservado em 10/09/2024. O prazo máximo termina em 10/03/2029, porque conta da produção."
+      },
+      {
+        "h": "Contraexemplo (caso fictício)",
+        "p": "Uma ficha com dados de saúde de um servidor não foi classificada em grau nenhum. Mesmo assim, o acesso é restrito: é informação pessoal, do art. 31, e não do art. 24.",
+        "alert": "“Confidencial” não é grau da LAI. São só três."
+      },
+      {
+        "h": "Confira se entendeu",
+        "qa": [
+          {
+            "q": "Informação produzida em 2020 e classificada como ultrassecreta em 2021. Sem renovação, até quando pode ir o sigilo?",
+            "a": "Até 2045: 25 anos contados da produção, em 2020."
+          }
+        ]
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Proteção de documentos sigilosos",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Lei nº 12.527/2011 (LAI), texto atualizado da Câmara dos Deputados",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2011/lei-12527-18-novembro-2011-611802-normaatualizada-pl.html",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

@@ -5,7 +5,8 @@ import { MaterialPractice } from "@/components/library/MaterialPractice";
 import { materialTopic } from "@/lib/materialPractice";
 import * as React from "react";
 import { FocusSession } from "@/components/study/FocusSession";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { panelOnlyLink } from "@/lib/panelOnly";
 import {
   ArrowLeft,
   ChevronRight,
@@ -66,6 +67,10 @@ import { legalMapFor } from "@/data/legalMaps";
 
 export const Route = createFileRoute("/dashboard/disciplinas")({
   component: DisciplinesPage,
+  beforeLoad: ({ search }) => {
+    const panel = panelOnlyLink(search.d);
+    if (panel) throw redirect({ to: "/dashboard/painel-investigador", search: panel as never, replace: true });
+  },
   validateSearch: (s: Record<string, unknown>): { d?: string | undefined; eixo?: string | undefined } => ({
     d: typeof s["d"] === "string" && s["d"].trim() ? s["d"] : undefined,
     eixo: typeof s["eixo"] === "string" && s["eixo"].trim() ? s["eixo"] : undefined,

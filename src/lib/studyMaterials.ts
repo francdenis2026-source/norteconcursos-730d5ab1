@@ -1,3 +1,4 @@
+import { isPanelOnly } from "./panelOnly";
 import type { MaterialDidacticReview, MaterialPracticeReview } from "./materialPracticeReview";
 import { canonicalSubject, canonicalTopic } from "@/lib/subjects";
 import { getStorageOwner, userStorageKey } from "@/lib/userStorage";
@@ -72,7 +73,7 @@ export async function fetchStudyMaterialList(): Promise<StudyMaterialSummary[]> 
     ...item,
     discipline: canonicalSubject(item.discipline),
     topic_label: canonicalTopic(item.topic_label) ?? "Assunto não classificado",
-  }));
+  })).filter((item) => !isPanelOnly(item.discipline)); // disciplina com fonte única no Painel do Investigador
 }
 
 export function useStudyMaterialList(enabled: boolean) {

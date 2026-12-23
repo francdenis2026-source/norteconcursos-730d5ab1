@@ -1,0 +1,71 @@
+{
+  "skill": "claude-infographic",
+  "card": {
+    "id": "claude-arquivologia-lai-prazos-infografico",
+    "kind": "resumo",
+    "title": "Lei de Acesso à Informação em números",
+    "area": "arquivologia",
+    "topic": "arq_info",
+    "sub": "Proteção de documentos sigilosos",
+    "alt": "Infográfico com os prazos máximos de sigilo de 25, 15 e 5 anos, o teto de 100 anos para informação pessoal e os três passos para contar o prazo.",
+    "caption": "Reservada 5, secreta 15, ultrassecreta 25 anos, contados da produção da informação.",
+    "order": 6,
+    "generatedWith": "claude"
+  },
+  "desenho": {
+    "tipo": "infografico",
+    "apoio": "Prazos máximos do art. 24 da Lei 12.527/2011.",
+    "blocos": [
+      {
+        "tipo": "numeros",
+        "itens": [
+          {
+            "valor": "5",
+            "texto": "anos: reservada"
+          },
+          {
+            "valor": "15",
+            "texto": "anos: secreta"
+          },
+          {
+            "valor": "25",
+            "texto": "anos: ultrassecreta"
+          }
+        ]
+      },
+      {
+        "tipo": "passos",
+        "titulo": "Como contar",
+        "itens": [
+          {
+            "titulo": "Início",
+            "texto": "Conta da produção da informação, não do dia em que foi classificada."
+          },
+          {
+            "titulo": "Renovação",
+            "texto": "Só a ultrassecreta, uma única vez (art. 35)."
+          },
+          {
+            "titulo": "Fim",
+            "texto": "Vencido o prazo, o acesso é público automaticamente (art. 24, § 4º)."
+          }
+        ]
+      }
+    ],
+    "nota": {
+      "titulo": "Não misture",
+      "texto": "Informação pessoal não é grau de sigilo: o acesso é restrito por até 100 anos, sem depender de classificação (art. 31)."
+    }
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Proteção de documentos sigilosos",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Lei nº 12.527/2011 (LAI), texto atualizado da Câmara dos Deputados",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/2011/lei-12527-18-novembro-2011-611802-normaatualizada-pl.html",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

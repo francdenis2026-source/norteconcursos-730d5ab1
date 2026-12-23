@@ -1,0 +1,62 @@
+{
+  "skill": "claude-analogy",
+  "card": {
+    "id": "claude-arquivologia-instrumentos-pesquisa-cidade-analogia",
+    "kind": "comparativo",
+    "title": "Achar um documento é como achar uma casa",
+    "area": "arquivologia",
+    "topic": "arq_desc",
+    "sub": "Recuperação da informação arquivística",
+    "alt": "Analogia entre conhecer uma cidade e consultar um arquivo, com quatro correspondências e o ponto em que a comparação falha.",
+    "caption": "Mapa turístico é o guia; relação das casas do bairro é o inventário; ficha de cada casa é o catálogo.",
+    "order": 4,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "A mesma relação",
+        "p": "Quem chega a uma cidade começa pelo mapa geral, depois olha um bairro e só então procura uma casa. No arquivo, a busca também vai do geral ao particular.",
+        "table": {
+          "head": [
+            "",
+            "Na analogia",
+            "No conceito"
+          ],
+          "rows": [
+            [
+              "Visão geral",
+              "Mapa turístico da cidade",
+              "Guia"
+            ],
+            [
+              "Um conjunto",
+              "Relação das casas do bairro",
+              "Inventário de um fundo"
+            ],
+            [
+              "Uma a uma",
+              "Ficha de cada casa",
+              "Catálogo"
+            ],
+            [
+              "Como localizar",
+              "Lista de moradores com endereço",
+              "Índice"
+            ]
+          ]
+        },
+        "alert": "Onde a analogia falha: as casas de um bairro podem não ter relação entre si. Os documentos de um fundo têm: vieram das atividades do mesmo produtor."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Recuperação da informação arquivística",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Dicionário Brasileiro de Terminologia Arquivística, Arquivo Nacional, 2005",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/dicionrio_de_terminologia_arquivistica.pdf",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

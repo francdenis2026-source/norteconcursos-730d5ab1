@@ -1,0 +1,24 @@
+/* Peças visuais e videoaulas ligadas à aula do painel. */
+.ir-resources ul button, .lm-end a, .lm-end button {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%;
+  min-height: 2.75rem; padding: .375rem; border: 0; border-radius: .375rem; background: none;
+  color: var(--foreground); font: inherit; font-size: .875rem; line-height: 1.35; text-align: left; text-decoration: none; cursor: pointer;
+}
+.ir-resources ul button:hover, .lm-end a:hover, .lm-end button:hover { background: var(--muted); }
+:is(.ir-resources ul button, .lm-end a, .lm-end button) svg { flex: none; width: 1rem; height: 1rem; }
+:is(.ir-resources ul button, .lm-end a, .lm-end button):focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.ir-resources .lm-more, .lm-end .lm-more { font-weight: 650; justify-content: flex-start; }
+.lx-fold .lm-more { display: inline-flex; align-items: center; gap: .375rem; min-height: 2.75rem; padding: 0 1rem; font-size: .875rem; font-weight: 650; color: inherit; }
+.lx-fold p.lm-none { margin: 0; padding: .25rem 1rem .75rem; font-size: .875rem; line-height: 1.5; }
+.lx-fold .lm-more svg { width: 1rem; height: 1rem; }
+.lm-end {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem 1.5rem;
+  max-width: 76ch; margin: 1.5rem auto 0; padding-top: 1rem; border-top: 1px solid var(--border);
+}
+.lm-end h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .375rem; font-size: 1rem; font-weight: 700; color: var(--foreground); }
+.lm-end h3 i { display: grid; }
+.lm-end h3 svg { width: 1.125rem; height: 1.125rem; }
+.lm-end ul { margin: 0; padding: 0; list-style: none; }
+.lm-end li { margin: 0; }
+.lm-end p { margin: 0; font-size: .875rem; line-height: 1.5; }
+@media print { .lm-end { display: none; } }

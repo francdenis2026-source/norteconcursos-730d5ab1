@@ -1,0 +1,70 @@
+{
+  "skill": "claude-compare",
+  "card": {
+    "id": "claude-arquivologia-microfilmagem-digitalizacao-comparativo",
+    "kind": "comparativo",
+    "title": "Microfilmagem ou digitalização?",
+    "area": "arquivologia",
+    "topic": "arq_pres",
+    "sub": "Medidas preventivas de conservação de documentos",
+    "alt": "Quadro que compara microfilmagem e digitalização pelo resultado, pela leitura, pelo risco e pela norma citada.",
+    "caption": "Microfilme é filme; digitalização gera arquivo digital.",
+    "order": 21,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "O produto decide",
+        "table": {
+          "head": [
+            "Critério",
+            "Microfilmagem",
+            "Digitalização"
+          ],
+          "rows": [
+            [
+              "Resultado",
+              "Imagem muito reduzida em filme",
+              "Arquivo digital"
+            ],
+            [
+              "Como se lê",
+              "Lente de ampliação e luz",
+              "Computador e programa"
+            ],
+            [
+              "Risco típico",
+              "Degradação do filme",
+              "Obsolescência de formato e equipamento"
+            ],
+            [
+              "Decreto 10.278/2020",
+              "Não se aplica (art. 2º, parágrafo único)",
+              "Define técnica e requisitos"
+            ]
+          ]
+        },
+        "alert": "As duas poupam o original do manuseio, e nenhuma autoriza eliminá-lo por si só."
+      },
+      {
+        "h": "Como não confundir",
+        "p": "Pergunte: o resultado é um filme ou um arquivo de computador?"
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Medidas preventivas de conservação de documentos",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Dicionário Brasileiro de Terminologia Arquivística, Arquivo Nacional, 2005",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/dicionrio_de_terminologia_arquivistica.pdf",
+      "conferidoEm": "2026-12-23"
+    },
+    {
+      "titulo": "Decreto nº 10.278/2020, Diário Oficial da União",
+      "url": "https://www.in.gov.br/en/web/dou/-/decreto-n-10.278-de-18-de-marco-de-2020-248810105",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

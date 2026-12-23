@@ -1,0 +1,56 @@
+{
+  "skill": "claude-diagram",
+  "card": {
+    "id": "claude-arquivologia-nobrade-niveis-camadas",
+    "kind": "resumo",
+    "title": "Os níveis de descrição da NOBRADE",
+    "area": "arquivologia",
+    "topic": "arq_desc",
+    "sub": "Recuperação da informação arquivística",
+    "alt": "Diagrama em cinco camadas com os níveis de descrição da NOBRADE, do fundo ao item documental, com exemplo fictício em cada um.",
+    "caption": "Do geral ao particular: acervo, fundo, seção, série, dossiê, item.",
+    "order": 2,
+    "generatedWith": "claude"
+  },
+  "desenho": {
+    "tipo": "camadas",
+    "apoio": "Leia de cima para baixo. O nível 0 é o acervo inteiro da instituição. Exemplo fictício.",
+    "camadas": [
+      {
+        "titulo": "Nível 1: fundo ou coleção",
+        "texto": "Delegacia A"
+      },
+      {
+        "titulo": "Nível 2: seção",
+        "texto": "Cartório"
+      },
+      {
+        "titulo": "Nível 3: série",
+        "texto": "Inquéritos policiais"
+      },
+      {
+        "titulo": "Nível 4: dossiê ou processo",
+        "texto": "Inquérito 15/2010"
+      },
+      {
+        "titulo": "Nível 5: item documental",
+        "texto": "Termo de depoimento"
+      }
+    ],
+    "nota": {
+      "titulo": "Pegadinha",
+      "texto": "Nem todos os níveis precisam ser usados, e não se repete embaixo o que já foi dito em cima."
+    }
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Recuperação da informação arquivística",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "NOBRADE, Norma Brasileira de Descrição Arquivística, CONARQ, 2006",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/nobrade.pdf",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

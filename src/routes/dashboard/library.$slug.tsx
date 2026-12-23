@@ -7,7 +7,8 @@ import { materialPracticeSearch, materialTopic } from "@/lib/materialPractice";
 import { LibraryDailyGate } from "@/components/dashboard/LibraryDailyGate";
 import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { ReadingToc } from "@/components/library/ReadingToc";
-import { createFileRoute, Link, useParams } from "@tanstack/react-router";
+import { createFileRoute, Link, Navigate, useParams } from "@tanstack/react-router";
+import { isPanelOnly, panelOnlyLink } from "@/lib/panelOnly";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import {
   ArrowLeft,
@@ -129,7 +130,7 @@ function MaterialPage() {
   }, [slug]);
 
   useEffect(() => {
-    if (material) {
+    if (material && !isPanelOnly(material.discipline)) {
       markSlugRead(material.slug);
       saveMaterialStudyState(material.slug, { lastReadAt: new Date().toISOString() });
       window.dispatchEvent(new CustomEvent("norte:study-context", { detail: { discipline: material.discipline, topic: material.topic_label ?? material.title } }));
@@ -221,6 +222,10 @@ function MaterialPage() {
       next: index >= 0 && index < same.length - 1 ? (same[index + 1] ?? null) : null,
     };
   }, [material, list]);
+
+  // Link antigo de uma disciplina com fonte única: abre a aula equivalente do painel.
+  const panel = material ? panelOnlyLink(material.discipline, `${material.topic_label ?? ""} ${material.title}`) : null;
+  if (panel) return <Navigate to="/dashboard/painel-investigador" search={panel as never} replace />;
 
   if (!authLoading && !signedIn) {
     return (

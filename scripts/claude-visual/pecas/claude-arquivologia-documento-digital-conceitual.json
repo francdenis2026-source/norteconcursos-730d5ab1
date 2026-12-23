@@ -1,0 +1,94 @@
+{
+  "skill": "claude-conceptmap",
+  "card": {
+    "id": "claude-arquivologia-documento-digital-conceitual",
+    "kind": "esquema",
+    "title": "Documento digital: quem se liga a quem",
+    "area": "arquivologia",
+    "topic": "arq_dig",
+    "sub": "Conceitos fundamentais de documentos digitais",
+    "alt": "Mapa conceitual: o documento digital pode ser nato-digital ou digitalizado; o SIGAD controla o documento digital e atende aos requisitos do e-ARQ Brasil.",
+    "caption": "Nato-digital e digitalizado são os dois tipos de documento digital.",
+    "order": 8,
+    "generatedWith": "claude"
+  },
+  "desenho": {
+    "tipo": "conceitual",
+    "apoio": "Leia cada seta como uma frase.",
+    "foco": "doc",
+    "conceitos": [
+      {
+        "id": "nato",
+        "texto": "Nato-digital",
+        "col": 0,
+        "lin": 0
+      },
+      {
+        "id": "digi",
+        "texto": "Digitalizado",
+        "col": 1,
+        "lin": 0
+      },
+      {
+        "id": "doc",
+        "texto": "Documento digital",
+        "col": 0.5,
+        "lin": 1
+      },
+      {
+        "id": "sigad",
+        "texto": "SIGAD",
+        "col": 0.5,
+        "lin": 2
+      },
+      {
+        "id": "earq",
+        "texto": "e-ARQ Brasil",
+        "col": 0.5,
+        "lin": 3
+      }
+    ],
+    "relacoes": [
+      {
+        "de": "nato",
+        "verbo": "é um",
+        "para": "doc"
+      },
+      {
+        "de": "digi",
+        "verbo": "é um",
+        "para": "doc"
+      },
+      {
+        "de": "sigad",
+        "verbo": "controla",
+        "para": "doc"
+      },
+      {
+        "de": "sigad",
+        "verbo": "atende a",
+        "para": "earq"
+      }
+    ],
+    "nota": {
+      "titulo": "Pegadinha",
+      "texto": "“Digital ou digitalizado?” é pergunta torta: o digitalizado também é digital. O contrário dele é o nato-digital."
+    }
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Conceitos fundamentais de documentos digitais",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Dicionário Brasileiro de Terminologia Arquivística, Arquivo Nacional, 2005",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/dicionrio_de_terminologia_arquivistica.pdf",
+      "conferidoEm": "2026-12-23"
+    },
+    {
+      "titulo": "e-ARQ Brasil, versão 2, CONARQ, 2022",
+      "url": "https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/EARQV203MAI2022.pdf",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}

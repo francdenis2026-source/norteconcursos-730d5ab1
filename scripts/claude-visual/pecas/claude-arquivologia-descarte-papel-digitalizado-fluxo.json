@@ -1,0 +1,71 @@
+{
+  "skill": "claude-flowchart",
+  "card": {
+    "id": "claude-arquivologia-descarte-papel-digitalizado-fluxo",
+    "kind": "fluxograma",
+    "title": "Digitalizou: pode descartar o papel?",
+    "area": "arquivologia",
+    "topic": "arq_dig",
+    "sub": "Digitalização de documentos",
+    "alt": "Fluxograma com três decisões antes de descartar o original em papel em órgão público: requisitos cumpridos, valor histórico e tabela de temporalidade.",
+    "caption": "Requisitos cumpridos, sem valor histórico e tabela observada: só então se fala em descarte.",
+    "order": 7,
+    "generatedWith": "claude"
+  },
+  "desenho": {
+    "tipo": "fluxo",
+    "apoio": "Documento em papel de órgão público, já digitalizado.",
+    "passos": [
+      {
+        "tipo": "inicio",
+        "texto": "O papel foi digitalizado"
+      },
+      {
+        "tipo": "decisao",
+        "texto": "Cumpriu o Decreto 10.278/2020?",
+        "segue": "Sim",
+        "lado": {
+          "rotulo": "Não",
+          "texto": "Guarde o original: a cópia não tem os mesmos efeitos legais por esse decreto."
+        }
+      },
+      {
+        "tipo": "decisao",
+        "texto": "Tem valor histórico?",
+        "segue": "Não",
+        "lado": {
+          "rotulo": "Sim",
+          "texto": "Preserve o original (art. 9º)."
+        }
+      },
+      {
+        "tipo": "acao",
+        "texto": "Confira a tabela de temporalidade (art. 12)"
+      },
+      {
+        "tipo": "fim",
+        "texto": "Descarte só com as regras de eliminação cumpridas"
+      }
+    ],
+    "nota": {
+      "titulo": "Pegadinha",
+      "texto": "Digitalizar não autoriza eliminar. A Lei 8.159/1991 (art. 9º) exige autorização da instituição arquivística pública."
+    }
+  },
+  "fontes": [
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador: Digitalização de documentos",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    },
+    {
+      "titulo": "Decreto nº 10.278/2020, Diário Oficial da União",
+      "url": "https://www.in.gov.br/en/web/dou/-/decreto-n-10.278-de-18-de-marco-de-2020-248810105",
+      "conferidoEm": "2026-12-23"
+    },
+    {
+      "titulo": "Lei nº 8.159/1991, texto atualizado da Câmara dos Deputados",
+      "url": "https://www2.camara.leg.br/legin/fed/lei/1991/lei-8159-8-janeiro-1991-322180-normaatualizada-pl.html",
+      "conferidoEm": "2026-12-23"
+    }
+  ]
+}
