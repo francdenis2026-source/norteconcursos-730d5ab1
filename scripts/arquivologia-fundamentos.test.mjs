@@ -54,3 +54,19 @@ test("Gestão documental: seis subitens, métodos e autorização de eliminaçã
   assert.equal(new Set(ARQUIVOLOGIA_CARDS.map(c => c.id)).size, ARQUIVOLOGIA_CARDS.length);
   assert.ok(cards.filter(c => c.id.startsWith("nc-arq-gest-")).every(c => c.generatedWith === "gpt" && (c.body?.length || c.image)));
 });
+
+test("Preservação: teoria dos itens 4.1–4.2 e nove novas peças vinculadas", () => {
+  const data = { subjects: [{ id: "arquivologia", topics: [{ id: "arq_pres", item: "3.4", teoria: "Material anterior" }] }] };
+  const topic = alignArquivologia(data).subjects[0].topics[0];
+  assert.equal(topic.item, "4");
+  assert.match(topic.teoria, /item 4\.1/);
+  assert.match(topic.teoria, /item 4\.2/);
+  assert.match(topic.teoria, /Conservação interventiva/);
+  assert.match(topic.teoria, /não existe um par universal/);
+  assert.match(topic.teoria, /não autoriza eliminação/);
+  const cards = ARQUIVOLOGIA_CARDS.filter(c => c.topic === "arq_pres");
+  assert.equal(cards.length, 14);
+  for (const name of ["mapa", "postit", "caderno", "resumo", "ficha"]) assert.ok(cards.some(c => c.id === "nc-arq-pcac-pres-" + name));
+  assert.equal(new Set(ARQUIVOLOGIA_CARDS.map(c => c.id)).size, ARQUIVOLOGIA_CARDS.length);
+  assert.ok(cards.filter(c => c.id.startsWith("nc-arq-pres-")).every(c => c.generatedWith === "gpt" && (c.body?.length || c.image)));
+});

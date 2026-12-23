@@ -2,14 +2,11 @@ import { addVisuals } from "./lessonVisuals.ts";
 import { ARQ_FUNDAMENTOS_TEORIA } from "./arquivologiaFundamentos.ts";
 import { ARQ_CICLO_TEORIA } from "./arquivologiaCiclo.ts";
 import { ARQ_GESTAO_TEORIA } from "./arquivologiaGestao.ts";
+import { ARQ_PRESERVACAO_TEORIA } from "./arquivologiaPreservacao.ts";
 /** Suplementos editoriais vinculados ao Anexo do edital PC-AC 001/2026, pp. 49–50.
  * Contagens de questões autorais PC-AC por rótulo exato do banco em 21/12/2026, não frequência estimada de prova.
  */
 const supplements: Record<string, { teoria: string; motivo: string }> = {
-  "arq_pres": {
-    "teoria": "<h3>Foco no edital de Investigador</h3><p>Itens 4.1–4.2: diferencie acondicionamento (proteção direta) de armazenamento (local e condições de guarda). Controle temperatura e umidade adequadas ao suporte, reduza luz, mantenha limpeza, monitore pragas, planeje emergências e manuseio seguro. Evite decorar números universais: condições variam por suporte. Conservação inclui ações preventivas e interventivas adequadas.</p><div class=\"exemplo\"><b>Aplicação prática:</b> Uma caixa próxima à janela apresenta sinais de umidade. Isole o risco, monitore o ambiente e encaminhe danos a pessoal capacitado; não improvise restauração.</div><p><b>Distinção-chave:</b> Prevenir dano é diferente de restaurar. Não aplique produtos domésticos ao acervo.</p><details><summary>Teste de recuperação: Digitalização elimina a necessidade de conservar o original?</summary><p>Não. A reprodução não substitui automaticamente a guarda do original.</p></details>",
-    "motivo": "14 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN; priorize o edital oficial."
-  },
   "arq_dig": {
     "teoria": "<h3>Foco no edital de Investigador</h3><p>Itens 5.1–5.6: documento nato-digital e digitalizado não são sinônimos. Autenticidade pressupõe identidade e integridade; confiabilidade diz respeito à capacidade de representar os fatos que documenta, considerando a produção. Metadados registram contexto, conteúdo, estrutura e eventos; indexação aplica termos de recuperação. Controle de versões registra mudanças e relações; rastreabilidade permite reconstruir eventos. O e-ARQ Brasil v2 é modelo de requisitos do SIGAD, não um software. Backup não substitui preservação.</p><div class=\"exemplo\"><b>Aplicação prática:</b> Um relatório eletrônico recebe correções e precisa permanecer recuperável. Registre versões autorizadas, contexto, autoria, eventos, acessos e vínculo com a classificação.</div><p><b>Distinção-chave:</b> Backup não equivale a preservação digital. Hash ajuda a verificar integridade, não prova tudo sozinho.</p><details><summary>Teste de recuperação: Um arquivo íntegro é necessariamente confiável?</summary><p>Não. Integridade é ausência de alteração indevida; confiabilidade relaciona-se à representação e produção.</p></details>",
     "motivo": "13 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN; priorize o edital oficial."
@@ -51,6 +48,14 @@ export function alignArquivologia<T extends { subjects: { id: string; topics?: {
         macete: "Classificação contextualiza; ordenação sequencia; protocolo controla; tabela define prazos e destino.",
         exemplo: "Dígito-terminal: em 12-34-56, compare primeiro 56, depois 34 e depois 12.",
         receita: "Identifique o contexto, registre e acompanhe, organize conforme plano e método; confira tabela, prazos, destinação e requisitos."
+      };
+      if (topic.id === "arq_pres") return {
+        ...topic, item: "4", edital: "4.1–4.2: acondicionamento, armazenamento e medidas preventivas de conservação.",
+        teoria: ARQ_PRESERVACAO_TEORIA,
+        motivo: "14 questões autorais PC-AC ativas deste grupo (levantamento de 21/12/2026). Treino, não histórico de prova IDECAN.",
+        macete: "Invólucro protege; armazenamento guarda; preservação planeja e conserva; restauração intervém quando indicada.",
+        exemplo: "Infiltração é risco físico, podendo favorecer fungos (biológicos). Comunique a equipe técnica e não improvise tratamento.",
+        receita: "Identifique o risco, monitore condições adequadas ao suporte, acondicione e armazene corretamente; acione especialistas quando necessário."
       };
       const item = supplements[topic.id];
       if (!item) return topic;
