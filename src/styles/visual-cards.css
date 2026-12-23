@@ -1102,8 +1102,8 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 .vc9-network__note { color: var(--vcr-text, var(--foreground)); background: var(--vcr-raised, var(--muted)); border-inline-start: 3px solid var(--vcr-accent, var(--border)); border-radius: .35rem; padding: .45rem .6rem; font-size: .87em; line-height: 1.4; }
 @media (max-width: 760px) {
   .vc9-network__path { flex-direction: column; align-items: stretch; gap: 0; }
-  .vc9-network__node { min-height: 3.4rem; width: 100%; box-sizing: border-box; }
-  .vc9-network__link { min-height: 3rem; }
+  .vc9-network__node { flex: none; min-height: 3.4rem; width: 100%; box-sizing: border-box; }
+  .vc9-network__link { flex: none; min-height: 3rem; }
   .vc9-network__link::before { inset-inline: 50% auto; top: 0; bottom: 0; border-top: 0; border-inline-start: 2px solid var(--vcr-accent, var(--border)); }
 }
 
