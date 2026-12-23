@@ -22,9 +22,8 @@
     html.dark body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-bottom-nav [aria-current="page"],
     html.dark body .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-bottom-nav [aria-current="page"] span { color: #e5b85e !important; }
   }
-  /* A foto de "próximos passos" preenche telas curtas; ao abrir Medalhas e outras áreas ela
-     surgia enquanto os dados carregavam e sumia em seguida. */
-  .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .ak-scene { display: none !important; }
+  /* O espaço de preenchimento só existe em telas de computador. */
+  .app-shell[data-area="student"]:not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) .app-filler { display: none !important; }
 }
 }
 /* Mesmo motivo: a margem do rodapé vem de mobile-readability.css, nesta camada. */

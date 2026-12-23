@@ -5,19 +5,19 @@ import { canonicalSubject } from "./subjects";
  * (e no conteúdo, quando a área separa por conteúdo), nunca a página geral.
  * `area` é o código da disciplina no Estudo PC-AC, igual ao do Estudo visual.
  */
-const AREA: Record<string, { nome: string; materias: string[]; videos: string }> = {
-  port: { nome: "Língua Portuguesa", materias: ["Língua Portuguesa"], videos: "Língua Portuguesa" },
+const AREA: Record<string, { nome: string; materias: string[]; /** Outros nomes que o banco usa para a mesma matéria. */ irmas?: string[]; videos: string }> = {
+  port: { nome: "Língua Portuguesa", materias: ["Língua Portuguesa"], irmas: ["Redação Oficial"], videos: "Língua Portuguesa" },
   rl: { nome: "Raciocínio Lógico", materias: ["Raciocínio Lógico"], videos: "Raciocínio Lógico" },
   info: { nome: "Informática", materias: ["Informática"], videos: "Informática" },
   acre: { nome: "Realidade do Acre", materias: ["Realidade do Acre"], videos: "Realidade do Acre" },
   const: { nome: "Direito Constitucional", materias: ["Direito Constitucional"], videos: "Direito Constitucional" },
   dadm: { nome: "Direito Administrativo", materias: ["Direito Administrativo"], videos: "Direito Administrativo" },
-  penal: { nome: "Direito Penal e Processual Penal", materias: ["Direito Penal", "Direito Processual Penal"], videos: "Direito Penal" },
+  penal: { nome: "Direito Penal e Processual Penal", materias: ["Direito Penal", "Direito Processual Penal"], irmas: ["Direito Penal e Processual Penal"], videos: "Direito Penal" },
   leginst: { nome: "Legislação Institucional", materias: ["Legislação Institucional"], videos: "Legislação Institucional" },
-  contabilidade: { nome: "Contabilidade", materias: ["Contabilidade Geral e Análise Financeira", "Contabilidade Geral"], videos: "Contabilidade" },
+  contabilidade: { nome: "Contabilidade", materias: ["Contabilidade Geral e Análise Financeira"], irmas: ["Contabilidade Geral"], videos: "Contabilidade" },
   estatistica: { nome: "Estatística", materias: ["Estatística"], videos: "Estatística" },
   arquivologia: { nome: "Arquivologia", materias: ["Arquivologia"], videos: "Arquivologia" },
-  ti: { nome: "Tecnologia da Informação", materias: ["Tecnologia da Informação e Segurança da Informação"], videos: "Informática" },
+  ti: { nome: "Tecnologia da Informação", materias: ["Tecnologia da Informação e Segurança da Informação"], irmas: ["Tecnologia da Informação, Segurança Cibernética e Crimes Digitais", "Tecnologia e Sistemas de Informação e de Comunicação, Segurança Cibernética e Crimes Digitais"], videos: "Informática" },
   analise: { nome: "Análise de Dados", materias: ["Análise de Dados e Informações"], videos: "Análise de Dados e Informações" },
   adm: { nome: "Administração", materias: ["Noções de Administração"], videos: "Noções de Administração" },
 };
@@ -27,10 +27,14 @@ export const supportArea = (area: string | undefined) => (area ? AREA[area] : un
 
 /** Matérias do banco que pertencem à aula; em Penal, o conteúdo separa Direito Penal de Processo Penal. */
 export function supportSubjects(area: string | undefined, topic?: string): string[] {
-  const list = (supportArea(area)?.materias ?? []).map((name) => canonicalSubject(name));
-  if (area !== "penal" || !topic?.startsWith("penal_")) return list;
-  return [list[PROCESSO_PENAL.has(topic) ? 1 : 0]!];
+  const own = (supportArea(area)?.materias ?? []).map((name) => canonicalSubject(name));
+  const sisters = (supportArea(area)?.irmas ?? []).map((name) => canonicalSubject(name));
+  if (area !== "penal" || !topic?.startsWith("penal_")) return [...own, ...sisters];
+  return [own[PROCESSO_PENAL.has(topic) ? 1 : 0]!, ...sisters];
 }
+/** A questão é da matéria escolhida, contando os outros nomes dela quando o link veio de uma aula. */
+export const matchesErrorSubject = (subject: string, chosen: string, area?: string) =>
+  canonicalSubject(subject) === chosen || (supportArea(area)?.irmas ?? []).some((name) => canonicalSubject(name) === canonicalSubject(subject));
 export const isSupportSubject = (area: string | undefined, discipline: string | null | undefined, topic?: string) =>
   !!discipline && supportSubjects(area, topic).includes(canonicalSubject(discipline));
 
@@ -40,7 +44,7 @@ export const visualSearch = (area: string | undefined, topic?: string) =>
 /** Caderno de erros só com a matéria da aula. */
 export const errorsSearch = (area: string | undefined, topic?: string) => {
   const subject = supportSubjects(area, topic)[0];
-  return subject ? { subject } : {};
+  return subject ? { subject, area } : {};
 };
 /** Videoteca na matéria e, quando houver, no tema. */
 export const videosSearch = (area: string | undefined, theme?: readonly [string, string]) => ({

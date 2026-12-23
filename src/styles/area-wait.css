@@ -8,5 +8,5 @@
 @keyframes area-wait-in { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 63.99rem) { .area-wait { min-height: calc(100dvh - 190px); } }
 @media (prefers-reduced-motion: reduce) { .area-wait i { animation: none; } }
-/* A imagem de preenchimento da página só entra quando o conteúdo chegou. */
-@layer nc-interface { html body #dashboard-content > .app-content__inner:has(.area-wait):has(.area-wait) > .ak-scene { display: none !important; } }
+/* O espaço de preenchimento da página só entra quando o conteúdo chegou. */
+@layer nc-interface { html body #dashboard-content > .app-content__inner:has(.area-wait):has(.area-wait) > .app-filler { display: none !important; } }

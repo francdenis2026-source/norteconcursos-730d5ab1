@@ -168,11 +168,9 @@
   html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content .rdx-top__icon svg { stroke: var(--tone-teal) !important;
     opacity: 1 !important; }
   /* Imagens de apoio: a foto entra pela direita e o texto fica escuro sobre branco */
-  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .ak-scene > div { border-color: #dce4e9 !important;
-    background-image: linear-gradient(90deg, #fff 18%, rgb(255 255 255 / 88%) 42%, rgb(255 255 255 / 0%) 78%), var(--scene) !important; }
   html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .lx-scene { background-color: #fff !important; }
   html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .lx-scene::before { background: linear-gradient(90deg, #fff 18%, rgb(255 255 255 / 88%) 42%, rgb(255 255 255 / 0%) 78%) !important; }
-  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell :is(.ak-scene, .lx-scene) {
+  html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .lx-scene {
     & p { flex: 0 1 auto !important;
     max-width: 34ch !important;
     color: #16232f !important; }
@@ -190,8 +188,6 @@
     html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.smx-head, .pfx-hero, .rdx-top) > img { display: none !important; }
     html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body #dashboard-content :is(.smx-stats, .rdx-top__stats) > div { border: 1px solid #dce4e9 !important;
     background: #f6f9fb !important; }
-    html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .ak-scene > div { background-image: linear-gradient(0deg, #fff 38%, rgb(255 255 255 / 82%) 58%, rgb(255 255 255 / 0%) 88%), var(--scene) !important; }
-    html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .ak-scene p { max-width: none !important; }
     html:not(.dark):not(#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_#_) body .app-shell .iv-scene::before { background: linear-gradient(0deg, #fff 38%, rgb(255 255 255 / 82%) 58%, rgb(255 255 255 / 0%) 88%) !important; }
   }
 

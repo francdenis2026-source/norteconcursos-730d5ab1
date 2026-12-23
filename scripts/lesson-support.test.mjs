@@ -7,7 +7,7 @@ import { PACKAGE_CARDS } from "../src/data/visualPackages.ts";
 import { VISUAL_CARDS } from "../src/data/visualCards.ts";
 import { INVESTIGATOR_LOCAL_IDS } from "../src/lib/investigatorStudyRoutes.ts";
 import { STATIC_MEDIA_ENTRIES } from "../src/lib/mediaCatalogMerge.ts";
-import { errorsSearch, isSupportSubject, supportArea, videosSearch, visualSearch } from "../src/lib/lessonSupport.ts";
+import { errorsSearch, isSupportSubject, matchesErrorSubject, supportArea, videosSearch, visualSearch } from "../src/lib/lessonSupport.ts";
 
 const ler = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
 const areas = Object.values(INVESTIGATOR_LOCAL_IDS);
@@ -33,8 +33,11 @@ test("apoio: cada atalho abre só a disciplina da aula", () => {
     assert.ok(errorsSearch(area, aulas(area)[0].id).subject, area);
     assert.ok(videosSearch(area).subject, area);
   }
-  assert.deepEqual(errorsSearch("penal", "penal_ip"), { subject: "Direito Processual Penal" });
-  assert.deepEqual(errorsSearch("penal", "penal_esp"), { subject: "Direito Penal" });
+  assert.deepEqual(errorsSearch("penal", "penal_ip"), { subject: "Direito Processual Penal", area: "penal" });
+  assert.deepEqual(errorsSearch("penal", "penal_esp"), { subject: "Direito Penal", area: "penal" });
+  assert.ok(matchesErrorSubject("Direito Penal e Processual Penal", "Direito Processual Penal", "penal"));
+  assert.ok(!matchesErrorSubject("Direito Penal", "Direito Processual Penal", "penal"));
+  assert.ok(!matchesErrorSubject("Direito Penal e Processual Penal", "Direito Processual Penal"));
   assert.ok(isSupportSubject("info", "Noções de Informática"));
   assert.ok(!isSupportSubject("info", "Tecnologia da Informação e Segurança da Informação"));
   assert.ok(!isSupportSubject("adm", "Direito Administrativo"));
@@ -55,4 +58,10 @@ test("caderno de erros: limpar o endereço não desfaz o filtro do link", () => 
   const erros = ler("src/routes/dashboard/errors.tsx");
   assert.match(erros, /if \(plannedSearch\.subject\) setFilterSubject\(canonicalSubject\(plannedSearch\.subject\)\);/);
   assert.match(erros, /linkScope\.current = plannedSearch/);
+});
+
+test("páginas curtas não mostram faixa com foto no rodapé", () => {
+  const layout = ler("src/components/dashboard/DashboardLayout.tsx");
+  assert.match(layout, /<div className="app-filler" aria-hidden="true" \/>/);
+  assert.doesNotMatch(layout, /StudyScene|ak-scene/);
 });

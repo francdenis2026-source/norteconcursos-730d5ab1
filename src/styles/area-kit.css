@@ -254,93 +254,39 @@
     text-transform: none !important; }
     & .hero-stat span svg { display: none !important; }
   }
-  /* Sobra abaixo de uma tela curta: imagem com os próximos passos. Sem sobra, não aparece. */
-  html body .app-content__inner > .ak-scene { display: none !important; }
+  /* Sobra abaixo de uma tela curta: espaço vazio que mantém o rodapé embaixo. */
+  html body .app-content__inner > .app-filler { display: none !important; }
   html body #dashboard-content .agenda-workspace-window { align-content: start !important;
     height: auto !important;
     min-height: 0 !important; }
-  /* .ak-scene fica no DOM mesmo escondida (display:none não some do :has()), então estas regras de
+  /* .app-filler fica no DOM mesmo escondida (display:none não some do :has()), então estas regras de
      flex-shrink:0 continuavam travando a rolagem em QUALQUER tela que a renderize (mesmo oculta) no
-     celular/tablet — ex.: leitura de aula do Painel do Investigador. .ak-scene já só existe visível
+     celular/tablet — ex.: leitura de aula do Painel do Investigador. .app-filler já só existe visível
      a partir de 1024px (ver mobile-bars-dec22.css), então restringir aqui evita o travamento abaixo
      disso, para qualquer tela, sem precisar listar cada uma. */
   @media (min-width: 1024px) {
-    html body #dashboard-content:has(> .app-content__inner > .ak-scene):not(:has(.pnl, .mtp)) { display: flex !important;
+    html body #dashboard-content:has(> .app-content__inner > .app-filler):not(:has(.pnl, .mtp)) { display: flex !important;
     box-sizing: border-box !important;
     flex-direction: column !important;
     min-height: calc(100dvh - 32px - max(46px, var(--app-topbar-real, 46px))) !important; }
-    html body #dashboard-content > .app-content__inner:has(> .ak-scene):not(:has(.pnl, .mtp)) { display: flex !important;
+    html body #dashboard-content > .app-content__inner:has(> .app-filler):not(:has(.pnl, .mtp)) { display: flex !important;
     flex: 1 0 auto !important;
     flex-direction: column !important;
     min-width: 0 !important; }
-    html body #dashboard-content > .app-content__inner:has(> .ak-scene) > :not(.ak-scene) { flex-shrink: 0 !important;
+    html body #dashboard-content > .app-content__inner:has(> .app-filler) > :not(.app-filler) { flex-shrink: 0 !important;
     width: 100% !important; }
-    html body .app-content__inner > .ak-scene:is(.ak-scene, #_) { display: block !important;
+    html body .app-content__inner > .app-filler:is(.app-filler, #_) { display: block !important;
     flex: 1 1 0 !important;
     min-height: 0 !important;
     width: 100% !important;
     max-width: none !important;
     margin: 0 !important;
     padding: 0 !important;
-    container-type: size !important;
-    overflow: hidden !important;
-    animation: ak-in 0.4s 0.9s both !important; }
-    html body .app-content__inner:has(.lw, [aria-busy="true"]) > .ak-scene:is(.ak-scene, #_, #_#_), html body .app-content__inner > .ak-scene:first-child:is(.ak-scene, #_, #_#_) { display: none !important; }
-    html body .app-content__inner:has(.pnl, .mtp) > .ak-scene:is(.ak-scene, #_, #_#_) { display: none !important; }
-    html body .ak-scene > div { display: none !important; }
-  }
-  @container (min-height: 150px) {
-    html body .ak-scene:is(.ak-scene, #_) > div {
-      display: flex !important;
-    align-items: flex-end !important;
-    gap: 10px !important;
-    box-sizing: border-box !important;
-    height: calc(100% - 12px) !important;
-    margin-top: 12px !important;
-    padding: 18px 20px !important;
-    border: 1px solid var(--ak-line) !important;
-    border-radius: 14px !important;
-    background-image: linear-gradient(0deg, rgb(10 15 19 / 92%), rgb(10 15 19 / 25%) 75%), var(--scene) !important;
-    background-position: 60% 35% !important;
-    background-size: cover !important;
-      & p { flex: 1 !important;
-    margin: 0 !important;
-    color: #f0f4f6 !important;
-    font-size: 16px !important;
-    font-weight: 600 !important;
-    line-height: 1.4 !important; }
-      & a { display: inline-flex !important;
-    flex: none !important;
-    align-items: center !important;
-    gap: 7px !important;
-    min-height: 38px !important;
-    padding: 0 14px !important;
-    border: 1px solid rgb(255 255 255 / 45%) !important;
-    border-radius: 10px !important;
-    background: rgb(10 15 19 / 60%) !important;
-    color: #f0f4f6 !important;
-    font-size: 13.5px !important;
-    font-weight: 600 !important;
-    text-decoration: none !important; }
-      & a:hover { border-color: #dcb566 !important; }
-      & a svg { width: 15px !important;
-    height: 15px !important;
-    color: #e7c680 !important; }
-    }
+    overflow: hidden !important; }
+    html body .app-content__inner:has(.lw, [aria-busy="true"]) > .app-filler:is(.app-filler, #_, #_#_), html body .app-content__inner > .app-filler:first-child:is(.app-filler, #_, #_#_) { display: none !important; }
+    html body .app-content__inner:has(.pnl, .mtp) > .app-filler:is(.app-filler, #_, #_#_) { display: none !important; }
   }
   @media (max-width: 47.99rem) {
-    html body .ak-scene:is(.ak-scene, #_) > div { flex-wrap: wrap !important;
-    align-content: flex-end !important;
-    gap: 8px !important;
-    padding: 14px !important; }
-    html body .ak-scene:is(.ak-scene, #_) > div p { flex: 1 1 100% !important;
-    font-size: 15px !important; }
-    html body .ak-scene:is(.ak-scene, #_) > div a { flex: 1 1 auto !important;
-    justify-content: center !important;
-    min-height: 44px !important;
-    padding: 0 10px !important;
-    font-size: 13px !important;
-    white-space: nowrap !important; }
     html body .app-shell .page-hero.page-hero:is(.page-hero, #_) {
       padding: 14px 16px !important;
       & .page-hero__row { flex: 1 1 100% !important;

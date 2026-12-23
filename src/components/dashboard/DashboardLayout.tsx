@@ -158,7 +158,6 @@ import { TvButton, TvRemote } from "@/components/tv/TvRemote";
 import { openTv } from "@/lib/tvLink";
 import { showsReadingControl } from "@/lib/readingScale";
 import { Link, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
-import { StudyScene } from "./StudyScene";
 import { StudentTopNavigation } from "./StudentTopNavigation";
 import "@/styles/student-top-navigation.css";
 import "@/styles/student-top-navigation-astrix.css";
@@ -1320,7 +1319,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             <div className="app-content__inner">
               {children}
               {!isAdmin && !location.pathname.includes("/admin") && location.pathname.replace(/\/$/, "") !== "/dashboard" && (
-                <StudyScene group={current?.group} pathname={location.pathname} />
+                <div className="app-filler" aria-hidden="true" />
               )}
             </div>
             {!wideScreen && <div className="app-signature no-print" role="contentinfo">

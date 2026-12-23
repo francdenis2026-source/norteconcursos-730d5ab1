@@ -16,6 +16,7 @@ import { needsMissingSupportText } from "@/lib/questionText";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { QuestoesSubnav } from "@/components/dashboard/QuestoesSubnav";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { matchesErrorSubject } from "@/lib/lessonSupport";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -72,7 +73,8 @@ export const Route = createFileRoute("/dashboard/errors")({
   component: ErrorsPage,
   validateSearch: (
     s: Record<string, unknown>,
-  ): { subject?: string | undefined; topic?: string | undefined } => ({
+  ): { subject?: string | undefined; topic?: string | undefined; area?: string | undefined } => ({
+    area: typeof s["area"] === "string" ? s["area"] : undefined,
     subject: typeof s["subject"] === "string" ? s["subject"] : undefined,
     topic: typeof s["topic"] === "string" ? s["topic"] : undefined,
   }),
@@ -360,7 +362,8 @@ function ErrorsPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- só na montagem
   }, []);
   // O assunto do link vale enquanto a disciplina dele estiver escolhida.
-  const { subject: linkSubject, topic: linkTopic } = linkScope.current;
+  const { subject: linkSubject, topic: linkTopic, area: linkArea } = linkScope.current;
+  const chosenArea = linkSubject && canonicalSubject(linkSubject) === filterSubject ? linkArea : undefined;
   const plannedTopic = linkTopic && linkSubject && canonicalSubject(linkSubject) === filterSubject
     ? materialTopic(linkSubject, linkTopic)
     : undefined;
@@ -369,13 +372,13 @@ function ErrorsPage() {
       allErrors
         .filter(
           (e) =>
-            (filterSubject === "all" || canonicalSubject(e.question.subject) === filterSubject) &&
+            (filterSubject === "all" || matchesErrorSubject(e.question.subject, filterSubject, chosenArea)) &&
             (filterStatus === "all" || e.status === filterStatus) &&
             (filterBoard === "all" || e.question.board === filterBoard) &&
             matchesMaterialScope(e.question, { topic: plannedTopic }),
         )
         .sort((a, b) => a.question.subject.localeCompare(b.question.subject, "pt-BR")),
-    [allErrors, filterSubject, filterStatus, filterBoard, plannedTopic],
+    [allErrors, filterSubject, filterStatus, filterBoard, plannedTopic, chosenArea],
   );
   const reviewQueue = useMemo(
     () => visibleErrors.filter((e) => e.status !== "dominado"),

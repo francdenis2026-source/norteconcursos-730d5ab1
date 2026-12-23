@@ -454,7 +454,7 @@
 /* Semana: as sete colunas ocupam a janela até o rodapé. */
 @layer nc-interface {
   @media (min-width: 1101px) {
-    html body .app-shell #dashboard-content:has(.pl[data-plan-view="week"]):is(.app-content, #_) .ak-scene { display: none !important; }
+    html body .app-shell #dashboard-content:has(.pl[data-plan-view="week"]):is(.app-content, #_) .app-filler { display: none !important; }
     html body .app-shell #dashboard-content .planner-studio:has(.pl[data-plan-view="week"]):is(.planner-studio, #_) { flex: none !important; }
     html body .app-shell #dashboard-content .planner-studio .pl[data-plan-view="week"]:is(.pl, #_#_) {
       & .pl-week { flex: none !important;
