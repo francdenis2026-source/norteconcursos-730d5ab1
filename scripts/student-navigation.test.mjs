@@ -77,7 +77,7 @@ test('mobile drawer exposes every authorized secondary destination including que
  const layout=readFileSync('src/components/dashboard/DashboardLayout.tsx','utf8');
  assert.match(layout,/nav\(false, true\)/);
  const menu=layout.split('const MENU: MenuItem[] = [')[1].split('const ADMIN_MOBILE_NAV')[0];
- const restored=['my-contest','edital','questions','cronograma','estudo-pc-acre','pc-acre-edital','inteligencia-idecan','cruzamento-provas-pc-2026','disciplinas','trilhas','notebooks','student-exams'];
+ const restored=['my-contest','edital','questions','cronograma','pc-acre-edital','inteligencia-idecan','cruzamento-provas-pc-2026','disciplinas','trilhas','notebooks','student-exams'];
  for(const route of restored) assert.ok(menu.includes('href: "/dashboard/'+route+'"'),route);
  const routes=[{href:'/dashboard/painel-investigador'},{href:'/dashboard/estudo-pc-acre'}];
  assert.equal(activeNavigation(routes,'/dashboard/estudo-pc-acre')?.href,'/dashboard/estudo-pc-acre');

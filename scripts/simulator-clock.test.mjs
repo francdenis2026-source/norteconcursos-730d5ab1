@@ -21,7 +21,7 @@ test('individual reading gate is exactly four seconds and guards both clicks and
  assert.match(clock,/idleSeconds\(\) < IDLE_PAUSE_SECONDS/);
  for (const path of [
  'routes/dashboard/question-trainer.tsx','routes/dashboard/mock-exams.tsx',
- 'components/dashboard/EstudoPcAcNativo.tsx','components/library/MaterialPractice.tsx',
+ 'components/dashboard/ExtraQuestions.tsx','components/library/MaterialPractice.tsx',
  'components/questions/QuestionCodeLookup.tsx','routes/desafio-diario.tsx'
  ]) {
  const source = readFileSync(new URL('../src/'+path,import.meta.url),'utf8');

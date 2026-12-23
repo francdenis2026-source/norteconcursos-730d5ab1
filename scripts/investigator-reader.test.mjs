@@ -8,11 +8,10 @@ const file = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 test('todos os atalhos das 14 disciplinas conduzem ao leitor principal, sem perder o assunto', () => {
   assert.equal(Object.keys(INVESTIGATOR_LOCAL_IDS).length, 14);
   for (const [discipline, local] of Object.entries(INVESTIGATOR_LOCAL_IDS)) {
-    assert.deepEqual(investigatorStudyDestination(local, 'topico-1', false), { d: discipline, a: 'topico-1' });
-    assert.equal(investigatorStudyDestination(local, 'topico-1', true), null);
+    assert.deepEqual(investigatorStudyDestination(local, 'topico-1'), { d: discipline, a: 'topico-1' });
   }
-  assert.deepEqual(investigatorStudyDestination(undefined, undefined, false), { d: undefined });
-  assert.equal(investigatorStudyDestination('unknown', 'x', false), null);
+  assert.deepEqual(investigatorStudyDestination(undefined, undefined), { d: undefined });
+  assert.deepEqual(investigatorStudyDestination('unknown', 'x'), { d: undefined });
 });
 
 test('inserir novo material não altera as marcações das partes existentes', () => {
@@ -34,7 +33,7 @@ test('leitor principal só monta questões após acionamento e usa conteúdo atu
   assert.doesNotMatch(panel, /hidden=\{!onTraining\}/);
   assert.match(reader, /markStudied\(userId, id, "investigator-reader"\)/);
   assert.match(reader, /subscribeStudyProgress\(refresh\)/);
-  assert.match(reader, /leitura: "continua"/);
+  assert.match(reader, /<ExtraQuestions /);
   assert.match(reader, /<MaterialSignature \/>/);
   assert.match(reader, /data-outline=\{open\.outline\}/);
   assert.match(reader, /data-support=\{open\.tips\}/);
@@ -43,7 +42,7 @@ test('leitor principal só monta questões após acionamento e usa conteúdo atu
 test('arquivos TSX modificados têm sintaxe válida quando TypeScript está instalado', async t => {
   let ts;
   try { ts = (await import('typescript')).default; } catch { t.skip('TypeScript não está instalado no ambiente local'); return; }
-  for (const name of ['InvestigadorPanel','TopicTheory','TopicPanel','EstudoPcAcNativo','InvestigatorDesk']) {
+  for (const name of ['InvestigadorPanel','TopicTheory','TopicPanel','ExtraQuestions','InvestigatorDesk']) {
     const source = file('src/components/dashboard/' + name + '.tsx');
     const result = ts.transpileModule(source, { fileName: name + '.tsx', reportDiagnostics: true, compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 } });
     assert.deepEqual((result.diagnostics ?? []).filter(d => d.category === ts.DiagnosticCategory.Error).map(d => ts.flattenDiagnosticMessageText(d.messageText, '\n')), [], name);

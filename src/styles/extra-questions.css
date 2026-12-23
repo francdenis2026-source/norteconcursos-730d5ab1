@@ -1,0 +1,43 @@
+/* Questões extras no fim da aula. Mesma camada do leitor, para vencer as regras gerais de botões e listas. */
+@layer nc-interface {
+  html body .xq:is(.xq, #_#_) {
+    --xq-ok: #35b793; --xq-erro: #ef8b80;
+    display: grid !important; gap: .875rem !important; min-width: 0; margin: 1.5rem 0 0 !important; padding: 1.25rem 0 0 !important; border-top: 1px solid var(--border) !important; scroll-margin-top: .5rem;
+    & h3 { margin: 0 !important; font-size: 1.125rem !important; font-weight: 700 !important; line-height: 1.3 !important; color: var(--foreground) !important; }
+    & header p, & .xq-wait { margin: .25rem 0 0 !important; font-size: .875rem !important; line-height: 1.45 !important; color: var(--muted-foreground) !important; text-align: left !important; }
+    & .xq-wait { min-height: 1.3rem; font-variant-numeric: tabular-nums; }
+    & :is(ol, ul) { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+    & .xq-map { display: flex !important; flex-wrap: wrap; gap: .375rem !important; }
+    & .xq-map button { display: grid !important; place-items: center !important; width: 2.25rem !important; height: 2.25rem !important; min-height: 0 !important; padding: 0 !important; border: 1px solid var(--border) !important; border-radius: .5rem !important; background: transparent !important; color: var(--foreground) !important; font-size: .8125rem !important; font-weight: 600 !important; font-variant-numeric: tabular-nums; }
+    & .xq-map button[data-s="ok"] { border-color: var(--xq-ok) !important; background: color-mix(in srgb, var(--xq-ok) 18%, transparent) !important; }
+    & .xq-map button[data-s="erro"] { border-color: var(--xq-erro) !important; background: color-mix(in srgb, var(--xq-erro) 18%, transparent) !important; }
+    & .xq-map button[aria-current] { outline: 2px solid var(--primary) !important; outline-offset: 1px; }
+    & .xq-card { min-width: 0; scroll-margin: 1rem; }
+    & .xq-stem { max-width: 72ch; margin: 0 0 .75rem !important; font-size: 1rem !important; line-height: 1.6 !important; color: var(--foreground) !important; text-align: left !important; }
+    & .xq-opts { display: grid !important; gap: .5rem !important; }
+    & .xq-opts li { margin: 0 !important; padding: 0 !important; }
+    & .xq-opts button { display: grid !important; grid-template-columns: 1.75rem minmax(0, 1fr); gap: .75rem !important; align-items: center !important; justify-items: start !important; width: 100% !important; min-height: 2.75rem !important; padding: .5rem .75rem !important; border: 1px solid var(--border) !important; border-radius: .625rem !important; background: var(--background) !important; color: var(--foreground) !important; font-size: .9375rem !important; font-weight: 400 !important; line-height: 1.45 !important; text-align: left !important; white-space: normal !important; opacity: 1 !important; }
+    & .xq-opts button:not(:disabled):hover { border-color: var(--primary) !important; }
+    & .xq-opts i { display: grid !important; place-items: center !important; width: 1.75rem; height: 1.75rem; border-radius: .4rem; background: color-mix(in srgb, var(--foreground) 9%, transparent) !important; font-size: .8125rem !important; font-style: normal !important; font-weight: 700 !important; }
+    & .xq-opts i svg { width: 1rem !important; height: 1rem !important; color: inherit !important; }
+    & .xq-opts small { display: block !important; font-size: .8125rem !important; font-weight: 600 !important; }
+    & .xq-opts [data-s="ok"] { border-color: var(--xq-ok) !important; background: color-mix(in srgb, var(--xq-ok) 13%, transparent) !important; }
+    & .xq-opts [data-s="erro"] { border-color: var(--xq-erro) !important; background: color-mix(in srgb, var(--xq-erro) 13%, transparent) !important; }
+    & .xq-opts [data-s="out"] { color: var(--muted-foreground) !important; }
+    & .xq-why { display: grid !important; gap: .5rem !important; margin-top: .875rem !important; padding: 1rem !important; border-radius: .75rem; background: color-mix(in srgb, var(--xq-erro) 10%, transparent) !important; font-size: .9375rem !important; line-height: 1.6 !important; color: var(--foreground) !important; }
+    & .xq-why[data-ok="true"] { background: color-mix(in srgb, var(--xq-ok) 10%, transparent) !important; }
+    & .xq-why h4 { margin: 0 !important; font-size: 1rem !important; font-weight: 700 !important; color: var(--foreground) !important; }
+    & .xq-why .exemplo { margin-top: .5rem !important; }
+    & .xq-tip { display: grid !important; grid-template-columns: 1.125rem minmax(0, 1fr); gap: .5rem !important; margin: 0 !important; font-size: .9375rem !important; color: var(--foreground) !important; text-align: left !important; }
+    & .xq-tip svg { width: 1.125rem !important; height: 1.125rem !important; margin-top: .2rem !important; }
+    & .xq-nav { display: flex !important; flex-wrap: wrap; justify-content: space-between !important; gap: .5rem !important; }
+    & .xq-nav button { display: inline-flex !important; align-items: center !important; gap: .4rem !important; min-height: 2.75rem !important; padding: .4rem .9rem !important; border: 1px solid var(--border) !important; border-radius: .625rem !important; background: transparent !important; color: var(--foreground) !important; font-size: .875rem !important; font-weight: 600 !important; }
+    & .xq-nav button:disabled { opacity: .45 !important; }
+    & .xq-nav svg { width: 1rem !important; height: 1rem !important; }
+    & .xq-alert { margin: .5rem 0 0 !important; font-size: .875rem !important; color: var(--foreground) !important; text-align: left !important; }
+    & .xq-alert button { background: transparent !important; color: var(--foreground) !important; text-decoration: underline !important; font-weight: 600 !important; }
+    & button:focus-visible { outline: 2px solid var(--primary) !important; outline-offset: 2px; }
+  }
+  html:not(.dark) body .xq:is(.xq, #_#_) { --xq-ok: #0f7f62; --xq-erro: #b83a2c; }
+  @media print { html body .xq:is(.xq, #_#_) { display: none !important; } }
+}

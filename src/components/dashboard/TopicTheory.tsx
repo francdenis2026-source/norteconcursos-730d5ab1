@@ -3,6 +3,7 @@ import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { MaterialPrintButton } from "@/components/study/MaterialPrint";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { EXTRAS_ID, extraQuestions } from "@/lib/extraQuestions";
 import { errorsSearch, isSupportSubject, visualSearch } from "@/lib/lessonSupport";
 import { libraryCollection, libraryDiscipline } from "@/lib/libraryOrganization";
 import { Link, useNavigate } from "@tanstack/react-router";
@@ -14,6 +15,7 @@ import { markStudied, readDoneStudyIds, studyTopicId, subscribeStudyProgress } f
 import { disciplineTheme } from "@/lib/disciplineTheme";
 import { plannedPractice } from "@/lib/plannedStudy";
 
+const ExtraQuestions = lazy(() => import("@/components/dashboard/ExtraQuestions").then((m) => ({ default: m.ExtraQuestions })));
 const LessonMedia = lazy(() => import("@/components/dashboard/LessonMedia").then((m) => ({ default: m.LessonMedia })));
 const fold = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const STOP = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "em", "no", "na", "com", "para", "por", "os", "as"]);
@@ -124,6 +126,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
   const to = (s: number) => ({ d: search.d, a: search.a, s }) as never;
   const train = { d: search.d, a: search.a, v: "treino", s: at } as never;
   const { related, library } = useRelatedMaterials(localDiscipline, search.a, title);
+  const extras = extraQuestions(search.a).length;
   const seen = ids.filter(id => read.has(id)).length;
   const complete = read.has(ids[at] ?? "");
   // Em telas estreitas só um painel por vez, para sobrar espaço de leitura.
@@ -204,6 +207,9 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
                 {tone && <tone.icon className="ir-tone" data-tone={p.tone} role="img" aria-label={tone.label} />}
               </Link></li>;
             })}
+            {extras > 0 && <li><Link to="/dashboard/painel-investigador" search={to(parts.length - 1)} hash={EXTRAS_ID} activeOptions={{ includeHash: true }} onClick={openPart}>
+              <i className="ir-num"><ListChecks aria-hidden="true" /></i><span>Questões extras ({extras})</span>
+            </Link></li>}
           </ol>
         </aside>}
         <div className="ir-main">
@@ -219,6 +225,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
                   <i className="ir-num">{at + 2 + i}</i><span><strong>{p.label}</strong><small>{teaser(p)}</small></span><ArrowRight aria-hidden="true" />
                 </Link>)}
               </nav>}
+              {extras > 0 && (full || at === parts.length - 1) && <Suspense fallback={null}><ExtraQuestions key={search.a} userId={userId} topicId={search.a} topic={title} subject={subject ?? title} /></Suspense>}
               {(full || at === parts.length - 1) && <Suspense fallback={null}><LessonMedia area={localDiscipline} topicId={search.a} variant="end" /></Suspense>}
               <div className="ir-foot"><MaterialSignature /></div>
             </div>
@@ -250,7 +257,6 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
             <Suspense fallback={null}><LessonMedia area={localDiscipline} topicId={search.a} variant="rail" /></Suspense>
             {related.length > 0 && <section><h3><i><Library aria-hidden="true" /></i> Material relacionado</h3><ul>{related.map(m => <li key={m.slug}><Link to="/dashboard/library/$slug" params={{slug:m.slug}}>{m.title}<ArrowRight aria-hidden="true" /></Link></li>)}</ul></section>}
             <section><h3><i><MapIcon aria-hidden="true" /></i> Continue estudando</h3><nav className="ir-links" aria-label="Atalhos da plataforma">
-              <Link data-hue="blue" to="/dashboard/estudo-pc-acre" search={{ area: localDiscipline, topic: search.a, leitura: "continua" }}><BookOpen aria-hidden="true" /> Aula contínua</Link>
               {subject && <Link data-hue="green" to="/dashboard/question-trainer" search={plannedPractice(subject, title) as never}><Dumbbell aria-hidden="true" /> Treinador</Link>}
               <Link data-hue="violet" to="/dashboard/flashcards" search={visualSearch(localDiscipline, search.a) as never}><Layers aria-hidden="true" /> Estudo visual</Link>
               <Link data-hue="red" to="/dashboard/errors" search={errorsSearch(localDiscipline, search.a)}><RotateCcw aria-hidden="true" /> Meus erros</Link>

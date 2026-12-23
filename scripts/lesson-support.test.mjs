@@ -8,6 +8,8 @@ import { VISUAL_CARDS } from "../src/data/visualCards.ts";
 import { INVESTIGATOR_LOCAL_IDS } from "../src/lib/investigatorStudyRoutes.ts";
 import { STATIC_MEDIA_ENTRIES } from "../src/lib/mediaCatalogMerge.ts";
 import { lessonHtml, splitTheory } from "../src/lib/theoryParts.ts";
+import { extraKey, extraQuestions, firstAnswers } from "../src/lib/extraQuestions.ts";
+import extras from "../src/data/questoesExtrasPcAc.json";
 import { errorsSearch, isSupportSubject, matchesErrorSubject, supportArea, videosSearch, visualSearch } from "../src/lib/lessonSupport.ts";
 
 const ler = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
@@ -89,4 +91,25 @@ test("leitura: aula sem texto justificado e treino com o enunciado visível no c
   const css = ler("src/styles/investigator-reading-workspace.css").split("@layer nc-interface").at(-1);
   assert.match(css, /\.ir-text :is\(p, li\):not\(\.viz \*\) \{ text-align: left !important; hyphens: manual !important; \}/);
   assert.match(css, /max-width: 760px[\s\S]*\.tpn-body \{ height: auto !important; overflow: visible !important; \}/);
+});
+
+test("questões extras: as 662 aparecem em alguma aula com teoria, completas e com gabarito", () => {
+  const vistas = new Set();
+  for (const area of areas) for (const aula of aulas(area)) {
+    const lista = extraQuestions(aula.id);
+    if (lista.length) assert.ok(aula.teoria, aula.id);
+    for (const q of lista) {
+      vistas.add(q.u);
+      assert.ok(q.q.trim() && q.exp.trim() && q.ops.length === 5 && q.ops[q.c], q.u);
+      assert.ok(extraKey(q).endsWith(q.u) && extraKey(q).length <= 80, q.u);
+    }
+  }
+  assert.equal(extras.length, 662);
+  assert.equal(vistas.size, 662);
+});
+
+test("questões extras: vale a primeira resposta e o registro leva o código obrigatório", () => {
+  const r = firstAnswers([{ question_key: "k", selected: "B", is_correct: false }, { question_key: "k", selected: "A", is_correct: true }]);
+  assert.deepEqual(r.get("k"), { selected: 1, ok: false });
+  assert.match(ler("src/components/dashboard/ExtraQuestions.tsx"), /insert\(\{\s*id: crypto\.randomUUID\(\)/);
 });

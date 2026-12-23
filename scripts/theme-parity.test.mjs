@@ -100,11 +100,11 @@ test("os guias abrem no tema da página-mãe", () => {
   assert.match(guide, /export function withInitialTheme/);
   assert.match(guide, /parent\.document\.documentElement\.classList/);
   const route = read("src/routes/dashboard/estudo-pc-acre.tsx");
-  assert.match(route, /<EstudoPcAcNativo area=\{area\} topic=\{topic\} \/>/);
+  assert.match(route, /redirect\(\{ to: "\/dashboard\/painel-investigador"/);
   assert.doesNotMatch(route, /<iframe|srcDoc=/);
-  const nativeCss = read("src/styles/estudo-nativo.css");
+  const nativeCss = read("src/styles/extra-questions.css");
   assert.match(nativeCss, /var\(--foreground\)/);
-  assert.match(nativeCss, /var\(--card\)/);
+  assert.match(nativeCss, /var\(--background\)/);
   const contabilidade = read("src/routes/dashboard/contabilidade-pcac.tsx");
   assert.doesNotMatch(contabilidade, /\{ ncDark[\s\S]{0,120}"\*"/);
 });

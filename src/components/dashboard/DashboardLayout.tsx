@@ -447,7 +447,6 @@ const MENU: MenuItem[] = [
     href: "/dashboard/mapa-idecan",
     primary: true,
   },
-  { group: "Mapa IDECAN", label: "Estudo interativo PC-AC", icon: BookOpenCheck, href: "/dashboard/estudo-pc-acre" },
   { group: "Mapa IDECAN", label: "Edital e checklist PC-AC", icon: ClipboardList, href: "/dashboard/pc-acre-edital" },
   { group: "Mapa IDECAN", label: "O que a banca cobra", icon: BrainCircuit, href: "/dashboard/inteligencia-idecan" },
   { group: "Mapa IDECAN", label: "Provas de PC de 2026", icon: Layers, href: "/dashboard/cruzamento-provas-pc-2026" },

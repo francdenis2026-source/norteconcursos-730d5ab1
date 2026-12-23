@@ -1,9 +1,10 @@
 import { RailHead, useRail } from "@/components/library/RailHead";
 import { INVESTIGATOR_LOCAL_IDS } from "@/lib/investigatorStudyRoutes";
 import { lazy, Suspense, useCallback, useMemo, useState, type ReactNode } from "react";
+import { EXTRAS_ID, extraQuestions } from "@/lib/extraQuestions";
 import { errorsSearch, videosSearch, visualSearch } from "@/lib/lessonSupport";
 import { Link } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, BookOpenText, Check, ChevronDown, FileText, Layers, Lightbulb, ListChecks, PlayCircle, RotateCcw, Search, X, type LucideIcon } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, FileText, Layers, Lightbulb, ListChecks, PlayCircle, RotateCcw, Search, X, type LucideIcon } from "lucide-react";
 import "@/styles/investigator-desk.css";
 import "@/styles/library-explorer.css";
 import "@/styles/discipline-desk.css";
@@ -164,13 +165,13 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
   const wrong = topic?.done ? topic.done - (topic.right ?? 0) : 0;
   const found = media && media.topic === topic?.id ? media : null;
   const own = !!topic && !isExtra(topic) && !!area;
+  const extras = topic ? extraQuestions(topic.id).length : 0;
   const onMedia = useCallback((value: NonNullable<typeof media>) => setMedia(value), []);
   return (
     <div className="lx iv dk" data-step={step} data-k={block.key} data-rail={rail.mini ? "mini" : undefined}>
       <div className="lx-bar">
         <p className="iv-note">{block.title}, {block.pct}% da prova{disc.done ? `. ${num(disc.done)} de ${num(total(disc))} questões respondidas, ${pct(disc.right ?? 0, disc.done)}% de acerto` : ""}</p>
         {originFilter}
-        <Link className="lx-tool" to="/dashboard/estudo-pc-acre" search={{ area: INVESTIGATOR_LOCAL_IDS[disc.id], topic: undefined, leitura: "continua" }}><BookOpenText aria-hidden="true" /> Leitura contínua</Link>
       </div>
       <div className="lx-body">
         <nav className="lx-rail" aria-label={`Conteúdos de ${disc.name}`}>
@@ -234,6 +235,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
                         {plan.parts.map((label, i) => (
                           <li key={`${i}-${label}`}><Link to="/dashboard/painel-investigador" search={link({ s: i }) as never} data-read={plan.read[i] || undefined}><em className="dk-n no-tone">{plan.read[i] ? <Check aria-label="Lida" /> : i + 1}</em><span>{partName(label)}</span></Link></li>
                         ))}
+                        {extras > 0 && <li><Link to="/dashboard/painel-investigador" search={link({ s: plan.parts.length - 1 }) as never} hash={EXTRAS_ID}><em className="dk-n no-tone"><ListChecks aria-hidden="true" /></em><span>Questões extras ({extras})</span></Link></li>}
                       </ol>
                     </section>
                   ) : <TheoryShelf disc={disc} except={topic.id} />}

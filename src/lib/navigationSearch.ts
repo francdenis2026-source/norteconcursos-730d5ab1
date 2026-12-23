@@ -15,7 +15,6 @@ const DETAILS: Record<string, { description: string; terms: string }> = {
   '/dashboard/leis': { description: 'Encontre a lei por número, nome ou tema.', terms: 'lei leis seca extravagante extravagantes especiais legislacao direito localizador' },
   '/dashboard/disciplinas': { description: 'Materiais por disciplina e sessão de foco.', terms: 'materias assuntos disciplinas trilhas foco cronometro timer pomodoro' },
   '/dashboard/trilhas': { description: 'Aulas em sequência, por matéria.', terms: 'trilha trilhas roteiro aulas progresso' },
-  '/dashboard/estudo-pc-acre': { description: 'Estudo interativo do edital PC-AC, por assunto.', terms: 'teoria exemplos guias estudo interativo pc acre investigador questões' },
   '/dashboard/inteligencia-idecan': { description: 'Pesos e assuntos das provas da IDECAN e de outras bancas.', terms: 'banca bancas perfil incidência inteligência idecan assuntos prioridade estatisticas panorama provas comparativo' },
   '/dashboard/cruzamento-provas-pc-2026': { description: 'Assuntos que se repetem entre provas de PC.', terms: 'provas anteriores cruzamento materias comuns bancas pc 2026' },
   '/dashboard/media': { description: 'Aulas em vídeo e áudio por disciplina.', terms: 'video videos aula aulas podcast podcasts audio' },

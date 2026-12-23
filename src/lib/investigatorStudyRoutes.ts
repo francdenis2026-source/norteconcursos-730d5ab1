@@ -1,4 +1,4 @@
-/** One public entry point for PC-AC; continuous reading remains an explicit alternate view. */
+/** Entrada única do estudo PC-AC: todo link antigo abre a aula ou a disciplina no Painel do Investigador. */
 export const INVESTIGATOR_LOCAL_IDS: Record<string, string> = {
   portugues: "port", "raciocinio-logico": "rl", informatica: "info", "realidade-acre": "acre",
   "nocoes-constitucional": "const", "nocoes-administrativo": "dadm", "nocoes-penal-processual": "penal",
@@ -7,9 +7,8 @@ export const INVESTIGATOR_LOCAL_IDS: Record<string, string> = {
   "analise-dados": "analise", "nocoes-administracao": "adm",
 };
 
-export function investigatorStudyDestination(area: string | undefined, topic: string | undefined, continuous: boolean) {
+export function investigatorStudyDestination(area: string | undefined, topic: string | undefined) {
   if (!area) return { d: undefined };
-  if (continuous) return null;
   const discipline = Object.keys(INVESTIGATOR_LOCAL_IDS).find(d => INVESTIGATOR_LOCAL_IDS[d] === area);
-  return discipline ? { d: discipline, a: topic } : null;
+  return discipline ? { d: discipline, a: topic } : { d: undefined };
 }
