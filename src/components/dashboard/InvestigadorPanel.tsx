@@ -25,6 +25,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { indexCatalog, type InvestigatorItem, type MappedQuestion, originKeys, origins, originOf, type Origin } from "@/lib/investigatorCatalog";
 import { questionIdentity } from "@/lib/questionIdentity";
 import { useQuery } from "@tanstack/react-query";
+import { arqQuestionTopic } from "@/lib/arqQuestionTopic";
 import { materialPracticePool, materialTopic } from "@/lib/materialPractice";
 import { classifyTopic } from "@/lib/questionTopics";
 import { parseQuestion, type Question } from "@/lib/questionFormat";
@@ -262,7 +263,11 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   const unmatched: Question[] = [];
   for (const q of pool) {
     let idx = q.panelTopic ? lessons.findIndex(l => l.id === q.panelTopic) : -1;
-    if (idx < 0 && !q.panelTopic?.startsWith("+")) for (const label of labelsOf(q)) { idx = bestLesson(localTopics(lid), materialTopic(subject, label)); if (idx >= 0) break; }
+    if (idx < 0 && !q.panelTopic?.startsWith("+")) for (const label of labelsOf(q)) {
+      const arq = lid === "arquivologia" ? arqQuestionTopic(label) : null;
+      idx = arq ? lessons.findIndex((l) => l.id === arq) : bestLesson(localTopics(lid), materialTopic(subject, label));
+      if (idx >= 0) break;
+    }
     if (idx >= 0) buckets[idx]!.push(q); else unmatched.push(q);
   }
   const groups = lessons.map((lesson, i) => ({ lesson, qs: buckets[i]! }));

@@ -161,3 +161,18 @@ test("versão nova: troca ao mudar de tela, nunca durante treino ou prova", asyn
   }
   assert.ok(!canRefreshBetween("/dashboard", "/auth"));
 });
+
+test("Arquivologia: cada tema de questão cai na aula que o ensina", async () => {
+  const { arqQuestionTopic: t } = await import("../src/lib/arqQuestionTopic.ts");
+  const casos = {
+    arq_gest: ["Gestão documental", "Arquivologia: finalidade do protocolo", "Protocolo: funções arquivísticas", "Arquivologia: plano de destinação de documentos", "Métodos de arquivamento", "Arquivologia: plano de classificação de documentos", "03 · Classificação, ordenação e protocolo", "SIGA: finalidade do sistema de gestão de documentos"],
+    arq_conc: ["Conceitos fundamentais", "Princípio da organicidade", "Arquivologia: conceito de acervo", "08 · Fundo, série, espécie, tipo e suporte", "Tipologia documental", "Lei 8.159/1991"],
+    arq_ciclo: ["Ciclo de vida dos documentos (três idades)", "Arquivologia: atividades do arquivo corrente", "Arquivologia: valores primário e secundário dos documentos", "Transferência e recolhimento"],
+    arq_pres: ["Preservação e conservação", "Arquivologia: higienização de documentos", "Degradação de documentos", "Microfilmagem", "Gestão documental — acondicionamento de mídia digital"],
+    arq_dig: ["Documentos digitais", "Preservação digital: modelo OAIS", "Metadados e indexação documental", "Sistema informatizado de gestão arquivística: requisitos do plano de classificação"],
+    arq_info: ["Gestão da informação arquivística (acesso, sigilo)", "Segurança da informação", "16 · Gestão da informação e sigilo arquivístico"],
+    arq_desc: ["NOBRADE: norma de descrição arquivística"],
+  };
+  for (const [aula, temas] of Object.entries(casos)) for (const tema of temas) assert.equal(t(tema), aula, tema);
+  assert.equal(t("Arquivologia: enunciado não extraído (conferir caderno oficial)"), null);
+});

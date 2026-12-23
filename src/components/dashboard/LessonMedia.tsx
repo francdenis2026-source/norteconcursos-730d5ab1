@@ -12,6 +12,9 @@ import { topicIdentity } from "@/lib/subjects";
 import { useRemovedVisualPieces } from "@/lib/visualRemovals";
 import "@/styles/lesson-media.css";
 
+/** Resolução de questões que o título não anuncia (conferido na capa do vídeo). */
+const DRILL_IDS = new Set(["K2a6sSvJs2k"]);
+
 /** Peças do Estudo Visual e videoaulas da Videoteca ligadas a uma aula do painel. */
 function useLessonMedia(area: string, topicId: string) {
   const { catalog } = useMediaCatalog();
@@ -35,7 +38,7 @@ function useLessonMedia(area: string, topicId: string) {
     for (let i = 0; i < Math.max(0, ...lists.map((l) => l.length)); i++)
       for (const list of lists) { const v = list[i]; if (v && !out.some((x) => x.id === v.id)) out.push(v); }
     // Primeiro a aula que ensina; resolução de questões fica para depois.
-    const drill = (v: WatchableVideo) => Number(/^concurso\b|quest(?:ões|ao|ão)|exercícios|simulado/i.test(v.title));
+    const drill = (v: WatchableVideo) => Number(DRILL_IDS.has(v.id) || /^concurso\b|quest(?:ões|ao|ão)|exercícios|simulado/i.test(v.title));
     return out.sort((a, b) => drill(a) - drill(b));
   }, [catalog, area, topicId]);
   return { cards, areaTotal: areaCards.length, videos, loading: pieces.isPending };
