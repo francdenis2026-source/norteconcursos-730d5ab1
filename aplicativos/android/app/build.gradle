@@ -1,0 +1,30 @@
+plugins { id "com.android.application" }
+
+// A chave de assinatura fica fora do repositório: arquivo assinatura.properties ao lado de settings.gradle.
+def chave = new Properties()
+def arquivo = rootProject.file("assinatura.properties")
+if (arquivo.exists()) arquivo.withInputStream { chave.load(it) }
+
+android {
+    namespace "xyz.norteconcursos.app"
+    compileSdk 36
+    defaultConfig {
+        applicationId "xyz.norteconcursos.app"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+    signingConfigs {
+        if (arquivo.exists()) release {
+            storeFile rootProject.file(chave["arquivo"])
+            storePassword chave["senha"]
+            keyAlias chave["nome"]
+            keyPassword chave["senha"]
+        }
+    }
+    buildTypes { release { minifyEnabled false; if (arquivo.exists()) signingConfig signingConfigs.release } }
+    lint { checkReleaseBuilds false }
+}
+
+dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.6.2" }

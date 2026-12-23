@@ -1,0 +1,6 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": { "namespace": "android_app", "package_name": "xyz.norteconcursos.app", "sha256_cert_fingerprints": ["F2:0A:46:12:74:A8:C0:39:7B:44:D1:53:98:57:C3:47:49:17:6A:AC:AA:F3:B9:C2:24:CB:06:54:A1:9D:97:7F"] }
+  }
+]

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Norte Concursos</title>
+<style>
+html, body { height: 100%; margin: 0; background: #0e161d; color: #f3efe4; font-family: sans-serif; text-align: center; }
+img { display: block; width: 520px; margin: 0 auto; padding-top: 170px; }
+button { display: block; width: 760px; margin: 28px auto 0; padding: 30px 36px; border: 3px solid #33424d; border-radius: 18px; background: #17232c; color: #f3efe4; font: inherit; text-align: left; }
+button b { display: block; font-size: 40px; }
+button span { display: block; margin-top: 8px; color: #b9c4cb; font-size: 28px; }
+button:focus { outline: 0; border-color: #dcb566; background: #22313c; }
+p { min-height: 40px; margin-top: 36px; color: #b9c4cb; font-size: 28px; }
+</style>
+</head>
+<body>
+<img src="icon.png" alt="Norte Concursos">
+<button data-url="https://norteconcursos.xyz/dashboard"><b>Estudar na TV</b><span>Abre a plataforma e usa as setas do controle.</span></button>
+<button data-url="https://norteconcursos.xyz/tv"><b>Mostrar o celular na TV</b><span>Aponte a câmera e controle tudo pelo celular.</span></button>
+<p id="msg"></p>
+<script>
+// O conteúdo vem sempre do site publicado: atualizar o site atualiza o aplicativo, sem reinstalar.
+(function () {
+  var items = document.querySelectorAll("button"), at = 0, i;
+  function go(step) { at = Math.max(0, Math.min(items.length - 1, at + step)); items[at].focus(); }
+  for (i = 0; i < items.length; i++) items[i].onclick = function () {
+    if (navigator.onLine === false) { document.getElementById("msg").textContent = "Sem internet. Confira a conexão da TV e tente de novo."; return; }
+    document.getElementById("msg").textContent = "Abrindo…";
+    location.href = this.getAttribute("data-url");
+  };
+  document.addEventListener("keydown", function (e) {
+    if (e.keyCode === 38) go(-1);
+    if (e.keyCode === 40) go(1);
+    if (e.keyCode === 10009) { try { tizen.application.getCurrentApplication().exit(); } catch (x) { /* fora da TV */ } }
+  });
+  window.addEventListener("pageshow", function () { document.getElementById("msg").textContent = ""; go(0); });
+})();
+</script>
+</body>
+</html>
