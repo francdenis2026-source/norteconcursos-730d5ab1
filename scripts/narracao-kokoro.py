@@ -19,7 +19,7 @@ for number, part in enumerate(parts, 1):
     temp, final = f"{out}/{part['key']}.tmp", f"{out}/{part['key']}.mp3"
     subprocess.run(
         ["ffmpeg", "-loglevel", "error", "-y", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-",
-         "-af", "loudnorm=I=-18:TP=-2", "-ar", "24000", "-b:a", "32k", "-f", "mp3", temp],
+         "-af", "loudnorm=I=-18:TP=-2", "-ar", "24000", "-b:a", "20k", "-f", "mp3", temp],
         input=np.concatenate(pieces).tobytes(), check=True)
     os.replace(temp, final)
     print(f"{number}/{len(parts)} {part['aula']}: {part['parte']}", flush=True)
