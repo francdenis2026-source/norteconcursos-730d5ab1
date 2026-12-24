@@ -16,11 +16,11 @@ test("narração: o texto falado sai sem marcação, com pausas e abreviações 
 
 test("narração: toca só quando todas as partes têm áudio e o texto não mudou", () => {
   const a = "<p>Primeira parte.</p>", b = "<p>Segunda parte.</p>", key = (html) => narrationKey(narrationText(html));
-  const from = { voz: "v", base: "/audio", faixas: [key(a)] };
-  assert.deepEqual(narrationTracks([a], from), [`/audio/v/${key(a)}.mp3`]);
-  assert.equal(narrationTracks([a, b], from), null);
-  assert.equal(narrationTracks(["<p>Primeira parte mudou.</p>"], from), null);
-  assert.equal(narrationTracks(undefined, from), null);
+  const from = { base: "/audio", vozes: [{ id: "v", nome: "V" }], faixas: [key(a)] };
+  assert.deepEqual(narrationTracks([a], "v", from), [`/audio/v/${key(a)}.mp3`]);
+  assert.equal(narrationTracks([a, b], "v", from), null);
+  assert.equal(narrationTracks(["<p>Primeira parte mudou.</p>"], "v", from), null);
+  assert.equal(narrationTracks(undefined, "v", from), null);
 });
 
 test("narração: todas as aulas viram texto falado limpo, sem duas partes diferentes com a mesma chave", () => {
@@ -33,6 +33,6 @@ test("narração: todas as aulas viram texto falado limpo, sem duas partes difer
   }
 });
 
-test("narração: todo áudio do catálogo existe", () => {
-  for (const key of catalog.faixas) assert.ok(existsSync(new URL(`../public${catalog.base}/${catalog.voz}/${key}.mp3`, import.meta.url)), key);
+test("narração: todo áudio do catálogo existe nas duas vozes", () => {
+  for (const { id } of catalog.vozes) for (const key of catalog.faixas) assert.ok(existsSync(new URL(`../public${catalog.base}/${id}/${key}.mp3`, import.meta.url)), `${id}: ${key}`);
 });

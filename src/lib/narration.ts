@@ -50,12 +50,26 @@ export function narrationKey(text: string): string {
   return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36).padStart(11, "0");
 }
 
-export type NarrationCatalog = { voz: string; base: string; faixas: string[] };
+/** `faixas` lista as partes gravadas em todas as `vozes`; a primeira voz é a padrão. */
+export type NarrationCatalog = { base: string; vozes: { id: string; nome: string }[]; faixas: string[] };
+export const NARRATION_VOICES = catalog.vozes;
+const VOICE_KEY = "norte:narracao-voz";
+
+export function savedVoice(): string {
+  try {
+    const saved = localStorage.getItem(VOICE_KEY);
+    if (NARRATION_VOICES.some((voice) => voice.id === saved)) return saved!;
+  } catch { /* preferência opcional */ }
+  return NARRATION_VOICES[0]!.id;
+}
+export function saveVoice(id: string) {
+  try { localStorage.setItem(VOICE_KEY, id); } catch { /* preferência opcional */ }
+}
 
 /** Endereços dos áudios, na ordem das partes; null se faltar algum (aí vale a voz do aparelho). */
-export function narrationTracks(parts: string[] | undefined, from: NarrationCatalog = catalog): string[] | null {
+export function narrationTracks(parts: string[] | undefined, voice: string, from: NarrationCatalog = catalog): string[] | null {
   if (!parts?.length || !from.faixas.length) return null;
   const ready = new Set(from.faixas);
   const keys = parts.map((html) => narrationKey(narrationText(html)));
-  return keys.every((key) => ready.has(key)) ? keys.map((key) => `${from.base}/${from.voz}/${key}.mp3`) : null;
+  return keys.every((key) => ready.has(key)) ? keys.map((key) => `${from.base}/${voice}/${key}.mp3`) : null;
 }

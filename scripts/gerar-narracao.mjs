@@ -12,7 +12,7 @@
  *   KOKORO=~/kokoro node --import ./scripts/alias.mjs scripts/gerar-narracao.mjs leginst --gravar
  *   ... --aula <id>   limita a uma aula
  *
- * O que já foi gravado não é refeito. A voz vem de src/data/narracao.json ("kokoro-pf_dora").
+ * O que já foi gravado não é refeito. Cada parte sai em todas as vozes de src/data/narracao.json.
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -37,18 +37,24 @@ function main() {
   const args = process.argv.slice(2);
   const file = (path) => fileURLToPath(new URL("../" + path, import.meta.url));
   const catalog = JSON.parse(readFileSync(file("src/data/narracao.json"), "utf8"));
-  const dir = file(`public${catalog.base}/${catalog.voz}`);
   const all = partesDaMateria(args[0], args.includes("--aula") ? args[args.indexOf("--aula") + 1] : undefined);
-  const todo = [...new Map(all.filter((p) => !existsSync(`${dir}/${p.key}.mp3`)).map((p) => [p.key, p])).values()];
-  console.log(`${all.length} partes, ${todo.length} a gravar, ${todo.reduce((n, p) => n + p.text.length, 0)} caracteres.`);
+  const unique = [...new Map(all.map((p) => [p.key, p])).values()];
+  const jobs = catalog.vozes.map(({ id }) => {
+    const dir = file(`public${catalog.base}/${id}`);
+    return { id, dir, todo: unique.filter((p) => !existsSync(`${dir}/${p.key}.mp3`)) };
+  });
+  for (const { id, todo } of jobs) console.log(`${id}: ${all.length} partes, ${todo.length} a gravar.`);
   if (!args.includes("--gravar")) return;
   const home = process.env.KOKORO;
   if (!home) throw new Error("Informe a pasta do Kokoro em KOKORO.");
-  mkdirSync(dir, { recursive: true });
-  const run = spawnSync(`${home}/v/bin/python`, ["-I", file("scripts/narracao-kokoro.py"), home, catalog.voz.replace("kokoro-", ""), dir],
-    { input: JSON.stringify(todo), stdio: ["pipe", "inherit", "inherit"] });
-  if (run.error) throw run.error;
-  if (run.status) throw new Error(`O Kokoro parou com o código ${run.status}. As partes prontas foram mantidas; rode de novo para continuar.`);
+  // Uma voz por vez: o Kokoro já usa todos os núcleos, e duas juntas saem mais devagar.
+  for (const { id, dir, todo } of jobs) {
+    if (!todo.length) continue;
+    mkdirSync(dir, { recursive: true });
+    const run = spawnSync(`${home}/v/bin/python`, ["-I", file("scripts/narracao-kokoro.py"), home, id, dir], { input: JSON.stringify(todo), stdio: ["pipe", "inherit", "inherit"] });
+    if (run.error) throw run.error;
+    if (run.status !== 0) throw new Error(`${id}: o Kokoro parou (${run.status ?? run.signal}). As partes prontas foram mantidas; rode de novo para continuar.`);
+  }
   catalog.faixas = [...new Set([...catalog.faixas, ...all.map((p) => p.key)])].sort();
   writeFileSync(file("src/data/narracao.json"), JSON.stringify(catalog, null, 2) + "\n");
 }

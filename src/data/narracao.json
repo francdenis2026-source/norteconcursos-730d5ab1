@@ -1,1 +1,48 @@
-{ "voz": "kokoro-pf_dora", "base": "/audio/narracao", "faixas": [] }
+{
+  "base": "/audio/narracao",
+  "vozes": [
+    {
+      "id": "pf_dora",
+      "nome": "Dora"
+    },
+    {
+      "id": "pm_alex",
+      "nome": "Alex"
+    }
+  ],
+  "faixas": [
+    "02jczm54yyd",
+    "03xmim3n7x5",
+    "07f4d0qoi0b",
+    "09gq3u7qrj9",
+    "0eof1xcrzan",
+    "0g0hvz73vem",
+    "0hms79f1r2f",
+    "0j12rtzh1yk",
+    "0m1fabcohvi",
+    "0rrcpwa5bzm",
+    "0y46yi2p8v7",
+    "0yzbcvm99qg",
+    "0zencfu8nlq",
+    "13fwi5i2yk8",
+    "140zp0loogk",
+    "17dilysqsym",
+    "1ak2n7g78f6",
+    "1bid4ktpzbr",
+    "1dvyjjkae32",
+    "1emi352itoq",
+    "1kg553te7tt",
+    "1kthqxzet5d",
+    "1ljygu60wlk",
+    "1lmt0e8w7u9",
+    "1ukej3vospp",
+    "1v0f5z596wb",
+    "1v4kcr25lir",
+    "1ytouzadci2",
+    "1zcmlfluxw5",
+    "228avjqat8d",
+    "2722crg7s9a",
+    "2b7rswv36sb",
+    "2d6nlj47mkf"
+  ]
+}

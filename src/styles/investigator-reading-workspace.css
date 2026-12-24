@@ -350,6 +350,11 @@ html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
     /* A velocidade aparece quando o áudio está tocando. */
     .nc-audio:is([data-status="idle"], [data-status="done"]) .nc-audio__rate { display: none; }
     .nc-audio select { width: 4rem !important; min-width: 0 !important; padding: 0 .375rem !important; background-image: none !important; }
+    /* Narração gravada tocando: os controles descem para uma linha própria, com voz e velocidade à mão. */
+    .ir-actions:has(.nc-audio[data-recorded]:is([data-status="speaking"], [data-status="paused"])) { flex-wrap: wrap; }
+    .nc-audio[data-recorded]:is([data-status="speaking"], [data-status="paused"]) { flex: 1 1 100%; margin-inline-start: 0 !important; }
+    .nc-audio[data-recorded]:is([data-status="speaking"], [data-status="paused"]) .nc-audio__rate { flex: 1 1 0; }
+    .nc-audio[data-recorded]:is([data-status="speaking"], [data-status="paused"]) select { width: 100% !important; }
     .ir-priority { display: none; }
     .ir-canvas:is([data-outline], [data-support]) { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
     /* No celular o painel cobre a aula inteira em vez de espremê-la. */

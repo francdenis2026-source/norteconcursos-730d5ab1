@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Pause, Play, Square, Volume2, VolumeX } from "lucide-react";
-import { narrationTracks } from "@/lib/narration";
+import { NARRATION_VOICES, narrationTracks, savedVoice, saveVoice } from "@/lib/narration";
 import { speechChunks } from "@/lib/speechText";
 import "@/styles/material-audio.css";
 
@@ -49,7 +49,8 @@ export function MaterialAudio({
   const [position, setPosition] = useState(0);
   // Geração da leitura: callbacks de uma leitura cancelada não mexem no estado.
   const runRef = useRef(0);
-  const tracks = useMemo(() => narrationTracks(parts), [parts]);
+  const [voice, setVoice] = useState(savedVoice);
+  const tracks = useMemo(() => narrationTracks(parts, voice), [parts, voice]);
   const [broken, setBroken] = useState(false);
   const recorded = broken ? null : tracks;
   const player = useRef<HTMLAudioElement>(null);
@@ -151,6 +152,21 @@ export function MaterialAudio({
       if (runRef.current === run && error instanceof DOMException && error.name === "NotAllowedError") setStatus("paused");
     });
   };
+  /** Troca a voz mantendo o ponto da leitura: as gravações têm durações diferentes. */
+  const changeVoice = (next: string) => {
+    setVoice(next);
+    saveVoice(next);
+    const audio = player.current, url = narrationTracks(parts, next)?.[position];
+    if (!audio || !url || (status !== "speaking" && status !== "paused")) return;
+    const done = audio.duration ? audio.currentTime / audio.duration : 0;
+    audio.onloadedmetadata = () => {
+      audio.onloadedmetadata = null;
+      audio.currentTime = done * audio.duration;
+    };
+    audio.preload = "metadata";
+    audio.src = url;
+    if (status === "speaking") void audio.play().catch(() => {});
+  };
   const start = () => (recorded ? playTrack(0, rate) : speakFrom(0, rate));
   const trackEnded = () => {
     if (recorded && position + 1 < recorded.length) return playTrack(position + 1, rate);
@@ -197,7 +213,7 @@ export function MaterialAudio({
   if (!chunks.length && !extra) return null;
 
   const controls = (
-    <div className={`nc-audio no-print${compact ? " nc-audio--compact" : ""}`} data-status={status} data-voice-warning={(!recorded && hasPtVoice === false) || undefined} role="group" aria-label={`Ouvir: ${title}`}>
+    <div className={`nc-audio no-print${compact ? " nc-audio--compact" : ""}`} data-status={status} data-recorded={recorded ? "" : undefined} data-voice-warning={(!recorded && hasPtVoice === false) || undefined} role="group" aria-label={`Ouvir: ${title}`}>
       {recorded && <audio ref={player} preload="none" hidden onEnded={trackEnded} onError={trackFailed} />}
       {!compact && <span className="nc-audio__label" aria-hidden="true">
         <Volume2 size={15} /> {chunks.length ? "Ouvir" : "Material"}
@@ -244,6 +260,12 @@ export function MaterialAudio({
               </button>
             </>
           )}
+          {recorded && <label className="nc-audio__rate">
+            {!compact && <span>Voz</span>}
+            <select value={voice} onChange={(event) => changeVoice(event.target.value)} aria-label="Voz da narração" title="Voz da narração">
+              {NARRATION_VOICES.map(({ id, nome }) => <option key={id} value={id}>{nome}</option>)}
+            </select>
+          </label>}
           <label className="nc-audio__rate">
             {!compact && <span>Velocidade</span>}
             <select
