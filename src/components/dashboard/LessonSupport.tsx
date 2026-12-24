@@ -1,12 +1,13 @@
-import { lazy, Suspense, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, CalendarClock, Compass, Dumbbell, Layers, Library, Lightbulb, ListChecks, Map as MapIcon, MonitorPlay, RotateCcw, Target } from "lucide-react";
+import { ArrowRight, CalendarClock, Compass, Dumbbell, Layers, Library, Lightbulb, ListChecks, Map as MapIcon, MonitorPlay, RotateCcw, Sparkles, Target } from "lucide-react";
 import { errorsSearch, visualSearch } from "@/lib/lessonSupport";
 import { plannedPractice } from "@/lib/plannedStudy";
 
 const LessonMedia = lazy(() => import("@/components/dashboard/LessonMedia").then((m) => ({ default: m.LessonMedia })));
 
 const TABS = [
+  { id: "entender", label: "Entender", icon: Sparkles },
   { id: "dicas", label: "Dicas", icon: Lightbulb },
   { id: "treino", label: "Praticar", icon: Target },
   { id: "midia", label: "Assistir", icon: MonitorPlay },
@@ -14,15 +15,18 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
-/** Coluna de apoio da aula: quatro abas com ícone, para nada ficar escondido no fim de uma lista longa. */
-export function LessonSupport({ area, topicId, subject, title, macete, exam, questions, done, right, syncing, train, related, library }: {
+/** Coluna de apoio da aula: abas com ícone, para nada ficar escondido no fim de uma lista longa. */
+export function LessonSupport({ area, topicId, subject, title, macete, exam, understand, asked, questions, done, right, syncing, train, related, library }: {
   area: string; topicId: string; subject?: string | undefined; title: string; macete?: string | undefined; exam: ReactNode;
+  /** Painel do trecho que está sendo lido; `asked` muda quando a pessoa toca em um recurso no texto. */
+  understand: ReactNode; asked: number;
   questions: number; done: number | null; right: number | null; syncing: boolean; train: never;
   related: { slug: string; title: string }[]; library: { collection: "laws" | "subjects"; discipline: string } | undefined;
 }) {
-  const tabs = TABS.filter((t) => t.id !== "dicas" || macete || exam);
-  const [chosen, setChosen] = useState<Tab>("dicas");
-  const active = tabs.some((t) => t.id === chosen) ? chosen : "treino";
+  const tabs = TABS.filter((t) => t.id === "dicas" ? macete || exam : t.id !== "entender" || understand);
+  const [chosen, setChosen] = useState<Tab>("entender");
+  useEffect(() => { if (asked) setChosen("entender"); }, [asked]);
+  const active = tabs.some((t) => t.id === chosen) ? chosen : tabs[0]!.id;
   const list = useRef<HTMLDivElement>(null);
   const onKey = (e: KeyboardEvent) => {
     const at = tabs.findIndex((t) => t.id === active);
@@ -43,6 +47,7 @@ export function LessonSupport({ area, topicId, subject, title, macete, exam, que
         </button>)}
       </div>
       <div key={active} id="is-panel" className="ir-resources is-panel no-tone" role="tabpanel" aria-labelledby={`is-tab-${active}`} data-tab={active}>
+        {active === "entender" && understand}
         {active === "dicas" && <>
           {macete && <section className="ir-note" data-kind="macete"><h3><i><Lightbulb aria-hidden="true" /></i> Macete</h3><p>{macete}</p></section>}
           {exam && <section className="ir-note" data-kind="prova"><h3><i><Target aria-hidden="true" /></i> Já caiu em prova</h3>{exam}</section>}

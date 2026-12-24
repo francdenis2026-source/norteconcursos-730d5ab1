@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookText, CreditCard, GitBranch, Layers, ListChecks, type LucideIcon, NotebookPen, PlayCircle, Scale, StickyNote, Table2, Waypoints } from "lucide-react";
 import { VideoWatchDialog, type WatchableVideo } from "@/components/media/VideoWatchDialog";
@@ -9,7 +8,7 @@ import { useMediaCatalog } from "@/lib/mediaStore";
 import { isPlaylistId } from "@/lib/arsenal";
 import { supportArea, videosSearch, visualSearch } from "@/lib/lessonSupport";
 import { topicIdentity } from "@/lib/subjects";
-import { useRemovedVisualPieces } from "@/lib/visualRemovals";
+import { useLessonPieces } from "@/lib/lessonPieces";
 import "@/styles/lesson-media.css";
 
 /** Resolução de questões que o título não anuncia (conferido na capa do vídeo). */
@@ -18,17 +17,7 @@ const DRILL_IDS = new Set(["K2a6sSvJs2k"]);
 /** Peças do Estudo Visual e videoaulas da Videoteca ligadas a uma aula do painel. */
 function useLessonMedia(area: string, topicId: string) {
   const { catalog } = useMediaCatalog();
-  const removed = useRemovedVisualPieces();
-  // O acervo visual é grande: só é baixado quando a aula aparece.
-  const pieces = useQuery({
-    queryKey: ["lesson-visuals", area],
-    staleTime: Infinity,
-    queryFn: async () => {
-      const [{ VISUAL_CARDS }, { PACKAGE_CARDS }] = await Promise.all([import("@/data/visualCards"), import("@/data/visualPackages")]);
-      return [...VISUAL_CARDS, ...PACKAGE_CARDS].filter((c) => c.area === area) as VisualCard[];
-    },
-  });
-  const areaCards = useMemo(() => (pieces.data ?? []).filter((c) => !removed.has(c.id)), [pieces.data, removed]);
+  const { pieces: areaCards, loading } = useLessonPieces(area);
   const cards = useMemo(() => areaCards.filter((c) => c.topic === topicId), [areaCards, topicId]);
   const videos = useMemo(() => {
     const lists = (AULA_VIDEOS[area]?.[topicId] ?? []).map(([subject, theme]) =>
@@ -41,12 +30,12 @@ function useLessonMedia(area: string, topicId: string) {
     const drill = (v: WatchableVideo) => Number(DRILL_IDS.has(v.id) || /^concurso\b|quest(?:ões|ao|ão)|exercícios|simulado/i.test(v.title));
     return out.sort((a, b) => drill(a) - drill(b));
   }, [catalog, area, topicId]);
-  return { cards, areaTotal: areaCards.length, videos, loading: pieces.isPending };
+  return { cards, areaTotal: areaCards.length, videos, loading };
 }
 
-const KIND: Record<string, string> = { caderno: "Caderno", ficha: "Ficha", resumo: "Resumo visual", flashcard: "Flashcard", dica: "Dica", mnemonico: "Mnemônico", esquema: "Mapa mental", comparativo: "Comparativo", linha: "Linha do tempo", postit: "Post-it", interativo: "Resumo interativo", fluxograma: "Fluxograma", tabela: "Tabela", checklist: "Checklist", exemplo: "Exemplo resolvido", lei: "Lei comentada", historia: "História visual" };
+export const KIND: Record<string, string> = { caderno: "Caderno", ficha: "Ficha", resumo: "Resumo visual", flashcard: "Flashcard", dica: "Dica", mnemonico: "Mnemônico", esquema: "Mapa mental", comparativo: "Comparativo", linha: "Linha do tempo", postit: "Post-it", interativo: "Resumo interativo", fluxograma: "Fluxograma", tabela: "Tabela", checklist: "Checklist", exemplo: "Exemplo resolvido", lei: "Lei comentada", historia: "História visual" };
 
-const KIND_ICON: Record<string, LucideIcon> = { caderno: NotebookPen, flashcard: CreditCard, esquema: GitBranch, postit: StickyNote, tabela: Table2, comparativo: Table2, fluxograma: Waypoints, linha: Waypoints, checklist: ListChecks, lei: Scale, resumo: BookText };
+export const KIND_ICON: Record<string, LucideIcon> = { caderno: NotebookPen, flashcard: CreditCard, esquema: GitBranch, postit: StickyNote, tabela: Table2, comparativo: Table2, fluxograma: Waypoints, linha: Waypoints, checklist: ListChecks, lei: Scale, resumo: BookText };
 
 /** Uma peça de cada formato, com prioridade para as mais recentes. */
 function pickCards(cards: VisualCard[], n: number) {

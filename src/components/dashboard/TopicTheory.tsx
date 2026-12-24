@@ -2,7 +2,7 @@ import { PanelTools } from "@/components/dashboard/PanelTools";
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { MaterialPrintButton } from "@/components/study/MaterialPrint";
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from "react";
 import { EXTRAS_ID, extraQuestions } from "@/lib/extraQuestions";
 import { ARQ_FOCO, arqFonte, isArqTopic } from "@/data/arquivologiaCobranca";
 import { examNote, isSupportSubject } from "@/lib/lessonSupport";
@@ -14,10 +14,12 @@ import { shownParts, type TheoryPart } from "@/lib/theoryParts";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { readingPartIds, importedPartIds } from "@/lib/lessonReadingProgress";
 import { markStudied, readDoneStudyIds, studyTopicId, subscribeStudyProgress } from "@/lib/studyProgress";
+import { useLessonPieces } from "@/lib/lessonPieces";
 import { disciplineTheme } from "@/lib/disciplineTheme";
 
 const ExtraQuestions = lazy(() => import("@/components/dashboard/ExtraQuestions").then((m) => ({ default: m.ExtraQuestions })));
 const LessonMedia = lazy(() => import("@/components/dashboard/LessonMedia").then((m) => ({ default: m.LessonMedia })));
+type UnderstandKit = typeof import("@/components/study/Understand");
 const fold = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const STOP = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "em", "no", "na", "com", "para", "por", "os", "as"]);
 const words = (v: string) => fold(v).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w));
@@ -85,6 +87,18 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
   /** Na aula completa, a parte que está na tela: roteiro, barra e botões acompanham a rolagem. */
   const [spy, setSpy] = useState(at);
   const pos = full ? Math.min(spy, parts.length - 1) : at;
+  // "Entender melhor": chega depois da aula, para não atrasar a leitura.
+  const [kit, setKit] = useState<UnderstandKit | null>(null);
+  useEffect(() => { let on = true; void import("@/components/study/Understand").then(m => { if (on) setKit(m); }).catch(() => { /* A aula continua sem os recursos extras. */ }); return () => { on = false; }; }, []);
+  const { pieces: areaPieces } = useLessonPieces(localDiscipline);
+  const pieces = useMemo(() => areaPieces.filter(c => c.topic === search.a), [areaPieces, search.a]);
+  const helped = useMemo(() => new Map(!kit ? [] : (full ? parts.map((_, i) => i) : [at]).map(i => [i, {
+    html: kit.markTerms(parts[i]!.html, subject ?? title, kit.lessonTerms(search.a)),
+    data: kit.understand(parts, i, search.a, subject ?? title),
+    pieces: kit.closest(pieces, c => `${c.title} ${c.sub ?? ""}`, parts[i]!, 4),
+  }])), [kit, full, at, parts, pieces, search.a, subject, title]);
+  /** Recurso pedido no texto: vale para a parte `part`; `n` muda a cada toque. */
+  const [asked, setAsked] = useState<{ part: number; tool: import("@/lib/understand").Tool; term?: string | undefined; n: number } | null>(null);
   /** Parte que acabou de ser concluída: só ela anima a marca de lida. */
   const [just, setJust] = useState<string | null>(null);
   useEffect(() => {
@@ -167,6 +181,20 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
       (trigger?.offsetParent ? trigger : root.current?.querySelector<HTMLElement>(`.ir-rail[data-side="${panel}"]`))?.focus();
     });
   };
+  const ask = (i: number, tool: import("@/lib/understand").Tool, term?: string) => {
+    if (full) setSpy(i);
+    setAsked(now => ({ part: i, tool, term, n: (now?.n ?? 0) + 1 }));
+    setOpen(now => window.matchMedia(WIDE).matches ? { ...now, tips: true } : { outline: false, tips: true });
+  };
+  /** Toque ou Enter em um termo sublinhado do texto. */
+  const onTerm = (event: MouseEvent | ReactKeyboardEvent) => {
+    if ("key" in event && event.key !== "Enter" && event.key !== " ") return;
+    const mark = event.target instanceof Element ? event.target.closest<HTMLElement>(".un-term") : null;
+    if (!mark) return;
+    event.preventDefault();
+    ask(Number(mark.closest<HTMLElement>("[data-part]")?.dataset["part"] ?? at), "explain", mark.dataset["term"]);
+  };
+  const strip = (i: number) => { const h = helped.get(i); return kit && h && <kit.UnderstandStrip data={h.data} pieces={h.pieces.length} active={open.tips && asked?.part === i ? asked.tool : undefined} onPick={tool => ask(i, tool)} />; };
   const narrowClose = () => { if (!window.matchMedia(WIDE).matches) setOpen({ outline: false, tips: false }); };
   const showFull = (value: boolean) => {
     if (value) setSpy(at);
@@ -188,11 +216,11 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
   const prev = pos > 0 ? parts[pos - 1] : undefined;
   const next = pos < parts.length - 1 ? parts[pos + 1] : undefined;
   // Pontos já cobrados, cada um ligado à parte da aula que o explica.
-  const asked = isArqTopic(search.a)
+  const charged = isArqTopic(search.a)
     ? ARQ_FOCO[search.a].map(([point, start]) => ({ point, at: parts.findIndex(p => p.label.startsWith(start)) })).filter(x => x.at >= 0) : [];
   const note = examNote(motivo);
-  const exam = asked.length && isArqTopic(search.a)
-    ? <><ul className="ir-asked">{asked.map(x => <li key={x.point} style={hue(x.at)}><Link to="/dashboard/painel-investigador" search={to(x.at)} onClick={jump(x.at)} title={`Abrir na aula: ${parts[x.at]!.shown}`}><span>{x.point}</span><ArrowRight aria-hidden="true" /></Link></li>)}</ul><small>{arqFonte(search.a)}</small></>
+  const exam = charged.length && isArqTopic(search.a)
+    ? <><ul className="ir-asked">{charged.map(x => <li key={x.point} style={hue(x.at)}><Link to="/dashboard/painel-investigador" search={to(x.at)} onClick={jump(x.at)} title={`Abrir na aula: ${parts[x.at]!.shown}`}><span>{x.point}</span><ArrowRight aria-hidden="true" /></Link></li>)}</ul><small>{arqFonte(search.a)}</small></>
     : note ? <p>{note}</p> : null;
   const allRead = seen === parts.length;
   const percent = Math.round((100 * seen) / parts.length);
@@ -206,6 +234,9 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
   ].filter(g => g.items.length || g.extras);
   const atEnd = full || at === parts.length - 1;
   const stage = (n: number, name: string, note: string) => <header className="ir-stage-head"><b aria-hidden="true">{n}</b><div><h2>{name}</h2><p>{note}</p></div></header>;
+  const here = helped.get(pos);
+  const mine = asked?.part === pos ? asked : null;
+  const understandPanel = kit && here ? <kit.UnderstandPanel key={pos} title={parts[pos]!.shown} data={here.data} pieces={here.pieces} tool={mine?.tool} term={mine?.term} onTool={tool => setAsked(now => ({ part: pos, tool, n: now?.n ?? 0 }))} /> : null;
   const upcoming = !full && current.text.length < SHORT_PART ? parts.slice(at + 1, at + 4) : [];
   // Setas do teclado trocam de parte sem marcar como lida.
   useEffect(() => {
@@ -281,7 +312,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
           </div>
         </aside>}
         <div className="ir-main" style={hue(pos)}>
-          <article ref={body} className="ir-reading" tabIndex={0} aria-label="Conteúdo da aula">
+          <article ref={body} className="ir-reading" onClick={onTerm} onKeyDown={onTerm} tabIndex={0} aria-label="Conteúdo da aula">
             {backTo !== null && !!questions && <Link className="ir-resume" to="/dashboard/painel-investigador" search={train}><ArrowLeft aria-hidden="true" /> Retomar questão {backTo} · treino pausado</Link>}
             <div className="ir-content" data-full={full} data-short={upcoming.length > 0 || undefined}>
               {full
@@ -291,12 +322,14 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
                     const p = parts[i]!, id = ids[i] ?? "", isRead = read.has(id);
                     return <section key={id} id={`parte-${i + 1}`} data-part={i} style={hue(i)} className="ir-chapter" data-read={isRead || undefined} data-just={just === id || undefined}>
                       <div className="ir-chapter-meta"><i className="ir-num">{isRead ? <Check aria-hidden="true" /> : i + 1}</i><span>Parte {i + 1} de {parts.length}</span><small>{isRead ? "Lida" : `${p.minutes} min`}</small></div>
-                      <div className="ir-text en-teoria" data-tone={p.tone} lang="pt-BR" dangerouslySetInnerHTML={{ __html: p.html }} />
+                      <div className="ir-text en-teoria" data-tone={p.tone} lang="pt-BR" dangerouslySetInnerHTML={{ __html: helped.get(i)?.html ?? p.html }} />
+                      {strip(i)}
                       <button className="ir-control ir-mark" type="button" onClick={() => finishAt(i)} disabled={isRead} data-done={isRead || undefined}><Check aria-hidden="true" /><span>{isRead ? "Parte lida" : "Marcar como lida"}</span></button>
                     </section>;
                   })}
                 </section>)}</div>
-                : <div key={at} ref={textRef} className="ir-text en-teoria" data-tone={current.tone} lang="pt-BR" dangerouslySetInnerHTML={{ __html: current.html }} />}
+                : <div key={at} ref={textRef} className="ir-text en-teoria" data-tone={current.tone} lang="pt-BR" dangerouslySetInnerHTML={{ __html: here?.html ?? current.html }} />}
+              {!full && strip(at)}
               {upcoming.length > 0 && <nav className="ir-next-up" aria-label="A seguir nesta aula">
                 <h3>A seguir nesta aula</h3>
                 {upcoming.map((p, i) => <Link key={ids[at + 1 + i]} style={hue(at + 1 + i)} to="/dashboard/painel-investigador" search={to(at + 1 + i)} onClick={i === 0 ? finish : undefined}>
@@ -332,7 +365,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
         </div>
         {open.tips && <aside id="ir-support" className="ir-drawer ir-support" aria-label="Apoio e atalhos" onKeyDown={e => { if (e.key === "Escape") close("tips"); }}>
           {panelHeader("tips", "Apoio e atalhos")}
-          <LessonSupport area={localDiscipline} topicId={search.a} subject={subject} title={title} macete={macete} exam={exam} questions={questions} done={done} right={right} syncing={syncing} train={train} related={related} library={library} />
+          <LessonSupport area={localDiscipline} topicId={search.a} subject={subject} title={title} macete={macete} exam={exam} understand={understandPanel} asked={asked?.n ?? 0} questions={questions} done={done} right={right} syncing={syncing} train={train} related={related} library={library} />
         </aside>}
         {!open.tips && rail("tips", "Apoio e atalhos")}
       </div>

@@ -5,7 +5,7 @@ import { disciplineTheme } from "@/lib/disciplineTheme";
 import { PortugueseStudyReading } from "@/components/library/PortugueseStudyReading";
 import { materialPracticeSearch, materialTopic } from "@/lib/materialPractice";
 import { LibraryDailyGate } from "@/components/dashboard/LibraryDailyGate";
-import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
+import { lazy, Suspense, memo, useEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { ReadingToc } from "@/components/library/ReadingToc";
 import { createFileRoute, Link, Navigate, useParams } from "@tanstack/react-router";
 import { isPanelOnly, panelOnlyLink } from "@/lib/panelOnly";
@@ -52,6 +52,7 @@ import {
 } from "@/lib/studyMaterials";
 
 /** Corpo do material. Memoizado: a barra de progresso muda enquanto se rola e não deve refazer o texto inteiro. */
+const UnderstandMaterial = lazy(() => import("@/components/study/Understand").then((m) => ({ default: m.UnderstandMaterial })));
 const MaterialBody = memo(function MaterialBody({
   discipline,
   contestName,
@@ -78,6 +79,7 @@ const MaterialBody = memo(function MaterialBody({
         ) : (
           <Markdown source={source} discipline={discipline} contestName={contestName} />
         )}
+        <Suspense fallback={null}><UnderstandMaterial root={sheetRef} watch={source} discipline={discipline} /></Suspense>
         <MaterialSignature />
       </div>
     </div>

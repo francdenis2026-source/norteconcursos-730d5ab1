@@ -910,7 +910,7 @@ function VisualNetwork({ network }: { network: NonNullable<VisualBlock["network"
   );
 }
 
-function TextPiece({ card }: { card: VisualCard }) {
+export function TextPiece({ card }: { card: VisualCard }) {
   const [openQa, setOpenQa] = React.useState<Set<string>>(() => new Set());
   const [checked, setChecked] = React.useState<Set<string>>(() => new Set());
   React.useEffect(() => {
