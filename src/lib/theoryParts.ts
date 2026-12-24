@@ -40,7 +40,7 @@ export function splitTheory(html: string): TheoryPart[] {
     carry = "";
     parts.push({
       label: label.replace(/^\d+\.\s*/, ""), html: heading ? chunk : `<h3>${label}</h3>${chunk}`, text: plain(chunk),
-      tone: /armadilha|pegadinha|aten[çc][ãa]o|cuidado|erro/i.test(label) ? "warning" : /exemplo|aplica|exerc[íi]cio/i.test(label) ? "example" : /tabela|resumo|revis[ãa]o|macete/i.test(label) ? "summary" : "theory",
+      tone: /armadilha|pegadinha|aten[çc][ãa]o|cuidado|erro/i.test(label) ? "warning" : /exemplo|aplica|exerc[íi]cio/i.test(label) ? "example" : /tabela(?!s? de temporalidade)|resumo|revis[ãa]o|macete/i.test(label) ? "summary" : "theory",
     });
   });
   return parts;
@@ -65,4 +65,20 @@ export function locatePart(parts: Pick<TheoryPart, "label" | "text">[], question
     if (score > top) { top = score; best = i; }
   });
   return best;
+}
+
+const NUMBERED = /^(\s*<h[234](?:\s[^>]*)?>(?:\s*<[^>]+>)*\s*)(\d+\.)?(\d+)(?:[.)]\s*|\s+)(?=\S)/i;
+/**
+ * O roteiro já numera as partes. Quando a aula também numera os títulos (1, 2, 3…), a tela mostraria
+ * dois números diferentes: aqui sai o do título. "3.1" é o item do edital: sai do roteiro e fica na aula.
+ * O `label` original não muda, porque é ele que identifica a parte já lida.
+ */
+export function shownParts(parts: TheoryPart[]): (TheoryPart & { shown: string; minutes: number })[] {
+  const found = parts.map((p) => NUMBERED.exec(p.html));
+  const plainNumbers = found.filter((m) => !!m && !m[2]).map((m) => Number(m![3]));
+  const sequence = plainNumbers.length > 1 && plainNumbers.every((n, i) => n === i + 1);
+  return parts.map((p, i) => {
+    const m = found[i], edital = !!m?.[2], drop = edital || (!!m && sequence);
+    return { ...p, html: drop && !edital ? p.html.replace(NUMBERED, "$1") : p.html, shown: drop ? p.label.replace(/^(?:\d+\.)?\d+[.)]?\s+/, "") : p.label, minutes: Math.max(1, Math.round(p.text.split(" ").length / 180)) };
+  });
 }

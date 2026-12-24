@@ -116,7 +116,7 @@ test("questões extras: vale a primeira resposta e o registro leva o código obr
 
 test("acervo carregando: Treinar continua visível e a aula não afirma que faltam questões", () => {
   assert.match(ler("src/components/dashboard/InvestigatorDesk.tsx"), /\(syncing \|\| topic\.questions > 0\) && <Step kind="treinar"/);
-  assert.match(ler("src/components/dashboard/TopicTheory.tsx"), /syncing \? "Carregando suas questões…"/);
+  assert.match(ler("src/components/dashboard/LessonSupport.tsx"), /syncing \? "Carregando suas questões…"/);
 });
 
 test("janela da videoaula usa o player da Videoteca, com os mesmos botões e a mesma lista de assistidas", () => {
@@ -184,4 +184,20 @@ test("nota de prova: só aparece quando cita prova ou banca", async () => {
   for (const vazia of [undefined, "Comum.", "Muito cobrado.", "Sem dados de incidência.", "Guia interativo com laboratório disponível."]) assert.equal(examNote(vazia), "");
   assert.equal(examNote("Guia interativo com laboratório disponível. A IDECAN cobra o texto da lei."), "A IDECAN cobra o texto da lei.");
   assert.equal(examNote("Já caiu em prova: papel do SIGAD."), "Já caiu em prova: papel do SIGAD.");
+});
+
+test("roteiro: título numerado na aula perde o número só na tela, sem trocar o código da parte lida", async () => {
+  const { splitTheory, shownParts } = await import("../src/lib/theoryParts.ts");
+  const corpo = "<p>" + "texto da aula ".repeat(8) + "</p>";
+  const partes = splitTheory(`<p>${"abertura ".repeat(10)}</p><h3>1 Produção</h3>${corpo}<h3>2 Protocolo</h3>${corpo}<h3>6 dicas finais</h3>${corpo}`);
+  assert.deepEqual(shownParts(partes).map((p) => p.shown), ["Para começar", "1 Produção", "2 Protocolo", "6 dicas finais"], "fora de sequência, o número faz parte do título");
+  const seguidas = splitTheory(`<h3>1 Produção</h3>${corpo}<h3>2 Protocolo</h3>${corpo}`);
+  const tela = shownParts(seguidas);
+  assert.deepEqual(tela.map((p) => p.shown), ["Produção", "Protocolo"]);
+  assert.deepEqual(tela.map((p) => p.label), seguidas.map((p) => p.label));
+  assert.match(tela[0].html, /<h3>Produção<\/h3>/);
+  const [item] = shownParts(splitTheory(`<h3>3.1 Produção</h3>${corpo}`));
+  assert.equal(item.shown, "Produção");
+  assert.match(item.html, /3\.1 Produção/, "o item do edital continua no título da aula");
+  assert.equal(splitTheory(`<h3>6 Tabelas de temporalidade e destinação</h3>${corpo}`)[0].tone, "theory");
 });

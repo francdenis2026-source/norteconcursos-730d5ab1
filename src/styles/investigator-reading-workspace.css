@@ -95,16 +95,11 @@ html body .pnl[data-view="lesson"] .ir-text > :first-child { margin-top: 0 !impo
 .ir-resources section + section { border-top: 1px solid var(--border); padding-top: .75rem; }
 .ir-resources h3 { font-size: .9375rem !important; margin: 0 0 .375rem !important; color: var(--foreground); }
 .ir-resources p { font-size: .875rem !important; line-height: 1.55; margin: 0 !important; text-align: justify !important; hyphens: auto; overflow-wrap: anywhere; }
-.ir-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .375rem; margin: 0 0 .5rem; }
-.ir-stats div { padding: .375rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--card); text-align: center; }
-.ir-stats dt { font-size: .75rem; color: var(--muted-foreground); }
-.ir-stats dd { margin: 0; font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .ir-resources .ir-control { width: 100%; }
 .ir-resources ul { list-style: none; padding: 0; margin: 0; }
 .ir-resources a, .ir-resume { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 2.5rem; padding: .375rem; border-radius: .375rem; color: var(--foreground); font-size: .875rem; line-height: 1.35; text-decoration: none; }
 .ir-resources a svg, .ir-resume svg { flex: none; width: 1rem; height: 1rem; }
 .ir-resume { max-width: 76ch; margin: 0 auto .75rem; justify-content: flex-start; border: 1px solid var(--border); }
-.ir-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
 
 /* Leitor da aula. O :not(#_) vence as cores globais da área do aluno, que
    deixavam ícones e números ilegíveis sobre os botões. */
@@ -113,6 +108,9 @@ html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
   --ir-on: var(--card);
   --ir-ink: color-mix(in srgb, var(--foreground) 92%, var(--card));
   --ir-l: .5; --ir-c: .15;
+  /* Uma cor por parte da aula: a mesma no roteiro, na barra de progresso e no título. */
+  --p0: oklch(var(--ir-l) var(--ir-c) 250); --p1: oklch(var(--ir-l) var(--ir-c) 165); --p2: oklch(var(--ir-l) var(--ir-c) 50); --p3: oklch(var(--ir-l) var(--ir-c) 300);
+  --p4: oklch(var(--ir-l) var(--ir-c) 90); --p5: oklch(var(--ir-l) var(--ir-c) 210); --p6: oklch(var(--ir-l) var(--ir-c) 355); --pt: var(--ir-accent);
   gap: .5rem;
 
   .ir-command { flex-wrap: nowrap; padding: .375rem .5rem; gap: .75rem; border-inline-start: 3px solid var(--ir-accent); }
@@ -152,12 +150,12 @@ html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
   .ir-steps { display: flex; flex: 1 1 0; gap: 3px; min-width: 4rem; }
   .ir-steps a { position: relative; flex: 1 1 0; min-width: 2px; min-height: 0 !important; height: .375rem !important; padding: 0 !important; border-radius: 1rem; background: color-mix(in srgb, var(--foreground) 16%, transparent); transition: background-color .2s ease-out, transform .15s ease-out; }
   .ir-steps a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; }
-  .ir-steps a[data-read]::before { background: var(--ir-accent); }
-  .ir-steps a[aria-current]:not([data-read])::before { background: color-mix(in srgb, var(--ir-accent) 35%, var(--card)); }
+  .ir-steps a[data-read]::before { background: var(--pt); }
+  .ir-steps a[aria-current]:not([data-read])::before { background: color-mix(in srgb, var(--pt) 35%, var(--card)); }
   .ir-steps a::after { content: ""; position: absolute; inset: -.5rem 0; }
-  .ir-steps a[data-read] { background: var(--ir-accent); }
-  .ir-steps a[data-current] { background: color-mix(in srgb, var(--ir-accent) 45%, var(--card)) !important; box-shadow: 0 0 0 1.5px var(--ir-accent); }
-  .ir-steps a[data-current][data-read] { background: var(--ir-accent) !important; }
+  .ir-steps a[data-read] { background: var(--pt); }
+  .ir-steps a[data-current] { background: color-mix(in srgb, var(--pt) 45%, var(--card)) !important; box-shadow: 0 0 0 1.5px var(--pt); }
+  .ir-steps a[data-current][data-read] { background: var(--pt) !important; }
   .ir-steps a:hover { transform: scaleY(1.6); }
 
   .ir-canvas { position: relative; gap: .5rem; }
@@ -169,7 +167,7 @@ html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
   .ir-content > .ir-text, .ir-all { animation: ir-in .2s ease-out; }
   .ir-text, .ir-text :is(p, li, td) { color: var(--ir-ink) !important; }
   .ir-text :is(strong, b, th, h2, h3, h4) { color: var(--foreground) !important; }
-  .ir-text > :is(h2, h3, h4):first-child { padding-inline-start: .75rem; border-inline-start: 4px solid var(--ir-accent); font-size: clamp(1.25rem, 1rem + .7vw, 1.625rem) !important; line-height: 1.25 !important; text-wrap: balance; hyphens: manual; }
+  .ir-text > :is(h2, h3, h4):first-child { padding-inline-start: .75rem; border-inline-start: 4px solid var(--pt); font-size: clamp(1.25rem, 1rem + .7vw, 1.625rem) !important; line-height: 1.25 !important; text-wrap: balance; hyphens: manual; }
   .ir-text[data-tone="warning"] > :is(h2, h3, h4):first-child { border-color: oklch(var(--ir-l) var(--ir-c) 25); }
   .ir-text[data-tone="example"] > :is(h2, h3, h4):first-child { border-color: oklch(var(--ir-l) var(--ir-c) 150); }
   .ir-text th { background: color-mix(in srgb, var(--ir-accent) 14%, var(--card)); }
@@ -188,8 +186,9 @@ html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
   .ir-next-up { display: grid; gap: .5rem; margin-top: 1.25rem; }
   .ir-next-up h3 { margin: 0 0 .125rem !important; font-size: .875rem !important; font-weight: 650; color: var(--muted-foreground) !important; }
   .ir-next-up a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .875rem; padding: .75rem .875rem; border: 1px solid var(--border); border-radius: .625rem; background: var(--background); color: var(--foreground); text-decoration: none; transition: border-color .15s ease-out, background-color .15s ease-out; }
-  .ir-next-up a:hover { border-color: var(--ir-accent); background: color-mix(in srgb, var(--ir-accent) 9%, var(--background)); }
-  .ir-next-up a > svg { width: 1.125rem; height: 1.125rem; color: var(--ir-accent); transition: transform .15s ease-out; }
+  .ir-next-up a .ir-num { background: color-mix(in srgb, var(--pt) 20%, transparent); color: var(--pt); }
+  .ir-next-up a:hover { border-color: var(--pt); background: color-mix(in srgb, var(--pt) 9%, var(--background)); }
+  .ir-next-up a > svg { width: 1.125rem; height: 1.125rem; color: var(--pt); transition: transform .15s ease-out; }
   .ir-next-up a:hover > svg { transform: translateX(3px); }
   .ir-next-up strong { display: block; font-size: .9375rem; line-height: 1.35; color: var(--foreground) !important; }
   .ir-next-up small { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; margin-top: .125rem; font-size: .8125rem; line-height: 1.45; color: var(--muted-foreground); }
@@ -209,17 +208,40 @@ html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
   .ir-drawer > header { flex: none; padding: .375rem .375rem .375rem .75rem; }
   .ir-drawer > header .ir-control { border-color: transparent !important; background: transparent !important; }
   .ir-part-list, .ir-resources { flex: 1 1 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-  .ir-part-list a { grid-template-columns: auto minmax(0, 1fr) auto; gap: .625rem; padding: .3125rem .5rem; border-radius: .5rem; transition: background-color .15s ease-out; }
-  .ir-part-list a:hover { background: color-mix(in srgb, var(--foreground) 6%, transparent); }
-  .ir-part-list a[data-read] .ir-num { background: color-mix(in srgb, var(--ir-accent) 18%, transparent); color: var(--ir-accent); }
+  .ir-done { flex: none; display: grid; gap: .375rem; padding: .625rem .75rem; border-bottom: 1px solid var(--border); font-size: .8125rem; color: var(--muted-foreground); }
+  .ir-done span b { margin-inline-end: .25rem; font-size: 1rem; color: var(--foreground); font-variant-numeric: tabular-nums; }
+  .ir-done > i { display: block; height: .375rem; border-radius: 1rem; overflow: hidden; background: color-mix(in srgb, var(--foreground) 14%, transparent); }
+  .ir-done > i b { display: block; height: 100%; border-radius: inherit; background: var(--p1); transition: width .45s cubic-bezier(.2, .8, .2, 1); }
+  .ir-done[data-all] span { color: var(--p1); font-weight: 650; }
+  .ir-part-list { padding: .5rem; }
+  .ir-part-list h3 { margin: .25rem .5rem .25rem !important; font-size: .8125rem !important; font-weight: 650; color: var(--muted-foreground) !important; }
+  .ir-part-list section + section { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid var(--border); }
+  .ir-part-list :is(ol, li) { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+  .ir-part-list li { position: relative; }
+  /* Trilha que liga as partes e ganha cor conforme elas são lidas. */
+  .ir-part-list li:not(:last-child)::after { content: ""; position: absolute; left: 1.3125rem; top: calc(50% + 1rem); height: calc(100% - 2rem); width: 2px; border-radius: 2px; background: color-mix(in srgb, var(--foreground) 14%, transparent); transition: background-color .3s ease-out; }
+  .ir-part-list li[data-read]:not(:last-child)::after { background: var(--pt); }
+  .ir-part-list a { grid-template-columns: auto minmax(0, 1fr) auto; gap: .625rem; min-height: 3rem; padding: .375rem .5rem; border-radius: .5rem; }
+  .ir-part-list a small { display: grid; justify-items: end; gap: .125rem; font-size: .75rem; line-height: 1.2; white-space: nowrap; color: var(--muted-foreground); }
+  .ir-part-list .ir-num { background: color-mix(in srgb, var(--pt) 20%, transparent); color: var(--pt); transition: transform .15s ease-out, background-color .2s ease-out; }
+  .ir-part-list a:hover .ir-num { transform: scale(1.1); }
+  .ir-part-list li[data-read] .ir-num { background: var(--pt); color: var(--ir-on); }
+  .ir-part-list li[data-read] small { color: var(--pt); font-weight: 650; }
+  .ir-part-list li[data-here] .ir-num { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--pt); }
+  .ir-part-list li[data-here] small { color: var(--pt); font-weight: 650; }
+  .ir-part-list li[data-just] .ir-num { animation: ir-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+  .ir-part-list li[data-just] .ir-num path { stroke-dasharray: 24; animation: ir-draw .4s .1s ease-out backwards; }
   /* O roteador marca aria-current="page" e o tema global pinta esses links;
-     a camada ::before devolve a cor da disciplina. */
+     a camada ::before devolve a cor de cada parte. */
   .ir-part-list a, .ir-identity > a { position: relative; isolation: isolate; }
-  .ir-part-list a[aria-current]::before, .ir-identity > a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: color-mix(in srgb, var(--ir-accent) 15%, var(--card)); }
+  .ir-part-list a::before, .ir-identity > a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; transition: background-color .15s ease-out; }
+  .ir-part-list a[aria-current]::before { background: var(--card); }
+  .ir-part-list a:hover::before { background: color-mix(in srgb, var(--pt) 10%, var(--card)); }
+  .ir-part-list li[data-here] a::before { background: color-mix(in srgb, var(--pt) 20%, var(--card)); }
   .ir-identity > a::before { background: var(--background); }
   .ir-identity > a svg { color: var(--foreground) !important; }
-  .ir-part-list a[aria-current] span { color: var(--foreground) !important; }
-  .ir-part-list a[aria-current] .ir-num { background: var(--ir-accent); color: var(--ir-on); }
+  .ir-part-list a span { color: var(--foreground) !important; }
+  .ir-part-list li[data-here] a span { font-weight: 650; }
   .ir-part-list .ir-tone { width: 1rem; height: 1rem; }
   .ir-tone[data-tone="warning"] { color: oklch(var(--ir-l) var(--ir-c) 25); }
   .ir-tone[data-tone="example"] { color: oklch(var(--ir-l) var(--ir-c) 150); }
@@ -237,24 +259,59 @@ html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
   .ir-note[data-kind="prova"] { --note: oklch(var(--ir-l) var(--ir-c) 255) !important; }
   .ir-resources .ir-note h3 i { color: var(--note); }
   .ir-note .ir-asked { display: grid; gap: .25rem; margin: .5rem 0; padding: 0; list-style: none; }
-  .ir-note .ir-asked a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .375rem .625rem; border-radius: .5rem; background: var(--card); color: var(--foreground) !important; font-size: .875rem; font-weight: 600; line-height: 1.35; transition: background-color .15s ease-out; }
-  .ir-note .ir-asked a:hover { background: color-mix(in srgb, var(--note) 16%, var(--card)); }
-  .ir-note .ir-asked svg { width: 1rem; height: 1rem; color: var(--note); }
+  .ir-note .ir-asked a { border-inline-start: 3px solid var(--pt); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .5rem; min-height: 2.75rem; padding: .375rem .625rem; border-radius: .5rem; background: var(--card); color: var(--foreground) !important; font-size: .875rem; font-weight: 600; line-height: 1.35; transition: background-color .15s ease-out; }
+  .ir-note .ir-asked a:hover { background: color-mix(in srgb, var(--pt) 16%, var(--card)); }
+  .ir-note .ir-asked svg { width: 1rem; height: 1rem; color: var(--pt) !important; transition: transform .15s ease-out; }
+  .ir-note .ir-asked a:hover svg { transform: translateX(3px); }
   .ir-note small { display: block; font-size: .75rem; line-height: 1.4; color: var(--muted-foreground); }
-  .ir-stats { margin: 0; }
-  .ir-stats div { background: var(--background); }
-  .ir-stats dt { color: var(--muted-foreground); }
-  .ir-stats :is(dt, dd) { text-align: center !important; text-align-last: center !important; }
-  .ir-stats dd { color: var(--foreground); }
-  .ir-links { gap: .375rem; }
-  .ir-links a { --hue: 255; justify-content: flex-start; gap: .5rem; min-height: 2.5rem; padding: .375rem .5rem; border: 1px solid transparent; border-radius: .5rem; background: color-mix(in srgb, oklch(var(--ir-l) var(--ir-c) var(--hue)) 9%, var(--background)); color: var(--foreground); font-size: .8125rem; font-weight: 600; transition: border-color .15s ease-out; }
-  .ir-links a:hover { border-color: oklch(var(--ir-l) var(--ir-c) var(--hue)); }
-  .ir-links a svg { color: oklch(var(--ir-l) var(--ir-c) var(--hue)); stroke: currentColor; }
-  .ir-links a[data-hue="green"] { --hue: 150; }
-  .ir-links a[data-hue="violet"] { --hue: 300; }
-  .ir-links a[data-hue="red"] { --hue: 22; }
-  .ir-links a[data-hue="gold"] { --hue: 85; }
-  .ir-links a[data-hue="orange"] { --hue: 55; }
+  /* Apoio em abas: um ícone por função, com a cor dela. */
+  .is-tabs { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: .25rem; padding: .5rem; border-bottom: 1px solid var(--border); }
+  .is-tabs button { --pt: var(--p4); display: grid; justify-items: center; gap: .25rem; min-height: 3.25rem; padding: .375rem .125rem; border: 0; border-radius: .5rem; background: transparent; color: var(--muted-foreground); font-size: .75rem; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color .15s ease-out, color .15s ease-out, transform .15s ease-out; }
+  .is-tabs [data-tab="treino"], .is-panel[data-tab="treino"] { --pt: var(--p1); }
+  .is-tabs [data-tab="midia"], .is-panel[data-tab="midia"] { --pt: var(--p3); }
+  .is-tabs [data-tab="atalhos"], .is-panel[data-tab="atalhos"] { --pt: var(--p0); }
+  .is-tabs svg { width: 1.25rem; height: 1.25rem; color: var(--pt); stroke: currentColor; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+  .is-tabs button:hover { color: var(--foreground); background: color-mix(in srgb, var(--pt) 9%, transparent); }
+  .is-tabs button:hover svg { transform: translateY(-2px) scale(1.08); }
+  .is-tabs button:active { transform: scale(.96); }
+  .is-tabs button[aria-selected="true"] { color: var(--foreground); background: color-mix(in srgb, var(--pt) 20%, transparent); }
+  .is-panel { animation: ir-in .2s ease-out; }
+  .is-panel h3 i { color: var(--pt); }
+  .is-panel ul { display: grid; gap: .375rem; }
+
+  .is-score { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .75rem; padding: .75rem; border-radius: .625rem; background: color-mix(in srgb, var(--pt) 10%, var(--card)); }
+  .is-ring { display: grid; place-content: center; justify-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: radial-gradient(closest-side, var(--card) 80%, transparent 82%), conic-gradient(var(--pt) var(--v), color-mix(in srgb, var(--foreground) 16%, transparent) 0); }
+  .is-ring b { font-size: 1.125rem; line-height: 1.1; color: var(--foreground); font-variant-numeric: tabular-nums; }
+  .is-ring small { font-size: .75rem; color: var(--muted-foreground); }
+  .is-panel .is-cta { grid-column: 1 / -1; justify-content: center; min-height: 2.75rem; border-radius: .5rem; background: var(--pt); color: var(--ir-on); font-weight: 700; transition: transform .15s ease-out, filter .15s ease-out; }
+  .is-panel .is-cta svg { color: inherit; }
+  .is-panel .is-cta:hover { filter: brightness(1.08); }
+  .is-panel .is-cta:active { transform: scale(.98); }
+
+  .is-panel .is-go { --hue: 255; --pt: oklch(var(--ir-l) var(--ir-c) var(--hue)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .75rem; min-height: 3.25rem; padding: .5rem; border-radius: .625rem; background: color-mix(in srgb, var(--pt) 8%, var(--card)); transition: background-color .15s ease-out; }
+  .is-panel .is-go + .is-go { margin-top: -.375rem; }
+  .is-panel .is-go:hover { background: color-mix(in srgb, var(--pt) 18%, var(--card)); }
+  .is-panel .is-go[data-hue="green"] { --hue: 165; }
+  .is-panel .is-go[data-hue="violet"] { --hue: 300; }
+  .is-panel .is-go[data-hue="red"] { --hue: 22; }
+  .is-panel .is-go[data-hue="gold"] { --hue: 90; }
+  .is-panel .is-go[data-hue="orange"] { --hue: 50; }
+  .is-panel :is(.is-go, .is-cards a) > i { display: grid; flex: none; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .5rem; background: color-mix(in srgb, var(--pt) 22%, transparent); color: var(--pt); transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+  .is-panel :is(.is-go, .is-cards a) > i svg { width: 1.125rem; height: 1.125rem; color: inherit; stroke: currentColor; }
+  .is-panel :is(.is-go, .is-cards a):hover > i { transform: scale(1.1) rotate(-4deg); }
+  .is-panel .is-go > svg { color: var(--pt); transition: transform .15s ease-out; }
+  .is-panel :is(.is-go, .is-cta):hover > svg:last-child { transform: translateX(3px); }
+  .is-panel :is(.is-go, .is-cards) b { display: block; font-size: .875rem; font-weight: 650; line-height: 1.3; color: var(--foreground); }
+  .is-panel :is(.is-go, .is-cards) small { display: block; font-size: .75rem; line-height: 1.35; color: var(--muted-foreground); }
+
+  .is-panel :is(.is-videos button, .is-cards a) { justify-content: flex-start; gap: .625rem; padding: .375rem; border-radius: .5rem; transition: background-color .15s ease-out; }
+  .is-panel :is(.is-videos button, .is-cards a):hover { background: color-mix(in srgb, var(--pt) 14%, transparent); }
+  .is-videos i { position: relative; display: grid; flex: none; place-items: center; width: 5.5rem; aspect-ratio: 16 / 9; overflow: hidden; border-radius: .375rem; background: color-mix(in srgb, var(--pt) 22%, var(--background)); }
+  .is-videos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease-out; }
+  .is-videos i svg { position: relative; width: 1.75rem !important; height: 1.75rem !important; padding: .125rem; border-radius: 50%; background: rgb(0 0 0 / .6); color: #fff; stroke: currentColor; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+  .is-videos button:hover img { transform: scale(1.06); }
+  .is-videos button:hover i svg { transform: scale(1.15); }
+  .is-videos span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
   :is(button, a, select, [tabindex]):focus-visible { outline: 2px solid var(--ir-accent); outline-offset: 2px; }
 
@@ -284,7 +341,6 @@ html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
     /* No celular o painel cobre a aula inteira em vez de espremê-la. */
     .ir-drawer { position: absolute; inset: 0; z-index: 2; animation: ir-in .18s ease-out; }
     .ir-part-list a { min-height: 2.75rem; }
-    .ir-links a { min-height: 2.75rem; }
     .ir-dock { grid-template-columns: auto auto minmax(0, 1fr); gap: .5rem; padding: .375rem; }
     .ir-dock:not([data-full="true"]) :is(.ir-prev, .ir-mark) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .ir-dock :is(.ir-prev, .ir-mark) { min-width: 2.75rem; padding: .25rem !important; }
@@ -294,6 +350,8 @@ html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
 }
 html.dark body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader { --ir-accent: oklch(from var(--ir-tone) .8 min(c, .14) h); --ir-on: var(--background); --ir-l: .8; --ir-c: .13; }
 html body .pnl[data-view="lesson"][data-topbar="true"] .ir-reader .pnl-tools { display: none !important; }
+@keyframes ir-pop { 0% { transform: scale(.5); } 60% { transform: scale(1.25); } }
+@keyframes ir-draw { from { stroke-dashoffset: 24; } }
 @keyframes ir-in { from { opacity: 0; transform: translateY(6px); } }
 html body:has(.pnl[data-view="lesson"] .ir-reader) .floating-schedule:has(.floating-schedule__fab) { bottom: .75rem !important; }
 html body:has(.pnl[data-view="lesson"] .ir-canvas[data-support="false"]) .floating-schedule:has(.floating-schedule__fab) { bottom: 4.75rem !important; }
@@ -367,7 +425,7 @@ html body:has(.pnl[data-view="lesson"] .ir-canvas[data-support="false"]) .floati
   .ir-reader { min-height: 19rem; overflow-y: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ir-workspace *, .ir-workspace *::before, .ir-workspace *::after { transition: none !important; animation: none !important; }
+  :is(.ir-workspace, .ir-reader) *, :is(.ir-workspace, .ir-reader) *::before, :is(.ir-workspace, .ir-reader) *::after { transition: none !important; animation: none !important; }
 }
 
 html body:has(.pnl[data-view="lesson"]) [role="dialog"].tpn-leave { z-index: 2147483002 !important; }
@@ -384,6 +442,20 @@ html body:has(.pnl[data-view="lesson"]) [role="dialog"].tpn-leave { z-index: 214
   }
   /* Alinhado à esquerda e sem hífen: o justificado abria buracos entre as palavras. */
   html body .pnl[data-view="lesson"] .ir-text, html body .pnl[data-view="lesson"] .ir-text :is(p, li):not(.viz *) { text-align: left !important; hyphens: manual !important; }
+  /* O tema global pinta abas ativas, ícones e textos pequenos; aqui vale a cor de cada parte e de cada aba. */
+  html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
+    & .is-tabs { border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }
+    & .is-tabs button { border: 0 !important; box-shadow: none !important; background: transparent !important; color: var(--muted-foreground) !important; }
+    & .is-tabs button:hover { background: color-mix(in srgb, var(--pt) 10%, transparent) !important; color: var(--foreground) !important; }
+    & .is-tabs button[aria-selected="true"] { background: color-mix(in srgb, var(--pt) 22%, transparent) !important; color: var(--foreground) !important; }
+    & :is(.is-tabs, .is-panel h3 i, .is-go > i) svg, & .is-go > svg { color: var(--pt) !important; }
+    & .ir-note h3 i svg { color: var(--note) !important; }
+    & .is-cards a > i svg { color: var(--pt) !important; }
+    & .is-videos i svg { color: #fff !important; }
+    & .is-cta, & .is-cta svg { color: var(--ir-on) !important; }
+    & .is-panel :is(.is-go, .is-cards) b { color: var(--foreground) !important; }
+    & .ir-part-list :is(li[data-read], li[data-here]) small { color: var(--pt) !important; }
+  }
   html body .pnl[data-view="lesson"] .ir-train .tpn-stem { color: var(--foreground) !important; }
   /* Celular: a questão vem primeiro e a área inteira rola; com altura fixa, o enunciado ficava sem espaço. */
   @media (max-width: 760px) {

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, Layers, PlayCircle } from "lucide-react";
+import { ArrowRight, BookText, CreditCard, GitBranch, Layers, ListChecks, type LucideIcon, NotebookPen, PlayCircle, Scale, StickyNote, Table2, Waypoints } from "lucide-react";
 import { VideoWatchDialog, type WatchableVideo } from "@/components/media/VideoWatchDialog";
 import { AULA_VIDEOS } from "@/data/aulaVideos";
 import type { VisualCard } from "@/data/visualCards";
@@ -45,6 +45,8 @@ function useLessonMedia(area: string, topicId: string) {
 }
 
 const KIND: Record<string, string> = { caderno: "Caderno", ficha: "Ficha", resumo: "Resumo visual", flashcard: "Flashcard", dica: "Dica", mnemonico: "Mnemônico", esquema: "Mapa mental", comparativo: "Comparativo", linha: "Linha do tempo", postit: "Post-it", interativo: "Resumo interativo", fluxograma: "Fluxograma", tabela: "Tabela", checklist: "Checklist", exemplo: "Exemplo resolvido", lei: "Lei comentada", historia: "História visual" };
+
+const KIND_ICON: Record<string, LucideIcon> = { caderno: NotebookPen, flashcard: CreditCard, esquema: GitBranch, postit: StickyNote, tabela: Table2, comparativo: Table2, fluxograma: Waypoints, linha: Waypoints, checklist: ListChecks, lei: Scale, resumo: BookText };
 
 /** Uma peça de cada formato, com prioridade para as mais recentes. */
 function pickCards(cards: VisualCard[], n: number) {
@@ -101,6 +103,26 @@ export function LessonMedia({ area, topicId, variant, onFound }: { area: string;
       {dialog}
     </div>
   );
+  if (variant === "rail") return (
+    <>
+      <section>
+        <h3><i><PlayCircle aria-hidden="true" /></i> Videoaulas</h3>
+        {shownVideos.length ? <ul className="is-videos">{shownVideos.map((v) => (
+          <li key={v.id}><button type="button" onClick={() => setWatching(v)}>
+            <i aria-hidden="true">{!isPlaylistId(v.id) && <img src={`https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg`} alt="" loading="lazy" onError={(e) => { e.currentTarget.hidden = true; }} />}<PlayCircle /></i><span>{v.title}</span>
+          </button></li>
+        ))}</ul> : noVideos}{moreVideos}
+      </section>
+      <section>
+        <h3><i><Layers aria-hidden="true" /></i> Estudo visual</h3>
+        {shownCards.length ? <ul className="is-cards">{shownCards.map((c) => {
+          const Icon = KIND_ICON[c.kind] ?? Layers;
+          return <li key={c.id}><Link to="/dashboard/flashcards" search={{ ...allCards, peca: c.id } as never}><i aria-hidden="true"><Icon /></i><span><small>{KIND[c.kind] ?? "Peça visual"}</small><b>{c.title}</b></span></Link></li>;
+        })}</ul> : noCards}{moreCards}
+      </section>
+      {dialog}
+    </>
+  );
   const sections = (
     <>
       <section><h3><i><Layers aria-hidden="true" /></i> Estudo visual</h3>{cardItems.length ? <ul>{cardItems}</ul> : noCards}{moreCards}</section>
@@ -108,5 +130,5 @@ export function LessonMedia({ area, topicId, variant, onFound }: { area: string;
       {dialog}
     </>
   );
-  return variant === "end" ? <aside className="lm-end" aria-label="Fixe este assunto">{sections}</aside> : sections;
+  return <aside className="lm-end" aria-label="Fixe este assunto">{sections}</aside>;
 }
