@@ -10,6 +10,17 @@ const FRACTIONS: Record<string, string> = {
   "1/2": "metade", "1/3": "um terço", "2/3": "dois terços", "1/4": "um quarto", "3/4": "três quartos", "3/5": "três quintos", "1/5": "um quinto", "1/6": "um sexto",
 };
 
+const LETTERS: Record<string, string> = {
+  A: "á", B: "bê", C: "cê", D: "dê", E: "é", F: "éfe", G: "gê", H: "agá", I: "i", J: "jóta", K: "cá", L: "éle", M: "eme",
+  N: "ene", O: "ó", P: "pê", Q: "quê", R: "érre", S: "ésse", T: "tê", U: "u", V: "vê", W: "dáblio", X: "xis", Y: "ípsilon", Z: "zê",
+};
+const MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+/** Siglas que o Kokoro leria como palavra ou número romano (IP "ip", DRE "dri", CMV 905): vão letra por letra. */
+const SPELLED = /(?<![\p{L}-])(?:IC|IML|IP|ICP|DOCX|MI|DNA|TCO|ADPF|ADI|OS|EP|CV|CMV|DRE|DVA|DLPA|ICMS|UDP|AES|IA|RSA|IPS|IDS|PDCA|LDO|PPA|FPE|ZPE|AC|AM|RO|EUA|UTC|IMSI|TJAC|PMAC|IPVA|INSS)(?![\p{L}-])/gu;
+
+const ROMAN: Record<string, number> = { I: 1, V: 5, X: 10, L: 50, C: 100 };
+const romanValue = (text: string) => [...text].reduce((sum, letter, i) => sum + (ROMAN[letter]! < (ROMAN[text[i + 1] ?? ""] ?? 0) ? -1 : 1) * ROMAN[letter]!, 0);
+
 /** Texto da parte como deve ser dito: um parágrafo por linha, com pausa no fim, sem desenhos nem notas do botão (i). */
 export function narrationText(html: string): string {
   return decodeEntities(html
@@ -22,15 +33,25 @@ export function narrationText(html: string): string {
     .map((line) => line
       .replace(/\barts\.\s*(?=\d)/gi, "artigos ").replace(/\bart\.\s*(?=\d)/gi, "artigo ")
       .replace(/§§\s*/g, "parágrafos ").replace(/§\s*/g, "parágrafo ")
-      .replace(/\bn[ºo°]\.?\s*(?=\d)/gi, "número ").replace(/\bp\. ?ex\./gi, "por exemplo")
+      .replace(/\bn[ºo°]\.?\s*(?=\d)/gi, "número ").replace(/\bp\. ?ex\./gi, "por exemplo").replace(/\bex\.:/gi, "por exemplo:")
       .replace(/\bLC (?=\d)/g, "Lei Complementar ").replace(/\bEC (?=\d)/g, "Emenda Constitucional ")
-      .replace(/\bCF(?:\/88)?\b/g, "Constituição Federal").replace(/\bPCAC\b/g, "PC-AC").replace(/\bIC\b/g, "I C")
+      .replace(/\bCF(?:\/88)?\b/g, "Constituição Federal").replace(/\bPCAC\b/g, "PC-AC").replace(/\bPAD\b/g, "pádi").replace(/\bCPAD\b/g, "cê pádi")
+      .replace(SPELLED, (word) => [...word].map((letter) => LETTERS[letter]).join(" "))
+      // Macete em sílabas (SO-CI-DI-VA-PLU): sem isto cada pedaço é lido como número romano.
+      .replace(/(?<![\p{L}-])\p{Lu}{1,3}(?:-\p{Lu}{1,3}){2,}(?![\p{L}-])/gu, (word) => word.toLowerCase().replaceAll("-", " "))
+      // Inciso depois do artigo: "artigo 4º, X" vira "artigo 4º, inciso 10".
+      .replace(/((?:artigo|parágrafo) \d+[º°]?(?:-[A-Z])?), ([IVXLC]+)\b/g, (_, before: string, roman: string) => `${before}, inciso ${romanValue(roman)}`)
+      .replace(/(?<![\p{L}\d-])(?=[IVXL]{2})(?:XL|L?X{0,3})(?:IX|IV|V?I{0,3})(?![\p{L}\d-])/gu, (roman) => String(romanValue(roman)))
+      // Acento só para a voz: sem ele o Kokoro diz "versús" e "zélo".
+      .replace(/\bversus\b/gi, "vérsus").replace(/\bzelo\b/gi, "zêlo").replace(/\bscanner(s?)\b/gi, "escâner$1").replace(/\bhash\b/gi, "résh")
+      .replace(/\s*\|\s*/g, "; ")
+      .replace(/\b(0?[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/((?:19|20)\d\d)\b/g, (_, day: string, month: string, year: string) => `${Number(day)} de ${MONTHS[Number(month) - 1]} de ${year}`)
       // Número de lei: "39/1993" seria lido como trinta e nove mil novecentos...
       .replace(/(\d)\/((?:19|20)\d\d)\b/g, "$1 de $2")
       .replace(/(?<![\d/.,])(\d)\/(\d{1,2})(?![\d/])/g, (all, top: string, low: string) => FRACTIONS[`${top}/${low}`] ?? all.replace("/", " sobre "))
       .replace(/(\p{L})\s*\/\s*(?=\p{L})/gu, "$1 ou ")
       .replace(/\s*=\s*/g, " igual a ").replace(/\s+\+\s*(?=[\p{L}\d])/gu, " mais ")
-      .replace(/\s*[→⇒➡]\uFE0F?\s*/gu, ", ").replace(/[\p{Extended_Pictographic}\uFE0F]/gu, " ").replace(/\s*[·•]\s*/g, "; ").replace(/\s+×\s+(?=\p{L})/gu, " versus ")
+      .replace(/\s*[→⇒➡]\uFE0F?\s*/gu, ", ").replace(/[\p{Extended_Pictographic}\uFE0F]/gu, " ").replace(/\s*[·•]\s*/g, "; ").replace(/\s+×\s+(?=\p{L})/gu, " vérsus ")
       .replace(/\s+/g, " ").replace(/\s+([,.;:!?)%”])/g, "$1").replace(/([(“])\s+/g, "$1").replace(/^[,;\s]+/, "").trim())
     .filter((line) => /[\p{L}\d]/u.test(line))
     .map((line) => /[.!?…:;]["”»)]?$/.test(line) ? line : `${line}.`)

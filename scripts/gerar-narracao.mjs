@@ -15,7 +15,7 @@
  * O que já foi gravado não é refeito. Cada parte sai em todas as vozes de src/data/narracao.json.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import conteudo from "../src/data/estudoPcAcConteudo.json";
 import { alignArquivologia } from "../src/data/arquivologiaInvestigador.ts";
@@ -55,7 +55,10 @@ function main() {
     if (run.error) throw run.error;
     if (run.status !== 0) throw new Error(`${id}: o Kokoro parou (${run.status ?? run.signal}). As partes prontas foram mantidas; rode de novo para continuar.`);
   }
-  catalog.faixas = [...new Set([...catalog.faixas, ...all.map((p) => p.key)])].sort();
+  // Áudio de texto que mudou não serve mais: sai do catálogo e da pasta.
+  const current = new Set(["estatistica", ...conteudo.subjects.map((s) => s.id).filter((id) => id !== "estatistica")].flatMap((id) => partesDaMateria(id).map((p) => p.key)));
+  catalog.faixas = [...new Set([...catalog.faixas, ...all.map((p) => p.key)])].filter((key) => current.has(key)).sort();
+  for (const { dir } of jobs) for (const name of readdirSync(dir)) if (name.endsWith(".mp3") && !current.has(name.slice(0, -4))) rmSync(`${dir}/${name}`);
   writeFileSync(file("src/data/narracao.json"), JSON.stringify(catalog, null, 2) + "\n");
 }
 
