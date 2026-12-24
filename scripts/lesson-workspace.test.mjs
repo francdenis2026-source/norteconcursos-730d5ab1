@@ -17,3 +17,9 @@ test('cronômetros aguardam enunciados, histórico e sessão ativa', () => {
 test('o mapa de questões do treino é retrátil', () => {
   assert.match(panel, /<details className="tpn-map"/);
 });
+
+test('sem lista pronta, o painel sempre busca os enunciados (aula e disciplina inteira)', () => {
+  assert.match(panel, /const fullCatalog = !selection \? prepared\.data/);
+  assert.match(panel, /enabled: enabled && !selection && !catalogLoading/);
+  assert.match(panel, /const active = ready && !!q && !!q\.text\.trim\(\)/);
+});

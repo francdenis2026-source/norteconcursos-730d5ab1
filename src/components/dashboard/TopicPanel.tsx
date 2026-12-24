@@ -95,13 +95,13 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   const userId = user?.id;
   const enabled = !!userId && userId !== "demo-user";
   const { catalog, loading: catalogLoading, error: catalogError, reload: reloadCatalog } = useQuestionCatalog(userId, enabled);
-  // A aula trabalha com catálogo leve: hidrata apenas a disciplina quando o aluno inicia o treino.
-  const candidates = React.useMemo(() => desk?.compact && !selection
+  // O catálogo chega leve, sem enunciado: hidrata apenas a disciplina. Só `selection` já vem com os textos.
+  const candidates = React.useMemo(() => !selection
     ? catalog.filter(q => q.source !== "personal" && matchesMaterialScope(q, { subject }))
-    : [], [catalog, desk?.compact, selection, subject]);
+    : [], [catalog, selection, subject]);
   const prepared = useQuery({
     queryKey: ["lesson-topic-full", userId, subject, candidates.map(questionIdentity)],
-    enabled: enabled && !!desk?.compact && !selection && !catalogLoading && candidates.length > 0,
+    enabled: enabled && !selection && !catalogLoading && candidates.length > 0,
     staleTime: 5 * 60_000,
     retry: 1,
     queryFn: async () => {
@@ -111,8 +111,8 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
       return readable;
     },
   });
-  const loadingTexts = !!desk?.compact && !selection && candidates.length > 0 && prepared.isPending;
-  const fullCatalog = desk?.compact && !selection ? prepared.data ?? EMPTY_QUESTIONS : catalog;
+  const loadingTexts = !selection && candidates.length > 0 && prepared.isPending;
+  const fullCatalog = !selection ? prepared.data ?? EMPTY_QUESTIONS : catalog;
   const { locked, loading: historyLoading, error: historyError, reload: reloadHistory, markLocked } = useLockedAnswers(userId, enabled, catalog);
 
   const topicPool = React.useMemo(() => selection?.pool ?? (wholeSubject ? subjectOrder(materialPracticePool(fullCatalog, { subject })) : materialPracticePool(fullCatalog, { subject, topic: materialTopic(subject, topicLabel) })), [fullCatalog, subject, topicLabel, selection, wholeSubject]);
@@ -154,7 +154,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     return pick;
   }, [locked, topicPool, subjectPool, topicIds]);
 
-  const ready = enabled && !catalogLoading && !loadingTexts && !historyLoading && !historyError && !catalogError && !(desk?.compact && prepared.isError) && byId.size > 0;
+  const ready = enabled && !catalogLoading && !loadingTexts && !historyLoading && !historyError && !catalogError && !prepared.isError && byId.size > 0;
   React.useEffect(() => {
     if (!ready || ids.length || !key) return;
     const saved = readSaved(key);
@@ -188,7 +188,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   const pendingIds = ids.filter((x) => byId.has(x) && !locked.has(x) && !skipped.has(x));
   /** Ciclo concluído: todas respondidas ou puladas. */
   const cycleDone = list.length > 0 && pendingIds.length === 0;
-  const active = ready && !!q && (!desk?.compact || !!q.text.trim()) && !theoryOpen && !desk?.paused && !paused && !showReport;
+  const active = ready && !!q && !!q.text.trim() && !theoryOpen && !desk?.paused && !paused && !showReport;
   const sessionActive = React.useRef(active);
   sessionActive.current = active;
   React.useEffect(() => { sessionActive.current = active; return () => { sessionActive.current = false; }; }, [active]);
@@ -318,7 +318,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   const notice = (body: React.ReactNode) => !desk?.onExit ? body : (
     <div className="tpr-void"><div>{body}<button type="button" onClick={desk.onExit}><ArrowLeft aria-hidden="true" size={16} /> Voltar</button></div></div>
   );
-  if (enabled && (catalogError || historyError || (desk?.compact && prepared.isError))) return notice(<p className="tpn-note" role="alert">{historyError || catalogError || "Não foi possível carregar os enunciados."} <button type="button" className="tpn-ghost" onClick={() => { if (catalogError) void reloadCatalog(); if (historyError) void reloadHistory(); if (prepared.isError) void prepared.refetch(); }}>Tentar novamente</button></p>);
+  if (enabled && (catalogError || historyError || prepared.isError)) return notice(<p className="tpn-note" role="alert">{historyError || catalogError || "Não foi possível carregar os enunciados."} <button type="button" className="tpn-ghost" onClick={() => { if (catalogError) void reloadCatalog(); if (historyError) void reloadHistory(); if (prepared.isError) void prepared.refetch(); }}>Tentar novamente</button></p>);
   if (!enabled) return notice(<p className="tpn-note">Entre na sua conta para resolver as questões deste assunto e registrar seu desempenho.</p>);
   if (desk && (catalogLoading || loadingTexts || historyLoading || (byId.size > 0 && !q))) return <TopicPanelLoading title={desk.title} text="Preparando as questões…" />;
   if (catalogLoading || historyLoading) return <p className="tpn-note"><Loader2 className="tpn-spin" aria-hidden="true" /> Preparando o painel de questões…</p>;
