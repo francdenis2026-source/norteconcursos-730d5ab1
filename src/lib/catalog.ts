@@ -56,6 +56,14 @@ export async function fetchAllRows<T>(
   }
 }
 
+/** Executa a tarefa para cada item, com no máximo `limit` em andamento ao mesmo tempo. */
+export async function eachLimited<T>(items: readonly T[], limit: number, run: (item: T) => Promise<void>): Promise<void> {
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) await run(items[next++]!);
+  }));
+}
+
 /** Retry without an optional support join only for schema compatibility errors. */
 export function isMissingQuestionSupport(error: unknown): boolean {
   if (!error || typeof error !== "object" || !("code" in error)) return false;

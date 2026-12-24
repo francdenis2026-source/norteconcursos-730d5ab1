@@ -317,3 +317,14 @@ test('busca por matéria no banco alcança todas as grafias dela', async () => {
   assert.ok(!reaches('Ética', 'Matemática'));
   assert.ok(!reaches('Arquivologia', 'Contabilidade'));
 });
+
+test('lotes de enunciados correm juntos sem passar do limite nem pular item', async () => {
+  const { eachLimited } = await import('../src/lib/catalog.ts');
+  let running = 0, peak = 0; const done = [];
+  await eachLimited(Array.from({ length: 13 }, (_, i) => i), 6, async i => {
+    peak = Math.max(peak, ++running); await new Promise(r => setTimeout(r, 3)); running--; done.push(i);
+  });
+  assert.equal(peak, 6);
+  assert.deepEqual(done.sort((a, b) => a - b), Array.from({ length: 13 }, (_, i) => i));
+  await eachLimited([], 6, async () => assert.fail());
+});

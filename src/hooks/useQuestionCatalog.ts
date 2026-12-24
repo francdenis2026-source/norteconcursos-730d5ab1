@@ -23,7 +23,7 @@ import {
   PRELIMINARY_KEY_MARK,
 } from "@/lib/questionFormat";
 import { catalogProgress } from "@/lib/catalogProgress";
-import { fetchAllRows, isMissingQuestionTable, isMissingQuestionSupport } from "@/lib/catalog";
+import { eachLimited, fetchAllRows, isMissingQuestionTable, isMissingQuestionSupport } from "@/lib/catalog";
 import { clearCatalogCache, readCatalogCacheStale, writeCatalogCache } from "@/lib/catalogCache";
 import { matchesOfficialExamRow, type ExamAvailabilityIdentity } from "@/lib/examAvailability";
 
@@ -668,56 +668,55 @@ export async function hydrateQuestionTexts(questions: Question[]): Promise<Quest
     else byTable.set(q.table!, [q]);
   }
   const patched = new Map<string, Partial<Question>>();
-  await Promise.all(
-    [...byTable.entries()].map(async ([table, items]) => {
-      const ids = [...new Set(items.map((q) => q.id))];
-      for (let i = 0; i < ids.length; i += 200) {
-        const batch = ids.slice(i, i + 200);
-        const load = (columns: string) =>
-          supabase.from(table as never).select(columns).in("id", batch)
-            .abortSignal(AbortSignal.timeout(20000)) as unknown as PromiseLike<{
-            data: Array<Record<string, unknown>> | null;
-            error: unknown;
-          }>;
-        let { data, error } = await load(HEAVY_COLUMNS[table]!);
-        if (error && table === "official_exam_questions" && isMissingQuestionSupport(error)) {
-          ({ data, error } = await load("id,question_text,review_note"));
-        }
-        if (error || !data) continue;
-        for (const row of data) {
-          const id = String(row["id"]);
-          if (table === "official_exam_questions") {
-            patched.set(`${table}:${id}`, {
-              text: withSupportText(row["support"], String(row["question_text"] ?? "")),
-              ...(row["review_note"] ? { explanation: String(row["review_note"]) } : {}),
-            });
-          } else if (table === "board_exam_questions") {
-            const opts = (row["options"] || {}) as Record<string, string>;
-            const support = row["support_text"] ? `Texto-base:\n${String(row["support_text"])}\n\n[[/texto-base]]\n` : "";
-            patched.set(`${table}:${id}`, {
-              text: `${support}${String(row["stem"] ?? "")}\n${Object.entries(opts)
-                .map(([letter, text]) => `(${letter}) ${text}`)
-                .join("\n")}`,
-              ...(row["explanation"] ? { explanation: String(row["explanation"]) } : {}),
-              figures: Array.isArray(row["figure_urls"]) ? (row["figure_urls"] as string[]) : undefined,
-            });
-          } else if (table === "question_bank") {
-            const text = withQuestionBankOptions(row);
-            patched.set(`${table}:${id}`, {
-              text,
-              kind: parseQuestion(text).options.length ? "multiple_choice" : "true_false",
-              ...(row["explanation"] ? { explanation: String(row["explanation"]) } : {}),
-            });
-          } else {
-            patched.set(`${table}:${id}`, {
-              text: String(row["question_text"] ?? ""),
-              ...(row["explanation"] ? { explanation: String(row["explanation"]) } : {}),
-            });
-          }
-        }
+  const jobs = [...byTable.entries()].flatMap(([table, items]) => {
+    const ids = [...new Set(items.map((q) => q.id))];
+    return Array.from({ length: Math.ceil(ids.length / 200) }, (_, i) => ({ table, batch: ids.slice(i * 200, (i + 1) * 200) }));
+  });
+  // Poucos lotes por vez: em fila demora, e todos juntos congestionam o banco.
+  await eachLimited(jobs, 6, async ({ table, batch }) => {
+    const load = (columns: string) =>
+      supabase.from(table as never).select(columns).in("id", batch)
+        .abortSignal(AbortSignal.timeout(20000)) as unknown as PromiseLike<{
+        data: Array<Record<string, unknown>> | null;
+        error: unknown;
+      }>;
+    let { data, error } = await load(HEAVY_COLUMNS[table]!);
+    if (error && table === "official_exam_questions" && isMissingQuestionSupport(error)) {
+      ({ data, error } = await load("id,question_text,review_note"));
+    }
+    if (error || !data) return;
+    for (const row of data) {
+      const id = String(row["id"]);
+      if (table === "official_exam_questions") {
+        patched.set(`${table}:${id}`, {
+          text: withSupportText(row["support"], String(row["question_text"] ?? "")),
+          ...(row["review_note"] ? { explanation: String(row["review_note"]) } : {}),
+        });
+      } else if (table === "board_exam_questions") {
+        const opts = (row["options"] || {}) as Record<string, string>;
+        const support = row["support_text"] ? `Texto-base:\n${String(row["support_text"])}\n\n[[/texto-base]]\n` : "";
+        patched.set(`${table}:${id}`, {
+          text: `${support}${String(row["stem"] ?? "")}\n${Object.entries(opts)
+            .map(([letter, text]) => `(${letter}) ${text}`)
+            .join("\n")}`,
+          ...(row["explanation"] ? { explanation: String(row["explanation"]) } : {}),
+          figures: Array.isArray(row["figure_urls"]) ? (row["figure_urls"] as string[]) : undefined,
+        });
+      } else if (table === "question_bank") {
+        const text = withQuestionBankOptions(row);
+        patched.set(`${table}:${id}`, {
+          text,
+          kind: parseQuestion(text).options.length ? "multiple_choice" : "true_false",
+          ...(row["explanation"] ? { explanation: String(row["explanation"]) } : {}),
+        });
+      } else {
+        patched.set(`${table}:${id}`, {
+          text: String(row["question_text"] ?? ""),
+          ...(row["explanation"] ? { explanation: String(row["explanation"]) } : {}),
+        });
       }
-    }),
-  );
+    }
+  });
   if (!patched.size) return questions;
   return questions.map((q) => {
     const patch = q.table ? patched.get(`${q.table}:${q.id}`) : undefined;
