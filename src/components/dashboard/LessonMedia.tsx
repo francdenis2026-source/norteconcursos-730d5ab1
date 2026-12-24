@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, BookText, Check, CreditCard, GitBranch, Layers, ListChecks, type LucideIcon, NotebookPen, PlayCircle, Scale, StickyNote, Table2, Waypoints } from "lucide-react";
+import { QuickTips } from "@/components/dashboard/QuickTips";
 import { VideoWatchDialog, type WatchableVideo } from "@/components/media/VideoWatchDialog";
 import { AULA_VIDEOS } from "@/data/aulaVideos";
 import type { VisualCard } from "@/data/visualCards";
@@ -75,6 +76,7 @@ export function LessonMedia({ area, topicId, variant, onFound, seen }: { /** Ite
           </button></li>
         ))}</ul> : noVideos}{moreVideos}
       </section>
+      <QuickTips topicId={topicId} desk />
       <section>
         <h3>Veja e memorize</h3>
         {shownCards.length ? <ul className="dk-cards">{shownCards.map((c) => (
@@ -94,6 +96,7 @@ export function LessonMedia({ area, topicId, variant, onFound, seen }: { /** Ite
           </button></li>
         ))}</ul> : noVideos}{moreVideos}
       </section>
+      <QuickTips topicId={topicId} />
       <section>
         <h3><i><Layers aria-hidden="true" /></i> Estudo visual</h3>
         {shownCards.length ? <ul className="is-cards">{shownCards.map((c) => {

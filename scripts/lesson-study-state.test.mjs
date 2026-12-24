@@ -35,3 +35,19 @@ test('o leitor marca sozinho, exige chegar ao fim e deixa desmarcar', () => {
   assert.match(auto, /time >= now\.seconds && ended\.has\(now\.id\)/);
   assert.match(auto, /document\.hidden/);
 });
+
+test('dicas rápidas: aulas existentes, sem repetição, crédito e player oficial', async () => {
+  const { DICAS_RAPIDAS, tipLength, tipUrl } = await import('../src/data/dicasRapidas.ts');
+  const conteudo = JSON.parse(read('src/data/estudoPcAcConteudo.json'));
+  const aulas = new Set(conteudo.subjects.flatMap(s => (s.topics ?? []).map(t => t.id)));
+  const dicas = Object.values(DICAS_RAPIDAS).flat();
+  for (const id of Object.keys(DICAS_RAPIDAS)) assert.ok(aulas.has(id), id);
+  assert.equal(new Set(dicas.map(d => d.id)).size, dicas.length);
+  for (const d of dicas) { assert.match(tipUrl(d), /^https:\/\/www\.tiktok\.com\/@[\w.]+\/video\/\d{19}$/); assert.ok(d.author && d.title && d.seconds > 0); }
+  assert.equal(tipLength(53), '53 s');
+  assert.equal(tipLength(1007), '16 min 47 s');
+  assert.match(DICAS_RAPIDAS.arq_dig[0].note, /nato-digital/);
+  const tela = read('src/components/dashboard/QuickTips.tsx');
+  assert.match(tela, /event\.origin !== PLAYER/);
+  assert.match(tela, /\/player\/v1\//);
+});
