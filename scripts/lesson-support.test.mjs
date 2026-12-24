@@ -202,3 +202,18 @@ test("roteiro: título numerado na aula perde o número só na tela, sem trocar 
   assert.match(item.html, /3\.1 Produção/, "o item do edital continua no título da aula");
   assert.equal(splitTheory(`<h3>6 Tabelas de temporalidade e destinação</h3>${corpo}`)[0].tone, "theory");
 });
+
+test("aula completa: uma coluna em etapas e tabela que vira cartão na coluna estreita", async () => {
+  const { labelTables } = await import("../src/lib/theoryParts.ts");
+  const tabela = '<table class="t"><tr><th>Conceito</th><th>Regra "fixa"</th></tr><tr><td>Proveniência</td><td>Não misturar</td></tr></table>';
+  const saida = labelTables(tabela);
+  assert.match(saida, /data-cols="2"/);
+  assert.match(saida, /<td data-l="Regra &quot;fixa&quot;">Não misturar/);
+  assert.equal(saida.replace(/ data-(l|cols)="[^"]*"/g, ""), tabela, "só entram atributos: o texto não muda");
+  const mesclada = '<table><tr><th>A</th><th>B</th></tr><tr><td colspan="2">x</td></tr></table>';
+  assert.match(labelTables(mesclada), /<td data-l="A e B" colspan="2">x/, "célula que ocupa duas colunas leva os dois nomes");
+  const torta = "<table><tr><th>A</th><th>B</th></tr><tr><td>x</td></tr></table>";
+  assert.equal(labelTables(torta), torta, "tabela irregular fica como está");
+  const css = ler("src/styles/investigator-reading-workspace.css");
+  assert.doesNotMatch(css, /\.ir-all \{[^}]*auto-fit/);
+});

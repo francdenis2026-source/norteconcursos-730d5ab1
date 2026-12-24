@@ -408,6 +408,13 @@
     padding-block: 12px !important;
     border-bottom: 1px solid var(--lx-line) !important; }
     & .mb-head > div:first-child { min-width: 0 !important; }
+    /* Título e botões na mesma linha; a descrição usa a largura toda embaixo. */
+    @media (min-width: 64rem) {
+      & .lx-detail__head.mb-head { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; gap: 4px 20px !important; }
+      & .mb-head > div:first-child { display: contents !important; }
+      & .mb-head .lx-acts { grid-area: 1 / 2 !important; }
+      & .mb-head > div:first-child > :not(h2) { grid-column: 1 / -1 !important; }
+    }
     & .mb-head .lx-acts { flex: none !important;
     padding: 0 !important; }
     & .mb-read { display: inline-flex !important;

@@ -64,14 +64,10 @@ html body .pnl[data-view="lesson"] .ir-control:disabled { opacity: .5; cursor: d
    recolhidos, tela normal ou tela cheia) — sem teto artificial em caracteres. */
 .ir-content { display: flex; flex-direction: column; min-height: 100%; width: 100%; max-width: none; margin: 0 auto; }
 .ir-foot { margin-top: auto; padding-top: 1rem; display: grid; gap: .75rem; }
-.ir-all { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); gap: .5rem; align-content: start; }
-.ir-all > .ir-text { padding: .875rem 1rem; border: 1px solid var(--border); border-top: 3px solid var(--primary); border-radius: .625rem; background: var(--background); min-width: 0; }
-.ir-all > .ir-text[data-tone="warning"] { border-top-color: var(--destructive); }
 html body .pnl[data-view="lesson"] .ir-text {
   max-width: 100%; margin: 0; font-size: clamp(1.0625rem, .85rem + .35vw, 1.25rem) !important; line-height: 1.7 !important;
   color: var(--foreground); text-align: justify !important; text-align-last: left; overflow-wrap: anywhere; hyphens: auto;
 }
-html body .pnl[data-view="lesson"] .ir-all > .ir-text { font-size: 1rem !important; line-height: 1.6 !important; }
 html body .pnl[data-view="lesson"] .ir-text :is(p,li) { text-align: justify !important; text-align-last: left !important; hyphens: auto !important; font-size: inherit !important; line-height: inherit !important; }
 html body .pnl[data-view="lesson"] .ir-text :is(h2,h3,h4) { margin: 1rem 0 .5rem !important; font-size: 1.25rem !important; line-height: 1.35 !important; color: var(--foreground) !important; text-align: left !important; }
 html body .pnl[data-view="lesson"] .ir-text > :first-child { margin-top: 0 !important; }
@@ -176,8 +172,27 @@ html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
   .ir-text li > details.info > summary { min-height: 0 !important; }
   .ir-text .viz { background: color-mix(in srgb, var(--ir-accent) 7%, var(--card)); }
   .ir-text li::marker { color: var(--ir-accent); }
-  .ir-all { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
-  .ir-all > .ir-text { border-top: 1px solid var(--border); }
+  /* Aula completa: uma coluna, na ordem de estudo, dividida em etapas. */
+  .ir-all { display: grid; gap: 2rem; }
+  .ir-stage { display: grid; gap: 1rem; min-width: 0; }
+  .ir-all ~ .ir-stage { margin-top: 2rem; }
+  .ir-content:not([data-full="true"]) > .ir-stage { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .ir-stage-head { display: flex; align-items: center; gap: .875rem; }
+  .ir-stage-head > b { display: grid; flex: none; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 2px solid var(--ir-accent); color: var(--ir-accent); font-size: 1.125rem; font-weight: 700; }
+  .ir-stage-head h2 { margin: 0 !important; font-size: 1.375rem !important; font-weight: 700; line-height: 1.25 !important; color: var(--foreground) !important; }
+  .ir-stage-head p { margin: .125rem 0 0 !important; font-size: .875rem !important; line-height: 1.4 !important; color: var(--muted-foreground) !important; }
+  .ir-chapter { display: grid; gap: .75rem; min-width: 0; padding: clamp(1rem, 2vw, 1.75rem); border-radius: .75rem; background: var(--background); scroll-margin-top: .75rem; }
+  .ir-chapter-meta { display: flex; align-items: center; gap: .625rem; font-size: .875rem; color: var(--muted-foreground); }
+  .ir-chapter-meta .ir-num { background: color-mix(in srgb, var(--pt) 20%, transparent); color: var(--pt); }
+  .ir-chapter-meta small { margin-inline-start: auto; font-size: .8125rem; }
+  .ir-chapter[data-read] .ir-num { background: var(--pt); color: var(--ir-on); }
+  .ir-chapter[data-read] .ir-chapter-meta small { color: var(--pt); font-weight: 650; }
+  .ir-chapter[data-just] .ir-num { animation: ir-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+  .ir-chapter > .ir-mark { justify-self: end; }
+  .ir-chapter > .ir-mark[data-done] { color: var(--pt) !important; }
+  .ir-stage .xq { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+  .ir-text > :is(h2, h3, h4):first-child { margin-bottom: .875rem !important; }
+  .ir-all-read { justify-self: center; align-self: center; margin-top: 2rem; }
   .ir-foot { padding-top: 1.25rem; }
 
   .ir-num { display: grid; flex: none; place-items: center; width: 1.625rem; height: 1.625rem; border-radius: .4375rem; background: color-mix(in srgb, var(--foreground) 9%, transparent); color: var(--foreground); font-size: .8125rem; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -341,7 +356,7 @@ html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
     .ir-drawer { position: absolute; inset: 0; z-index: 2; animation: ir-in .18s ease-out; }
     .ir-part-list a { min-height: 2.75rem; }
     .ir-dock { grid-template-columns: auto auto minmax(0, 1fr); gap: .5rem; padding: .375rem; }
-    .ir-dock:not([data-full="true"]) :is(.ir-prev, .ir-mark) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .ir-dock :is(.ir-prev, .ir-mark) span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .ir-dock :is(.ir-prev, .ir-mark) { min-width: 2.75rem; padding: .25rem !important; }
     .ir-where { gap: .375rem; }
     .ir-next { justify-self: stretch; justify-content: flex-end; }
@@ -352,11 +367,10 @@ html body .pnl[data-view="lesson"][data-topbar="true"] .ir-reader .pnl-tools { d
 @keyframes ir-pop { 0% { transform: scale(.5); } 60% { transform: scale(1.25); } }
 @keyframes ir-draw { from { stroke-dashoffset: 24; } }
 @keyframes ir-in { from { opacity: 0; transform: translateY(6px); } }
-html body:has(.pnl[data-view="lesson"] .ir-reader) .floating-schedule:has(.floating-schedule__fab) { bottom: .75rem !important; }
-html body:has(.pnl[data-view="lesson"] .ir-canvas[data-support="false"]) .floating-schedule:has(.floating-schedule__fab) { bottom: 4.75rem !important; }
+html body:has(.pnl[data-view="lesson"] .ir-reader) .floating-schedule:not([data-docked="true"]):has(.floating-schedule__fab) { bottom: .75rem !important; }
 @media (max-width: 1000px) {
   /* O botão flutuante sobe para não cobrir "Concluir e avançar". */
-  html body:has(.pnl[data-view="lesson"] .ir-canvas[data-support]) .floating-schedule:has(.floating-schedule__fab) { bottom: 9rem !important; }
+  html body:has(.pnl[data-view="lesson"] .ir-canvas[data-support]) .floating-schedule:not([data-docked="true"]):has(.floating-schedule__fab) { bottom: 9rem !important; }
 }
 
 .ir-training-count { font-size: .8125rem; color: var(--muted-foreground); }
@@ -395,6 +409,7 @@ html body:has(.pnl[data-view="lesson"] .ir-canvas[data-support="false"]) .floati
 /* Mobile/tablet preserve the app's own nav, with a bounded reading viewport. */
 @media (max-width: 1000px) {
   html.pnl-lock body .pnl[data-view="lesson"] { position: static; inset: auto; padding: 0; min-height: 0; height: var(--ir-available, calc(100dvh - 8rem)); background: var(--background); }
+  html.pnl-lock body:has(.floating-schedule[data-docked="true"]) .pnl[data-view="lesson"] { height: calc(var(--ir-available, calc(100dvh - 8rem)) - 34px); }
   .ir-command { padding: .375rem; gap: .375rem; }
   .ir-identity { flex-basis: 100%; }
   .ir-actions { flex: 1 1 100%; justify-content: start; }
@@ -441,13 +456,34 @@ html body:has(.pnl[data-view="lesson"]) [role="dialog"].tpn-leave { z-index: 214
   }
   /* Textos justificados, com a última linha à esquerda e separação de sílabas para não abrir buracos.
      Títulos, legendas e tabelas ficam à esquerda: são curtos ou estreitos demais para justificar. */
-  html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader :is(.ir-text, .ir-text :is(p, li, .viz-box > span:last-child), .ir-resources p) { text-align: justify !important; text-align-last: left !important; text-justify: inter-word !important; hyphens: auto !important; -webkit-hyphens: auto !important; overflow-wrap: break-word !important; text-wrap: pretty; }
+  html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader :is(.ir-text, .ir-text :is(p, li, .viz-box > span:last-child), .ir-resources p) { text-align: justify !important; text-align-last: left !important; text-justify: inter-word !important; hyphens: auto !important; -webkit-hyphens: auto !important; overflow-wrap: break-word !important; }
   html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader .ir-text :is(h2, h3, h4, figcaption, summary, td, th, .viz-box > b, .viz-icon) { text-align: left !important; text-align-last: left !important; hyphens: manual !important; -webkit-hyphens: manual !important; }
   /* Caixas lado a lado têm poucas palavras por linha: justificar ali só abriria buracos. */
   html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader .ir-text .viz-cards .viz-box > span:last-child { text-align: left !important; hyphens: manual !important; }
   @container (min-width: 46rem) {
     html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader .ir-text .viz-flow .viz-box > span:last-child { text-align: left !important; hyphens: manual !important; }
   }
+  html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader .ir-text { container: aula / inline-size; }
+  html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader .ir-text {
+    & table { width: 100% !important; max-width: 100% !important; margin-block: .75rem 1.25rem !important; }
+    /* O tema global apagava os números e marcadores das listas. */
+    & ol:not(.viz *) { list-style: decimal !important; padding-inline-start: 1.75em !important; }
+    & ul:not(.viz *, [class]) { list-style: disc !important; padding-inline-start: 1.5em !important; }
+    & li:not(.viz *) { display: list-item !important; padding-inline-start: .25em !important; }
+    & li:not(.viz *) + li:not(.viz *) { margin-top: .5em !important; }
+  }
+  @container aula (max-width: 34rem) { html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader .ir-text table:not([data-cols]) { display: block !important; overflow-x: auto !important; } }
+  /* Coluna estreita: cada linha da tabela vira um cartão, com o nome da coluna em cima do texto. */
+  @container aula (max-width: 34rem) { html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader .ir-text table[data-cols] {
+    display: block !important; overflow: visible !important; border: 0 !important; background: none !important;
+    & :is(thead, tbody) { display: block !important; }
+    & tr { display: grid !important; gap: .625rem; margin: 0 0 .625rem !important; padding: .875rem !important; border: 1px solid var(--border) !important; border-radius: .625rem; background: color-mix(in srgb, var(--pt) 6%, var(--card)) !important; }
+    & tr:has(> th:not([data-l])) { display: none !important; }
+    & :is(td, th) { display: block !important; width: auto !important; padding: 0 !important; border: 0 !important; background: none !important; }
+    & :is(td, th)::before { content: attr(data-l); display: block; margin-bottom: .125rem; font-size: .8125rem; font-weight: 600; color: var(--pt); }
+    & :is(td, th):first-child { font-size: 1.0625rem !important; }
+    & :is(td, th):first-child::before { display: none; }
+  } }
   /* O tema global pinta abas ativas, ícones e textos pequenos; aqui vale a cor de cada parte e de cada aba. */
   html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
     & .is-tabs { border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }

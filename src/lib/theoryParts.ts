@@ -68,6 +68,26 @@ export function locatePart(parts: Pick<TheoryPart, "label" | "text">[], question
 }
 
 const NUMBERED = /^(\s*<h[234](?:\s[^>]*)?>(?:\s*<[^>]+>)*\s*)(\d+\.)?(\d+)(?:[.)]\s*|\s+)(?=\S)/i;
+/** Leva o nome da coluna para cada célula: na coluna estreita, cada linha da tabela vira um cartão legível. */
+export function labelTables(html: string): string {
+  return html.replace(/<table\b[^>]*>[\s\S]*?<\/table>/gi, (table) => {
+    const rows = table.match(/<tr\b[\s\S]*?<\/tr>/gi) ?? [];
+    const heads = [...(rows[0] ?? "").matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/gi)].map((m) => plain(m[1] ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;"));
+    const span = (attrs: string) => Number(/colspan\s*=\s*["']?(\d+)/i.exec(attrs)?.[1] ?? 1);
+    const width = (row: string) => [...row.matchAll(/<t[dh]\b([^>]*)>/gi)].reduce((sum, cell) => sum + span(cell[1] ?? ""), 0);
+    if (heads.length < 2 || /rowspan/i.test(table) || rows.some((row) => width(row) !== heads.length)) return table;
+    return table.replace(/<tr\b[\s\S]*?<\/tr>/gi, (row) => {
+      if (row === rows[0]) return row;
+      let i = 0;
+      return row.replace(/<(t[dh])\b([^>]*)>/gi, (_, tag: string, attrs: string) => {
+        const from = i;
+        i += span(attrs);
+        return `<${tag} data-l="${heads.slice(from, i).join(" e ")}"${attrs}>`;
+      });
+    }).replace(/^<table\b/i, `<table data-cols="${heads.length}"`);
+  });
+}
+
 /**
  * O roteiro já numera as partes. Quando a aula também numera os títulos (1, 2, 3…), a tela mostraria
  * dois números diferentes: aqui sai o do título. "3.1" é o item do edital: sai do roteiro e fica na aula.
@@ -79,6 +99,6 @@ export function shownParts(parts: TheoryPart[]): (TheoryPart & { shown: string; 
   const sequence = plainNumbers.length > 1 && plainNumbers.every((n, i) => n === i + 1);
   return parts.map((p, i) => {
     const m = found[i], edital = !!m?.[2], drop = edital || (!!m && sequence);
-    return { ...p, html: drop && !edital ? p.html.replace(NUMBERED, "$1") : p.html, shown: drop ? p.label.replace(/^(?:\d+\.)?\d+[.)]?\s+/, "") : p.label, minutes: Math.max(1, Math.round(p.text.split(" ").length / 180)) };
+    return { ...p, html: labelTables(drop && !edital ? p.html.replace(NUMBERED, "$1") : p.html), shown: drop ? p.label.replace(/^(?:\d+\.)?\d+[.)]?\s+/, "") : p.label, minutes: Math.max(1, Math.round(p.text.split(" ").length / 180)) };
   });
 }

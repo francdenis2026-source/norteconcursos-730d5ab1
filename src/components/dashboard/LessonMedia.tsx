@@ -64,12 +64,6 @@ export function LessonMedia({ area, topicId, variant, onFound }: { area: string;
   const shownCards = pickCards(cards, variant === "end" ? 6 : 4);
   const shownVideos = videos.slice(0, variant === "end" ? 4 : 3);
   const allCards = visualSearch(area, topicId);
-  const cardItems = shownCards.map((c) => (
-    <li key={c.id}><Link to="/dashboard/flashcards" search={{ ...allCards, peca: c.id } as never}><span>{c.title}</span><ArrowRight aria-hidden="true" /></Link></li>
-  ));
-  const videoItems = shownVideos.map((v) => (
-    <li key={v.id}><button type="button" onClick={() => setWatching(v)}><span>{v.title}</span><PlayCircle aria-hidden="true" /></button></li>
-  ));
   const moreCards = cards.length > shownCards.length
     ? <Link className="lm-more" to="/dashboard/flashcards" search={allCards as never}>Ver as {cards.length} peças deste assunto <ArrowRight aria-hidden="true" /></Link>
     : !cards.length && areaTotal ? <Link className="lm-more" to="/dashboard/flashcards" search={visualSearch(area) as never}>Ver as {areaTotal} peças de {areaName} <ArrowRight aria-hidden="true" /></Link> : null;
@@ -103,7 +97,7 @@ export function LessonMedia({ area, topicId, variant, onFound }: { area: string;
       {dialog}
     </div>
   );
-  if (variant === "rail") return (
+  const sections = (
     <>
       <section>
         <h3><i><PlayCircle aria-hidden="true" /></i> Videoaulas</h3>
@@ -123,12 +117,5 @@ export function LessonMedia({ area, topicId, variant, onFound }: { area: string;
       {dialog}
     </>
   );
-  const sections = (
-    <>
-      <section><h3><i><Layers aria-hidden="true" /></i> Estudo visual</h3>{cardItems.length ? <ul>{cardItems}</ul> : noCards}{moreCards}</section>
-      <section><h3><i><PlayCircle aria-hidden="true" /></i> Videoaulas</h3>{videoItems.length ? <ul>{videoItems}</ul> : noVideos}{moreVideos}</section>
-      {dialog}
-    </>
-  );
-  return <aside className="lm-end" aria-label="Fixe este assunto">{sections}</aside>;
+  return variant === "end" ? <aside className="lm-end is-panel no-tone" data-tab="midia" aria-label="Fixe este assunto">{sections}</aside> : sections;
 }

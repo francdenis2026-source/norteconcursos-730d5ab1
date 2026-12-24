@@ -3,6 +3,9 @@ import { Check, ChevronDown, PanelLeftClose, PanelLeftOpen } from "lucide-react"
 import { Markdown } from "./Markdown";
 import { StudyPriorityBadges } from "./StudyPriorityBadges";
 
+/** O leitor já numera as seções: tira o "3. " escrito no título, para não aparecer número em dobro. */
+const shownTitle = (title: string) => title.replace(/^\d{1,2}[.)]\s+(?=\S)/, "");
+
 /** The original Markdown stays intact within each topic, including tables and source links. */
 export function portugueseSections(source: string) {
   const sections: { title: string; body: string }[] = [];
@@ -128,7 +131,7 @@ export function PortugueseStudyReading({
                 <span aria-hidden="true">
                   {index < active || index < furthest ? <Check size={12} strokeWidth={3} /> : String(index + 1).padStart(2, "0")}
                 </span>
-                {section.title}
+                {shownTitle(section.title)}
               </a>
             </li>
           ))}
@@ -145,7 +148,7 @@ export function PortugueseStudyReading({
             <span className="portuguese-reader__number" aria-hidden="true">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="min-w-0 flex-1"><h2>{section.title}</h2>{discipline && contestName && <StudyPriorityBadges discipline={discipline} contestName={contestName} topic={section.title} className="mt-1" />}</span>
+            <span className="min-w-0 flex-1"><h2>{shownTitle(section.title)}</h2>{discipline && contestName && <StudyPriorityBadges discipline={discipline} contestName={contestName} topic={section.title} className="mt-1" />}</span>
             <ChevronDown size={18} aria-hidden="true" />
           </summary>
           <div className="portuguese-reader__body">{renderSection ? renderSection(section.body) : <Markdown source={section.body} {...(discipline ? { discipline } : {})} {...(contestName ? { contestName } : {})} />}</div>

@@ -778,7 +778,8 @@ function renderBlocks(
       case "example":
         return (
           <section key={key} className="study-example" data-callout="exemplo" aria-label="Exemplo aplicado">
-            {renderBlocks(block.blocks, renderText, priority)}
+            {/* A caixa já traz o rótulo "Exemplo resolvido": um título igual logo abaixo seria repetição. */}
+            {renderBlocks(block.blocks.filter((item, i) => !(i === 0 && (item.type === "h2" || item.type === "h3") && /^exemplo resolvido:?$/i.test(item.text.trim()))), renderText, priority)}
           </section>
         );
       case "h2":
