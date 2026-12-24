@@ -8,6 +8,7 @@ import { useMediaCatalog } from "@/lib/mediaStore";
 import { isPlaylistId } from "@/lib/arsenal";
 import { supportArea, videosSearch, visualSearch } from "@/lib/lessonSupport";
 import { topicIdentity } from "@/lib/subjects";
+import { isDrawing } from "@/data/lessonDrawings";
 import { useLessonPieces } from "@/lib/lessonPieces";
 import "@/styles/lesson-media.css";
 
@@ -37,20 +38,12 @@ export const KIND: Record<string, string> = { caderno: "Caderno", ficha: "Ficha"
 
 export const KIND_ICON: Record<string, LucideIcon> = { caderno: NotebookPen, flashcard: CreditCard, esquema: GitBranch, postit: StickyNote, tabela: Table2, comparativo: Table2, fluxograma: Waypoints, linha: Waypoints, checklist: ListChecks, lei: Scale, resumo: BookText };
 
-/** Uma peça de cada formato, com prioridade para as mais recentes. */
-function pickCards(cards: VisualCard[], n: number) {
-  const sorted = [...cards].sort((a, b) => Number(b.generatedWith === "claude") - Number(a.generatedWith === "claude") || (a.order ?? 99) - (b.order ?? 99));
-  const kinds = new Set<string>();
-  const first = sorted.filter((c) => !kinds.has(c.kind) && !!kinds.add(c.kind));
-  return [...first, ...sorted.filter((c) => !first.includes(c))].slice(0, n);
-}
-
 /** `rail`: coluna de apoio da aula. `end`: fim da aula. `desk`: ficha do conteúdo no painel. */
 export function LessonMedia({ area, topicId, variant, onFound }: { area: string; topicId: string; variant: "rail" | "end" | "desk"; onFound?: (found: { topic: string; cards: number | null; videos: number; theme: readonly [string, string] | undefined }) => void }) {
   const { cards, areaTotal, videos, loading } = useLessonMedia(area, topicId);
   const areaName = supportArea(area)?.nome ?? "disciplina";
   const [watching, setWatching] = useState<WatchableVideo | null>(null);
-  const shownCards = pickCards(cards, variant === "end" ? 6 : 4);
+  const shownCards = cards.filter(isDrawing).slice(0, 4);
   const shownVideos = videos.slice(0, variant === "end" ? 4 : 3);
   const allCards = visualSearch(area, topicId);
   const moreCards = cards.length > shownCards.length
@@ -59,7 +52,7 @@ export function LessonMedia({ area, topicId, variant, onFound }: { area: string;
   const moreVideos = videos.length > shownVideos.length
     ? <Link className="lm-more" to="/dashboard/media" search={videosSearch(area, [videos[0]!.subject, videos[0]!.topic]) as never}>Ver os vídeos deste assunto <ArrowRight aria-hidden="true" /></Link>
     : !videos.length ? <Link className="lm-more" to="/dashboard/media" search={videosSearch(area) as never}>Ver os vídeos da disciplina <ArrowRight aria-hidden="true" /></Link> : null;
-  const noCards = <p className="lm-none">{loading ? "Carregando as peças…" : "Ainda não há peça visual deste assunto."}</p>;
+  const noCards = loading || !cards.length ? <p className="lm-none">{loading ? "Carregando as peças…" : "Ainda não há peça visual deste assunto."}</p> : null;
   const noVideos = <p className="lm-none">Ainda não há videoaula conferida só sobre este assunto.</p>;
   const dialog = <VideoWatchDialog video={watching} onClose={() => setWatching(null)} backLabel="Voltar à aula" />;
   const theme = videos[0];

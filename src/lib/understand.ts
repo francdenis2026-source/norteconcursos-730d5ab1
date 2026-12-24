@@ -141,11 +141,6 @@ function affinity(value: string, body: Set<string>, title: Set<string>) {
   for (const w of own) score += title.has(w) ? 3 : body.has(w) ? 1 : 0;
   return score / Math.sqrt(Math.max(4, own.size));
 }
-/** Itens da lista que mais falam do trecho; sem nenhum próximo, os primeiros. */
-export function closest<T>(list: T[], value: (x: T) => string, part: Source, n: number): T[] {
-  const found = best(list, value, new Set(terms(text(part.html))), new Set(terms(part.label)), 0.9, n);
-  return found.length ? found : list.slice(0, n);
-}
 const best = <T,>(list: T[], value: (x: T) => string, body: Set<string>, title: Set<string>, min: number, n: number) =>
   list.map((x) => ({ x, s: affinity(value(x), body, title) })).filter((r) => r.s >= min).sort((a, b) => b.s - a.s).slice(0, n).map((r) => r.x);
 
@@ -203,7 +198,7 @@ export function toolsFor(u: Understand, pieces = 0): Tool[] {
   const has = TOOL_ORDER.filter((tool) => filled(u, tool, pieces));
   // A analogia é da aula inteira: só aparece no trecho que tem poucos recursos próprios.
   if (has.length > 4 && has.includes("analogy") && !u.analogy?.first) has.splice(has.indexOf("analogy"), 1);
-  for (const tool of ["map", "pieces"] as Tool[]) if (has.length > 6 && has.includes(tool)) has.splice(has.indexOf(tool), 1);
+  for (const tool of ["map", "analogy"] as Tool[]) if (has.length > 6 && has.includes(tool)) has.splice(has.indexOf(tool), 1);
   return has.slice(0, 6);
 }
 

@@ -14,6 +14,7 @@ import { shownParts, type TheoryPart } from "@/lib/theoryParts";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { readingPartIds, importedPartIds } from "@/lib/lessonReadingProgress";
 import { markStudied, readDoneStudyIds, studyTopicId, subscribeStudyProgress } from "@/lib/studyProgress";
+import { drawingPart, isDrawing } from "@/data/lessonDrawings";
 import { useLessonPieces } from "@/lib/lessonPieces";
 import { disciplineTheme } from "@/lib/disciplineTheme";
 
@@ -91,11 +92,11 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
   const [kit, setKit] = useState<UnderstandKit | null>(null);
   useEffect(() => { let on = true; void import("@/components/study/Understand").then(m => { if (on) setKit(m); }).catch(() => { /* A aula continua sem os recursos extras. */ }); return () => { on = false; }; }, []);
   const { pieces: areaPieces } = useLessonPieces(localDiscipline);
-  const pieces = useMemo(() => areaPieces.filter(c => c.topic === search.a), [areaPieces, search.a]);
+  const pieces = useMemo(() => areaPieces.filter(c => c.topic === search.a && isDrawing(c)), [areaPieces, search.a]);
   const helped = useMemo(() => new Map(!kit ? [] : (full ? parts.map((_, i) => i) : [at]).map(i => [i, {
     html: kit.markTerms(parts[i]!.html, subject ?? title, kit.lessonTerms(search.a)),
     data: kit.understand(parts, i, search.a, subject ?? title),
-    pieces: kit.closest(pieces, c => `${c.title} ${c.sub ?? ""}`, parts[i]!, 4),
+    pieces: pieces.filter(c => drawingPart(c.id, parts.map(p => p.label)) === i),
   }])), [kit, full, at, parts, pieces, search.a, subject, title]);
   /** Recurso pedido no texto: vale para a parte `part`; `n` muda a cada toque. */
   const [asked, setAsked] = useState<{ part: number; tool: import("@/lib/understand").Tool; term?: string | undefined; n: number } | null>(null);

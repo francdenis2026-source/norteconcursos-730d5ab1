@@ -1,0 +1,32 @@
+import type { VisualCard } from "@/data/visualCards";
+
+/**
+ * Desenhos que mostram algo que o texto e o painel "Entender melhor" não mostram: caminho, ligação ou cena.
+ * Caderno, resumo, ficha, post-it, quadro e checklist repetem a aula em outro formato; continuam no Estudo Visual.
+ * Valor: trecho do título da parte da aula em que o desenho aparece (uma vez só).
+ */
+export const DRAWINGS: Record<string, string> = {
+  "nc-arq-pcac-conc-mapa": "Princípios e atributos",
+  "nc-arq-ciclo-fluxograma": "Três idades",
+  "nc-arq-gest-fluxo": "Protocolo e controle",
+  "nc-arq-pres-riscos": "Agentes de deterioração",
+  "nc-arq-pcac-info-mapa": "Recuperação da informação",
+  "claude-arquivologia-descarte-papel-digitalizado-fluxo": "Digitalização de documentos",
+  "claude-arquivologia-documento-digital-conceitual": "Conceitos fundamentais",
+  "claude-arquivologia-descricao-arquivistica-mapa": "Instrumentos de pesquisa",
+  "claude-arquivologia-nobrade-obrigatorios-palacio": "NOBRADE",
+  "nc-mapa-concordancia-nominal": "Concordância nominal",
+  "nc-mapa-crase": "Quando HÁ crase",
+  "nc-mapa-port-substantivacao": "As dez classes",
+  "nc-mapa-port-mesoclise": "Mesóclise",
+  "nc-historia-art5-domicilio": "Casa e sigilo",
+  "nc-mapa-administracao-publica": "Administração indireta",
+  "nc-mapa-dadm-extincao-atos": "Aprofundando os atos",
+  "nc-mapa-dadm-desconcentracao-descentralizacao": "desconcentração",
+  "nc-mapa-conectivos": "conectivos",
+  "nc-mapa-penal-imputabilidade": "Culpabilidade",
+  "claude-analise-relatorio-palacio": "Estrutura de um relatório",
+};
+export const isDrawing = (card: Pick<VisualCard, "id" | "image">) => !!card.image && card.id in DRAWINGS;
+/** Parte da aula em que o desenho entra. */
+export const drawingPart = (id: string, labels: string[]) => labels.findIndex((label) => label.includes(DRAWINGS[id] ?? "\0"));

@@ -1,16 +1,14 @@
-import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, BookOpenCheck, Check, ChevronDown, Columns2, Footprints, GitBranch, History, Layers, Lightbulb, MessageCircleQuestion, Puzzle, RotateCcw, StickyNote, X, type LucideIcon } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Check, ChevronDown, Columns2, Footprints, GitBranch, History, Image as ImageIcon, Lightbulb, Maximize2, MessageCircleQuestion, Puzzle, RotateCcw, StickyNote, X, type LucideIcon } from "lucide-react";
 import type { VisualCard } from "@/data/visualCards";
 import { toolsFor, understand, whichIs, type Table, type Term, type Tool, type Understand } from "@/lib/understand";
 import { understandLaw } from "@/lib/understandLaw";
 import { findTerm } from "@/lib/glossary";
 import "@/styles/understand.css";
 
-export { closest, lessonTerms, markTerms, toolsFor, understand } from "@/lib/understand";
+export { lessonTerms, markTerms, toolsFor, understand } from "@/lib/understand";
 export type { Tool, Understand } from "@/lib/understand";
-
-const TextPiece = lazy(() => import("@/components/flashcards/VisualCardsHub").then((m) => ({ default: m.TextPiece })));
 
 const TOOLS: Record<Tool, { label: string; icon: LucideIcon }> = {
   explain: { label: "Explicar", icon: MessageCircleQuestion },
@@ -19,7 +17,7 @@ const TOOLS: Record<Tool, { label: string; icon: LucideIcon }> = {
   timeline: { label: "Linha do tempo", icon: History },
   compare: { label: "Comparar", icon: Columns2 },
   map: { label: "Mapa mental", icon: GitBranch },
-  pieces: { label: "Peças visuais", icon: Layers },
+  pieces: { label: "Desenho", icon: ImageIcon },
   mnemonics: { label: "Macete", icon: StickyNote },
   cards: { label: "Flashcards", icon: Lightbulb },
   review: { label: "Revisar", icon: BookOpenCheck },
@@ -177,11 +175,12 @@ function Review({ items }: { items: Understand["review"] }) {
   return <><h4>Responda de memória, depois confira</h4><ul className="un-folds">{items.map((x) => <Fold key={x.q} title={x.q}><p>{x.a}</p></Fold>)}</ul></>;
 }
 
+/** O desenho já aparece no painel; o toque amplia. */
 function Pieces({ items }: { items: VisualCard[] }) {
   const [open, setOpen] = useState<VisualCard | null>(null);
   return <>
-    <ul className="un-pieces">{items.map((c) => <li key={c.id}><button type="button" onClick={() => setOpen(c)}><Layers aria-hidden="true" /><b>{c.title}</b><ArrowRight aria-hidden="true" /></button></li>)}</ul>
-    {open && <Sheet title={open.title} wide onClose={() => setOpen(null)}>{open.image ? <figure className="un-figure"><img src={open.image} alt={open.alt} />{open.caption && <figcaption>{open.caption}</figcaption>}</figure> : <Suspense fallback={<p>Carregando a peça…</p>}><TextPiece card={open} /></Suspense>}</Sheet>}
+    {items.map((c) => <button key={c.id} type="button" className="un-drawing" onClick={() => setOpen(c)} aria-label={`Ampliar: ${c.title}`}><img src={c.image} alt={c.alt} loading="lazy" /><span><Maximize2 aria-hidden="true" /> Ampliar</span></button>)}
+    {open && <Sheet title={open.title} wide onClose={() => setOpen(null)}><img className="un-figure" src={open.image} alt={open.alt} /></Sheet>}
   </>;
 }
 

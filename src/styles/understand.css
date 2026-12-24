@@ -124,27 +124,29 @@
     & .un-postit { display: grid; gap: .5rem; padding: 1rem !important; border-radius: .25rem .25rem 1rem .25rem; background: color-mix(in oklab, oklch(.87 .13 92) 22%, var(--card)); }
     & .un-postit > b { color: var(--u) !important; }
     & .un-trap { padding-top: .5rem !important; border-top: 1px dashed color-mix(in oklab, var(--u) 60%, transparent) !important; }
-    & .un-pieces { display: grid; gap: .375rem; }
-    & .un-pieces button { display: grid !important; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .625rem; width: 100%; min-height: 3rem !important; padding: .5rem .75rem !important; border: 1px solid var(--border) !important; border-radius: .625rem !important; background: transparent !important; color: var(--foreground) !important; font-size: .9375rem !important; line-height: 1.35 !important; }
-    & .un-pieces button:hover { background: var(--us) !important; }
-    & .un-pieces button > svg { color: var(--u) !important; }
-    & .un-pieces b { font-weight: 600; }
+    & .un-drawing { display: grid !important; gap: .5rem; width: 100%; padding: .5rem !important; border: 1px solid var(--border) !important; border-radius: .75rem !important; background: transparent !important; color: var(--foreground) !important; cursor: zoom-in; }
+    & .un-drawing img { width: 100%; height: auto; border-radius: .375rem; }
+    & .un-drawing span { display: flex; align-items: center; justify-content: center; gap: .375rem; font-size: .875rem; font-weight: 600; }
+    & .un-drawing:hover { border-color: var(--u) !important; }
   }
 
   html body dialog.un-sheet:not(#_):not(#__):not(#___) {
-    width: min(30rem, 100vw); height: 100dvh; max-width: none; max-height: none; margin: 0 0 0 auto !important; padding: 0 !important; border: 0; border-inline-start: 1px solid var(--border); background: var(--card); color: var(--foreground); overflow: hidden;
-    &[data-wide] { width: min(64rem, 100vw - 2rem); height: min(56rem, 100dvh - 2rem); margin: auto !important; border: 1px solid var(--border); border-radius: 1rem; }
+    width: min(28rem, 100vw - 1.5rem); height: fit-content; max-width: none; max-height: calc(100dvh - 1.5rem); margin: .75rem .75rem auto auto !important; padding: 0 !important; border: 1px solid var(--border); border-radius: .875rem; background: var(--card); color: var(--foreground); overflow: hidden;
+    &[data-wide] { width: fit-content; max-width: calc(100vw - 1.5rem); height: fit-content; max-height: calc(100dvh - 1.5rem); margin: auto !important; border: 1px solid var(--border); border-radius: .875rem; }
+    &[data-wide] .un-sheet-body { padding: 0 .75rem .75rem !important; }
     &[open] { animation: ir-in .2s ease-out; }
     &::backdrop { background: rgb(0 0 0 / 55%); }
-    & > div { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; }
+    & > div { display: grid; grid-template-rows: auto minmax(0, 1fr); max-height: calc(100dvh - 1.5rem); }
     & > div > header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .625rem .75rem .625rem 1rem !important; border-bottom: 1px solid var(--border); }
     & > div > header h2 { font-family: inherit !important; font-size: 1.0625rem !important; font-weight: 650 !important; line-height: 1.3 !important; color: var(--foreground) !important; }
     & > div > header button { display: grid !important; place-items: center; width: 2.5rem; height: 2.5rem; border: 0 !important; border-radius: .5rem !important; background: transparent !important; color: var(--foreground) !important; }
     & .un-sheet-body { overflow-y: auto; padding: 1rem !important; overscroll-behavior: contain; }
-    & .un-figure { display: grid; justify-items: center; gap: .75rem; }
-    & .un-figure img { max-width: 100%; height: auto; border-radius: .5rem; }
-    & .un-figure figcaption { max-width: 70ch; font-size: .9375rem; line-height: 1.5; color: var(--muted-foreground); }
+    & .un-figure { display: block; width: min(33rem, 100vw - 3.5rem); height: auto; border-radius: .5rem; }
   }
+  /* No celular a janela sobe de baixo, perto do polegar. */
+  @media (max-width: 40rem) { html body dialog.un-sheet:not(#_):not(#__):not(#___):not([data-wide]) { margin: auto .75rem .75rem !important; } }
+  /* Aba de apoio com muito conteúdo rola; antes as seções encolhiam e se sobrepunham no celular. */
+  html body .ir-reader .is-panel:not(#_) { grid-auto-rows: max-content !important; grid-template-rows: none !important; align-content: start !important; }
   /* A coluna de apoio ganha largura quando há espaço, para o painel respirar. */
   @media (min-width: 1100px) {
     html body .ir-reader .ir-canvas[data-support="true"]:not(#_) { grid-template-columns: 2.75rem minmax(0, 1fr) minmax(19rem, 25rem); }

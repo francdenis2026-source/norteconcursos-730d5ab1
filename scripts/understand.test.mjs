@@ -5,6 +5,9 @@ import { alignArquivologia } from "../src/data/arquivologiaInvestigador.ts";
 import { ANALOGIES } from "../src/data/lessonAnalogies.ts";
 import { lessonHtml, shownParts, splitTheory } from "../src/lib/theoryParts.ts";
 import { understandLaw } from "../src/lib/understandLaw.ts";
+import { drawingPart, isDrawing } from "../src/data/lessonDrawings.ts";
+import { VISUAL_CARDS } from "../src/data/visualCards.ts";
+import { PACKAGE_CARDS } from "../src/data/visualPackages.ts";
 import { lessonTerms, markTerms, toolsFor, understand, whichIs } from "../src/lib/understand.ts";
 
 const data = alignArquivologia(JSON.parse(readFileSync(new URL("../src/data/estudoPcAcConteudo.json", import.meta.url), "utf8")));
@@ -64,4 +67,13 @@ test("lei: usa só o texto vigente, cobra cada prazo e não entrega a resposta",
 test("lei: pena não vira prazo e artigo simples fica sem faixa", () => {
   assert.equal(understandLaw("Art. 2º Fazer algo:\n\nPena - reclusão, de 2 (dois) a 6 (seis) anos.\n\n§ 1º A pena é de 3 anos.").timeline.length, 0);
   assert.equal(toolsFor(understandLaw("Art. 3º Esta norma vale para todos.")).length, 0);
+});
+
+test("painel mostra só os 20 desenhos escolhidos, cada um em uma parte da aula", () => {
+  const drawings = [...VISUAL_CARDS, ...PACKAGE_CARDS].filter(isDrawing);
+  assert.equal(drawings.length, 20);
+  for (const c of drawings) {
+    const parts = all.filter((x) => x.id === c.topic).map((x) => x.p);
+    assert.ok(drawingPart(c.id, parts.map((p) => p.label)) >= 0, c.id);
+  }
 });
