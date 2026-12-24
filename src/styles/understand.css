@@ -31,6 +31,14 @@
     & button:is(:hover, [aria-pressed="true"]) { background: var(--us) !important; }
     & button:active { transform: scale(.97); }
   }
+  /* Folha da lei: o papel pode ser claro com o site escuro, e o contrário; as cores vêm da própria folha. */
+  html body .lw-read[data-paper] .un-strip:not(#_):not(#__):not(#___):not(#____) {
+    --ul: .5; --uc: .13; border-top-color: var(--pg-line) !important;
+    & > span { color: var(--pg-muted) !important; }
+    & button { color: var(--pg-text) !important; }
+    & button:is(:hover, [aria-pressed="true"]) { background: color-mix(in oklab, var(--u) 14%, transparent) !important; }
+  }
+  html body .lw-read[data-paper="escuro"] .un-strip:not(#_):not(#__):not(#___):not(#____) { --ul: .8; --uc: .12; }
   .un-slot { padding-block-end: .875rem; }
   html body .ir-reader:not(#_):not(#__):not(#___) .un-term { cursor: pointer; text-decoration: underline dotted 1.5px color-mix(in oklab, var(--pt, var(--primary)) 75%, transparent); text-underline-offset: .22em; border-radius: .2rem; }
   html body .ir-reader:not(#_):not(#__):not(#___) .un-term:is(:hover, :focus-visible) { background: color-mix(in oklab, var(--pt, var(--primary)) 18%, transparent); outline: 0; }
@@ -107,6 +115,8 @@
     & .un-card > * { text-align: center !important; }
     & .un-card b { font-size: 1.0625rem; font-weight: 700; line-height: 1.3; }
     & .un-card[data-turned] b { font-size: .875rem; color: var(--u) !important; }
+    & .un-card[data-cloze] b { font-size: .9375rem; font-weight: 450; line-height: 1.55; color: var(--foreground) !important; }
+    & .un-card[data-cloze] span { font-size: 1.125rem; font-weight: 700; color: var(--u) !important; }
     & .un-card[data-turned] > * { animation: ir-in .2s ease-out; }
     & .un-done { display: grid; justify-items: center; gap: .625rem; padding: 1.25rem .75rem; }
     & .un-done > svg { width: 1.75rem !important; height: 1.75rem !important; color: var(--u) !important; }

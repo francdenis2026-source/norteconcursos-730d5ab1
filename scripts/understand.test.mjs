@@ -4,6 +4,7 @@ import test from "node:test";
 import { alignArquivologia } from "../src/data/arquivologiaInvestigador.ts";
 import { ANALOGIES } from "../src/data/lessonAnalogies.ts";
 import { lessonHtml, shownParts, splitTheory } from "../src/lib/theoryParts.ts";
+import { understandLaw } from "../src/lib/understandLaw.ts";
 import { lessonTerms, markTerms, toolsFor, understand, whichIs } from "../src/lib/understand.ts";
 
 const data = alignArquivologia(JSON.parse(readFileSync(new URL("../src/data/estudoPcAcConteudo.json", import.meta.url), "utf8")));
@@ -38,4 +39,29 @@ test("sublinhar termos não muda nenhuma palavra da aula", () => {
 test("analogia nova só em aula existente, sempre com o limite da comparação", () => {
   const ids = new Set(lessons.map(({ t }) => t.id));
   for (const [id, [text, limit]] of Object.entries(ANALOGIES)) assert.ok(ids.has(id) && text.length > 60 && limit.length > 40, id);
+});
+
+const ART10 = `Art. 10. O inquérito deverá terminar no prazo de 10 dias, se o indiciado tiver sido preso em flagrante, ou no prazo de 30 dias, quando estiver solto.
+
+§ 1o A autoridade fará minucioso relatório e enviará os autos ao juiz competente. (Redação dada pela Lei nº 1, de 2020)
+
+§ 2o No relatório poderá a autoridade indicar testemunhas que não tiverem sido inquiridas.
+
+§ 3o (Revogado pela Lei nº 2, de 2021)`;
+
+test("lei: usa só o texto vigente, cobra cada prazo e não entrega a resposta", () => {
+  const u = understandLaw(ART10);
+  assert.deepEqual(u.cards.map((c) => c.text), ["10 dias", "30 dias"]);
+  for (const c of u.cards) assert.ok(c.term.includes("____") && !c.term.includes(c.text));
+  assert.equal(u.timeline[0].when, "10 dias e 30 dias");
+  assert.deepEqual(u.map.map((x) => x.term.split(":")[0]), ["Caput", "§ 1º", "§ 2º"]);
+  assert.ok(!JSON.stringify(u).includes("Redação dada"));
+  const spelled = understandLaw("Art. 1º A alíquota será de 2% (dois por cento) da receita.").cards[0];
+  assert.equal(spelled.text, "2% (dois por cento)");
+  assert.ok(!spelled.term.includes("dois"));
+});
+
+test("lei: pena não vira prazo e artigo simples fica sem faixa", () => {
+  assert.equal(understandLaw("Art. 2º Fazer algo:\n\nPena - reclusão, de 2 (dois) a 6 (seis) anos.\n\n§ 1º A pena é de 3 anos.").timeline.length, 0);
+  assert.equal(toolsFor(understandLaw("Art. 3º Esta norma vale para todos.")).length, 0);
 });

@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { ArrowRight, BookOpenCheck, Check, ChevronDown, Columns2, Footprints, GitBranch, History, Layers, Lightbulb, MessageCircleQuestion, Puzzle, RotateCcw, StickyNote, X, type LucideIcon } from "lucide-react";
 import type { VisualCard } from "@/data/visualCards";
 import { toolsFor, understand, whichIs, type Table, type Term, type Tool, type Understand } from "@/lib/understand";
+import { understandLaw } from "@/lib/understandLaw";
 import { findTerm } from "@/lib/glossary";
 import "@/styles/understand.css";
 
@@ -167,7 +168,7 @@ function Cards({ items }: { items: Term[] }) {
   if (!card) return <div className="un-done" role="status"><Check aria-hidden="true" /><p>Você lembrou os {items.length} cartões deste trecho.</p><button type="button" className="un-act" onClick={() => setQueue(items.map((_, i) => i))}><RotateCcw aria-hidden="true" /> Repetir</button></div>;
   const answer = (known: boolean) => { setTurned(false); setQueue((q) => known ? q.slice(1) : [...q.slice(1), q[0]!]); };
   return <>
-    <button type="button" className="un-card" data-turned={turned || undefined} aria-expanded={turned} onClick={() => setTurned(!turned)}><b>{card.term}</b>{turned ? <span>{card.text}</span> : <small>Explique em voz alta e toque para conferir</small>}</button>
+    <button type="button" className="un-card" data-cloze={card.term.includes("____") || undefined} data-turned={turned || undefined} aria-expanded={turned} onClick={() => setTurned(!turned)}><b>{card.term}</b>{turned ? <span>{card.text}</span> : <small>{card.term.includes("____") ? "Complete o texto da lei e toque para conferir" : "Explique em voz alta e toque para conferir"}</small>}</button>
     <div className="un-row"><small role="status">{queue.length === 1 ? "Último cartão" : `Faltam ${queue.length} cartões`}</small>{turned && <><button type="button" className="un-act" onClick={() => answer(false)}>Rever depois</button><button type="button" className="un-act" data-main onClick={() => answer(true)}>Lembrei</button></>}</div>
   </>;
 }
@@ -238,6 +239,16 @@ export function UnderstandMaterial({ root, watch, discipline }: { root: RefObjec
 function UnderstandSection({ slots, at, discipline }: { slots: Slot[]; at: number; discipline: string }) {
   const title = slots[at]!.title;
   const data = useMemo(() => understand(slots.map((s) => ({ label: s.title, html: s.html })), at, "", discipline), [slots, at, discipline]);
+  return <StripWithSheet title={title} data={data} />;
+}
+
+/** Artigo de lei: recursos montados com o próprio texto oficial. */
+export function UnderstandLaw({ title, body }: { title: string; body: string }) {
+  const data = useMemo(() => understandLaw(body), [body]);
+  return <div className="un-slot no-print"><StripWithSheet title={title} data={data} /></div>;
+}
+
+function StripWithSheet({ title, data }: { title: string; data: Understand }) {
   const [tool, setTool] = useState<Tool | null>(null);
   return <>
     <UnderstandStrip data={data} onPick={setTool} />

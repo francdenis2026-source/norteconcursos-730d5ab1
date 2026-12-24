@@ -82,6 +82,8 @@ type Search = {
 const pick = (v: unknown) =>
   typeof v === "string" && v ? v : typeof v === "number" ? String(v) : undefined;
 
+const UnderstandMaterial = React.lazy(() => import("@/components/study/Understand").then((m) => ({ default: m.UnderstandMaterial })));
+
 export const Route = createFileRoute("/dashboard/study-room")({
   validateSearch: (s: Record<string, unknown>): Search => ({
     edital: pick(s["edital"]),
@@ -153,6 +155,7 @@ function StudyRoomPage() {
   const [slug, setSlug] = React.useState<string | null>(null);
   // O material aberto vale só enquanto pertence ao assunto atual (trocar de matéria não o mantém).
   const currentSlug = slug && exact.some((r) => r.m.slug === slug) ? slug : (exact[0]?.m.slug ?? "");
+  const sheet = React.useRef<HTMLDivElement>(null);
   const { data: material, isPending: loadingMaterial } = useStudyMaterial(
     currentSlug,
     real && !!currentSlug,
@@ -366,8 +369,9 @@ function StudyRoomPage() {
                   <p className="mb-3 text-xs text-muted-foreground">
                     {material.topic_label} · {readingMinutes(material.body_md)} min de leitura
                   </p>
-                  <div className="surface-card library-body">
+                  <div ref={sheet} className="surface-card library-body">
                     <Markdown source={material.body_md} discipline={material.discipline} />
+                    <React.Suspense fallback={null}><UnderstandMaterial key={material.slug} root={sheet} watch={material.body_md} discipline={material.discipline} /></React.Suspense>
                     <MaterialSignature />
                   </div>
                   <Link

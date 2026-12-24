@@ -2,7 +2,7 @@ import { materialPracticeSearch } from "@/lib/materialPractice";
 import { MaterialPractice } from "@/components/library/MaterialPractice";
 import { LibraryDailyGate } from "@/components/dashboard/LibraryDailyGate";
 import { acreDate } from "@/lib/acreTime";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate, useParams } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -58,6 +58,8 @@ import {
 } from "@/lib/legalCourseSearch";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
 import { legalStudyCaveat } from "@/lib/legalStudyCaveats";
+
+const UnderstandLaw = lazy(() => import("@/components/study/Understand").then((m) => ({ default: m.UnderstandLaw })));
 
 export const Route = createFileRoute("/dashboard/legal-course/$slug")({
   component: LegalCoursePageGated,
@@ -757,6 +759,7 @@ function UnitLesson({
               searchQuery={searchQuery}
               tools={<PaperPicker paper={paper} onChoose={onPaper} />}
             />
+            {!excluded && !unit.unit_key.startsWith("anexo-") && <SafeBoundary><Suspense fallback={null}><UnderstandLaw key={unit.id} title={rubric ? `${unit.label}: ${rubric}` : unit.label} body={body} /></Suspense></SafeBoundary>}
           </div>
           {unit.recall.figures
             ?.filter((figure) => isStudySourceUrl(figure.url))
