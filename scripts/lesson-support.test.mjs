@@ -217,3 +217,12 @@ test("aula completa: uma coluna em etapas e tabela que vira cartão na coluna es
   const css = ler("src/styles/investigator-reading-workspace.css");
   assert.doesNotMatch(css, /\.ir-all \{[^}]*auto-fit/);
 });
+
+test("caixas de texto: uma regra única justifica, separa sílabas e vence as regras antigas", () => {
+  const css = ler("src/styles/prose-alignment.css");
+  assert.match(css, /@layer nc-interface\.prose-alignment \{/);
+  assert.match(css, /\.un :is\(p, li\):not\(\.un-about, \.un-card \*, button \*\)/);
+  assert.match(css, /text-align: justify !important; text-align-last: left !important;/);
+  assert.match(css, /hyphens: auto !important;/);
+  assert.match(ler("src/routes/__root.tsx"), /prose-alignment\.css/);
+});

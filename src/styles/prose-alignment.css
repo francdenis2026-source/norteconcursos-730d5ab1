@@ -1,0 +1,26 @@
+/* Alinhamento único dos textos corridos das caixas: justificado, com a última linha à esquerda e
+   palavras longas separadas em sílabas, para não abrir buracos nas colunas estreitas.
+   A subcamada vence as regras antigas (!important em subcamada tem prioridade), então basta incluir a caixa aqui.
+   Ficam de fora, de propósito: títulos, botões, menus, tabelas e textos centralizados. */
+@layer nc-interface.prose-alignment {
+  /* Aulas e painel da disciplina */
+  .un :is(p, li):not(.un-about, .un-card *, button *),
+  .ir-next-up small,
+  :is(.dk-head, .dk-tip, .dk-col) p,
+  /* Edital, prioridades e trânsito */
+  :is(.eb-head, .eb-side, .eb-foot) p, .eo-subs span,
+  :is(.ct-head, .ct-facts) p,
+  /* Leis, materiais, dicionário, revisão, redação e questões */
+  .lx-scene p, .vcx-about p, .rk-fold .rk-note,
+  .rd-lead, :is(.rd-ticks, .rd-warn) li, .performance-page .text-sm.text-muted-foreground:not(.text-center, .text-center *),
+  /* Calculadora penal */
+  :is(.pn-verdict, .pn-result) p, .pn-lead, .pn-marks small, .pn-notes li,
+  /* Páginas públicas e suporte */
+  :is(.ap-tools__menu, .ap-tools__text, .ap-story__body, .ap-story__line) p, .ap-story__method dd,
+  :is(.nh-screens__head, .nh-chase, .nh-code) p, .nh-screens__copy span, .nh-screens__note, .nh-exams__note,
+  .su-answers p, .su-after li {
+    text-align: justify !important; text-align-last: left !important; text-justify: inter-word;
+    hyphens: auto !important; -webkit-hyphens: auto !important; hyphenate-limit-chars: 5 2 3;
+    overflow-wrap: break-word; text-wrap: wrap !important;
+  }
+}
