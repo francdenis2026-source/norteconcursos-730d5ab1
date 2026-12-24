@@ -10,9 +10,9 @@
  *
  *   node --import ./scripts/alias.mjs scripts/gerar-narracao.mjs leginst            só mostra o que falta
  *   KOKORO=~/kokoro node --import ./scripts/alias.mjs scripts/gerar-narracao.mjs leginst --gravar
- *   ... --aula <id>   limita a uma aula
+ *   ... --aula <id>   limita a uma aula      ... --voz pm_alex   grava outra voz (padrão: a primeira do catálogo)
  *
- * O que já foi gravado não é refeito. Cada parte sai em todas as vozes de src/data/narracao.json.
+ * O que já foi gravado não é refeito. As vozes ficam em src/data/narracao.json.
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -37,28 +37,31 @@ function main() {
   const args = process.argv.slice(2);
   const file = (path) => fileURLToPath(new URL("../" + path, import.meta.url));
   const catalog = JSON.parse(readFileSync(file("src/data/narracao.json"), "utf8"));
-  const all = partesDaMateria(args[0], args.includes("--aula") ? args[args.indexOf("--aula") + 1] : undefined);
+  const opt = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+  const all = partesDaMateria(args[0], opt("--aula"));
   const unique = [...new Map(all.map((p) => [p.key, p])).values()];
-  const jobs = catalog.vozes.map(({ id }) => {
-    const dir = file(`public${catalog.base}/${id}`);
-    return { id, dir, todo: unique.filter((p) => !existsSync(`${dir}/${p.key}.mp3`)) };
-  });
-  for (const { id, todo } of jobs) console.log(`${id}: ${all.length} partes, ${todo.length} a gravar.`);
+  const voice = catalog.vozes.find(({ id }) => id === (opt("--voz") ?? catalog.vozes[0].id));
+  if (!voice) throw new Error("Voz fora do catálogo.");
+  const dir = file(`public${catalog.base}/${voice.id}`);
+  const todo = unique.filter((p) => !existsSync(`${dir}/${p.key}.mp3`));
+  console.log(`${args[0]}, ${voice.nome}: ${all.length} partes, ${todo.length} a gravar.`);
   if (!args.includes("--gravar")) return;
   const home = process.env.KOKORO;
   if (!home) throw new Error("Informe a pasta do Kokoro em KOKORO.");
-  // Uma voz por vez: o Kokoro já usa todos os núcleos, e duas juntas saem mais devagar.
-  for (const { id, dir, todo } of jobs) {
-    if (!todo.length) continue;
+  if (todo.length) {
     mkdirSync(dir, { recursive: true });
-    const run = spawnSync(`${home}/v/bin/python`, ["-I", file("scripts/narracao-kokoro.py"), home, id, dir], { input: JSON.stringify(todo), stdio: ["pipe", "inherit", "inherit"] });
+    const run = spawnSync(`${home}/v/bin/python`, ["-I", file("scripts/narracao-kokoro.py"), home, voice.id, dir], { input: JSON.stringify(todo), stdio: ["pipe", "inherit", "inherit"] });
     if (run.error) throw run.error;
-    if (run.status !== 0) throw new Error(`${id}: o Kokoro parou (${run.status ?? run.signal}). As partes prontas foram mantidas; rode de novo para continuar.`);
+    if (run.status !== 0) throw new Error(`O Kokoro parou (${run.status ?? run.signal}). As partes prontas foram mantidas; rode de novo para continuar.`);
   }
+  voice.faixas.push(...unique.map((p) => p.key));
   // Áudio de texto que mudou não serve mais: sai do catálogo e da pasta.
   const current = new Set(["estatistica", ...conteudo.subjects.map((s) => s.id).filter((id) => id !== "estatistica")].flatMap((id) => partesDaMateria(id).map((p) => p.key)));
-  catalog.faixas = [...new Set([...catalog.faixas, ...all.map((p) => p.key)])].filter((key) => current.has(key)).sort();
-  for (const { dir } of jobs) for (const name of readdirSync(dir)) if (name.endsWith(".mp3") && !current.has(name.slice(0, -4))) rmSync(`${dir}/${name}`);
+  for (const each of catalog.vozes) {
+    each.faixas = [...new Set(each.faixas)].filter((key) => current.has(key)).sort();
+    const folder = file(`public${catalog.base}/${each.id}`);
+    for (const name of readdirSync(folder)) if (name.endsWith(".mp3") && !current.has(name.slice(0, -4))) rmSync(`${folder}/${name}`);
+  }
   writeFileSync(file("src/data/narracao.json"), JSON.stringify(catalog, null, 2) + "\n");
 }
 

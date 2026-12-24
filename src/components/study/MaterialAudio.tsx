@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Pause, Play, Square, Volume2, VolumeX } from "lucide-react";
-import { NARRATION_VOICES, narrationTracks, savedVoice, saveVoice } from "@/lib/narration";
+import { narrationVoices, savedVoice, saveVoice } from "@/lib/narration";
 import { speechChunks } from "@/lib/speechText";
 import "@/styles/material-audio.css";
 
@@ -50,9 +50,11 @@ export function MaterialAudio({
   // Geração da leitura: callbacks de uma leitura cancelada não mexem no estado.
   const runRef = useRef(0);
   const [voice, setVoice] = useState(savedVoice);
-  const tracks = useMemo(() => narrationTracks(parts, voice), [parts, voice]);
+  const voices = useMemo(() => narrationVoices(parts), [parts]);
+  /** A voz escolhida; nas aulas em que ela não gravou, a padrão. */
+  const current = voices.find(({ id }) => id === voice) ?? voices[0];
   const [broken, setBroken] = useState(false);
-  const recorded = broken ? null : tracks;
+  const recorded = broken ? null : current?.tracks ?? null;
   const player = useRef<HTMLAudioElement>(null);
   const supported = typeof window !== "undefined" && "speechSynthesis" in window;
 
@@ -156,7 +158,7 @@ export function MaterialAudio({
   const changeVoice = (next: string) => {
     setVoice(next);
     saveVoice(next);
-    const audio = player.current, url = narrationTracks(parts, next)?.[position];
+    const audio = player.current, url = voices.find(({ id }) => id === next)?.tracks[position];
     if (!audio || !url || (status !== "speaking" && status !== "paused")) return;
     const done = audio.duration ? audio.currentTime / audio.duration : 0;
     audio.onloadedmetadata = () => {
@@ -260,10 +262,10 @@ export function MaterialAudio({
               </button>
             </>
           )}
-          {recorded && <label className="nc-audio__rate">
+          {recorded && voices.length > 1 && <label className="nc-audio__rate">
             {!compact && <span>Voz</span>}
-            <select value={voice} onChange={(event) => changeVoice(event.target.value)} aria-label="Voz da narração" title="Voz da narração">
-              {NARRATION_VOICES.map(({ id, nome }) => <option key={id} value={id}>{nome}</option>)}
+            <select value={current?.id} onChange={(event) => changeVoice(event.target.value)} aria-label="Voz da narração" title="Voz da narração">
+              {voices.map(({ id, nome }) => <option key={id} value={id}>{nome}</option>)}
             </select>
           </label>}
           <label className="nc-audio__rate">

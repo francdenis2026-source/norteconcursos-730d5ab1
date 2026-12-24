@@ -16,7 +16,7 @@ const LETTERS: Record<string, string> = {
 };
 const MONTHS = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 /** Siglas que o Kokoro leria como palavra ou número romano (IP "ip", DRE "dri", CMV 905): vão letra por letra. */
-const SPELLED = /(?<![\p{L}-])(?:IC|IML|IP|ICP|DOCX|MI|DNA|TCO|ADPF|ADI|OS|EP|CV|CMV|DRE|DVA|DLPA|ICMS|UDP|AES|IA|RSA|IPS|IDS|PDCA|LDO|PPA|FPE|ZPE|AC|AM|RO|EUA|UTC|IMSI|TJAC|PMAC|IPVA|INSS)(?![\p{L}-])/gu;
+const SPELLED = /(?<![\p{L}-])(?:IC|IML|ADCT|DAC|IP|ICP|DOCX|MI|DNA|TCO|ADPF|ADI|OS|EP|CV|CMV|DRE|DVA|DLPA|ICMS|UDP|AES|IA|RSA|IPS|IDS|PDCA|LDO|PPA|FPE|ZPE|AC|AM|RO|EUA|UTC|IMSI|TJAC|PMAC|IPVA|INSS)(?![\p{L}-])/gu;
 
 const ROMAN: Record<string, number> = { I: 1, V: 5, X: 10, L: 50, C: 100 };
 const romanValue = (text: string) => [...text].reduce((sum, letter, i) => sum + (ROMAN[letter]! < (ROMAN[text[i + 1] ?? ""] ?? 0) ? -1 : 1) * ROMAN[letter]!, 0);
@@ -43,15 +43,18 @@ export function narrationText(html: string): string {
       .replace(/((?:artigo|parágrafo) \d+[º°]?(?:-[A-Z])?), ([IVXLC]+)\b/g, (_, before: string, roman: string) => `${before}, inciso ${romanValue(roman)}`)
       .replace(/(?<![\p{L}\d-])(?=[IVXL]{2})(?:XL|L?X{0,3})(?:IX|IV|V?I{0,3})(?![\p{L}\d-])/gu, (roman) => String(romanValue(roman)))
       // Acento só para a voz: sem ele o Kokoro diz "versús" e "zélo".
-      .replace(/\bversus\b/gi, "vérsus").replace(/\bzelo\b/gi, "zêlo").replace(/\bscanner(s?)\b/gi, "escâner$1").replace(/\bhash\b/gi, "résh")
+      .replace(/\bversus\b/gi, "vérsus").replace(/\bzelo\b/gi, "zêlo").replace(/\bmenosprezo\b/gi, "menosprêzo").replace(/\bscanner(s?)\b/gi, "escâner$1").replace(/\bhash\b/gi, "résh")
       .replace(/\s*\|\s*/g, "; ")
       .replace(/\b(0?[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\/((?:19|20)\d\d)\b/g, (_, day: string, month: string, year: string) => `${Number(day)} de ${MONTHS[Number(month) - 1]} de ${year}`)
+      .replace(/(\b(?:em|até|dia|desde) )(0?[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])\b(?!\/)/gi, (_, before: string, day: string, month: string) => `${before}${Number(day)} de ${MONTHS[Number(month) - 1]}`)
+      .replace(/(\d\.\d{3})\/(\d\d)\b(?!\d)/g, (_, law: string, year: string) => `${law} de ${Number(year) > 30 ? 19 : 20}${year}`)
+      .replace(/R\$\s*(\d[\d.]*(?:,\d+)?)(\s+(?:mil|milhão|milhões|bilhão|bilhões)\b)?/g, (_, value: string, scale = "") => `${value}${scale}${/lh/.test(scale) ? " de" : ""} reais`)
       // Número de lei: "39/1993" seria lido como trinta e nove mil novecentos...
       .replace(/(\d)\/((?:19|20)\d\d)\b/g, "$1 de $2")
       .replace(/(?<![\d/.,])(\d)\/(\d{1,2})(?![\d/])/g, (all, top: string, low: string) => FRACTIONS[`${top}/${low}`] ?? all.replace("/", " sobre "))
       .replace(/(\p{L})\s*\/\s*(?=\p{L})/gu, "$1 ou ")
-      .replace(/\s*=\s*/g, " igual a ").replace(/\s+\+\s*(?=[\p{L}\d])/gu, " mais ")
-      .replace(/\s*[→⇒➡]\uFE0F?\s*/gu, ", ").replace(/[\p{Extended_Pictographic}\uFE0F]/gu, " ").replace(/\s*[·•]\s*/g, "; ").replace(/\s+×\s+(?=\p{L})/gu, " vérsus ")
+      .replace(/\s*=\s*/g, " igual a ").replace(/(?<=[\p{L}\d)%])\s*\+\s*(?=[\p{L}\d(])/gu, " mais ")
+      .replace(/\s*[→⇒➡]\uFE0F?\s*/gu, ", ").replace(/[\p{Extended_Pictographic}\uFE0F\u20E3]/gu, " ").replace(/\s*[·•]\s*/g, "; ").replace(/\s+×\s+(?=\p{L})/gu, " vérsus ")
       .replace(/\s+/g, " ").replace(/\s+([,.;:!?)%”])/g, "$1").replace(/([(“])\s+/g, "$1").replace(/^[,;\s]+/, "").trim())
     .filter((line) => /[\p{L}\d]/u.test(line))
     .map((line) => /[.!?…:;]["”»)]?$/.test(line) ? line : `${line}.`)
@@ -71,26 +74,28 @@ export function narrationKey(text: string): string {
   return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36).padStart(11, "0");
 }
 
-/** `faixas` lista as partes gravadas em todas as `vozes`; a primeira voz é a padrão. */
-export type NarrationCatalog = { base: string; vozes: { id: string; nome: string }[]; faixas: string[] };
-export const NARRATION_VOICES = catalog.vozes;
+/** Cada voz lista as partes que gravou; a primeira é a padrão e a única usada nas matérias novas. */
+export type NarrationCatalog = { base: string; vozes: { id: string; nome: string; faixas: string[] }[] };
 const VOICE_KEY = "norte:narracao-voz";
 
 export function savedVoice(): string {
   try {
-    const saved = localStorage.getItem(VOICE_KEY);
-    if (NARRATION_VOICES.some((voice) => voice.id === saved)) return saved!;
-  } catch { /* preferência opcional */ }
-  return NARRATION_VOICES[0]!.id;
+    return localStorage.getItem(VOICE_KEY) ?? "";
+  } catch {
+    return "";
+  }
 }
 export function saveVoice(id: string) {
   try { localStorage.setItem(VOICE_KEY, id); } catch { /* preferência opcional */ }
 }
 
-/** Endereços dos áudios, na ordem das partes; null se faltar algum (aí vale a voz do aparelho). */
-export function narrationTracks(parts: string[] | undefined, voice: string, from: NarrationCatalog = catalog): string[] | null {
-  if (!parts?.length || !from.faixas.length) return null;
-  const ready = new Set(from.faixas);
+export type NarrationVoice = { id: string; nome: string; tracks: string[] };
+/** Vozes que gravaram todas as partes, com os áudios em ordem. Vazio se faltar algum: aí vale a voz do aparelho. */
+export function narrationVoices(parts: string[] | undefined, from: NarrationCatalog = catalog): NarrationVoice[] {
+  if (!parts?.length) return [];
   const keys = parts.map((html) => narrationKey(narrationText(html)));
-  return keys.every((key) => ready.has(key)) ? keys.map((key) => `${from.base}/${voice}/${key}.mp3`) : null;
+  return from.vozes.flatMap(({ id, nome, faixas }) => {
+    const ready = new Set(faixas);
+    return keys.every((key) => ready.has(key)) ? [{ id, nome, tracks: keys.map((key) => `${from.base}/${id}/${key}.mp3`) }] : [];
+  });
 }
