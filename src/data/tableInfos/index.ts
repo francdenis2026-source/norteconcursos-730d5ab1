@@ -1,6 +1,7 @@
 /**
  * Botão (i) nas tabelas da aula: o que é cada categoria e um exemplo.
  * Chaves: assunto → título da primeira coluna da tabela → texto exato da célula (ou do título da coluna).
+ * A chave "Teste rápido" guarda as perguntas dessa seção: pergunta exata → explicação e exemplo.
  * Exemplos fictícios. O artigo de lei citado é o mesmo que a aula já traz.
  */
 export type TableInfo = readonly [explanation: string, example: string];

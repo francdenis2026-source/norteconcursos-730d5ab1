@@ -61,7 +61,7 @@
   @media (max-width: 40rem) { @supports (position-area: bottom) { html body .ir-reader:not(#_):not(#__):not(#___) .ci-box { position-area: bottom span-all; position-try-fallbacks: flip-block; justify-self: center; margin-inline: 1rem; } } }
   .ci-heads { display: none; }
   @container aula (max-width: 34rem) { html body .ir-reader:not(#_):not(#__):not(#___) .ir-text table > caption { display: block !important; width: 100% !important; } .ci-heads { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-block: .75rem .5rem; font-weight: 600; } }
-  @media print { .ci-heads { display: none !important; } .ci > i { display: none !important; } }
+  @media print { .ci-more, .ci-heads { display: none !important; } .ci > i { display: none !important; } }
 
   html body .un:not(#_):not(#__):not(#___) {
     display: grid; flex: none; grid-auto-rows: max-content; align-content: start; height: auto !important; gap: .875rem; min-width: 0; font-size: .9375rem; line-height: 1.5; color: var(--foreground);

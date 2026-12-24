@@ -146,26 +146,51 @@ export const INFOS: TableInfos = {
     "Preventiva": ["Não tem prazo fixo e cabe na investigação ou no processo. O juiz não decreta sem pedido.", "O investigado ameaça testemunhas, e o delegado representa pela prisão."],
     "Custódia": ["É a audiência em que o juiz ouve o preso e verifica se a prisão foi legal.", "Preso às 10h de segunda, deve ser apresentado até as 10h de terça."],
   } },
-  leginst_est: { "Ponto": {
+  leginst_est: {
+    "Teste rápido": {
+      "Licença-prêmio: quanto e a cada quanto tempo?": ["É um descanso pago que o servidor ganha por tempo de serviço. A cada 5 anos de trabalho, são 3 meses.", "Quem completa 10 anos de serviço, cumprindo as condições, soma dois períodos de 3 meses."],
+      "Adicional de hora extra?": ["A hora que passa da jornada vale metade a mais que a hora comum. O limite é de 2 horas extras por jornada.", "Se a hora comum vale R$ 20, a hora extra vale R$ 30."],
+      "Licença para interesses particulares é remunerada?": ["O servidor se afasta por um motivo pessoal, sem receber salário. Só vale para quem já é estável e dura até 2 anos.", "Um servidor estável quer passar um ano fora do país para acompanhar um projeto próprio: fica sem salário nesse tempo."],
+    },
+    "Ponto": {
     "Posse": ["É o ato em que o nomeado aceita o cargo. O prazo conta da publicação da nomeação.", "Nomeação publicada em 1º de junho: a posse pode ocorrer nos 30 dias seguintes."],
     "Exercício": ["É começar a trabalhar de fato, depois da posse.", "Tomou posse na segunda: tem até quinta, se não houver feriado."],
     "Suspensão": ["É o afastamento como punição. Os 90 dias são a duração; os 2 anos, o prazo para punir.", "Não troque: a pena não dura 2 anos."],
     "Advertência": ["É a punição mais leve, por escrito. A Administração tem 180 dias para aplicá-la.", "Falta leve conhecida em janeiro e esquecida até dezembro: já prescreveu."],
     "Demissão": ["É a perda do cargo como punição. O prazo para punir é de 5 anos.", "Falta grave conhecida em 2026 pode ser punida até 2031, sem contar as interrupções."],
   } },
-  leginst_lon: { "Ponto": {
+  leginst_lon: {
+    "Teste rápido": {
+      "A polícia civil exerce a polícia judiciária privativamente?": ["“Privativamente” quer dizer que essa tarefa é dela: investigar crimes e ajudar a Justiça. Há duas exceções: crimes militares e crimes de competência da União.", "Um roubo comum é investigado pela Polícia Civil. Um crime contra um órgão federal, pela Polícia Federal."],
+      "Idade mínima para ingresso?": ["É a menor idade para entrar na carreira. É só um dos requisitos: também se exige concurso e curso superior.", "Quem tem 18 anos, mas ainda não terminou a faculdade, cumpre a idade e não cumpre a escolaridade."],
+      "Uso da força deve ser como?": ["“Diferenciado” quer dizer ajustado a cada situação. O policial usa o meio mais leve que resolva: conversa, contenção física, instrumento menos letal e, por último, arma de fogo. Se o risco cai, a força também cai. Não é tratar pessoas de forma desigual.", "Um suspeito desarmado não quer sair do carro: o policial conversa e, se preciso, imobiliza. Atirar seria excesso. Se ele aponta uma arma para alguém, a resposta pode ser mais forte."],
+    },
+    "Ponto": {
     "Natureza": ["A Lei 14.735/2023 traz regras gerais para todas as polícias civis. Cada estado faz a própria lei, respeitando essas regras.", "No Acre, a lei própria é a LC 129/2004."],
     "Cargos": ["São os três cargos da lei nacional. O perito só entra se a perícia fizer parte da polícia civil.", "“Escrivão” e “agente” não aparecem na lista: o nome agora é oficial investigador."],
     "Ingresso": ["É por concurso, com curso superior. Para investigador, serve qualquer área.", "Quem é formado em Administração pode concorrer."],
     "Investigador": ["Trabalha sob determinação ou coordenação do delegado.", "O delegado determina a diligência, e o investigador a executa e relata."],
   } },
-  leginst_lc: { "Ponto": {
+  leginst_lc: {
+    "Teste rápido": {
+      "Quais são as três penas principais?": ["Da mais leve para a mais grave: advertência é o aviso por escrito; suspensão afasta por um tempo; demissão tira o cargo. Cassar o porte de arma e o tratamento psicológico são penas acessórias, que acompanham a principal.", "Uma falta do 2º grupo, como descumprir ordem superior legítima, leva à suspensão de até 60 dias."],
+      "Quando o PAD é obrigatório?": ["PAD é o processo administrativo disciplinar. Como a demissão é a pena mais grave, ninguém pode ser demitido sem esse processo, com direito de defesa. Nas outras faltas, a sindicância pode bastar.", "Um policial é acusado de exigir dinheiro para não agir. A falta pode dar demissão, então é preciso abrir o PAD."],
+      "Prazo da sindicância e do PAD?": ["A sindicância é a apuração mais simples, por isso tem prazo menor. O PAD trata do caso mais grave e tem o dobro do tempo. A prorrogação da sindicância precisa de pedido fundamentado.", "Se a questão disser que o PAD dura 30 dias, ela trocou o prazo dele pelo da sindicância."],
+      "O policial afastado preventivamente perde o salário?": ["O afastamento preventivo é uma cautela para não atrapalhar a apuração. Ainda não há culpa decidida, então não é punição. Dura até 30 dias e pode ser prorrogado por igual período.", "João é afastado por 30 dias enquanto a falta é apurada e continua recebendo. Se depois for suspenso, esses dias são descontados da pena."],
+    },
+    "Ponto": {
     "LC 129/2004": ["É a lei própria da Polícia Civil do Acre: organização, carreiras, direitos, deveres e disciplina.", "Dúvida sobre punição do policial civil: comece por ela."],
     "LC 496/2025": ["Juntou os cargos de escrivão e agente em um só: oficial investigador de polícia.", "Quem era escrivão ou agente passou a ter o novo nome de cargo."],
     "LC 39/1993": ["É o estatuto geral dos servidores do Acre. Só vale para o policial no que a LC 129 não tratar.", "Se a LC 129 já traz a regra, a LC 39 não se aplica."],
     "Lotação inicial": ["É o primeiro local de trabalho depois da formação. A lei dá preferência a municípios do interior.", "O novo investigador pode começar em Feijó, e não em Rio Branco."],
   } },
   leginst_pccr: {
+    "Teste rápido": {
+      "Qual é o núcleo comum de toda promoção?": ["São os quatro requisitos exigidos em qualquer mudança de classe, todos ao mesmo tempo. A média é a das avaliações do triênio, e a capacitação é a dos três últimos anos.", "Carla tem 36 meses na classe, conduta aprovada e média 85, mas só 100 horas de capacitação. Ainda não pode ser promovida."],
+      "Quem homologa a promoção?": ["Homologar é confirmar oficialmente. A comissão analisa os pedidos, e o Secretário confirma o resultado por ato próprio.", "Se a questão disser que a comissão homologa, está errada: ela só analisa."],
+      "Qual promoção exige pós-graduação?": ["Só essa passagem pede a pós, em área de interesse da Polícia Civil. Ela se soma aos requisitos comuns e à proposta de melhoria da unidade.", "Da Classe I para a II, a pós não é exigida. Da II para a III, sem ela não há promoção."],
+      "Qual é o teto do adicional de titulação?": ["O adicional é um valor a mais por estudo: 7,5% por especialização, 15% por mestrado e 20% por doutorado. Os títulos podem somar, mas o total para em 20%.", "Mestrado e especialização somariam 22,5%, mas o servidor recebe 20%."],
+    },
     "Termo": {
       "Progressão": ["É o passo curto: muda a referência salarial dentro da mesma classe.", "Da referência 1 para a referência 2 da Classe I."],
       "Promoção": ["É o passo longo: muda a classe, mas o cargo continua o mesmo.", "Da Classe I para a Classe II."],

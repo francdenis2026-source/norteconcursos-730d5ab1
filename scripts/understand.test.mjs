@@ -90,7 +90,19 @@ test("(i) das tabelas: toda explicação escrita aparece na aula, com código pr
     const shown = new Set(ids.map((id) => id.split("-").slice(-2).join("-")));
     const missing = Object.values(tables).flatMap((cells, g) => Object.keys(cells).filter((_, c) => !shown.has(`${g}-${c}`)));
     assert.deepEqual(missing, [], topic);
-    const words = (value) => value.replace(/<div class="ci-(?:box|heads)"[\s\S]*?<\/div>|<i aria-hidden="true">i<\/i>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const words = (value) => value.replace(/<button type="button" class="ci ci-more"[\s\S]*?<\/button>/g, "").replace(/<div class="ci-(?:box|heads)"[\s\S]*?<\/div>|<i aria-hidden="true">i<\/i>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     assert.equal(words(html), words(all.filter((x) => x.id === topic).map((x) => x.p.html).join("")), topic);
   }
+});
+
+test("Teste rápido: toda explicação cadastrada encontra a pergunta da aula e ganha o (i)", async () => {
+  let checked = 0;
+  for (const load of Object.values(AREAS)) for (const [id, infos] of Object.entries((await load()).INFOS)) {
+    const quiz = infos["Teste rápido"];
+    if (!quiz) continue;
+    const html = all.filter((x) => x.id === id).map((x) => addTableInfos(id, x.p.html, infos)).join("");
+    assert.equal(html.split("ci ci-more").length - 1, Object.keys(quiz).length, id);
+    checked += Object.keys(quiz).length;
+  }
+  assert.ok(checked >= 14);
 });
