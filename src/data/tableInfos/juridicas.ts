@@ -167,13 +167,12 @@ export const INFOS: TableInfos = {
   } },
   leginst_pccr: {
     "Termo": {
-      "Progressão": ["É o passo curto: muda o padrão dentro da mesma classe.", "Do padrão 1 para o padrão 2 da 3ª classe."],
-      "Promoção": ["É o passo longo: muda a classe, mas o cargo continua o mesmo.", "Da 3ª para a 2ª classe."],
-      "Subsídio": ["É a forma de pagamento em parcela única, sem somar gratificações.", "O contracheque traz um valor só, e não “salário mais adicional”."],
+      "Progressão": ["É o passo curto: muda a referência salarial dentro da mesma classe.", "Da referência 1 para a referência 2 da Classe I."],
+      "Promoção": ["É o passo longo: muda a classe, mas o cargo continua o mesmo.", "Da Classe I para a Classe II."],
     },
     "Ponto": {
-      "Progressão": ["Para lembrar: progressão, padrão. As duas começam com P e ficam na mesma classe.", "Investigador de 3ª classe passa ao padrão seguinte e continua na 3ª."],
-      "Promoção": ["É a passagem para a classe seguinte, por critérios como antiguidade e merecimento.", "Investigador de 3ª classe passa para a 2ª."],
+      "Progressão": ["O servidor sobe um nível de salário e continua na mesma classe.", "Investigador da Classe II passa à referência seguinte e continua na Classe II."],
+      "Promoção": ["É a passagem para a classe seguinte. Falta um requisito, não há promoção.", "Investigador da Classe II passa para a Classe III."],
       "Subsídio": ["A Constituição permite pagar os policiais dessa forma, em parcela única.", "Se a questão somar gratificação ao subsídio, desconfie."],
       "Cargo": ["É o conjunto de atribuições criado por lei, no regime do estatuto. Emprego é o vínculo pela CLT.", "Oficial investigador é cargo; bancário da Caixa tem emprego público."],
     },

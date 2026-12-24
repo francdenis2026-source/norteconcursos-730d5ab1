@@ -33,7 +33,7 @@ export function narrationText(html: string): string {
     .map((line) => line
       .replace(/\barts\.\s*(?=\d)/gi, "artigos ").replace(/\bart\.\s*(?=\d)/gi, "artigo ")
       .replace(/§§\s*/g, "parágrafos ").replace(/§\s*/g, "parágrafo ")
-      .replace(/\bn[ºo°]\.?\s*(?=\d)/gi, "número ").replace(/\bp\. ?ex\./gi, "por exemplo").replace(/\bex\.:/gi, "por exemplo:")
+      .replace(/\bn(?:[º°]|o(?!\s*\d+[ºª°]))\.?\s*(?=\d)/gi, "número ").replace(/\bp\. ?ex\./gi, "por exemplo").replace(/\bex\.:/gi, "por exemplo:")
       .replace(/\bLC (?=\d)/g, "Lei Complementar ").replace(/\bEC (?=\d)/g, "Emenda Constitucional ")
       .replace(/\bCF(?:\/88)?\b/g, "Constituição Federal").replace(/\bPCAC\b/g, "PC-AC").replace(/\bPAD\b/g, "pádi").replace(/\bCPAD\b/g, "cê pádi")
       .replace(SPELLED, (word) => [...word].map((letter) => LETTERS[letter]).join(" "))
@@ -42,6 +42,8 @@ export function narrationText(html: string): string {
       // Inciso depois do artigo: "artigo 4º, X" vira "artigo 4º, inciso 10".
       .replace(/((?:artigo|parágrafo) \d+[º°]?(?:-[A-Z])?), ([IVXLC]+)\b/g, (_, before: string, roman: string) => `${before}, inciso ${romanValue(roman)}`)
       .replace(/(?<![\p{L}\d-])(?=[IVXL]{2})(?:XL|L?X{0,3})(?:IX|IV|V?I{0,3})(?![\p{L}\d-])/gu, (roman) => String(romanValue(roman)))
+      // "Classe I" e "Classe V": uma letra só, que seria lida como letra.
+      .replace(/^.*\bclasses?\b.*$/i, (text) => text.replace(/(?<![\p{L}\d-])[IV](?![\p{L}\d-])/gu, (roman) => String(romanValue(roman))))
       // Acento só para a voz: sem ele o Kokoro diz "versús" e "zélo".
       .replace(/\bversus\b/gi, "vérsus").replace(/\bzelo\b/gi, "zêlo").replace(/\bmenosprezo\b/gi, "menosprêzo").replace(/\bscanner(s?)\b/gi, "escâner$1").replace(/\bhash\b/gi, "résh")
       .replace(/\s*\|\s*/g, "; ")

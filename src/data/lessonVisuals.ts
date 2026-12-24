@@ -128,7 +128,7 @@ export const lessonVisuals: Record<string, Record<number, string>> = {
     1: figure("qual norma vem antes", "flow", [box("CF, art. 144", "função da polícia civil"), box("Constituição do Acre", "no Estado"), box("LC 129/2004", "lei da Polícia Civil"), box("LC 39/1993", "servidores, no que faltar")]),
   },
   leginst_pccr: {
-    1: figure("progressão x promoção", "cards", [box("Progressão", "muda de padrão na mesma classe", "➡️"), box("Promoção", "muda de classe", "⬆️")]),
+    1: figure("progressão x promoção", "cards", [box("Progressão", "muda a referência na mesma classe", "➡️"), box("Promoção", "muda de classe", "⬆️")]),
   },
   const_seg: {
     1: `<div class="exemplo"><b>Aviso de atualidade:</b> a Emenda Constitucional 142, de 3/12/2026, mudou o art. 144. O edital PC-AC foi publicado em 6/11/2026 e diz, no item 11.5.5, que mudanças posteriores não são cobradas. Para esta prova, estude o texto desta aula; para outros concursos, confira a redação nova.</div>`,
