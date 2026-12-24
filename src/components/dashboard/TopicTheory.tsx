@@ -4,7 +4,8 @@ import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { MaterialPrintButton } from "@/components/study/MaterialPrint";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { EXTRAS_ID, extraQuestions } from "@/lib/extraQuestions";
-import { errorsSearch, isSupportSubject, visualSearch } from "@/lib/lessonSupport";
+import { ARQ_FOCO, arqFonte, isArqTopic } from "@/data/arquivologiaCobranca";
+import { errorsSearch, examNote, isSupportSubject, visualSearch } from "@/lib/lessonSupport";
 import { libraryCollection, libraryDiscipline } from "@/lib/libraryOrganization";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BookOpen, CalendarClock, Check, ChartColumn, Dumbbell, FlaskConical, Layers, LayoutGrid, Library, Lightbulb, ListChecks, ListTree, Map as MapIcon, NotebookPen, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, RectangleVertical, RotateCcw, Target, TriangleAlert } from "lucide-react";
@@ -148,6 +149,10 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
   const openPart = () => showFull(false);
   const prev = at > 0 ? parts[at - 1] : undefined;
   const next = at < parts.length - 1 ? parts[at + 1] : undefined;
+  // Pontos já cobrados, cada um ligado à parte da aula que o explica.
+  const asked = isArqTopic(search.a)
+    ? ARQ_FOCO[search.a].map(([point, start]) => ({ point, at: parts.findIndex(p => p.label.startsWith(start)) })).filter(x => x.at >= 0) : [];
+  const note = examNote(motivo);
   const allRead = seen === parts.length;
   const marked = full ? allRead : complete;
   const upcoming = !full && current.text.length < SHORT_PART ? parts.slice(at + 1, at + 4) : [];
@@ -249,7 +254,11 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
           {panelHeader("tips", "Apoio e atalhos")}
           <div className="ir-resources">
             {macete && <section className="ir-note" data-kind="macete"><h3><i><Lightbulb aria-hidden="true" /></i> Macete</h3><p>{macete}</p></section>}
-            {motivo && <section className="ir-note" data-kind="prova"><h3><i><Target aria-hidden="true" /></i> Como cai na prova</h3><p>{motivo}</p></section>}
+            {(asked.length > 0 || note) && <section className="ir-note" data-kind="prova"><h3><i><Target aria-hidden="true" /></i> Já caiu em prova</h3>
+              {asked.length > 0 && isArqTopic(search.a)
+                ? <><ul className="ir-asked">{asked.map(x => <li key={x.point}><Link to="/dashboard/painel-investigador" search={to(x.at)} onClick={openPart} title={`Abrir na aula: ${parts[x.at]!.label}`}><span>{x.point}</span><ArrowRight aria-hidden="true" /></Link></li>)}</ul><small>{arqFonte(search.a)}</small></>
+                : <p>{note}</p>}
+            </section>}
             <section><h3><i><ChartColumn aria-hidden="true" /></i> Suas questões</h3>
               {questions ? <dl className="ir-stats"><div><dt>Total</dt><dd>{questions}</dd></div><div><dt>Feitas</dt><dd>{done ?? "—"}</dd></div><div><dt>Acerto</dt><dd>{done ? `${Math.round(100 * (right ?? 0) / done)}%` : "—"}</dd></div></dl>
                 : <p>{syncing ? "Carregando suas questões…" : "Nenhuma questão nesta origem."}</p>}

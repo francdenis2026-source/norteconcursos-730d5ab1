@@ -51,3 +51,9 @@ export const videosSearch = (area: string | undefined, theme?: readonly [string,
   tab: "assuntos",
   ...(theme ? { subject: theme[0], topic: theme[1] } : supportArea(area) ? { subject: supportArea(area)!.videos } : {}),
 });
+
+/** Só vale mostrar a nota que cita prova ou banca; "Comum", "Muito cobrado" e afins repetem a prioridade. */
+export function examNote(text: string | undefined): string {
+  const note = (text ?? "").replace(/<[^>]+>/g, "").replace(/^Guia interativo com laboratório disponível\.\s*/, "").trim();
+  return /\b20\d\d\b|IDECAN|^Já caiu em prova/.test(note) && !/^sem dados/i.test(note) ? note : "";
+}

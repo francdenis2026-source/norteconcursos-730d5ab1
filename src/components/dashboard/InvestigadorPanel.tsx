@@ -1,4 +1,4 @@
-import { errorsSearch } from "@/lib/lessonSupport";
+import { errorsSearch, examNote } from "@/lib/lessonSupport";
 import { ARQ_ORDEM, ARQ_PRIORIDADE, ARQ_ROTULO, isArqTopic } from "@/data/arquivologiaCobranca";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import { TRAINER_ANSWER_SAVED } from "@/lib/trainerAnswerQueue";
@@ -393,8 +393,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       edital: (lesson?.edital ?? "").replace(/<[^>]+>/g, "").replace(/[.\s]+$/, "").trim(),
       read: readingPartIds(disciplineId ?? "", topicId, parts).map((id) => seen.has(id)),
       macete: (lesson?.macete ?? "").replace(/<[^>]+>/g, "").trim(),
-      // Motivos de uma palavra ("Comum") só repetem a incidência já mostrada.
-      reason: ((text) => (text.includes(" ") ? text : ""))((lesson?.motivo ?? "").replace(/<[^>]+>/g, "").replace(/[.\s]+$/, "")),
+      reason: examNote(lesson?.motivo).replace(/[.\s]+$/, ""),
     };
   }, [openLid, disciplineId, userId]);
   const Bar = ({ crumb, parent, stats }: { crumb?: string; parent?: string; stats?: ReactNode }) => (

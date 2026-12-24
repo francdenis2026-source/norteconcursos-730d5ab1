@@ -176,3 +176,10 @@ test("Arquivologia: cada tema de questão cai na aula que o ensina", async () =>
   for (const [aula, temas] of Object.entries(casos)) for (const tema of temas) assert.equal(t(tema), aula, tema);
   assert.equal(t("Arquivologia: enunciado não extraído (conferir caderno oficial)"), null);
 });
+
+test("nota de prova: só aparece quando cita prova ou banca", async () => {
+  const { examNote } = await import("../src/lib/lessonSupport.ts");
+  for (const vazia of [undefined, "Comum.", "Muito cobrado.", "Sem dados de incidência.", "Guia interativo com laboratório disponível."]) assert.equal(examNote(vazia), "");
+  assert.equal(examNote("Guia interativo com laboratório disponível. A IDECAN cobra o texto da lei."), "A IDECAN cobra o texto da lei.");
+  assert.equal(examNote("Já caiu em prova: papel do SIGAD."), "Já caiu em prova: papel do SIGAD.");
+});

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import conteudo from "../src/data/estudoPcAcConteudo.json";
 import { alignArquivologia } from "../src/data/arquivologiaInvestigador.ts";
-import { ARQ_COBRANCA, ARQ_ORDEM, ARQ_PROVAS, ARQ_TOTAL_ITENS } from "../src/data/arquivologiaCobranca.ts";
+import { ARQ_FOCO, ARQ_ORDEM, arqFonte, ARQ_PROVAS, ARQ_TOTAL_ITENS } from "../src/data/arquivologiaCobranca.ts";
 import { AULA_VIDEOS } from "../src/data/aulaVideos.ts";
 import { ESTUDO_PCAC_INDEX } from "../src/data/estudoPcAcIndex.ts";
 import { PACKAGE_CARDS } from "../src/data/visualPackages.ts";
@@ -40,7 +40,14 @@ test("Arquivologia: ordem e motivo vêm da contagem das provas", () => {
   assert.deepEqual(ARQ_ORDEM, ["arq_gest", "arq_conc", "arq_ciclo", "arq_pres", "arq_dig", "arq_info", "arq_desc"]);
   assert.deepEqual(aulas.map((t) => t.id), ARQ_ORDEM);
   assert.deepEqual(ESTUDO_PCAC_INDEX.arquivologia.map((t) => t.id), ARQ_ORDEM);
-  for (const t of aulas) assert.match(t.motivo, new RegExp(`^${ARQ_COBRANCA[t.id].itens} de 37 itens`));
+  for (const t of aulas) {
+    assert.match(t.motivo, /^Já caiu em prova: /);
+    assert.doesNotMatch(t.motivo, /itens contados|previsão/);
+    const partes = splitTheory(t.teoria).map((p) => p.label);
+    for (const [ponto, inicio] of ARQ_FOCO[t.id]) assert.equal(partes.filter((p) => p.startsWith(inicio)).length, 1, `${t.id}: ${ponto}`);
+  }
+  assert.equal(arqFonte("arq_gest").replaceAll("\u00a0", " "), "PF 2025 · PC-BA 2026 · UNILAB 2026 · TRF-6 2025");
+  assert.equal(arqFonte("arq_info").replaceAll("\u00a0", " "), "UNILAB 2026");
 });
 
 test("Arquivologia: aulas cobrem o edital e não repetem erros corrigidos", () => {
