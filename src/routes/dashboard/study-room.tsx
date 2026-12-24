@@ -55,6 +55,7 @@ import { useStudyContext } from "@/components/study/useStudyContext";
 import { StudySubjectPicker } from "@/components/study/StudySubjectPicker";
 import { resolveStudySelection, STUDY_PICK_KEY, type StudySelection } from "@/lib/studySelection";
 import { topicsFor } from "@/data/studyTopics";
+import { lessonForTopic } from "@/lib/topicLesson";
 import { libraryCollection } from "@/lib/libraryOrganization";
 import { editalFold } from "@/lib/editalCatalog";
 import { sameDiscipline } from "@/lib/disciplineHub";
@@ -152,6 +153,8 @@ function StudyRoomPage() {
       .sort((a, b) => a.sort_order - b.sort_order)
       .map((m) => ({ m, score: 1 }));
   }, [list, subject, topic]);
+  // Sem material na Biblioteca, o assunto pode ter aula pronta no Painel do Investigador.
+  const lesson = lessonForTopic(topic);
   const [slug, setSlug] = React.useState<string | null>(null);
   // O material aberto vale só enquanto pertence ao assunto atual (trocar de matéria não o mantém).
   const currentSlug = slug && exact.some((r) => r.m.slug === slug) ? slug : (exact[0]?.m.slug ?? "");
@@ -397,7 +400,20 @@ function StudyRoomPage() {
                   />
                 </article>
               )}
-              {!isPending && exact.length === 0 && (
+              {!isPending && exact.length === 0 && lesson && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3">
+                  <p className="min-w-0 flex-1 basis-60 text-sm">
+                    <b className="block text-base">Aula de {topic}</b>
+                    <span className="text-muted-foreground">Teoria por partes, com narração, exemplos e questões.</span>
+                  </p>
+                  <Button asChild>
+                    <Link to="/dashboard/painel-investigador" search={{ d: lesson.d, a: lesson.a, s: 0 } as never}>
+                      <BookOpenCheck className="h-4 w-4" /> Abrir a aula
+                    </Link>
+                  </Button>
+                </div>
+              )}
+              {!isPending && exact.length === 0 && !lesson && (
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-dashed px-4 py-3 text-sm text-muted-foreground">
                   <span>Sem material escrito para "{topic || subject}" ainda. Use as videoaulas e resolva questões.</span>
                   <Link

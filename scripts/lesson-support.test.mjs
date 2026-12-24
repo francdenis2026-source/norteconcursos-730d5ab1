@@ -10,6 +10,9 @@ import { STATIC_MEDIA_ENTRIES } from "../src/lib/mediaCatalogMerge.ts";
 import { lessonHtml, splitTheory } from "../src/lib/theoryParts.ts";
 import { extraKey, extraQuestions, firstAnswers } from "../src/lib/extraQuestions.ts";
 import extras from "../src/data/questoesExtrasPcAc.json";
+import { topicsFor } from "../src/data/studyTopics.ts";
+import { D_OF } from "../src/lib/panelLink.ts";
+import { TOPIC_LESSONS, lessonForTopic } from "../src/lib/topicLesson.ts";
 import { errorsSearch, isSupportSubject, matchesErrorSubject, supportArea, videosSearch, visualSearch } from "../src/lib/lessonSupport.ts";
 
 const ler = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
@@ -225,4 +228,17 @@ test("caixas de texto: uma regra única justifica, separa sílabas e vence as re
   assert.match(css, /text-align: justify !important; text-align-last: left !important;/);
   assert.match(css, /hyphens: auto !important;/);
   assert.match(ler("src/routes/__root.tsx"), /prose-alignment\.css/);
+});
+
+test("Sala de estudo: cada assunto ligado existe na lista da Sala e abre uma aula real, na disciplina certa", () => {
+  const dono = new Map(conteudo.subjects.flatMap((s) => aulas(s.id).filter((t) => t.teoria).map((t) => [t.id, D_OF[s.id]])));
+  const lista = readFileSync(new URL("../src/data/studyTopics.ts", import.meta.url), "utf8");
+  for (const topic of Object.keys(TOPIC_LESSONS)) {
+    assert.ok(lista.includes(`"${topic}"`), `assunto fora da lista: ${topic}`);
+    const link = lessonForTopic(topic);
+    assert.equal(link.d, dono.get(link.a), topic);
+  }
+  assert.ok(topicsFor("Direito Processual Penal").includes("Inquérito policial"));
+  assert.deepEqual(lessonForTopic("Inquérito policial"), { d: "nocoes-penal-processual", a: "penal_ip" });
+  for (const fora of ["Licitações e contratos", "Conceitos fundamentais", "constructor"]) assert.equal(lessonForTopic(fora), null);
 });
