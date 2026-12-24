@@ -307,3 +307,13 @@ test("central metadata facets retain sources and yield the same count as each se
     1,
   );
 });
+
+test('busca por matéria no banco alcança todas as grafias dela', async () => {
+  const { SUBJECT_ALIASES, canonicalSubject, subjectPatterns } = await import('../src/lib/subjects.ts');
+  const like = p => new RegExp('^' + [...p].map(c => c === '%' ? '.*' : c === '_' ? '.' : c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('') + '$', 'isu');
+  const reaches = (subject, raw) => subjectPatterns(subject).some(p => like(p).test(raw));
+  for (const raw of ['Português', 'LÍNGUA PORTUGUESA', 'Lingua  Portuguesa', 'Raciocínio Lógico-Matemático (RLM)', 'Noções de Medicina Legal', 'ARQUIVOLOGIA', '• Boa prova! Arquivologia', ...Object.keys(SUBJECT_ALIASES)])
+    assert.ok(reaches(canonicalSubject(raw), raw), raw);
+  assert.ok(!reaches('Ética', 'Matemática'));
+  assert.ok(!reaches('Arquivologia', 'Contabilidade'));
+});

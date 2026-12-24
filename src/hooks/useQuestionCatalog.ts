@@ -10,6 +10,7 @@ import {
   canonicalSubject,
   canonicalTopic,
   canonicalCareerName,
+  subjectPatterns,
 } from "@/lib/subjects";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -297,8 +298,11 @@ async function loadQuestionCatalog(
   queryClient: QueryClient,
   userId: string | undefined,
   onPartial?: (rows: Question[]) => void,
+  subject?: string,
 ) {
-  catalogProgress.reset();
+  // Só uma matéria: o banco devolve as linhas dela, sem esperar o acervo das outras.
+  const onlySubject = subject ? subjectPatterns(subject).map((p) => `subject.ilike."${p}"`).join(",") : null;
+  if (!subject) catalogProgress.reset();
   const query = async (
     table:
       | "official_exam_questions"
@@ -312,7 +316,7 @@ async function loadQuestionCatalog(
     ) => ReturnType<ReturnType<typeof supabase.from>["select"]>,
   ) => ({
     data: await queryClient.fetchQuery({
-      queryKey: ["question-catalog-v3", userId, table, base, extra],
+      queryKey: ["question-catalog-v3", userId, table, base, extra, ...(subject ? [subject] : [])],
       // Acervo pesado (dezenas de milhares de linhas): cache mais longo é seguro porque
       // useQuestionCatalogRealtime invalida esta chave assim que uma questão muda no banco —
       // não depende de expirar rápido por conta própria pra ficar correto.
@@ -322,13 +326,15 @@ async function loadQuestionCatalog(
       queryFn: ({ signal }) =>
         fetchAllRows(
           (from, to) =>
-            refine(supabase.from(table).select(base + ",content_status," + extra, from === 0 ? { count: "exact" } : {}))
+            (onlySubject ? (builder: ReturnType<typeof refine>) => refine(builder).or(onlySubject) : refine)(
+              supabase.from(table).select(base + ",content_status," + extra, from === 0 ? { count: "exact" } : {}),
+            )
               .abortSignal(AbortSignal.any([signal, AbortSignal.timeout(20000)]))
               .order("id")
               .range(from, to),
           1000,
           10,
-          (count) => catalogProgress.add(count),
+          (count) => { if (!subject) catalogProgress.add(count); },
         ),
     }),
     error: null,
@@ -336,7 +342,8 @@ async function loadQuestionCatalog(
   });
   // Flag "revisada" sem baixar explicações: RPC devolve só tabela+id.
   // Sem a migration aplicada, segue sem flag (filtro revisadas fica vazio).
-  const reviewedPromise = queryClient
+  // Selo de revisada e de atualidade só servem aos filtros do Treinador: a busca por matéria não os pede.
+  const reviewedPromise = subject ? Promise.resolve([]) : queryClient
     .fetchQuery({
       queryKey: ["question-reviewed-ids", userId],
       staleTime: 15 * 60_000,
@@ -353,7 +360,7 @@ async function loadQuestionCatalog(
       },
     })
     .catch(() => [] as Array<{ question_table: string; id: string }>);
-  const currencyPromise = queryClient
+  const currencyPromise = subject ? Promise.resolve([] as Record<string, unknown>[]) : queryClient
     .fetchQuery({
       queryKey: ["question-currency", userId],
       staleTime: 300_000,
@@ -574,42 +581,54 @@ export function useExamPaperQuestions(userId: string | undefined, enabled: boole
  * @param onPartial Amostra best-effort do acervo ainda incompleto, chamada conforme as tabelas
  * vão chegando. Não altera `catalog`/`loading` deste hook — é só um canal extra para quem quiser
  * oferecer uma ação antecipada (ex.: Treinador sem filtro) enquanto o carregamento completo segue
- * em segundo plano. Quem não passa este parâmetro mantém o comportamento de sempre.
+ * em segundo plano. `subject` carrega só aquela matéria (bem mais rápido); sem ele, vem tudo.
+ * Quem não passa este parâmetro mantém o comportamento de sempre.
  */
 export function useQuestionCatalog(
   userId: string | undefined,
   enabled: boolean,
   onPartial?: (rows: Question[]) => void,
+  subject?: string,
 ) {
   const queryClient = useQueryClient();
+  const viewKey = ["question-catalog-view-v3", userId, ...(subject ? [canonicalSubject(subject)] : [])];
+  const cacheKey = subject ? `${userId}:${canonicalSubject(subject)}` : userId;
   const result = useQuery({
-    queryKey: ["question-catalog-view-v3", userId],
+    queryKey: viewKey,
     enabled,
     staleTime: 15 * 60_000,
     retry: CATALOG_RETRY,
     retryDelay: CATALOG_RETRY_DELAY,
     queryFn: async () => {
-      if (userId) {
-        const cached = await readCatalogCacheStale<Awaited<ReturnType<typeof loadQuestionCatalog>>>(userId);
+      type Loaded = Awaited<ReturnType<typeof loadQuestionCatalog>>;
+      const pick = (loaded: Loaded): Loaded => subject
+        ? { ...loaded, catalog: loaded.catalog.filter((q) => q.subject === canonicalSubject(subject)) }
+        : loaded;
+      const load = async () => pick(await loadQuestionCatalog(queryClient, userId, onPartial, subject));
+      // O acervo completo já está na memória (Treinador, Painel do Investigador): não busca de novo.
+      const full = subject ? queryClient.getQueryState<Loaded>(["question-catalog-view-v3", userId]) : undefined;
+      if (full?.data && !full.isInvalidated) return pick(full.data);
+      if (userId && cacheKey) {
+        const cached = await readCatalogCacheStale<Loaded>(cacheKey);
         if (cached?.fresh) return cached.value;
         if (cached) {
           // Cópia vencida: abre na hora com ela e atualiza em segundo plano.
-          void loadQuestionCatalog(queryClient, userId, onPartial).then((fresh) => {
-            whenIdle(() => void writeCatalogCache(userId, fresh));
-            queryClient.setQueryData(["question-catalog-view-v3", userId], fresh);
+          void load().then((fresh) => {
+            whenIdle(() => void writeCatalogCache(cacheKey, fresh));
+            queryClient.setQueryData(viewKey, fresh);
           }).catch(() => {});
           return cached.value;
         }
       }
-      const fresh = await loadQuestionCatalog(queryClient, userId, onPartial);
-      if (userId) whenIdle(() => void writeCatalogCache(userId, fresh));
+      const fresh = await load();
+      if (cacheKey) whenIdle(() => void writeCatalogCache(cacheKey, fresh));
       return fresh;
     },
   });
   const reload = () => {
     void clearCatalogCache();
     queryClient.removeQueries({ queryKey: ["question-catalog-v3", userId] });
-    return queryClient.resetQueries({ queryKey: ["question-catalog-view-v3", userId], exact: true });
+    return queryClient.resetQueries({ queryKey: viewKey, exact: true });
   };
   return {
     catalog: result.data?.catalog ?? EMPTY_CATALOG,

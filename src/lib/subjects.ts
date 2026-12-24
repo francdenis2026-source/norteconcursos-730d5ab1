@@ -119,6 +119,19 @@ export const canonicalSubject = memoText(function canonicalSubject(raw: string |
     : cleaned;
 });
 
+/**
+ * Padrões ILIKE que encontram no banco todas as grafias gravadas de uma matéria (apelidos, acentos,
+ * maiúsculas, hífens e espaços). Podem trazer linhas a mais, nunca a menos: quem recebe confere com
+ * canonicalSubject.
+ */
+export function subjectPatterns(subject: string): string[] {
+  const name = canonicalSubject(subject);
+  const spellings = [strip(name), ...Object.keys(SUBJECT_ALIASES).filter((alias) => SUBJECT_ALIASES[alias] === name)];
+  const patterns = spellings.map((text) => text.replace(/[aeioucn]/g, "_").replace(/[^a-z0-9_]+/g, "%"));
+  // Resto de cabeçalho de prova que canonicalSubject descarta ("• Boa prova! …").
+  return [...new Set(patterns.flatMap((pattern) => [pattern, `•%Boa prova!%${pattern}`]))];
+}
+
 /** Match case/accent/spacing variants without merging different articles or narrower subjects. */
 export const topicIdentity = memoText(function topicIdentity(raw: string | null | undefined) {
   // "4. Atos administrativos" e "Atos administrativos" são o mesmo assunto: a numeração do edital não entra na chave.

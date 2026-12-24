@@ -94,7 +94,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   const { user } = useAuthStatus();
   const userId = user?.id;
   const enabled = !!userId && userId !== "demo-user";
-  const { catalog, loading: catalogLoading, error: catalogError, reload: reloadCatalog } = useQuestionCatalog(userId, enabled);
+  const { catalog, loading: catalogLoading, error: catalogError, reload: reloadCatalog } = useQuestionCatalog(userId, enabled, undefined, selection ? undefined : subject);
   // O catálogo chega leve, sem enunciado: hidrata apenas a disciplina. Só `selection` já vem com os textos.
   const candidates = React.useMemo(() => !selection
     ? catalog.filter(q => q.source !== "personal" && matchesMaterialScope(q, { subject }))
