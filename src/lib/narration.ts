@@ -6,6 +6,10 @@
 import catalog from "@/data/narracao.json";
 import { decodeEntities } from "@/lib/speechText";
 
+const FRACTIONS: Record<string, string> = {
+  "1/2": "metade", "1/3": "um terço", "2/3": "dois terços", "1/4": "um quarto", "3/4": "três quartos", "3/5": "três quintos", "1/5": "um quinto", "1/6": "um sexto",
+};
+
 /** Texto da parte como deve ser dito: um parágrafo por linha, com pausa no fim, sem desenhos nem notas do botão (i). */
 export function narrationText(html: string): string {
   return decodeEntities(html
@@ -13,15 +17,21 @@ export function narrationText(html: string): string {
     .replace(/<(svg|style|script)\b[\s\S]*?<\/\1>/gi, " ")
     .replace(/<\/t[dh]>\s*(?=<t[dh])/gi, "; ")
     .replace(/<\s*(?:br|\/p|\/li|\/h[1-6]|\/tr|\/blockquote|\/div|\/figcaption|\/summary)\s*\/?>/gi, "\n")
-    .replace(/<[^>]*>/g, ""))
+    .replace(/<[^>]*>/g, " "))
     .split("\n")
     .map((line) => line
       .replace(/\barts\.\s*(?=\d)/gi, "artigos ").replace(/\bart\.\s*(?=\d)/gi, "artigo ")
       .replace(/§§\s*/g, "parágrafos ").replace(/§\s*/g, "parágrafo ")
       .replace(/\bn[ºo°]\.?\s*(?=\d)/gi, "número ").replace(/\bp\. ?ex\./gi, "por exemplo")
       .replace(/\bLC (?=\d)/g, "Lei Complementar ").replace(/\bEC (?=\d)/g, "Emenda Constitucional ")
-      .replace(/\s*[→⇒]\s*/g, ", ").replace(/\s*[·•]\s*/g, "; ").replace(/\s+×\s+(?=\p{L})/gu, " versus ")
-      .replace(/\s+/g, " ").replace(/\s+([,.;:!?])/g, "$1").trim())
+      .replace(/\bCF(?:\/88)?\b/g, "Constituição Federal").replace(/\bPCAC\b/g, "PC-AC").replace(/\bIC\b/g, "I C")
+      // Número de lei: "39/1993" seria lido como trinta e nove mil novecentos...
+      .replace(/(\d)\/((?:19|20)\d\d)\b/g, "$1 de $2")
+      .replace(/(?<![\d/.,])(\d)\/(\d{1,2})(?![\d/])/g, (all, top: string, low: string) => FRACTIONS[`${top}/${low}`] ?? all.replace("/", " sobre "))
+      .replace(/(\p{L})\s*\/\s*(?=\p{L})/gu, "$1 ou ")
+      .replace(/\s*=\s*/g, " igual a ").replace(/\s+\+\s*(?=[\p{L}\d])/gu, " mais ")
+      .replace(/\s*[→⇒➡]\uFE0F?\s*/gu, ", ").replace(/[\p{Extended_Pictographic}\uFE0F]/gu, " ").replace(/\s*[·•]\s*/g, "; ").replace(/\s+×\s+(?=\p{L})/gu, " versus ")
+      .replace(/\s+/g, " ").replace(/\s+([,.;:!?)%”])/g, "$1").replace(/([(“])\s+/g, "$1").replace(/^[,;\s]+/, "").trim())
     .filter((line) => /[\p{L}\d]/u.test(line))
     .map((line) => /[.!?…:;]["”»)]?$/.test(line) ? line : `${line}.`)
     .join("\n");
