@@ -2,7 +2,7 @@ import { PanelTools } from "@/components/dashboard/PanelTools";
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { MaterialPrintButton } from "@/components/study/MaterialPrint";
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from "react";
+import { memo, type Ref, lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from "react";
 import { EXTRAS_ID, extraQuestions } from "@/lib/extraQuestions";
 import { ARQ_FOCO, arqFonte, isArqTopic } from "@/data/arquivologiaCobranca";
 import { examNote, isSupportSubject } from "@/lib/lessonSupport";
@@ -64,6 +64,11 @@ function teaser(part: TheoryPart) {
   const body = (text.startsWith(part.label) ? text.slice(part.label.length) : text).trim();
   return body.length <= 130 ? body : `${body.slice(0, 130).replace(/\s+\S*$/, "")}…`;
 }
+
+/** Texto da aula. Sem o `memo`, o React recoloca o HTML a cada atualização da tela e fecha o (i) ou a solução que o aluno abriu. */
+const LessonText = memo(function LessonText({ html, tone, ref }: { html: string; tone: TheoryPart["tone"]; ref?: Ref<HTMLDivElement> }) {
+  return <div ref={ref} className="ir-text en-teoria" data-tone={tone} lang="pt-BR" dangerouslySetInnerHTML={{ __html: html }} />;
+});
 
 /** The primary reader: one toolbar, the lesson in the middle and the outline/support rails beside it. */
 export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, title, priority, parts: source, part, search, macete, motivo, questions, done, right, backTo, syncing = false }: {
@@ -325,13 +330,13 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
                     const p = parts[i]!, id = ids[i] ?? "", isRead = read.has(id);
                     return <section key={id} id={`parte-${i + 1}`} data-part={i} style={hue(i)} className="ir-chapter" data-read={isRead || undefined} data-just={just === id || undefined}>
                       <div className="ir-chapter-meta"><i className="ir-num">{isRead ? <Check aria-hidden="true" /> : i + 1}</i><span>Parte {i + 1} de {parts.length}</span><small>{isRead ? "Lida" : `${p.minutes} min`}</small></div>
-                      <div className="ir-text en-teoria" data-tone={p.tone} lang="pt-BR" dangerouslySetInnerHTML={{ __html: helped.get(i)?.html ?? p.html }} />
+                      <LessonText tone={p.tone} html={helped.get(i)?.html ?? p.html} />
                       {strip(i)}
                       <button className="ir-control ir-mark" type="button" onClick={() => finishAt(i)} disabled={isRead} data-done={isRead || undefined}><Check aria-hidden="true" /><span>{isRead ? "Parte lida" : "Marcar como lida"}</span></button>
                     </section>;
                   })}
                 </section>)}</div>
-                : <div key={at} ref={textRef} className="ir-text en-teoria" data-tone={current.tone} lang="pt-BR" dangerouslySetInnerHTML={{ __html: here?.html ?? current.html }} />}
+                : <LessonText key={at} ref={textRef} tone={current.tone} html={here?.html ?? current.html} />}
               {!full && strip(at)}
               {upcoming.length > 0 && <nav className="ir-next-up" aria-label="A seguir nesta aula">
                 <h3>A seguir nesta aula</h3>
