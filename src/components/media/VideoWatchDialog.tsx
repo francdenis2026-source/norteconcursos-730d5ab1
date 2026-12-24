@@ -1,11 +1,10 @@
 import * as React from "react";
-import { ArrowLeft, ChevronDown, ExternalLink, ListVideo, Maximize2, Minimize2, PlayCircle, Tv } from "lucide-react";
-import { castVideo } from "@/lib/tvLink";
+import { ArrowLeft, Check, CheckCircle2, ChevronDown, ListVideo, PlayCircle } from "lucide-react";
 import { isPlaylistId } from "@/lib/arsenal";
-import { youtubeEmbedUrl, youtubePlaylistUrl } from "@/data/mediaCatalog";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { canonicalSubject, topicIdentity } from "@/lib/subjects";
-import { enterVideoDisplay, exitVideoDisplay, type VideoDisplay } from "./videoFullscreen";
+import { useWatchedVideos } from "@/lib/watchedVideos";
+import { LessonPlayer } from "./LessonPlayer";
 import "@/styles/video-player-window.css";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 
@@ -18,9 +17,6 @@ export interface WatchableVideo {
   subject?: string;
   topic?: string;
 }
-
-const externalUrl = (video: WatchableVideo) =>
-  isPlaylistId(video.id) ? youtubePlaylistUrl(video.id) : `https://www.youtube.com/watch?v=${video.id}`;
 
 /**
  * Player da plataforma: janela única com o vídeo e, ao lado, os outros assuntos da disciplina.
@@ -57,35 +53,24 @@ export function VideoWatchDialog({
 
   const play = (item: { id: string; title: string; channel?: string; embeddable?: false }, name: string) =>
     setCurrent({ ...item, ...(subjectKey ? { subject: subjectKey } : {}), topic: name });
-  const external = current ? externalUrl(current) : "";
+  // Anterior e próxima seguem a ordem da lista ao lado, passando de um tópico para o outro.
+  const queue = topics.flatMap(([name, list]) => list.map((item) => ({ item, name })));
+  const exact = queue.findIndex((x) => x.item.id === current?.id && x.name === currentTopic);
+  const index = exact >= 0 ? exact : queue.findIndex((x) => x.item.id === current?.id);
+  const before = index > 0 ? queue[index - 1] : undefined;
+  const after = index >= 0 ? queue[index + 1] : undefined;
+  const { watched, toggleWatched, markWatched } = useWatchedVideos();
+  const done = !!current && watched.has(current.id);
+  const list = topics.find(([name]) => name === currentTopic)?.[1] ?? [];
+  const place = list.findIndex((item) => item.id === current?.id) + 1;
 
-  // Tela cheia só do vídeo: o iframe continua no mesmo lugar, então a aula não recomeça.
-  const screen = React.useRef<HTMLDivElement>(null);
-  const [display, setDisplay] = React.useState<VideoDisplay>("normal");
-  React.useEffect(() => {
-    const sync = () => setDisplay((now) => (screen.current && document.fullscreenElement === screen.current ? "native" : now === "native" ? "normal" : now));
-    document.addEventListener("fullscreenchange", sync);
-    return () => document.removeEventListener("fullscreenchange", sync);
-  }, []);
-  React.useEffect(() => { if (!video) setDisplay("normal"); }, [video]);
-  const full = display !== "normal";
-  const canExpand = !!current && current.embeddable !== false;
-  const toggleFull = async () => {
-    const el = screen.current;
-    if (!el || !canExpand) return;
-    if (full) {
-      await exitVideoDisplay(el, document, display).catch(() => {});
-      setDisplay("normal");
-    } else setDisplay(await enterVideoDisplay(el, document, true));
-  };
   return (
     <Dialog open={!!video} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         className="vp"
         data-has-side={topics.length > 0 || undefined}
-        // Sem tela cheia do navegador (iPhone), Esc primeiro volta ao tamanho normal.
-        onEscapeKeyDown={(event) => { if (full) { event.preventDefault(); void toggleFull(); } }}
-        onKeyDown={(event) => { if (event.key.toLowerCase() === "f" && !event.ctrlKey && !event.metaKey && !event.altKey && !event.repeat) void toggleFull(); }}
+        // Sem tela cheia do navegador (iPhone), Esc primeiro volta ao tamanho normal: quem trata é o player.
+        onEscapeKeyDown={(event) => { if (document.querySelector('.vp .vp2:not([data-display="normal"])')) event.preventDefault(); }}
       >
         {current && (
           <>
@@ -98,55 +83,27 @@ export function VideoWatchDialog({
                 <span>{current.title}</span>
               </DialogTitle>
               <DialogDescription className="sr-only">Player de videoaula da plataforma</DialogDescription>
-              {canExpand && (
-                <button type="button" className="vp__full" onClick={() => void toggleFull()} title="Tela cheia (F)">
-                  <Maximize2 size={16} aria-hidden="true" /> <span>Tela cheia</span>
-                </button>
-              )}
             </header>
             <div className="vp__body">
               <div className="vp__main">
-                <div ref={screen} className="vp__screen" data-display={display}>
-                  {current.embeddable === false ? (
-                    <div className="vp__blocked">
-                      <p>Este canal não permite reproduzir a aula aqui.</p>
-                      <a href={external} target="_blank" rel="noopener noreferrer">
-                        Assistir no YouTube <ExternalLink size={14} aria-hidden="true" />
-                      </a>
-                    </div>
-                  ) : (
-                    <iframe
-                      key={current.id}
-                      title={current.title}
-                      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                      allowFullScreen
-                      referrerPolicy="strict-origin-when-cross-origin"
-                      src={
-                        isPlaylistId(current.id)
-                          ? youtubeEmbedUrl(current.id)
-                          : `https://www.youtube-nocookie.com/embed/${current.id}?rel=0&cc_load_policy=0&enablejsapi=1`
-                      }
-                    />
-                  )}
-                  {full && (
-                    <button type="button" className="vp__exit" onClick={() => void toggleFull()} title="Sair da tela cheia (Esc)">
-                      <Minimize2 size={16} aria-hidden="true" /> Sair da tela cheia
-                    </button>
-                  )}
+                <div className="vp__player">
+                  <LessonPlayer
+                    autoStart
+                    source={{ ...current, subject: originSubject ?? "Videoaula", ...(originTopic ? { topic: originTopic } : {}) }}
+                    onPrevious={before && (() => play(before.item, before.name))}
+                    onNext={after && (() => play(after.item, after.name))}
+                    onEnded={() => { if (!isPlaylistId(current.id)) markWatched(current.id); }}
+                    onCast={onClose}
+                  />
                 </div>
                 <div className="vp__meta">
                   <div>
                     {originSubject && <small>{originSubject}{originTopic ? ` · ${originTopic === "*" ? "Revisões e aulas gerais" : originTopic}` : ""}</small>}
-                    {current.channel && <span>Canal: {current.channel}</span>}
+                    <span>{[current.channel && `Canal: ${current.channel}`, place > 0 && `aula ${place} de ${list.length} deste tópico`].filter(Boolean).join(" · ")}</span>
                   </div>
-                  {current.embeddable !== false && (
-                    <button type="button" className="vp__tv" onClick={() => { onClose(); castVideo({ id: current.id, title: current.title, subject: originSubject ?? "", topic: originTopic }); }}>
-                      Assistir na TV <Tv size={14} aria-hidden="true" />
-                    </button>
-                  )}
-                  <a href={external} target="_blank" rel="noopener noreferrer">
-                    Abrir no YouTube <ExternalLink size={13} aria-hidden="true" />
-                  </a>
+                  <button type="button" className="vp__done" aria-pressed={done} onClick={() => toggleWatched(current.id)}>
+                    {done ? <CheckCircle2 size={16} aria-hidden="true" /> : <Check size={16} aria-hidden="true" />} {done ? "Assistida" : "Marcar como assistida"}
+                  </button>
                 </div>
               </div>
               {topics.length > 0 && (
@@ -169,7 +126,7 @@ export function VideoWatchDialog({
                                   aria-current={item.id === current.id || undefined}
                                   onClick={() => play(item, name)}
                                 >
-                                  <PlayCircle size={13} aria-hidden="true" />
+                                  {watched.has(item.id) ? <CheckCircle2 size={13} data-done="" role="img" aria-label="Assistida" /> : <PlayCircle size={13} aria-hidden="true" />}
                                   <span>{item.title}</span>
                                 </button>
                               </li>

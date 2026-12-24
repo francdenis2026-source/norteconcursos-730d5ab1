@@ -33,13 +33,13 @@ import { useAuthStatus } from "@/hooks/useDashboard";
 import { useCargoAtivo } from "@/hooks/useCargoAtivo";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { LessonPlayer, type LessonSource } from "./LessonPlayer";
+import { useWatchedVideos } from "@/lib/watchedVideos";
 import { useVideoMobile } from "./useVideoMobile";
 import "./video-library.css";
 
 const fold = (text: string) => text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const label = (text: string) => text.replace(/^ENEM\s*[—-]\s*/, "");
 const TONES = ["#2563eb", "#059669", "#d97706", "#7c3aed", "#db2777", "#0891b2", "#dc2626", "#4f46e5"];
-const WATCHED_KEY = "norte-video-watched:v1";
 
 interface RailItem {
   key: string;
@@ -54,14 +54,6 @@ interface RailItem {
   written: ReturnType<typeof findPcAcStudyResource>;
 }
 type Scope = "edital" | "all";
-
-function readWatched(): Set<string> {
-  try {
-    return new Set(JSON.parse(localStorage.getItem(WATCHED_KEY) ?? "[]") as string[]);
-  } catch {
-    return new Set();
-  }
-}
 
 /** Biblioteca de videoaulas: disciplinas à esquerda, player ao centro e fila de conteúdos à direita, em uma janela só. */
 export function VideoWorkspace({
@@ -111,19 +103,7 @@ export function VideoWorkspace({
   }, [mobile, mobilePane]);
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState("");
-  const [watched, setWatched] = useState<Set<string>>(() => new Set());
-  useEffect(() => setWatched(readWatched()), []);
-  const toggleWatched = (id: string) =>
-    setWatched((current) => {
-      const next = new Set(current);
-      if (!next.delete(id)) next.add(id);
-      try {
-        localStorage.setItem(WATCHED_KEY, JSON.stringify([...next]));
-      } catch {
-        /* sem armazenamento */
-      }
-      return next;
-    });
+  const { watched, toggleWatched } = useWatchedVideos();
 
   const countOf = (subject: string) =>
     mode === "playlists"

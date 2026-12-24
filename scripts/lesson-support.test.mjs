@@ -119,11 +119,13 @@ test("acervo carregando: Treinar continua visível e a aula não afirma que falt
   assert.match(ler("src/components/dashboard/TopicTheory.tsx"), /syncing \? "Carregando suas questões…"/);
 });
 
-test("player da videoaula: tela cheia no computador e alternativa para o iPhone", () => {
+test("janela da videoaula usa o player da Videoteca, com os mesmos botões e a mesma lista de assistidas", () => {
   const player = ler("src/components/media/VideoWatchDialog.tsx");
-  assert.match(player, /enterVideoDisplay\(el, document, true\)/);
-  assert.match(player, /Sair da tela cheia/);
-  assert.match(ler("src/styles/video-player-window.css"), /\.vp__screen:is\(:fullscreen, \[data-display="expanded"\]\)/);
+  assert.match(player, /<LessonPlayer\s+autoStart/);
+  for (const parte of ["onPrevious={before", "onNext={after", "onCast={onClose}", "useWatchedVideos()"]) assert.ok(player.includes(parte), parte);
+  assert.doesNotMatch(player, /<iframe/);
+  assert.match(ler("src/components/media/VideoWorkspace.tsx"), /useWatchedVideos\(\)/);
+  assert.match(ler("src/styles/video-player-window.css"), /\.vp \.vp2:is\(:fullscreen, \[data-display="expanded"\]\)/);
 });
 
 test("Arquivologia: a prática entra na parte certa e cobre o que as questões cobram", async () => {

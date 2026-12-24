@@ -80,18 +80,24 @@ export function LessonPlayer({
   onPrevious,
   onNext,
   onEnded,
+  autoStart = false,
+  onCast,
 }: {
   source: LessonSource;
   onPrevious?: (() => void) | undefined;
   onNext?: (() => void) | undefined;
   onEnded?: (() => void) | undefined;
+  /** Começa sozinho: use quando o aluno já tocou no vídeo para abri-lo. */
+  autoStart?: boolean;
+  /** Chamado antes de abrir o controle da TV, que fica fora da janela. */
+  onCast?: (() => void) | undefined;
 }) {
   const mount = useRef<HTMLDivElement>(null);
   const shell = useRef<HTMLDivElement>(null);
   const player = useRef<LessonYoutubePlayer | null>(null);
   const endedRef = useRef(onEnded);
   endedRef.current = onEnded;
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(autoStart);
   const [native, setNative] = useState(false);
   const [retry, setRetry] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
@@ -340,6 +346,7 @@ export function LessonPlayer({
   useEffect(() => { if (tvEnded) endedRef.current?.(); }, [tvEnded]);
   const sendToTv = () => {
     player.current?.pauseVideo?.();
+    onCast?.();
     castVideo({ id: source.id, title: source.title, subject: source.subject, topic: source.topic }, position);
   };
 
@@ -577,7 +584,7 @@ export function LessonPlayer({
             <button type="button" className="vp2__btn vp2__btn--amber" aria-label={`Velocidade ${rate}×. Alterar`} title="Velocidade" disabled={!ready} onClick={cycleRate}>
               <Gauge size={18} aria-hidden="true" /> <b>{rate}×</b>
             </button>
-            <button type="button" className="vp2__btn vp2__btn--teal vp2__btn--tv" aria-label={onTv ? "Aula na TV: abrir o controle" : "Assistir na TV"} title={onTv ? "Aula na TV" : "Assistir na TV"} aria-pressed={onTv} disabled={unavailable} onClick={onTv ? openTv : sendToTv}>
+            <button type="button" className="vp2__btn vp2__btn--teal vp2__btn--tv" aria-label={onTv ? "Aula na TV: abrir o controle" : "Assistir na TV"} title={onTv ? "Aula na TV" : "Assistir na TV"} aria-pressed={onTv} disabled={unavailable} onClick={onTv ? () => { onCast?.(); openTv(); } : sendToTv}>
               <Tv size={18} aria-hidden="true" /> <span>TV</span>
             </button>
             <a className="vp2__btn vp2__btn--red" href={external} target="_blank" rel="noopener noreferrer" aria-label="Abrir aula no YouTube" title="Abrir no YouTube">
