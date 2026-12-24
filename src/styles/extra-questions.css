@@ -30,10 +30,15 @@
     & .xq-why .exemplo { margin-top: .5rem !important; }
     & .xq-tip { display: grid !important; grid-template-columns: 1.125rem minmax(0, 1fr); gap: .5rem !important; margin: 0 !important; font-size: .9375rem !important; color: var(--foreground) !important; text-align: left !important; }
     & .xq-tip svg { width: 1.125rem !important; height: 1.125rem !important; margin-top: .2rem !important; }
-    & .xq-nav { display: flex !important; flex-wrap: wrap; justify-content: space-between !important; gap: .5rem !important; }
-    & .xq-nav button { display: inline-flex !important; align-items: center !important; gap: .4rem !important; min-height: 2.75rem !important; padding: .4rem .9rem !important; border: 1px solid var(--border) !important; border-radius: .625rem !important; background: transparent !important; color: var(--foreground) !important; font-size: .875rem !important; font-weight: 600 !important; }
+    /* Barra da questão: gruda no topo da leitura, para avançar sem rolar a página. */
+    & .xq-nav { position: sticky !important; top: calc(-1 * clamp(1rem, 2vw, 1.75rem)); z-index: 3; display: flex !important; align-items: center !important; gap: .5rem !important; margin: 0 !important; padding: .5rem 0 !important; border-bottom: 1px solid var(--border) !important; background: var(--card) !important; }
+    & .xq-nav p { flex: 1 1 auto; min-width: 0; white-space: nowrap; margin: 0 !important; font-size: .9375rem !important; line-height: 1.3 !important; color: var(--muted-foreground) !important; text-align: left !important; font-variant-numeric: tabular-nums; }
+    & .xq-nav p b { color: var(--foreground) !important; }
+    & .xq-nav button { display: inline-flex !important; flex: none !important; align-items: center !important; justify-content: center !important; gap: .4rem !important; min-width: 2.75rem !important; min-height: 2.75rem !important; padding: .4rem .9rem !important; border: 1px solid var(--border) !important; border-radius: .625rem !important; background: transparent !important; color: var(--foreground) !important; font-size: .875rem !important; font-weight: 600 !important; }
+    & .xq-nav button[data-ready]:not(:disabled) { border-color: var(--ir-accent, var(--primary)) !important; background: var(--ir-accent, var(--primary)) !important; color: var(--ir-on, var(--primary-foreground)) !important; }
     & .xq-nav button:disabled { opacity: .45 !important; }
-    & .xq-nav svg { width: 1rem !important; height: 1rem !important; }
+    & .xq-nav svg { width: 1rem !important; height: 1rem !important; color: inherit !important; }
+    @media (max-width: 480px) { & .xq-nav :is(button, p) span { display: none !important; } }
     & .xq-alert { margin: .5rem 0 0 !important; font-size: .875rem !important; color: var(--foreground) !important; text-align: left !important; }
     & .xq-alert button { background: transparent !important; color: var(--foreground) !important; text-decoration: underline !important; font-weight: 600 !important; }
     & button:focus-visible { outline: 2px solid var(--primary) !important; outline-offset: 2px; }

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, Lightbulb, RotateCcw, X } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
@@ -23,6 +23,9 @@ export function ExtraQuestions({ userId, topicId, topic, subject }: { userId: st
   const [visible, setVisible] = useState(false);
   const root = useRef<HTMLElement>(null);
   const card = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLElement>(null);
+  /** Altura da tela em que a questão deve continuar depois da troca. */
+  const keep = useRef<number | null>(null);
   const busy = useRef(false);
   const hash = useLocation({ select: (l) => l.hash });
 
@@ -59,14 +62,32 @@ export function ExtraQuestions({ userId, topicId, topic, subject }: { userId: st
   const redoing = key in retry;
   const chosen = redoing ? retry[key] ?? undefined : saved?.selected;
   const clock = useQuestionResponseClock(`${key}:${redoing}`, visible && !!q && chosen === undefined && history === "ready");
+  // A questão nova abre no mesmo lugar da anterior, mesmo quando a explicação some e a página encolhe.
+  useLayoutEffect(() => {
+    const el = card.current, box = el?.closest<HTMLElement>(".ir-reading"), top = keep.current;
+    keep.current = null;
+    if (!el || !box || top === null) return;
+    el.style.minHeight = "";
+    const move = () => { box.scrollTop += el.getBoundingClientRect().top - top; return el.getBoundingClientRect().top - top; };
+    const missing = move();
+    if (missing > 1) { el.style.minHeight = `${Math.ceil(el.offsetHeight + missing)}px`; move(); }
+  }, [at, redoing]);
   if (!q) return null;
 
   const done = list.filter((x) => answers.has(extraKey(x)));
   const right = done.filter((x) => answers.get(extraKey(x))?.ok).length;
+  const hold = () => {
+    if (card.current && bar.current) keep.current = Math.max(card.current.getBoundingClientRect().top, bar.current.getBoundingClientRect().bottom + 12);
+  };
   const go = (i: number) => {
+    if (i === at) return;
+    hold();
     setAt(i);
     setFailed(false);
-    card.current?.scrollIntoView({ block: "nearest" });
+  };
+  const redo = () => {
+    if (!redoing) hold();
+    setRetry((now) => ({ ...now, [key]: null }));
   };
   const choose = async (k: number) => {
     if (busy.current || chosen !== undefined || !clock.canAnswer()) return;
@@ -102,8 +123,14 @@ export function ExtraQuestions({ userId, topicId, topic, subject }: { userId: st
             aria-label={`Questão ${i + 1}${past ? (past.ok ? ", certa" : ", errada") : ""}`}>{i + 1}</button></li>;
         })}
       </ol>}
+      <nav ref={bar} className="xq-nav" aria-label="Navegar pelas questões extras">
+        <p><span>Questão </span><b>{at + 1}</b> de {list.length}</p>
+        {chosen !== undefined && <button type="button" onClick={redo} aria-label="Refazer questão" title="Refaz sem mudar a primeira resposta do histórico"><RotateCcw aria-hidden="true" /> <span>Refazer</span></button>}
+        <button type="button" disabled={at === 0} onClick={() => go(at - 1)} aria-label="Questão anterior"><ArrowLeft aria-hidden="true" /> <span>Anterior</span></button>
+        <button type="button" disabled={at === list.length - 1} onClick={() => go(at + 1)} aria-label="Próxima questão" data-ready={chosen !== undefined || undefined}>Próxima <ArrowRight aria-hidden="true" /></button>
+      </nav>
       <div ref={card} className="xq-card">
-        <p className="xq-stem"><b>{at + 1}.</b> {q.q}</p>
+        <p className="xq-stem">{q.q}</p>
         <ul className="xq-opts">
           {q.ops.map((o, k) => {
             const state = chosen === undefined ? undefined : k === q.c ? "ok" : k === chosen ? "erro" : "out";
@@ -121,11 +148,6 @@ export function ExtraQuestions({ userId, topicId, topic, subject }: { userId: st
           {q.dica && !plain(q.exp).includes(plain(q.dica).slice(0, 40)) && <p className="xq-tip"><Lightbulb aria-hidden="true" /> <span dangerouslySetInnerHTML={{ __html: q.dica }} /></p>}
         </div>}
       </div>
-      <nav className="xq-nav" aria-label="Navegar pelas questões extras">
-        <button type="button" disabled={at === 0} onClick={() => go(at - 1)}><ArrowLeft aria-hidden="true" /> Anterior</button>
-        {chosen !== undefined && <button type="button" onClick={() => setRetry((now) => ({ ...now, [key]: null }))} title="Refaz sem mudar a primeira resposta do histórico"><RotateCcw aria-hidden="true" /> Refazer</button>}
-        <button type="button" disabled={at === list.length - 1} onClick={() => go(at + 1)}>Próxima <ArrowRight aria-hidden="true" /></button>
-      </nav>
     </section>
   );
 }
