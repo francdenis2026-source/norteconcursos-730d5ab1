@@ -1,0 +1,20 @@
+/* Tesoura das alternativas. Mesma camada das telas de questão, para vencer as regras gerais de botões. */
+@layer nc-interface {
+  html body .alt-row:is(.alt-row, #_#_#_) {
+    display: flex !important; align-items: stretch !important; gap: .375rem !important; min-width: 0;
+    & > :first-child { flex: 1 1 auto !important; min-width: 0 !important; }
+    & > [data-struck] { border-style: dashed !important; }
+    & > [data-struck] span { text-decoration: line-through !important; text-decoration-thickness: 2px !important; text-decoration-color: #e5654f !important; color: var(--muted-foreground) !important; }
+  }
+  html body .alt-strike:is(.alt-strike, #_#_#_) {
+    display: grid !important; flex: none !important; place-items: center !important; width: 2.75rem !important; min-width: 2.75rem !important; min-height: 2.75rem !important; padding: 0 !important;
+    border: 1px solid transparent !important; border-radius: .625rem !important; background: transparent !important; color: var(--muted-foreground) !important; cursor: pointer;
+    & svg { width: 1.125rem !important; height: 1.125rem !important; color: inherit !important; }
+    &:hover:not(:disabled) { border-color: var(--border) !important; color: var(--foreground) !important; }
+    &[aria-pressed="true"] { border-color: color-mix(in srgb, #e5654f 55%, transparent) !important; background: color-mix(in srgb, #e5654f 12%, transparent) !important; color: #ef8b80 !important; }
+    &:disabled { opacity: .4 !important; cursor: default; }
+    &:focus-visible { outline: 2px solid var(--primary) !important; outline-offset: 2px; }
+  }
+  html:not(.dark) body .alt-strike[aria-pressed="true"]:is(.alt-strike, #_#_#_) { color: #b83a2c !important; }
+  @media print { html body .alt-strike:is(.alt-strike, #_#_#_) { display: none !important; } }
+}

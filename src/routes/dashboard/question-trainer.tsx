@@ -33,7 +33,7 @@ import {
   RotateCcw,
   Settings2,
   SkipForward,
-  Strikethrough,
+  Scissors,
   Target,
   TrendingUp,
   X,
@@ -1598,7 +1598,7 @@ function QuestionTrainerBody() {
                           title={isStruck ? "Desfazer risco" : "Riscar alternativa"}
                           onClick={() => toggleStrike(option.letter)}
                         >
-                          <Strikethrough aria-hidden="true" />
+                          <Scissors aria-hidden="true" />
                         </button>
                       )}
                     </div>

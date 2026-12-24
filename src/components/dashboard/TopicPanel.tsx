@@ -19,6 +19,8 @@ import { originOf } from "@/lib/investigatorCatalog";
 import { parseQuestion, type Answer, type Question } from "@/lib/questionFormat";
 import { insertTrainerAnswer, type TrainerAnswerRow } from "@/lib/trainerAnswerQueue";
 import { recordQuestionSkip } from "@/lib/questionSkips";
+import { StrikeButton } from "@/components/questions/StrikeButton";
+import { useStrikes, type Strikes } from "@/hooks/useStrikes";
 import { AnsweredTag } from "@/components/questions/AnsweredTag";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { TrainingClock } from "@/components/dashboard/TrainingClock";
@@ -44,13 +46,14 @@ const labelOf = (q: Question) => (q.testedTopic || q.subtopic || questionTopic(q
 const storeKey = (userId: string, subject: string, topic: string) => `topic-panel:v1:${userId}:${subject}:${topic}`;
 
 /** Sessão guardada: rodada, puladas e onde o aluno parou (questão, tempos e pausa). */
-type Saved = { ids: string[]; skipped: string[]; at?: string; ms?: number; total?: number; paused?: boolean; doneAt?: number; explicitStart?: boolean };
+type Saved = { ids: string[]; skipped: string[]; at?: string; ms?: number; total?: number; paused?: boolean; doneAt?: number; explicitStart?: boolean; strikes?: Strikes };
 function readSaved(key: string): Saved | null {
   try {
     const raw = JSON.parse(localStorage.getItem(key) || "null") as Saved | null;
     if (!raw || !Array.isArray(raw.ids)) return null;
     const ms = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : 0);
-    return { ids: raw.ids, skipped: Array.isArray(raw.skipped) ? raw.skipped : [], ms: ms(raw.ms), total: ms(raw.total), paused: raw.paused === true, explicitStart: raw.explicitStart === true, ...(typeof raw.at === "string" ? { at: raw.at } : {}), ...(ms(raw.doneAt) ? { doneAt: ms(raw.doneAt) } : {}) };
+    const strikes = Object.fromEntries(Object.entries(raw.strikes ?? {}).filter(([, list]) => Array.isArray(list)));
+    return { ids: raw.ids, strikes, skipped: Array.isArray(raw.skipped) ? raw.skipped : [], ms: ms(raw.ms), total: ms(raw.total), paused: raw.paused === true, explicitStart: raw.explicitStart === true, ...(typeof raw.at === "string" ? { at: raw.at } : {}), ...(ms(raw.doneAt) ? { doneAt: ms(raw.doneAt) } : {}) };
   } catch { return null; }
 }
 function writeSaved(key: string, value: Saved) {
@@ -124,6 +127,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   const [ids, setIds] = React.useState<string[]>([]);
   const [skipped, setSkipped] = React.useState<Set<string>>(new Set());
   const [index, setIndex] = React.useState(0);
+  const { strikes, setStrikes, toggle: toggleStrike } = useStrikes();
   const [auto, setAuto] = React.useState(() => { try { return localStorage.getItem("topic-panel-auto") !== "off"; } catch { return true; } });
   const [theoryOpen, setTheoryOpen] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
@@ -157,6 +161,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     setIds(next);
     setSkipped(new Set(saved?.skipped.filter((id) => next.includes(id)) ?? []));
     const kept = valid.length ? saved : null;
+    setStrikes(kept?.strikes ?? {});
     const skips = new Set(kept?.skipped ?? []);
     const at = kept?.at ? next.indexOf(kept.at) : -1;
     const open = next.findIndex((id) => !locked.has(id) && !skips.has(id));
@@ -167,7 +172,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     setPaused(!!trustedClock && !!kept?.paused && open >= 0);
     setDoneAt(kept?.doneAt ?? null);
     setShowReport(open < 0 && !!kept);
-  }, [ready, ids.length, key, byId, build, locked]);
+  }, [ready, ids.length, key, byId, build, locked, setStrikes]);
   React.useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const list = React.useMemo(() => ids.map((id) => byId.get(id)).filter((q): q is Question => !!q), [ids, byId]);
@@ -195,11 +200,11 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   // Guarda a sessão a cada mudança, a cada 5 s e ao sair, para retomar no mesmo ponto.
   const persist = () => {
     if (!key || !ids.length) return;
-    writeSaved(key, { ids, skipped: [...skipped], at: id, ms: past ? 0 : clock.readSeconds() * 1000, total: total.readSeconds() * 1000, paused, ...(desk?.compact ? { explicitStart: true } : {}), ...(doneAt ? { doneAt } : {}) });
+    writeSaved(key, { ids, strikes, skipped: [...skipped], at: id, ms: past ? 0 : clock.readSeconds() * 1000, total: total.readSeconds() * 1000, paused, ...(desk?.compact ? { explicitStart: true } : {}), ...(doneAt ? { doneAt } : {}) });
   };
   const save = React.useRef(persist);
   save.current = persist;
-  React.useEffect(() => { save.current(); }, [key, ids, skipped, index, paused, doneAt]);
+  React.useEffect(() => { save.current(); }, [key, ids, skipped, strikes, index, paused, doneAt]);
   React.useEffect(() => {
     const run = () => save.current();
     const beat = window.setInterval(run, 5000);
@@ -285,7 +290,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     if (!canRenew || !plan) return;
     window.clearTimeout(timer.current);
     resume.current = { at: "", ms: 0, total: 0 };
-    setIds(plan.ids); setSkipped(new Set()); setIndex(0); setFresh(null); setShowReport(false); setDoneAt(null); setRound((n) => n + 1);
+    setIds(plan.ids); setSkipped(new Set()); setStrikes({}); setIndex(0); setFresh(null); setShowReport(false); setDoneAt(null); setRound((n) => n + 1);
     toast.success(`Nova rodada com ${plan.ids.length} ${plan.ids.length === 1 ? "questão" : "questões"}${plan.reinforced ? `, ${plan.reinforced} de reforço no que você errou` : ""}.`);
   };
   const pause = () => { sessionActive.current = false; window.clearTimeout(timer.current); setPaused(true); };
@@ -395,12 +400,16 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
           <div className="tpn-opts" role="group" aria-label="Alternativas">
             {view.options.map((o) => {
               const state = !past ? "" : o.letter === q.answer ? "ok" : o.letter === past.selected ? "erro" : "";
+              const struck = !past && !!strikes[id]?.includes(o.letter);
               return (
-                <button key={o.letter} type="button" className="tpn-opt" data-s={state} data-mine={past && o.letter === past.selected ? "true" : undefined}
-                  disabled={!!past || !active || !clock.ready || saving || theoryOpen} onClick={() => void choose(o.letter)}>
+                <div key={o.letter} className="alt-row">
+                <button type="button" className="tpn-opt" data-struck={struck || undefined} title={struck ? "Alternativa riscada: toque para desfazer" : undefined} data-s={state} data-mine={past && o.letter === past.selected ? "true" : undefined}
+                  disabled={!!past || !active || !clock.ready || saving || theoryOpen} onClick={() => (struck ? toggleStrike(id, o.letter) : void choose(o.letter))}>
                   <b>{o.letter}</b><span>{tidyText(o.text)}</span>
                   {state === "ok" ? <Check className="tpn-mark" aria-hidden="true" /> : state === "erro" ? <X className="tpn-mark" aria-hidden="true" /> : null}
                 </button>
+                {!past && view.options.length > 2 && <StrikeButton letter={o.letter} on={struck} disabled={!active || saving} onToggle={() => toggleStrike(id, o.letter)} />}
+                </div>
               );
             })}
           </div>

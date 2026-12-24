@@ -2,6 +2,8 @@ import "@/styles/simulados-compact.css";
 import { useEditalIncidence } from "@/hooks/useEditalIncidence";
 import { PCAC_INVESTIGATOR_INCIDENCE_ITEMS } from "@/lib/pcAcIncidenceItems";
 import { bestItemFor, normalizeSubjectKey, prepareItems } from "@/lib/topicIncidence";
+import { StrikeButton } from "@/components/questions/StrikeButton";
+import { useStrikes } from "@/hooks/useStrikes";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { matchesPlannedStudy, plannedSubjects, plannedAvailability } from "@/lib/plannedStudy";
 import { materialTopic } from "@/lib/materialPractice";
@@ -1668,6 +1670,7 @@ function ActiveSimulator(p: {
   finish: (automatic?: boolean) => Promise<void>;
   cancel: () => void;
 }) {
+  const { strikes, toggle: toggleStrike } = useStrikes();
   const {
     questions,
     currentIndex,
@@ -1885,6 +1888,7 @@ function ActiveSimulator(p: {
                   const seconds = answerClock.readSeconds();
                   setResponseSeconds(old => ({ ...old, [current.id]: seconds }));
                   setAnswers(old => ({ ...old, [current.id]: v as Answer }));
+                  if (strikes[current.id]?.includes(v)) toggleStrike(current.id, v);
                 }}
                 disabled={saving || !answerClock.ready}
                 className={cn(
@@ -1905,6 +1909,8 @@ function ActiveSimulator(p: {
                             ?.text ?? `Alternativa ${option}`)
                     }
                     selected={answers[current.id] === option}
+                    struck={!!strikes[current.id]?.includes(option)}
+                    onStrike={simulatorAnswers(current).length > 2 ? () => toggleStrike(current.id, option) : undefined}
                   />
                 ))}
               </RadioGroup>
@@ -2482,13 +2488,19 @@ function AnswerOption({
   value,
   label,
   selected,
+  struck,
+  onStrike,
 }: {
   value: Answer;
   label: string;
   selected: boolean;
+  struck: boolean;
+  onStrike?: (() => void) | undefined;
 }) {
   return (
+    <div className="alt-row">
     <label
+      data-struck={struck || undefined}
       className={cn(
         "sim-option flex cursor-pointer items-center gap-3 rounded-xl border-2 p-4 transition",
         selected ? "border-primary bg-primary/5" : "hover:border-primary/40 hover:bg-muted/40",
@@ -2499,6 +2511,8 @@ function AnswerOption({
         {value} — <LawText text={label} />
       </span>
     </label>
+    {onStrike && <StrikeButton letter={value} on={struck} disabled={selected} onToggle={onStrike} />}
+    </div>
   );
 }
 function Field({ label, children }: { label: string; children: React.ReactNode }) {

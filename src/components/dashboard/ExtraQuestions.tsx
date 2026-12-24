@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, Lightbulb, RotateCcw, X } from "lucide-react";
+import { StrikeButton } from "@/components/questions/StrikeButton";
+import { useStrikes } from "@/hooks/useStrikes";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { EXTRAS_ID, extraKey, extraQuestions, firstAnswers, type ExtraAnswer } from "@/lib/extraQuestions";
@@ -18,6 +20,7 @@ export function ExtraQuestions({ userId, topicId, topic, subject }: { userId: st
   const [history, setHistory] = useState<"loading" | "ready" | "error">("loading");
   const [at, setAt] = useState(0);
   const [retry, setRetry] = useState<Record<string, number | null>>({});
+  const { strikes, setStrikes, toggle: toggleStrike } = useStrikes();
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -88,6 +91,7 @@ export function ExtraQuestions({ userId, topicId, topic, subject }: { userId: st
   const redo = () => {
     if (!redoing) hold();
     setRetry((now) => ({ ...now, [key]: null }));
+    setStrikes((now) => ({ ...now, [key]: [] }));
   };
   const choose = async (k: number) => {
     if (busy.current || chosen !== undefined || !clock.canAnswer()) return;
@@ -134,10 +138,11 @@ export function ExtraQuestions({ userId, topicId, topic, subject }: { userId: st
         <ul className="xq-opts">
           {q.ops.map((o, k) => {
             const state = chosen === undefined ? undefined : k === q.c ? "ok" : k === chosen ? "erro" : "out";
-            return <li key={k}><button type="button" data-s={state} disabled={chosen !== undefined || saving || !clock.ready} onClick={() => void choose(k)}>
+            const letter = LETTERS[k] ?? "", struck = chosen === undefined && !!strikes[key]?.includes(letter);
+            return <li key={k} className="alt-row"><button type="button" data-s={state} data-struck={struck || undefined} title={struck ? "Alternativa riscada: toque para desfazer" : undefined} disabled={chosen !== undefined || saving || !clock.ready} onClick={() => (struck ? toggleStrike(key, letter) : void choose(k))}>
               <i aria-hidden="true">{state === "ok" ? <Check /> : state === "erro" ? <X /> : LETTERS[k]}</i>
               <span>{o}{state === "ok" && <small>Resposta certa</small>}{state === "erro" && <small>Sua resposta</small>}</span>
-            </button></li>;
+            </button>{chosen === undefined && q.ops.length > 2 && <StrikeButton letter={letter} on={struck} disabled={saving} onToggle={() => toggleStrike(key, letter)} />}</li>;
           })}
         </ul>
         {chosen === undefined && <p className="xq-wait" role="status">{history === "loading" ? "Carregando suas respostas…" : history === "error" ? "" : saving ? "Salvando…" : clock.remaining > 0 ? `Leia a questão: libera em ${clock.remaining} s` : "Escolha uma alternativa"}</p>}
