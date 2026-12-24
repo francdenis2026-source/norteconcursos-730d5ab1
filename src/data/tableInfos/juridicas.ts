@@ -59,7 +59,7 @@ export const INFOS: TableInfos = {
   } },
   const_ac: {
     "Teste rápido": {
-      "Quais órgãos de segurança pública a Constituição do Acre lista?": ["A lista do Acre não é igual à federal: ela inclui o Instituto Socioeducativo, que cuida dos adolescentes em medida socioeducativa.", "Se a questão pedir a Constituição Federal, não marque o Instituto Socioeducativo."],
+      "Quais órgãos de segurança pública a Constituição do Acre lista?": ["São três itens: Polícia Civil; Polícia Militar com o Corpo de Bombeiros; e Polícia Penal. O Instituto Socioeducativo, que cuida de adolescentes, foi incluído em 2022, mas o STF derrubou a inclusão.", "Se a questão disser que o Instituto Socioeducativo é órgão de segurança pública, está errada segundo o STF (ADI 7.466)."],
       "Quem dirige a Polícia Civil do Acre?": ["A regra do Acre repete a da Constituição Federal: quem dirige é delegado da própria carreira.", "Um promotor ou um oficial da PM não pode ocupar essa direção."],
     },
     "Ponto": {
@@ -244,7 +244,7 @@ export const INFOS: TableInfos = {
     "Teste rápido": {
       "Confissão supre o exame de corpo de delito?": ["Se o crime deixou marcas, é preciso o exame. A palavra do acusado sozinha não substitui a perícia.", "O réu confessa a lesão, mas o exame ainda é necessário. Se as marcas sumiram, testemunhas podem suprir."],
       "Qual a primeira etapa da cadeia de custódia?": ["Reconhecer é perceber que aquilo pode ser importante para a prova. Sem isso, ninguém isola nem coleta.", "O policial vê uma cápsula no chão e percebe que interessa. Só depois isola a área."],
-      "Identificação criminal inclui o quê?": ["Datiloscópico é o das impressões digitais. Quem já tem identificação civil só passa por isso nos casos da lei.", "A pessoa apresenta um RG rasurado: pode ser feita a identificação criminal, com digitais e foto."],
+      "Identificação criminal inclui o quê?": ["Datiloscópico é o das impressões digitais. Quem já tem identificação civil só passa por isso nos casos da lei. Em crimes graves previstos na lei, também pode haver coleta de DNA.", "A pessoa apresenta um RG rasurado: pode ser feita a identificação criminal, com digitais e foto."],
     },
     "Ponto": {
     "Corpo de delito": ["É o exame obrigatório quando o crime deixa vestígios. A confissão não o substitui.", "Lesão corporal com marcas: é preciso exame, mesmo que o autor confesse."],
