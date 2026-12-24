@@ -54,7 +54,7 @@
     width: min(23rem, 100vw - 2rem); max-height: 70dvh; overflow-y: auto; margin: auto; padding: 1rem !important; border: 1px solid color-mix(in oklab, var(--primary) 45%, var(--border)) !important; border-radius: .75rem; background: var(--card) !important; color: var(--foreground) !important; box-shadow: 0 12px 32px rgb(0 0 0 / .35); font-size: 1rem; font-weight: 400; line-height: 1.55; text-align: start;
     &::backdrop { background: transparent; }
     &:popover-open { display: grid; gap: .5rem; }
-    & > strong { font-size: 1.0625rem; color: var(--foreground) !important; }
+    & > strong { font-size: 1.0625rem; text-align: start !important; color: var(--foreground) !important; }
     & p { margin: 0 !important; padding: 0 !important; font-size: 1rem !important; line-height: 1.55 !important; text-align: start !important; color: var(--foreground) !important; }
     @supports (position-area: bottom) { margin: .375rem 0; position-area: bottom span-right; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; }
   }

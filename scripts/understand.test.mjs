@@ -104,5 +104,5 @@ test("Teste rápido: toda explicação cadastrada encontra a pergunta da aula e 
     assert.equal(html.split("ci ci-more").length - 1, Object.keys(quiz).length, id);
     checked += Object.keys(quiz).length;
   }
-  assert.ok(checked >= 14);
+  assert.ok(checked >= 278);
 });

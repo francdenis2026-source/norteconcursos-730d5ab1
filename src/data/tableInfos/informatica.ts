@@ -52,6 +52,11 @@ const REDES: TableInfos[string] = {
 
 export const INFOS: TableInfos = {
   info_net: {
+    "Teste rápido": {
+      "Protocolo para enviar e-mail?": ["O SMTP cuida do envio. Para receber, usam-se IMAP ou POP3.", "Você clica em “Enviar”: trabalha o SMTP. Abre a caixa de entrada: trabalha o IMAP ou o POP3."],
+      "Cco aparece para os outros destinatários?": ["Cco é a cópia oculta: a pessoa recebe a mensagem, e os outros não veem o endereço dela. Em Cc, todos veem.", "Aviso para 50 candidatos: com todos em Cco, ninguém vê o e-mail dos outros."],
+      "O que é URL?": ["É o endereço completo que se digita no navegador. Mostra o protocolo, o site e, às vezes, a página.", "Em https://www.gov.br/pf, https é o protocolo, www.gov.br é o site e /pf é a página."],
+    },
     ...REDES,
     "Protocolo": {
       "HTTPS (HTTP sobre TLS)": ["É o HTTP dentro de uma camada de criptografia, o TLS.", "Digitar a senha do banco em um endereço que começa com https://."],
@@ -81,6 +86,11 @@ export const INFOS: TableInfos = {
     },
   },
   ti_redes: {
+    "Teste rápido": {
+      "Quantos bits tem o IPv6?": ["O IPv4 tem 32 bits, e os endereços ficaram poucos. O IPv6 tem 128 e resolve a falta.", "IPv4: 192.168.0.1. IPv6: 2001:db8::1, com letras e dois-pontos."],
+      "Porta padrão do HTTPS?": ["Porta é o número que indica o serviço no servidor. O HTTPS é a versão com criptografia.", "HTTP usa a porta 80. HTTPS usa a 443."],
+      "Qual equipamento liga redes diferentes?": ["O roteador escolhe o caminho entre redes. O switch liga os aparelhos dentro da mesma rede.", "Em casa, o roteador liga a sua rede à internet."],
+    },
     ...REDES,
     "Sigla": {
       "PAN": ["Rede pessoal, em volta de você.", "Fone sem fio ligado ao celular por Bluetooth."],
@@ -100,42 +110,79 @@ export const INFOS: TableInfos = {
       "Portas": ["Indicam qual serviço do computador deve receber os dados.", "80 HTTP, 443 HTTPS, 53 DNS e 25 SMTP."],
     },
   },
-  info_win: { "Ponto": {
+  info_win: {
+    "Teste rápido": {
+      "Atalho para copiar?": ["O texto ou arquivo vai para a área de transferência e o original continua no lugar. Para colar, use Ctrl + V.", "Ctrl + X recorta: ao colar, o arquivo sai do lugar antigo."],
+      "Windows + L faz o quê?": ["A tela fica bloqueada e pede a senha, mas os programas continuam abertos. Não é o mesmo que sair ou desligar.", "Você vai buscar um café: Windows + L impede que outra pessoa use o computador."],
+      "Arrastar arquivo para outra pasta na mesma unidade: copia ou move?": ["Na mesma unidade, o Windows só muda o endereço do arquivo. Entre unidades diferentes, ele cria uma cópia.", "De C:\\Provas para C:\\Backup: move. De C: para o pendrive: copia."],
+    },
+    "Ponto": {
     "Shift + Delete": ["Apaga sem passar pela Lixeira. O Windows pede confirmação.", "Depois disso, “Restaurar” na Lixeira não ajuda."],
     "Alt + Tab": ["Passa de uma janela aberta para outra.", "Do navegador para o editor de texto, sem usar o mouse."],
     "Windows + D": ["Mostra a área de trabalho. Repetir traz as janelas de volta. “D” é de desktop.", "Achar rápido um ícone na tela inicial."],
     "Windows + L": ["Bloqueia a tela sem fechar nada. “L” é de lock (trancar).", "Sair da mesa por um minuto com segurança."],
   } },
-  info_word: { "Ponto": {
+  info_word: {
+    "Teste rápido": {
+      "Atalho para salvar no Word?": ["No Word em português, a letra vem de uma palavra em português. Por isso muitos atalhos são diferentes do inglês.", "No Word em português, Ctrl + B salva e Ctrl + N deixa em negrito."],
+      "Extensão padrão do Writer?": ["O Writer é o editor de texto do LibreOffice. O formato dele, .odt, é aberto. O Word usa .docx.", "O Writer também abre e salva .docx, mas o padrão dele é .odt."],
+    },
+    "Ponto": {
     "Quebra de seção": ["Divide o documento em partes com formatação própria.", "Uma página deitada no meio de um texto em pé."],
     "Pincel": ["Copia a aparência do texto, não o conteúdo.", "Deixar um título igual ao anterior com um clique."],
     "Extensões": ["Mostram o formato do arquivo. O Writer também abre e salva .docx.", "relatorio.odt foi salvo no formato do LibreOffice."],
   } },
-  info_excel: { "Ponto": {
+  info_excel: {
+    "Teste rápido": {
+      "O que retorna =MÉDIA(2;4;6)?": ["O ponto e vírgula separa os valores: soma os três e divide por 3.", "(2 + 4 + 6) ÷ 3 = 4. Já =MÉDIA(A1:A6), com dois pontos, usa o intervalo inteiro."],
+      "Que tecla alterna entre tipos de referência no Excel?": ["O cifrão ($) trava a coluna, a linha ou as duas. Cada toque no F4 troca o que está travado.", "A1 vira $A$1, depois A$1, depois $A1 e volta a A1."],
+    },
+    "Ponto": {
     "Relativa": ["A referência acompanha o lugar para onde a fórmula foi copiada.", "=A1 copiada uma linha para baixo vira =A2."],
     "Absoluta": ["O cifrão trava a coluna e a linha.", "=$A$1 continua =$A$1 em qualquer lugar."],
     "SE": ["Faz uma pergunta e devolve uma resposta para sim e outra para não.", "=SE(A1>=6;\"Passou\";\"Não passou\")."],
     "CONT.SE": ["Conta quantas células atendem a uma condição. Não soma.", "Quantas vezes aparece “Furto” na coluna."],
   } },
-  info_seg: { "Ponto": {
+  info_seg: {
+    "Teste rápido": {
+      "Programa que registra o que se digita?": ["O keylogger grava as teclas digitadas e manda para o criminoso. É um espião, por isso faz parte dos spywares.", "A pessoa digita a senha do banco, e o programa copia. O teclado virtual surgiu para dificultar isso."],
+      "Worm precisa de hospedeiro?": ["O worm se copia sozinho pela rede. O vírus precisa se prender a um arquivo e que alguém o abra.", "Um computador infectado passa o worm aos outros da rede sem ninguém clicar em nada."],
+      "O que garante a integridade de um arquivo?": ["O hash é um código calculado a partir do conteúdo. Se algo mudar no arquivo, o código também muda.", "O perito calcula o hash do vídeo hoje e daqui a um mês. Códigos iguais: o vídeo não mudou."],
+    },
+    "Ponto": {
     "Ransomware": ["Embaralha os arquivos e pede dinheiro para liberar. A melhor defesa é ter backup separado.", "Os arquivos do órgão não abrem, e surge um aviso de resgate."],
     "Phishing": ["Engana a pessoa para que ela entregue os dados.", "Mensagem falsa do banco com link para “atualizar a senha”."],
     "Vírus x worm": ["O vírus precisa de um arquivo e de alguém que o execute. O worm se espalha sozinho pela rede.", "Abriu o anexo e infectou: vírus. A rede toda caiu sem ninguém clicar: worm."],
     "CID": ["São os três pilares da segurança: só vê quem pode, ninguém altera e está no ar quando se precisa.", "Site fora do ar atinge a disponibilidade."],
   } },
-  ti_cripto: { "Ponto": {
+  ti_cripto: {
+    "Teste rápido": {
+      "Assinatura digital é feita com qual chave?": ["A chave privada só o dono tem. Por isso, se a assinatura confere, foi ele quem assinou. A conferência usa a chave pública dele.", "Ana assina com a chave privada dela. Quem recebe confere com a pública de Ana."],
+      "AES é simétrico ou assimétrico?": ["Simétrico usa a mesma chave para fechar e abrir. Assimétrico usa um par: pública e privada.", "AES: uma chave só, como a de um cadeado comum. RSA: duas chaves, uma para cada tarefa."],
+      "Hash garante sigilo?": ["Hash não esconde o conteúdo: só mostra se ele mudou. Para esconder, usa-se criptografia.", "Mandar um arquivo com o hash ao lado não impede a leitura. Só permite conferir se chegou igual."],
+    },
+    "Ponto": {
     "Simétrica": ["A mesma chave fecha e abre. O problema é entregá-la com segurança.", "Um arquivo com senha que você precisa contar ao colega."],
     "Assimétrica": ["São duas chaves: a pública todos têm, a privada só o dono.", "Para mandar segredo a Ana, use a chave pública de Ana."],
     "Assinatura": ["O dono assina com a chave privada, e qualquer um confere com a pública.", "Ana assina o laudo; o juiz confere que foi ela e que nada mudou."],
     "Hash": ["É um resumo de tamanho fixo. Não dá para voltar ao original.", "Mudou uma vírgula do arquivo, o hash fica totalmente diferente."],
   } },
-  ti_leis: { "Ponto": {
+  ti_leis: {
+    "Teste rápido": {
+      "Prazo de guarda dos registros de conexão?": ["O registro de conexão mostra quando a pessoa entrou e saiu da internet e com qual IP. Quem guarda é o provedor de internet.", "Provedor de internet: 1 ano. Site ou aplicativo: 6 meses, para os registros de acesso."],
+      "Qual lei criou o art. 154-A?": ["O art. 154-A do Código Penal pune invadir dispositivo de outra pessoa. A lei ganhou o nome da atriz que teve fotos íntimas copiadas e divulgadas.", "Entrar no celular de alguém sem autorização para copiar fotos."],
+    },
+    "Ponto": {
     "Marco Civil": ["Lei com os direitos e deveres no uso da internet no Brasil.", "É nela que estão os prazos de guarda de registros."],
     "Conexão": ["Quem liga você à internet guarda os registros de conexão por 1 ano.", "A operadora informa quem usava um IP em certa data."],
     "Aplicação": ["O site ou aplicativo guarda os registros de acesso por 6 meses.", "A rede social informa quando a conta foi acessada."],
     "Invasão": ["É crime invadir dispositivo de outra pessoa para obter, mudar ou destruir dados.", "Instalar programa espião no celular alheio para copiar conversas."],
   } },
   ti_ia: {
+    "Teste rápido": {
+      "O que é alucinação de IA?": ["A IA monta a resposta mais provável, e não consulta sempre uma fonte. Por isso pode inventar com segurança.", "Ela cita um julgado com número e data, mas ele não existe. É preciso conferir."],
+      "Overfitting é bom?": ["Overfitting é decorar os dados de treino em vez de aprender o padrão. Vai bem no treino e mal em dados novos.", "É como decorar o gabarito do simulado e errar quando a pergunta muda."],
+    },
     "Técnica": {
       "RAG": ["Antes de responder, o sistema busca textos em uma base e os usa como apoio.", "O assistente procura nas normas do órgão e cita o trecho."],
       "Ajuste fino": ["O modelo passa por novo treino com exemplos de uma área.", "Treinar com milhares de relatórios para imitar o formato."],
@@ -148,6 +195,10 @@ export const INFOS: TableInfos = {
     },
   },
   ti_seg: {
+    "Teste rápido": {
+      "DDoS ataca qual princípio?": ["O DDoS manda pedidos demais, de muitas máquinas ao mesmo tempo, até o serviço cair. Ele não rouba dados: tira do ar.", "O site da inscrição sai do ar no último dia por causa de milhares de acessos falsos."],
+      "Qual backup é mais rápido de restaurar?": ["Completo: usa uma cópia. Diferencial: usa a completa e a última diferencial. Incremental: usa a completa e todas as seguintes.", "Completo no domingo, cópia diária até sexta e falha no sábado: o diferencial usa 2 cópias; o incremental, 6."],
+    },
     "Tipo": {
       "Preventivo": ["Age antes, para que o problema não ocorra.", "Exigir senha forte."],
       "Detectivo": ["Age durante ou depois, avisando que algo aconteceu.", "Alarme de acesso às 3h da manhã."],
@@ -161,12 +212,21 @@ export const INFOS: TableInfos = {
       "DDoS": ["Muitas máquinas enviam pedidos ao mesmo tempo até o serviço cair. Não rouba dados por si só.", "O site de inscrição sai do ar com milhões de acessos falsos."],
     },
   },
-  ti_meta: { "Ponto": {
+  ti_meta: {
+    "Teste rápido": {
+      "O que é EXIF?": ["São dados gravados dentro da foto: aparelho, data, hora e, às vezes, o local.", "Uma foto do celular pode trazer a coordenada de onde foi tirada."],
+      "Metadado é prova absoluta?": ["Metadado é um dado sobre o arquivo. Dá para mudar com programas simples ou sem querer, ao copiar.", "A foto diz 2020, mas o relógio do celular estava errado. É preciso conferir com outras fontes."],
+    },
+    "Ponto": {
     "Metadado": ["São as informações sobre o arquivo, e não o conteúdo dele.", "Autor e data de criação de um documento."],
     "EXIF": ["São os metadados gravados na foto pela câmera ou pelo celular.", "A foto traz o modelo do celular e, às vezes, o local."],
     "Valor": ["Ajuda a investigar, mas pode ser alterado. Compare com outras fontes.", "A data da foto pode estar errada porque o relógio estava errado."],
   } },
   ti_bd: {
+    "Teste rápido": {
+      "CREATE é DDL ou DML?": ["DDL cria ou muda a estrutura. DML mexe nos dados que estão dentro dela.", "CREATE, ALTER e DROP são DDL. INSERT, UPDATE e DELETE são DML."],
+      "Chave primária aceita repetição?": ["A chave primária identifica cada linha. Se repetisse, não se saberia qual é qual. Ela também não pode ficar vazia.", "Na tabela de pessoas, o CPF pode ser a chave. O nome não: há muitas pessoas com o mesmo nome."],
+    },
     "Família": {
       "DDL (definição)": ["Mexe na estrutura, isto é, na “forma” da tabela.", "CREATE TABLE cria uma tabela nova."],
       "DML (manipulação)": ["Mexe nos dados que estão dentro da tabela.", "INSERT inclui um registro; UPDATE altera."],
@@ -181,6 +241,10 @@ export const INFOS: TableInfos = {
     },
   },
   ti_plan: {
+    "Teste rápido": {
+      "PROCV busca para a esquerda?": ["O PROCV procura o valor na primeira coluna do intervalo e traz um dado de uma coluna à direita.", "Se o CPF está na coluna C e o nome na A, o PROCV não traz o nome. O PROCX traz."],
+      "Função que conta com critério?": ["CONT.SE conta só as células que atendem à condição. CONT.NÚM conta as que têm número.", "=CONT.SE(A1:A50;\"Furto\") mostra quantas vezes aparece “Furto”."],
+    },
     "Gráfico": {
       "Colunas / barras": ["Compara tamanhos entre grupos.", "Ocorrências por bairro."],
       "Linhas": ["Mostra a mudança ao longo do tempo.", "Ocorrências de janeiro a dezembro."],
@@ -195,18 +259,33 @@ export const INFOS: TableInfos = {
       "Filtro": ["Mostra só o que interessa. O resto continua lá.", "Filtrar “Furto” e depois limpar: tudo volta."],
     },
   },
-  ti_org: { "Ponto": {
+  ti_org: {
+    "Teste rápido": {
+      "Qual formato de data ordena certo?": ["O computador ordena os nomes da esquerda para a direita. Com o ano primeiro, a ordem do nome é a ordem do tempo.", "2025-12-01 vem antes de 2026-01-15. Com dia primeiro, 01-12-2025 e 15-01-2026 se misturam com outros meses."],
+      "Zip perde dados?": ["Sem perda quer dizer que, ao abrir, tudo volta igual. Com perda, parte dos dados some para o arquivo ficar menor.", "Documento em ZIP volta idêntico. Foto em JPG perde detalhes."],
+    },
+    "Ponto": {
     "Nome": ["Com o ano na frente, a ordem alfabética vira ordem de data.", "2026-05-10_laudo.pdf."],
     "Pastas": ["Separe por caso e depois por tipo de arquivo.", "Caso01 / Fotos, Caso01 / Laudos."],
     "Compactar": ["Junta e diminui arquivos. Ao abrir, eles voltam iguais.", "Dez laudos em um só arquivo .zip."],
   } },
-  ti_conc: { "Ponto": {
+  ti_conc: {
+    "Teste rápido": {
+      "Memória cache é mais rápida que a RAM?": ["A cache fica junto do processador e guarda o que ele usa mais. É muito rápida, mas pequena.", "Do mais rápido para o mais lento: registrador, cache, RAM e SSD."],
+      "SSD perde dados ao desligar?": ["O SSD guarda os dados mesmo sem energia. Memória assim se chama não volátil. A RAM é volátil: perde tudo.", "Desligou sem salvar: o texto que estava só na RAM some. O arquivo salvo no SSD continua."],
+    },
+    "Ponto": {
     "Dado → informação → conhecimento": ["Dado é o registro solto. Com contexto, vira informação. Usada para decidir, vira conhecimento.", "“38” é dado; “38 furtos em maio” é informação; “reforçar a ronda em maio” usa conhecimento."],
     "RAM": ["Memória rápida de trabalho, que se apaga ao desligar.", "Faltou luz e o texto não salvo se perdeu."],
     "Byte": ["É um grupo de 8 bits. Em textos simples, uma letra ocupa 1 byte.", "Internet de 80 megabits por segundo baixa 10 megabytes por segundo."],
     "1 KB": ["Na conta da prova, cada unidade multiplica por 1.024.", "2 KB = 2.048 bytes."],
   } },
-  ti_so: { "Ponto": {
+  ti_so: {
+    "Teste rápido": {
+      "Comando para mostrar a pasta atual no Linux?": ["pwd mostra o caminho completo de onde você está. Não confunda com ls, que lista os arquivos, nem com cd, que muda de pasta.", "Você digita pwd e aparece /home/ana/provas."],
+      "O que é kernel?": ["É a parte central, que controla memória, processador e aparelhos. Os programas pedem as coisas a ele.", "Linux, em sentido estrito, é o nome do kernel. O Ubuntu é um sistema feito com ele."],
+    },
+    "Ponto": {
     "ls / cd / pwd": ["Os três servem para andar pelas pastas no Linux.", "pwd: onde estou? ls: o que há aqui? cd: ir para outra."],
     "chmod": ["Muda quem pode ler, alterar ou executar um arquivo.", "chmod 600 deixa só o dono ler e alterar."],
     "root": ["É o administrador do Linux, que pode tudo. Use só quando for preciso.", "Instalar um programa para todos exige esse poder."],

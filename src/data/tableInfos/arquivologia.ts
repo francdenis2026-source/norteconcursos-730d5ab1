@@ -2,6 +2,14 @@ import type { TableInfos } from "./index";
 
 export const INFOS: TableInfos = {
   arq_gest: {
+    "Teste rápido": {
+      "O setor de protocolo também decide por quanto tempo o ofício será guardado?": ["O protocolo cuida do caminho do documento: receber, registrar, distribuir e acompanhar. Quanto tempo guardar é decisão da avaliação.", "O protocolo sabe que o ofício está no setor jurídico. A tabela diz por quantos anos ele será guardado."],
+      "O protocolo tem como única função dar um número?": ["Dar número é só uma parte, o registro. O protocolo acompanha o documento da chegada ao destino.", "Chegou um ofício: o setor recebe, numera, classifica, envia ao delegado e anota cada mudança de lugar."],
+      "Uma pasta ordenada por data está necessariamente classificada por atividade?": ["Ordenar é pôr em sequência, como data ou nome. Classificar é ligar o documento à atividade que o gerou.", "Pasta de março com ofícios de férias, compras e inquéritos: está em ordem de data, mas não classificada."],
+      "Qual a chave primária de 83-19-42 no dígito-terminal de pares?": ["No dígito-terminal, lê-se da direita para a esquerda, em pares. O último par é o primeiro que se procura.", "Em 83-19-42, vá à gaveta 42, depois à guia 19, e pegue a pasta 83."],
+      "O vencimento da tabela autoriza o servidor a eliminar documentos por conta própria?": ["O prazo vencido mostra que o documento já pode ser eliminado. Ainda faltam os passos formais, como a listagem e a autorização.", "O prazo acabou ontem. O servidor não pode rasgar: antes, segue o procedimento e espera a autorização."],
+      "A transferência ao intermediário é destinação final?": ["Transferir é só mudar de fase, do corrente para o intermediário. O destino final é um destes dois: eliminar ou guardar para sempre.", "O processo foi para o depósito por 5 anos: ainda não teve destino final."],
+    },
     "Fases da gestão de documentos": {
       "Fases da gestão de documentos": ["São os três momentos do trabalho com o documento: criar, usar e decidir o destino. Respondem à pergunta “o que se faz com ele?”.", "Criar um ofício, tramitar esse ofício e, no fim do prazo, decidir se ele é eliminado ou guardado."],
       "Três idades do arquivo": ["São as etapas de uso e guarda do documento. Respondem à pergunta “em que situação ele está?”.", "O mesmo processo fica no setor enquanto é usado, vai para o depósito quando quase ninguém consulta e, se tiver valor, fica guardado para sempre."],
@@ -45,6 +53,14 @@ export const INFOS: TableInfos = {
     },
   },
   arq_conc: {
+    "Teste rápido": {
+      "Um servidor quer juntar todos os documentos sobre furto das delegacias A e B em uma única pasta de assunto. Qual princípio ele fere?": ["Proveniência é manter juntos os documentos de quem os produziu e não misturar com os de outro órgão.", "Os da delegacia A ficam no fundo A, e os da B, no fundo B. O índice de “furto” aponta para os dois."],
+      "“Todo documento em papel timbrado da polícia é sigiloso.” Certo ou errado?": ["Papel timbrado só mostra de onde o documento veio. Sigilo depende do que está escrito e da regra de acesso.", "Um aviso de horário em papel timbrado é público. Uma interceptação pode ser sigilosa em qualquer papel."],
+      "1. A guarda no mesmo arquivo central autoriza unir os dois fundos?": ["Fundo é o conjunto de documentos de um mesmo produtor. Ficar no mesmo prédio não muda quem produziu.", "Dois órgãos usam o mesmo depósito: cada um continua com seu fundo separado."],
+      "2. Um PDF de relatório é uma espécie?": ["Espécie é o tipo de texto pela forma: ofício, ata, relatório. Formato é como o arquivo é gravado.", "O mesmo relatório pode estar em PDF, em DOCX ou em papel. Continua sendo relatório."],
+      "3. Uma cópia do ofício torna a outra via automaticamente descartável?": ["Cada via pode ter uma função diferente em cada setor. Por isso não se descarta só porque há outra.", "A via do setor de compras prova o pedido. A do financeiro prova o pagamento."],
+      "4. Qual órgão é central no SINAR?": ["SINAR é o Sistema Nacional de Arquivos. O CONARQ é o órgão central e define as regras. O Arquivo Nacional é um dos que fazem parte.", "Se a questão disser que o Arquivo Nacional é o órgão central, está trocando os papéis."],
+    },
     "Acervo": {
       "Arquivo": ["Junta documentos porque o trabalho os gera. Ninguém escolhe peça por peça.", "Os boletins de ocorrência se acumulam à medida que a delegacia atende."],
       "Biblioteca": ["Junta obras escolhidas para leitura e consulta. Em geral, existem outros exemplares iguais.", "A biblioteca da academia de polícia compra livros de Direito Penal."],
@@ -91,6 +107,13 @@ export const INFOS: TableInfos = {
     },
   },
   arq_ciclo: {
+    "Teste rápido": {
+      "Um processo encerrado continua sendo consultado diariamente. Está necessariamente no intermediário?": ["O que define a fase é o uso, e não se o processo acabou. Consulta frequente mantém o documento no corrente.", "Um inquérito encerrado, mas pedido todo dia, continua perto de quem usa."],
+      "Todo documento passa obrigatoriamente pelas três idades?": ["As três idades são corrente, intermediária e permanente. O caminho muda conforme o valor do documento.", "Um convite de evento pode ser eliminado sem ir para o permanente. Uma lei original vai direto para guarda permanente."],
+      "É possível identificar a fase só pelo ano de criação?": ["A data não mostra se o documento ainda é usado nem quanto vale. É preciso olhar outros critérios.", "Um contrato de 2010 ainda em vigor é corrente. Um aviso do mês passado pode já não ter uso."],
+      "A tabela de temporalidade autoriza sozinha a destruição imediata de documentos públicos?": ["A tabela diz o prazo e o destino. Para eliminar documento público, ainda é preciso autorização e registro do ato.", "A tabela diz “eliminar após 5 anos”. No sexto ano, faz-se a listagem e pede-se a autorização antes."],
+      "O que diferencia transferência e recolhimento?": ["As duas mudam o documento de lugar. Transferir leva ao intermediário. Recolher leva ao permanente.", "Processo encerrado vai ao depósito: transferência. Documento histórico vai à guarda definitiva: recolhimento."],
+    },
     "Fase": {
       "Corrente": ["O documento ainda está em uso ou é consultado com frequência. Mesmo parado, continua corrente se for muito consultado.", "Um processo já decidido, mas aberto toda semana para consulta."],
       "Intermediária": ["Quase ninguém consulta, mas o prazo de guarda ainda não acabou. É uma sala de espera.", "Uma prestação de contas encerrada, no depósito, à espera do prazo."],
@@ -117,6 +140,15 @@ export const INFOS: TableInfos = {
     },
   },
   arq_pres: {
+    "Teste rápido": {
+      "Digitalizar um documento rasgado é uma forma de restauração?": ["Digitalizar cria uma imagem, e o papel continua rasgado. Restaurar é consertar o próprio papel.", "Escanear a ata rasgada ajuda na consulta. Colar o rasgo com técnica própria é restaurar."],
+      "Colocar um documento em uma pasta apropriada é armazenamento ou acondicionamento?": ["Acondicionar é embalar: pasta, caixa, envelope. Armazenar é guardar a embalagem no lugar: estante, armário, sala.", "Foto no envelope: acondicionamento. Envelope no arquivo de aço: armazenamento."],
+      "Se a umidade favorecer fungos, ambos são agentes biológicos?": ["Agente físico é do ambiente: luz, calor, umidade. Agente biológico é ser vivo: fungo, inseto, rato.", "Sala úmida é a causa física. O mofo que aparece depois é o agente biológico."],
+      "Restauração deve ser a primeira medida para qualquer risco?": ["Primeiro se evita o dano. Só se mexe no documento quando é preciso, e o mínimo possível.", "Há uma goteira na sala: conserta-se o telhado e protegem-se as caixas, antes de pensar em restaurar."],
+      "Existe uma temperatura e umidade ótimas para qualquer suporte?": ["Suporte é o material do documento. Cada um reage de um jeito ao calor e à umidade.", "Fotografia e filme costumam pedir ambiente mais frio que o papel comum."],
+      "Digitalizar permite eliminar automaticamente o original?": ["A cópia digital ajuda a consultar sem gastar o papel. O original só sai com avaliação, requisitos e autorização.", "O setor escaneou 200 processos. As pastas de papel continuam guardadas até haver decisão formal."],
+      "Preservação deve começar apenas no arquivo permanente?": ["O cuidado começa quando o documento nasce. Papel ruim, clipe enferrujado e formato raro já trazem problema depois.", "Escolher um formato aberto e evitar grampo ao criar o documento já é preservar."],
+    },
     "Conceito": {
       "Preservação": ["É o guarda-chuva: políticas e planos para que os documentos durem e continuem acessíveis. As outras ações cabem dentro dela.", "O órgão aprova um plano com verba, responsáveis e medidas contra incêndio."],
       "Conservação preventiva": ["Age no ambiente e no modo de guardar, antes do dano. Não mexe na peça para consertar.", "Trocar lâmpadas fortes, controlar a umidade e usar caixas adequadas."],
@@ -144,6 +176,11 @@ export const INFOS: TableInfos = {
     },
   },
   arq_dig: {
+    "Teste rápido": {
+      "1. O e-ARQ Brasil é o software oficial de gestão de documentos?": ["É um documento com regras que um sistema de arquivo precisa cumprir. SIGAD é o nome do sistema que segue essas regras.", "O e-ARQ é como a lista de exigências da obra. O SIGAD é a casa construída."],
+      "2. O hash do arquivo prova quem é o autor?": ["O hash é um código do conteúdo. Mostra se o arquivo mudou, mas não diz quem o fez.", "Dois hashes iguais: o relatório é o mesmo. Para saber quem assinou, confere-se a assinatura digital."],
+      "3. Fazer backup diário já garante a preservação digital?": ["Backup é uma cópia para recuperar em caso de perda. Preservar é garantir que o arquivo ainda possa ser aberto e entendido no futuro.", "Há cópia de um texto de 1995, mas nenhum programa atual o abre. O backup não resolveu."],
+    },
     "Par que confunde": {
       "Digital × digitalizado": ["Digital é o gênero; digitalizado é um dos jeitos de chegar lá: nasceu em papel e foi convertido. O que nasceu no computador é nato-digital.", "Ofício escrito no editor de texto: nato-digital. Ofício em papel digitalizado: digitalizado. Os dois são digitais."],
       "Eletrônico × digital": ["Eletrônico é o que precisa de aparelho para ser lido. Digital é o eletrônico gravado em números, os bits.", "Uma fita cassete é eletrônica, mas analógica. Um arquivo MP3 é eletrônico e digital."],
@@ -174,6 +211,12 @@ export const INFOS: TableInfos = {
     },
   },
   arq_info: {
+    "Teste rápido": {
+      "O órgão publica suas estatísticas no site todo mês, por conta própria. É transparência ativa ou passiva?": ["Ativa: o órgão divulga por iniciativa própria. Passiva: responde a quem pediu.", "Tabela de gastos no site: ativa. Resposta ao pedido de um cidadão: passiva."],
+      "1. Todos os graus de sigilo podem ser renovados?": ["Ultrassecreta: 25 anos, com uma renovação possível. Secreta: 15 anos. Reservada: 5 anos. As duas últimas não se renovam.", "Um documento reservado de 2020 fica público em 2025, sem renovação."],
+      "2. Encontrar um documento no sistema autoriza divulgá-lo?": ["Achar é uma coisa; poder mostrar é outra. Antes de divulgar, verifica-se se há sigilo ou dado pessoal.", "O sistema mostra a ficha médica de um servidor. O funcionário achou, mas não pode publicar."],
+      "3. O órgão pode exigir que o cidadão explique por que quer a informação?": ["O acesso é um direito. O órgão pode pedir a identificação de quem solicita, mas não o motivo.", "“Para que o senhor quer isso?” é uma pergunta proibida como condição para atender."],
+    },
     "Necessidade": {
       "Saber a que função pertence": ["É a classificação. Vale igual para papel e digital, porque a função do órgão é uma só.", "O pedido de férias tem o mesmo código na pasta de papel e no sistema."],
       "Saber onde está": ["É a localização. No papel é um endereço físico; no digital, um identificador e o local de armazenamento.", "Papel: estante 3, caixa 12. Digital: documento 2026-0458 no repositório."],
@@ -209,6 +252,10 @@ export const INFOS: TableInfos = {
     },
   },
   arq_desc: {
+    "Teste rápido": {
+      "1. Um instrumento descreve em detalhe só os documentos sobre a seca, escolhidos em vários fundos. Qual é?": ["Repertório é uma seleção: descreve só os documentos escolhidos por um critério, como um tema. Inventário descreve o conjunto; guia dá a visão geral.", "“Documentos sobre a seca em cinco fundos”: repertório."],
+      "2. Qual é o nível 3 da NOBRADE?": ["NOBRADE é a norma brasileira de descrição. Os níveis vão do maior para o menor: 0 acervo, 1 fundo, 2 seção, 3 série, 4 dossiê ou processo, 5 item.", "Fundo Polícia Civil, seção Delegacia A, série Inquéritos: a série é o nível 3."],
+    },
     "Termo": {
       "Classificação": ["Organiza o documento em uso, pela função que o gerou.", "O pedido de férias recebe o código de pessoal já na chegada."],
       "Arranjo": ["Organiza o fundo já no arquivo permanente, sem misturar produtores.", "O fundo “Delegacia Geral” é dividido em seções e séries, como era o trabalho do órgão."],

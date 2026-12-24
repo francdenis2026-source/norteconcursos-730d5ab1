@@ -2,6 +2,11 @@ import type { TableInfos } from "./index";
 
 export const INFOS: TableInfos = {
   port_conc: {
+    "Teste rápido": {
+      "\"Deve haver soluções\" ou \"Devem haver soluções\"?": ["“Haver” no sentido de existir não tem sujeito, então fica no singular. O verbo que vem junto dele, chamado de auxiliar, também fica.", "“Deve haver vagas”, mas “devem existir vagas”: “existir” tem sujeito e concorda."],
+      "\"Bastante alunos\" ou \"bastantes alunos\"?": ["Teste: troque por “muito”. Se der “muitos”, use “bastantes”. Se der “muito”, use “bastante”.", "“Bastantes provas” (muitas provas). “Eles correram bastante” (muito)."],
+      "\"A maioria dos policiais votou\" está certo?": ["Com “a maioria de” seguido de plural, o verbo pode concordar com “maioria” ou com a palavra no plural. As duas formas são corretas.", "“A maioria dos candidatos faltou” ou “faltaram”."],
+    },
     "Caso": {
       "Haver = existir": ["Com esse sentido, o verbo não tem sujeito. Por isso fica sempre no singular.", "“Houve problemas”. Com “existir”, o verbo varia: “Existiram problemas”."],
       "Fazer (tempo)": ["Ao indicar tempo passado, também não tem sujeito e fica no singular.", "“Faz cinco anos que trabalho aqui”, e não “fazem”."],
@@ -21,6 +26,11 @@ export const INFOS: TableInfos = {
     },
   },
   port_reg: {
+    "Teste rápido": {
+      "\"Entreguei a ela\" leva crase?": ["A crase junta a preposição “a” com o artigo “a”. Antes de “ela” não se usa artigo, então não há o que juntar.", "“Entreguei a ela”, mas “entreguei à diretora”: aqui existe o artigo."],
+      "\"Das 8h às 12h\" leva crase?": ["Em hora exata, há preposição mais artigo. Teste: troque por “meio-dia”. Se aparecer “ao”, use “às”.", "“Cheguei às 9h” (cheguei ao meio-dia). “De 8h a 12h”, sem artigo no início, fica sem crase."],
+      "\"Aspirar\" ao cargo ou o cargo?": ["O verbo muda de sentido conforme a preposição. Com “a”, é desejar. Sem “a”, é respirar.", "“Ele aspira ao cargo de delegado.” “O bombeiro aspirou a fumaça.”"],
+    },
     "Verbo": {
       "Aspirar (= desejar)": ["No sentido de querer muito, pede a preposição “a”.", "“Aspiro à vaga de investigador”."],
       "Aspirar (= respirar)": ["No sentido de puxar o ar, não tem preposição.", "“O perito aspirou o pó por engano”."],
@@ -40,12 +50,23 @@ export const INFOS: TableInfos = {
       "Obedecer": ["Pede “a”, e o mesmo vale para “desobedecer”.", "“Obedeça ao edital”, “obedeça às regras”."],
     },
   },
-  port_pont: { "Ponto": {
+  port_pont: {
+    "Teste rápido": {
+      "Pode haver vírgula entre verbo e objeto direto?": ["O objeto direto completa o verbo, e a vírgula não pode separar os dois. O mesmo vale para sujeito e verbo.", "Errado: “O perito analisou, as provas.” Certo: “O perito analisou as provas.”"],
+      "O que muda tirar as vírgulas de uma oração adjetiva?": ["Com vírgulas, a oração fala de todos (explicativa). Sem vírgulas, fala só de uma parte (restritiva).", "“Os alunos, que estudaram, passaram”: todos estudaram. “Os alunos que estudaram passaram”: só esses passaram."],
+      "Vocativo exige vírgula?": ["Vocativo é o chamamento: a palavra com que se chama alguém. Ele fica sempre separado por vírgula.", "“Doutor, o laudo chegou.” “O laudo chegou, doutor.”"],
+    },
+    "Ponto": {
     "Proibido": ["A vírgula não pode separar partes que dependem uma da outra.", "Errado: “O investigador, chegou cedo”."],
     "Obrigatório": ["Usa-se para chamar alguém, explicar um nome ou intercalar uma informação.", "“Ana, venha aqui”. “Feijó, cidade do Acre, fica no interior”."],
     "Adjetiva": ["Com vírgula, a oração fala de todos. Sem vírgula, fala só de uma parte.", "“Os agentes, que estudaram, passaram” (todos). “Os agentes que estudaram passaram” (só esses)."],
   } },
   port_interp: {
+    "Teste rápido": {
+      "Manual de instruções é que tipo de texto?": ["Injuntivo é o texto que orienta o leitor a fazer algo. Costuma trazer verbos de ordem ou instrução.", "Receita, bula e manual: “ligue o aparelho”, “aperte o botão”."],
+      "O que é extrapolar?": ["É ir além do texto: concluir algo que pode até ser verdade, mas que o autor não disse nem deixou entender.", "O texto diz que os furtos caíram em maio. Afirmar que “a cidade ficou segura” é extrapolar."],
+      "Onde está, em geral, a ideia principal do parágrafo?": ["Tópico frasal é a frase que apresenta o assunto do parágrafo. As outras explicam ou dão exemplos. Em geral vem no começo, mas pode vir no fim.", "“A leitura melhora a escrita. Quem lê aprende palavras novas…” A primeira frase é o tópico."],
+    },
     "Relação": {
       "Adição": ["Soma uma informação a outra.", "“Investigou e prendeu”."],
       "Oposição": ["A segunda ideia contraria a primeira e tem mais força.", "“Era tarde, mas ele continuou”."],
@@ -67,13 +88,22 @@ export const INFOS: TableInfos = {
       "Método": ["Procure no texto a frase que sustenta a alternativa. Se não houver, ela está errada.", "Uma alternativa verdadeira na vida real pode estar errada, se o texto não disser aquilo."],
     },
   },
-  port_sem: { "Ponto": {
+  port_sem: {
+    "Teste rápido": {
+      "\"Mandado\" ou \"mandato\" de prisão?": ["As palavras são parecidas, mas têm sentidos diferentes. Mandado vem de mandar: é a ordem. Mandato é o tempo no cargo.", "O juiz expede mandado de prisão. O senador cumpre mandato de oito anos."],
+      "\"Infligir\" ou \"infringir\" uma lei?": ["Infringir é desrespeitar uma regra. Infligir é aplicar algo ruim a alguém, como pena ou castigo.", "“O motorista infringiu a lei, e o juiz lhe infligiu uma multa.”"],
+    },
+    "Ponto": {
     "Deferir x diferir": ["Deferir é aprovar. Diferir é adiar ou ser diferente.", "“O pedido foi deferido”. “A audiência foi diferida para maio”."],
     "Ratificar x retificar": ["Ratificar é confirmar. Retificar é corrigir.", "“Ratifico o depoimento”. “O edital foi retificado: a data mudou”."],
     "Mandado x mandato": ["Mandado é a ordem. Mandato é o período ou a representação.", "“Mandado de prisão”. “Mandato de quatro anos”."],
     "Eminente x iminente": ["Eminente é importante. Iminente está prestes a acontecer.", "“Eminente jurista”. “Perigo iminente”."],
   } },
   port_red: {
+    "Teste rápido": {
+      "Fechos usados?": ["O fecho depende de quem recebe. Autoridade acima de quem assina: Respeitosamente. Mesmo nível ou abaixo: Atenciosamente.", "Do delegado ao governador: Respeitosamente. De um delegado a outro: Atenciosamente."],
+      "\"Vossa\" ou \"Sua\" Excelência?": ["Use “Vossa” quando a autoridade é quem lê ou ouve. Use “Sua” quando ela é o assunto. O verbo fica na 3ª pessoa nos dois casos.", "“Vossa Excelência decidirá?” (falando com ela). “Sua Excelência viajou” (falando dela)."],
+    },
     "Tratamento": {
       "Vossa Excelência": ["Usa-se com altas autoridades. O verbo fica na terceira pessoa.", "“Vossa Excelência recebeu o ofício?”, e não “recebestes”."],
       "Vossa Senhoria": ["Usa-se com as demais autoridades e com particulares.", "“Solicito a Vossa Senhoria a cópia do documento”."],
@@ -85,6 +115,10 @@ export const INFOS: TableInfos = {
     },
   },
   port_sint: {
+    "Teste rápido": {
+      "\"Vendem-se apartamentos\": o verbo pode ficar no singular?": ["O “se” forma a voz passiva: apartamentos são vendidos. Como “apartamentos” é o sujeito e está no plural, o verbo vai para o plural.", "“Vendem-se casas”, mas “precisa-se de vendedores”: com “de”, o sujeito é indeterminado e o verbo fica no singular."],
+      "Qual a função de \"calmo\" em \"o réu estava calmo\"?": ["O predicativo dá uma característica do sujeito por meio de um verbo. Aqui, “estava” liga “calmo” a “o réu”.", "“A sala parece vazia”: “vazia” é o predicativo de “a sala”."],
+    },
     "Tipo": {
       "Aditiva": ["Soma ações.", "“Leu e assinou”."],
       "Adversativa": ["Traz uma ideia contrária.", "“Estudou, porém não passou”."],
@@ -99,24 +133,44 @@ export const INFOS: TableInfos = {
       "Predicativo": ["É a característica dada ao sujeito, ligada por verbos como ser, estar e ficar.", "“O réu está calmo”."],
     },
   },
-  port_coesao: { "Ponto": {
+  port_coesao: {
+    "Teste rápido": {
+      "\"Conquanto\" tem que valor?": ["Concessivo é o que traz um obstáculo que não impede o resultado. “Conquanto” significa “embora”.", "“Conquanto estivesse cansado, terminou a prova.” Não confunda com “porquanto”, que significa “porque”."],
+      "\"Logo\" pode ser conclusivo?": ["“Logo” muda de sentido. Se der para trocar por “portanto”, é conclusão. Se der para trocar por “em breve”, é tempo.", "“Estudou, logo passou” (conclusão). “Volto logo” (tempo)."],
+    },
+    "Ponto": {
     "Adversativos": ["Marcam oposição, e o verbo fica no indicativo.", "“É caro, mas vale a pena”."],
     "Concessivos": ["Também opõem ideias, mas costumam pedir o verbo no subjuntivo.", "“Embora seja caro, vale a pena”."],
     "Conclusivos": ["Mostram o resultado do raciocínio.", "“Há provas; logo, haverá denúncia”."],
     "Causais": ["Mostram o motivo.", "“Já que choveu, a operação foi adiada”."],
   } },
-  port_coloc: { "Ponto": {
+  port_coloc: {
+    "Teste rápido": {
+      "\"Dir-te-ei\" é que colocação?": ["Na mesóclise, o pronome fica no meio do verbo. Só existe no futuro, quando nada puxa o pronome para antes.", "“Dir-te-ei a verdade”, mas “não te direi a verdade”: o “não” puxa o pronome."],
+      "\"Que me disse\" ou \"que disse-me\"?": ["Palavras como “que”, “não” e “quando” puxam o pronome para antes do verbo. Isso se chama próclise.", "“O colega que me ajudou”, e não “que ajudou-me”."],
+    },
+    "Ponto": {
     "Próclise": ["O pronome vem antes, porque uma palavra o “puxa”.", "“Não me avisaram”: o “não” puxa o pronome."],
     "Ênclise": ["O pronome vem depois. Na norma-padrão, frase não começa com pronome átono.", "“Entregaram-me o documento”."],
     "Mesóclise": ["O pronome fica no meio, só no futuro e se não houver palavra que o puxe.", "“Entregar-lhe-ei o laudo”. Com “não”: “não lhe entregarei”."],
   } },
-  port_figuras: { "Ponto": {
+  port_figuras: {
+    "Teste rápido": {
+      "\"Já disse isso mil vezes\" é que figura?": ["Hipérbole é o exagero feito de propósito para dar força à frase.", "“Estou morrendo de fome.” Ninguém está morrendo: é exagero."],
+      "\"Bebeu um copo de água\" é metonímia?": ["Metonímia é trocar uma palavra por outra ligada a ela. Aqui se diz o copo, mas o que se bebe é a água dentro dele.", "“Li Machado de Assis”: leu o livro, e não a pessoa. É o autor pela obra."],
+    },
+    "Ponto": {
     "Metáfora": ["Compara sem usar “como”.", "“Aquele depósito é um forno”."],
     "Metonímia": ["Troca uma palavra por outra que tem ligação real com ela.", "“Li Machado de Assis”: leu a obra, não o autor."],
     "Hipérbole x eufemismo": ["Hipérbole exagera. Eufemismo suaviza.", "“Morri de rir” exagera. “Ele nos deixou” suaviza a morte."],
     "Antítese": ["Coloca lado a lado ideias opostas.", "“O dia e a noite se encontram”."],
   } },
-  port_tempos: { "Ponto": {
+  port_tempos: {
+    "Teste rápido": {
+      "\"Ele interviu\" ou \"interveio\"?": ["“Intervir” segue o verbo “vir”. Se “ele veio”, então “ele interveio”.", "“O policial interveio na briga.” “Os policiais intervieram.”"],
+      "\"Se ele manter\" ou \"se ele mantiver\"?": ["“Manter” segue o verbo “ter”. Se “se ele tiver”, então “se ele mantiver”.", "“Se a testemunha mantiver a versão…” O mesmo vale para “se ele obtiver”."],
+    },
+    "Ponto": {
     "Ver → vir": ["No futuro do subjuntivo, “ver” vira “vir”. Parece outro verbo, e por isso cai tanto.", "“Se eu vir o suspeito, aviso”, e não “se eu ver”."],
     "Vir → vier": ["No mesmo tempo, “vir” vira “vier”.", "“Quando ele vier, conversamos”."],
     "Derivados": ["Verbos formados de outro seguem a conjugação dele.", "“Manter” segue “ter”: “se ele mantiver”, e não “manter”."],
