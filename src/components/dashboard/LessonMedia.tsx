@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, BookText, CreditCard, GitBranch, Layers, ListChecks, type LucideIcon, NotebookPen, PlayCircle, Scale, StickyNote, Table2, Waypoints } from "lucide-react";
+import { ArrowRight, BookText, Check, CreditCard, GitBranch, Layers, ListChecks, type LucideIcon, NotebookPen, PlayCircle, Scale, StickyNote, Table2, Waypoints } from "lucide-react";
 import { VideoWatchDialog, type WatchableVideo } from "@/components/media/VideoWatchDialog";
 import { AULA_VIDEOS } from "@/data/aulaVideos";
 import type { VisualCard } from "@/data/visualCards";
+import { useWatchedVideos } from "@/lib/watchedVideos";
+import { pieceProgressId } from "@/lib/lessonStudyState";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { isPlaylistId } from "@/lib/arsenal";
 import { supportArea, videosSearch, visualSearch } from "@/lib/lessonSupport";
@@ -39,7 +41,7 @@ export const KIND: Record<string, string> = { caderno: "Caderno", ficha: "Ficha"
 export const KIND_ICON: Record<string, LucideIcon> = { caderno: NotebookPen, flashcard: CreditCard, esquema: GitBranch, postit: StickyNote, tabela: Table2, comparativo: Table2, fluxograma: Waypoints, linha: Waypoints, checklist: ListChecks, lei: Scale, resumo: BookText };
 
 /** `rail`: coluna de apoio da aula. `end`: fim da aula. `desk`: ficha do conteúdo no painel. */
-export function LessonMedia({ area, topicId, variant, onFound }: { area: string; topicId: string; variant: "rail" | "end" | "desk"; onFound?: (found: { topic: string; cards: number | null; videos: number; theme: readonly [string, string] | undefined }) => void }) {
+export function LessonMedia({ area, topicId, variant, onFound, seen }: { /** Itens já estudados (ficha do conteúdo). */ seen?: ReadonlySet<string>; area: string; topicId: string; variant: "rail" | "end" | "desk"; onFound?: (found: { topic: string; cards: number | null; videos: number; watched: number; seenCards: number; theme: readonly [string, string] | undefined }) => void }) {
   const { cards, areaTotal, videos, loading } = useLessonMedia(area, topicId);
   const areaName = supportArea(area)?.nome ?? "disciplina";
   const [watching, setWatching] = useState<WatchableVideo | null>(null);
@@ -56,9 +58,12 @@ export function LessonMedia({ area, topicId, variant, onFound }: { area: string;
   const noVideos = <p className="lm-none">Ainda não há videoaula conferida só sobre este assunto.</p>;
   const dialog = <VideoWatchDialog video={watching} onClose={() => setWatching(null)} backLabel="Voltar à aula" />;
   const theme = videos[0];
+  const { watched: watchedIds } = useWatchedVideos();
+  const watched = videos.filter((v) => watchedIds.has(v.id)).length;
+  const seenCards = seen ? cards.filter((c) => seen.has(pieceProgressId(c.id))).length : 0;
   useEffect(() => {
-    onFound?.({ topic: topicId, cards: loading ? null : cards.length, videos: videos.length, theme: theme ? [theme.subject, theme.topic] : undefined });
-  }, [onFound, topicId, loading, cards.length, videos.length, theme]);
+    onFound?.({ topic: topicId, cards: loading ? null : cards.length, videos: videos.length, watched, seenCards, theme: theme ? [theme.subject, theme.topic] : undefined });
+  }, [onFound, topicId, loading, cards.length, videos.length, watched, seenCards, theme]);
   if (variant === "desk") return (
     <div className="dk-col">
       <section>
@@ -66,14 +71,14 @@ export function LessonMedia({ area, topicId, variant, onFound }: { area: string;
         {shownVideos.length ? <ul className="dk-videos">{shownVideos.map((v) => (
           <li key={v.id}><button type="button" onClick={() => setWatching(v)}>
             <i className="no-tone">{!isPlaylistId(v.id) && <img src={`https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg`} alt="" loading="lazy" onError={(e) => { e.currentTarget.hidden = true; }} />}<PlayCircle aria-hidden="true" /></i>
-            <span><b>{v.title}</b>{v.channel && <small>{v.channel}</small>}</span>
+            <span><b>{v.title}</b>{watchedIds.has(v.id) ? <small className="dk-seen"><Check aria-hidden="true" /> Assistida</small> : v.channel && <small>{v.channel}</small>}</span>
           </button></li>
         ))}</ul> : noVideos}{moreVideos}
       </section>
       <section>
         <h3>Veja e memorize</h3>
         {shownCards.length ? <ul className="dk-cards">{shownCards.map((c) => (
-          <li key={c.id}><Link to="/dashboard/flashcards" search={{ ...allCards, peca: c.id } as never}><small>{KIND[c.kind] ?? "Peça visual"}</small><b>{c.title}</b></Link></li>
+          <li key={c.id}><Link to="/dashboard/flashcards" search={{ ...allCards, peca: c.id } as never}><small className={seen?.has(pieceProgressId(c.id)) ? "dk-seen" : undefined}>{seen?.has(pieceProgressId(c.id)) && <Check aria-hidden="true" />}{KIND[c.kind] ?? "Peça visual"}{seen?.has(pieceProgressId(c.id)) && ", já vista"}</small><b>{c.title}</b></Link></li>
         ))}</ul> : noCards}{moreCards}
       </section>
       {dialog}

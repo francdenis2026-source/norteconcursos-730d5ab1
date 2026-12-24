@@ -13,7 +13,9 @@ import { LessonSupport } from "@/components/dashboard/LessonSupport";
 import { shownParts, type TheoryPart } from "@/lib/theoryParts";
 import { useStudyMaterialList } from "@/lib/studyMaterials";
 import { readingPartIds, importedPartIds } from "@/lib/lessonReadingProgress";
-import { markStudied, readDoneStudyIds, studyTopicId, subscribeStudyProgress } from "@/lib/studyProgress";
+import { markStudied, readDoneStudyIds, studyTopicId, subscribeStudyProgress, unmarkStudied } from "@/lib/studyProgress";
+import { autoReadSeconds } from "@/lib/lessonStudyState";
+import { useAutoRead } from "@/hooks/useAutoRead";
 import { drawingPart, isDrawing } from "@/data/lessonDrawings";
 import { useLessonPieces } from "@/lib/lessonPieces";
 import { disciplineTheme } from "@/lib/disciplineTheme";
@@ -166,6 +168,24 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
     setRead(next);
   };
   const finish = () => finishAt(pos);
+  // Desmarcada pelo aluno: não volta a ser marcada sozinha nesta visita.
+  const [kept, setKept] = useState<Set<string>>(() => new Set());
+  const toggleAt = (i: number) => {
+    const id = ids[i];
+    if (!id || !read.has(id)) return finishAt(i);
+    unmarkStudied(userId, id, "investigator-reader");
+    if (subject) unmarkStudied(userId, studyTopicId(subject, title), "investigator-reader");
+    setKept(new Set(kept).add(id));
+    setRead(new Set([...read].filter(key => key !== id)));
+  };
+  const reading = ids[pos];
+  useAutoRead({
+    id: reading && !read.has(reading) && !kept.has(reading) ? reading : null,
+    seconds: autoReadSeconds(parts[pos]?.text ?? ""),
+    element: () => full ? document.getElementById(`parte-${pos + 1}`) : textRef.current,
+    box: body,
+    onRead: finish,
+  });
   const finishAll = () => {
     for (const id of ids) markStudied(userId, id, "investigator-reader");
     if (subject) markStudied(userId, studyTopicId(subject, title), "investigator-reader");
@@ -332,7 +352,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
                       <div className="ir-chapter-meta"><i className="ir-num">{isRead ? <Check aria-hidden="true" /> : i + 1}</i><span>Parte {i + 1} de {parts.length}</span><small>{isRead ? "Lida" : `${p.minutes} min`}</small></div>
                       <LessonText tone={p.tone} html={helped.get(i)?.html ?? p.html} />
                       {strip(i)}
-                      <button className="ir-control ir-mark" type="button" onClick={() => finishAt(i)} disabled={isRead} data-done={isRead || undefined}><Check aria-hidden="true" /><span>{isRead ? "Parte lida" : "Marcar como lida"}</span></button>
+                      <button className="ir-control ir-mark" type="button" onClick={() => toggleAt(i)} aria-pressed={isRead} title={isRead ? "Clique para desmarcar" : undefined} data-done={isRead || undefined}><Check aria-hidden="true" /><span>{isRead ? "Parte lida" : "Marcar como lida"}</span></button>
                     </section>;
                   })}
                 </section>)}</div>
@@ -362,7 +382,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
               : <button className="ir-control ir-prev" type="button" disabled aria-label="Parte anterior"><ArrowLeft aria-hidden="true" /><span>Anterior</span></button>}
             <div className="ir-where">
               <span>{pos + 1}<small> / {parts.length}</small></span>
-              <button className="ir-control ir-mark" type="button" onClick={finish} disabled={complete} data-done={complete || undefined}><Check aria-hidden="true" /><span>{complete ? "Parte lida" : "Marcar como lida"}</span></button>
+              <button className="ir-control ir-mark" type="button" onClick={() => toggleAt(pos)} aria-pressed={complete} title={complete ? "Clique para desmarcar" : "A parte também é marcada sozinha quando você lê até o fim"} data-done={complete || undefined}><Check aria-hidden="true" /><span>{complete ? "Parte lida" : "Marcar como lida"}</span></button>
             </div>
             {next
               ? <Link className="ir-control ir-primary ir-next" to="/dashboard/painel-investigador" search={to(pos + 1)} onClick={e => { finish(); jump(pos + 1)(e); }} title={`Marcar como lida e abrir: ${next.shown}`}><span><small>Concluir e avançar</small><b>{next.shown}</b></span><ArrowRight aria-hidden="true" /></Link>

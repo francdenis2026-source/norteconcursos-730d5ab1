@@ -18,7 +18,7 @@ import "@/styles/investigator-reading-workspace.css";
 import { TopicPanel, TopicPanelLoading, type TopicDesk } from "@/components/dashboard/TopicPanel";
 import { TopicTheory } from "@/components/dashboard/TopicTheory";
 import { readingPartIds } from "@/lib/lessonReadingProgress";
-import { readDoneStudyIds } from "@/lib/studyProgress";
+import { useStudiedIds } from "@/hooks/useStudiedIds";
 import { lessonHtml, locatePart, splitTheory } from "@/lib/theoryParts";
 import { lessonPanelFit } from "@/lib/lessonPanelFit";
 import { supabase } from "@/integrations/supabase/client";
@@ -70,6 +70,13 @@ const num = (n: number) => n.toLocaleString("pt-BR");
 const originalSubjects = conteudo as unknown as { subjects: { id: string; topics?: Local[] }[]; topics: Local[] };
 const subjects = alignArquivologia(originalSubjects);
 const localTopics = (id: string): Local[] => (id === "estatistica" ? subjects.topics : subjects.subjects.find((s) => s.id === id)?.topics ?? []);
+/** Títulos das partes de cada aula, calculados uma vez: a contagem do que foi lido usa todas as aulas. */
+const labelCache = new WeakMap<Local, string[]>();
+const partLabels = (lesson: Local) => {
+  let labels = labelCache.get(lesson);
+  if (!labels) labelCache.set(lesson, labels = lesson.teoria ? splitTheory(lessonHtml(lesson)).map((p) => p.label) : []);
+  return labels;
+};
 
 const fold = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 const words = (t: string) => new Set(fold(t).split(/[^a-z0-9]+/).filter((w) => w.length >= 5));
@@ -384,10 +391,10 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
 
   const syncing = trainer.loading || mapping.isPending;
   const openLid = disciplineId ? (LOCAL_ID[disciplineId] ?? disciplineId) : "";
+  const seen = useStudiedIds(userId);
   const outline = useCallback((topicId: string): TopicOutline => {
     const lesson = localTopics(openLid).find((t) => t.id === topicId);
-    const parts = lesson?.teoria ? splitTheory(lessonHtml(lesson)).map((p) => p.label) : [];
-    const seen = readDoneStudyIds(userId);
+    const parts = lesson ? partLabels(lesson) : [];
     return {
       parts,
       edital: (lesson?.edital ?? "").replace(/<[^>]+>/g, "").replace(/[.\s]+$/, "").trim(),
@@ -395,7 +402,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       macete: (lesson?.macete ?? "").replace(/<[^>]+>/g, "").trim(),
       reason: examNote(lesson?.motivo).replace(/[.\s]+$/, ""),
     };
-  }, [openLid, disciplineId, userId]);
+  }, [openLid, disciplineId, seen]);
   const Bar = ({ crumb, parent, stats }: { crumb?: string; parent?: string; stats?: ReactNode }) => (
     <header className="pnl-bar">
       {crumb
@@ -431,6 +438,10 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
     {trainer.error || mapping.isError ? <span role="alert">Falha ao carregar. <button type="button" onClick={() => { void trainer.reload(); void mapping.refetch(); }}>Recarregar</button></span>
       : <small role="status">{syncing ? "Atualizando acervo…" : "As provas policiais auditadas contam uma vez por questão. Temas complementares ficam separados do edital."}</small>}
   </div>;
+  const lessonRead = (disciplineSlug: string, lesson: Local | null | undefined) => {
+    const labels = lesson ? partLabels(lesson) : [];
+    return { parts: labels.length, read: lesson ? readingPartIds(disciplineSlug, lesson.id, labels).filter((id) => seen.has(id)).length : 0 };
+  };
   const desk: DeskBlock[] = blocks.map((b) => ({
     key: b.key, title: b.title.replace(/\s*\(.*\)$/, ""), short: SHORT[b.key], points: b.points, pct: b.pct, weight2: b.key === "especificos",
     discs: b.discs.map((d) => {
@@ -448,7 +459,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       return {
         id: d.id, name: d.name, subject: TREINO[d.lid] ?? d.name, icon: DISC_ICON[d.lid] ?? BookOpen, material: MATERIAL[d.lid],
         exam: d.qs, topicsCount: d.count, history: d.idecan + d.outras, authored: d.autorais,
-        topics: subs.map((r) => ({ id: r.id, text: r.text, tier: r.tier, tierLabel: tierName(r), weight: Math.round((100 * r.score) / max), questions: r.items.length, history: r.idecan + r.outras, hasTheory: !!r.lesson?.teoria, ...answered(r.items) })),
+        topics: subs.map((r) => ({ id: r.id, text: r.text, tier: r.tier, tierLabel: tierName(r), weight: Math.round((100 * r.score) / max), questions: r.items.length, history: r.idecan + r.outras, hasTheory: !!r.lesson?.teoria, ...lessonRead(d.id, r.lesson), ...answered(r.items) })),
         ...answered(subs.flatMap((r) => r.items)),
       };
     }),
@@ -464,7 +475,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
         {!row && <Bar crumb={disc.name} />}
         {row ? <TopicStudy key={userId + ":" + disc.id + ":" + row.id} entry={entry} row={row} tierLabel={tierName(row)} stats={entry.topics[at] ?? { done: null, right: null }}
           disc={{ id: disc.id, key: disc.block.key, lid: disc.lid }} subject={TREINO[disc.lid] ?? disc.name} origin={origin} userId={userId} syncing={syncing} training={training} part={part} />
-          : <DisciplineContents key={disc.id} disc={entry} block={block} originFilter={filter} syncing={syncing} outline={outline} />}
+          : <DisciplineContents key={disc.id} disc={entry} block={block} originFilter={filter} syncing={syncing} outline={outline} userId={userId} seen={seen} />}
       </div>
     );
   }

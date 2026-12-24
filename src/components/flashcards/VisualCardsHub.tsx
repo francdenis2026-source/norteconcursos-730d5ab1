@@ -57,6 +57,9 @@ import {
   type VisualKind,
 } from "@/data/visualCards";
 import { PACKAGE_CARDS } from "@/data/visualPackages";
+import { useAuthStatus } from "@/hooks/useDashboard";
+import { markStudied } from "@/lib/studyProgress";
+import { pieceProgressId } from "@/lib/lessonStudyState";
 import { OwnerRemoveDialog } from "@/components/flashcards/OwnerRemoveDialog";
 import { useRemovedVisualPieces } from "@/lib/visualRemovals";
 import { downloadSignedVisual, isSignedInFile } from "@/lib/visualDownload";
@@ -468,6 +471,14 @@ function Viewer({
   onRemove?: ((card: VisualCard) => void) | undefined;
 }) {
   const card = cards[index]!;
+  const { user } = useAuthStatus();
+  const userId = user?.id;
+  // Peça aberta por alguns segundos conta como vista na ficha do assunto.
+  React.useEffect(() => {
+    if (!userId) return;
+    const timer = window.setTimeout(() => { if (!document.hidden) markStudied(userId, pieceProgressId(card.id), "estudo-visual"); }, 6000);
+    return () => window.clearTimeout(timer);
+  }, [userId, card.id]);
   const [flipped, setFlipped] = React.useState(false);
   const [focusMode, setFocusMode] = React.useState(false);
   const [fullscreen, setFullscreen] = React.useState(false);
