@@ -93,11 +93,13 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
   useEffect(() => { let on = true; void import("@/components/study/Understand").then(m => { if (on) setKit(m); }).catch(() => { /* A aula continua sem os recursos extras. */ }); return () => { on = false; }; }, []);
   const { pieces: areaPieces } = useLessonPieces(localDiscipline);
   const pieces = useMemo(() => areaPieces.filter(c => c.topic === search.a && isDrawing(c)), [areaPieces, search.a]);
+  const [infos, setInfos] = useState<{ topic: string; data?: Parameters<UnderstandKit["addTableInfos"]>[2] }>();
+  useEffect(() => { let on = true; const topic = search.a; void kit?.loadTableInfos(topic).then(data => { if (on) setInfos({ topic, data }); }).catch(() => { /* As tabelas continuam sem o (i). */ }); return () => { on = false; }; }, [kit, search.a]);
   const helped = useMemo(() => new Map(!kit ? [] : (full ? parts.map((_, i) => i) : [at]).map(i => [i, {
-    html: kit.addTableInfos(search.a, kit.markTerms(parts[i]!.html, subject ?? title, kit.lessonTerms(search.a))),
+    html: kit.addTableInfos(search.a, kit.markTerms(parts[i]!.html, subject ?? title, kit.lessonTerms(search.a)), infos?.topic === search.a ? infos.data : undefined),
     data: kit.understand(parts, i, search.a, subject ?? title),
     pieces: pieces.filter(c => drawingPart(c.id, parts.map(p => p.label)) === i),
-  }])), [kit, full, at, parts, pieces, search.a, subject, title]);
+  }])), [kit, infos, full, at, parts, pieces, search.a, subject, title]);
   /** Recurso pedido no texto: vale para a parte `part`; `n` muda a cada toque. */
   const [asked, setAsked] = useState<{ part: number; tool: import("@/lib/understand").Tool; term?: string | undefined; n: number } | null>(null);
   /** Parte que acabou de ser concluída: só ela anima a marca de lida. */

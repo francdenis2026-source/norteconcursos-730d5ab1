@@ -6,7 +6,7 @@ import { ANALOGIES } from "../src/data/lessonAnalogies.ts";
 import { lessonHtml, shownParts, splitTheory } from "../src/lib/theoryParts.ts";
 import { understandLaw } from "../src/lib/understandLaw.ts";
 import { drawingPart, isDrawing } from "../src/data/lessonDrawings.ts";
-import { TABLE_INFOS } from "../src/data/tableInfos.ts";
+import { AREAS, areaOf } from "../src/data/tableInfos/index.ts";
 import { addTableInfos } from "../src/lib/tableInfos.ts";
 import { VISUAL_CARDS } from "../src/data/visualCards.ts";
 import { PACKAGE_CARDS } from "../src/data/visualPackages.ts";
@@ -80,13 +80,16 @@ test("painel mostra só os 20 desenhos escolhidos, cada um em uma parte da aula"
   }
 });
 
-test("(i) das tabelas: toda explicação escrita aparece na aula, uma vez por célula e sem mudar o texto", () => {
-  for (const [topic, tables] of Object.entries(TABLE_INFOS)) {
-    const html = all.filter((x) => x.id === topic).map((x) => addTableInfos(topic, x.p.html)).join("");
+test("(i) das tabelas: toda explicação escrita aparece na aula, com código próprio e sem mudar o texto", async () => {
+  const areas = await Promise.all(Object.entries(AREAS).map(async ([area, load]) => Object.entries((await load()).INFOS).map((entry) => [area, ...entry])));
+  for (const [area, topic, tables] of areas.flat()) {
+    assert.equal(areaOf(topic), area, `${topic}: arquivo errado`);
+    const html = all.filter((x) => x.id === topic).map((x) => addTableInfos(topic, x.p.html, tables)).join("");
     const ids = [...html.matchAll(/class="ci-box" id="([^"]+)"/g)].map((m) => m[1]);
-    const written = Object.values(tables).reduce((n, cells) => n + Object.keys(cells).length, 0);
-    assert.equal(new Set(ids).size, written, topic);
-    assert.equal(ids.length, written, `${topic}: caixa repetida`);
+    assert.equal(new Set(ids).size, ids.length, `${topic}: código repetido`);
+    const shown = new Set(ids.map((id) => id.split("-").slice(-2).join("-")));
+    const missing = Object.values(tables).flatMap((cells, g) => Object.keys(cells).filter((_, c) => !shown.has(`${g}-${c}`)));
+    assert.deepEqual(missing, [], topic);
     const words = (value) => value.replace(/<div class="ci-(?:box|heads)"[\s\S]*?<\/div>|<i aria-hidden="true">i<\/i>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
     assert.equal(words(html), words(all.filter((x) => x.id === topic).map((x) => x.p.html).join("")), topic);
   }

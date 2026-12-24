@@ -1,11 +1,6 @@
-/**
- * Botão (i) nas tabelas da aula: o que é cada categoria e um exemplo.
- * Chaves: assunto → título da primeira coluna da tabela → texto exato da célula (ou do título da coluna).
- * Exemplos fictícios. O artigo de lei citado é o mesmo que a aula já traz.
- */
-export type TableInfo = readonly [explanation: string, example: string];
+import type { TableInfos } from "./index";
 
-export const TABLE_INFOS: Record<string, Record<string, Record<string, TableInfo>>> = {
+export const INFOS: TableInfos = {
   arq_gest: {
     "Fases da gestão de documentos": {
       "Fases da gestão de documentos": ["São os três momentos do trabalho com o documento: criar, usar e decidir o destino. Respondem à pergunta “o que se faz com ele?”.", "Criar um ofício, tramitar esse ofício e, no fim do prazo, decidir se ele é eliminado ou guardado."],
