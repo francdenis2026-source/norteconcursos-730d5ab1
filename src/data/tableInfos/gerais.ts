@@ -106,7 +106,8 @@ export const INFOS: TableInfos = {
       "Luis Gálvez": ["Espanhol que proclamou uma república no Acre antes da Revolução Acreana.", "Se a questão fala em 1899, pense nele, e não em Plácido de Castro."],
       "Plácido de Castro": ["Gaúcho que comandou os seringueiros na luta armada contra a Bolívia.", "Se a questão fala em combate, de 1902 a 1903, é ele."],
       "Barão do Rio Branco": ["Ministro que resolveu a disputa pela negociação, e não pela guerra.", "A capital, Rio Branco, tem o nome dele."],
-      "José Guiomard dos Santos": ["Governou o Território e foi o autor do projeto que transformou o Acre em estado.", "Se a questão falar no projeto que virou a Lei 4.070/1962, pense nele."],
+      "José Guiomard dos Santos": ["Foi nomeado pela União para governar o Território. Depois, como deputado federal, apresentou o projeto que virou a Lei 4.070/1962.", "Se a questão falar no autor do projeto que criou o Estado, é ele. Primeiro governador eleito, não."],
+      "José Augusto de Araújo": ["Venceu a primeira eleição para governador do Estado, em 1962. Foi obrigado a renunciar em maio de 1964, depois do golpe militar.", "Se a questão falar no primeiro governador eleito do Estado, é ele."],
       "Chico Mendes": ["Defendeu a floresta e o trabalho dos seringueiros. Foi assassinado em Xapuri, em 1988.", "Se a questão fala em empates e reservas extrativistas, é ele."],
     },
     "Ponto": {
