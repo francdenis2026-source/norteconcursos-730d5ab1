@@ -27,6 +27,9 @@ const num = (n: number) => n.toLocaleString("pt-BR");
 const pct = (a: number, b: number) => (b ? Math.round((100 * a) / b) : 0);
 const fold = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
 const total = (d: DeskDiscipline) => d.history + d.authored;
+/** Peso de cada questão e quantas o bloco tem na prova (Anexo II do edital). */
+const weightOf = (b: DeskBlock) => (b.weight2 ? 2 : 1);
+const examQuestions = (b: DeskBlock) => b.points / weightOf(b);
 
 /** A próxima disciplina: a que mais pesa na prova entre as menos avançadas. */
 function nextDiscipline(blocks: DeskBlock[]) {
@@ -57,7 +60,8 @@ export function InvestigatorDesk({ blocks, originFilter, syncing }: { blocks: De
       <div className="iv-board" data-found={term ? "" : undefined}>
         {visible.map((b) => (
           <section key={b.key} data-k={b.key} aria-labelledby={`iv-${b.key}`}>
-            <h2 id={`iv-${b.key}`}>{b.title} <small>{b.pct}% da prova</small></h2>
+            <h2 id={`iv-${b.key}`}>{b.title}</h2>
+            <p className="iv-exam"><span><b>{examQuestions(b)}</b> questões</span><em data-w={weightOf(b)} title={`Cada questão vale ${weightOf(b) === 2 ? "2 pontos" : "1 ponto"}`}>Peso {weightOf(b)}</em><small>{b.pct}%<span> da prova</span></small></p>
             <ul>
               {b.discs.map((d) => {
                 const Icon = d.icon;
@@ -176,7 +180,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
   return (
     <div className="lx iv dk" data-step={step} data-k={block.key} data-rail={rail.mini ? "mini" : undefined}>
       <div className="lx-bar">
-        <p className="iv-note">{block.title}, {block.pct}% da prova{disc.done ? `. ${num(disc.done)} de ${num(total(disc))} questões respondidas, ${pct(disc.right ?? 0, disc.done)}% de acerto` : ""}</p>
+        <p className="iv-note">{block.title}, {block.pct}% da prova. {block.weight2 ? `${examQuestions(block)} questões no bloco` : `${disc.exam} questões desta disciplina`}, peso {weightOf(block)}{disc.done ? `. ${num(disc.done)} de ${num(total(disc))} questões respondidas, ${pct(disc.right ?? 0, disc.done)}% de acerto` : ""}</p>
         {originFilter}
       </div>
       <div className="lx-body">

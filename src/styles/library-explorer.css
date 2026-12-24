@@ -322,7 +322,6 @@
     border-radius: 3px !important;
     background: var(--bl, var(--lx-muted)) !important; }
     & .iv-board > section > h2 { justify-content: flex-start !important; }
-    & .iv-board > section > h2 small { margin-inline-start: auto !important; }
     & .iv-board li > a > svg:first-child { background: color-mix(in srgb, var(--bl, var(--lx-link)) 14%, transparent) !important;
     color: var(--bl, var(--lx-link)) !important; }
     & .mb-bloco { display: inline-flex !important;
@@ -1212,6 +1211,34 @@
     font-size: 14.5px !important;
     font-weight: 650 !important;
     line-height: 1.3 !important; }
+    & .iv-board section > h2 { padding-bottom: 3px !important; }
+    & .iv-board .iv-exam { display: flex !important;
+    flex: none !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    padding: 0 18px 10px 38px !important;
+    background: var(--lx-soft) !important;
+    color: var(--lx-muted) !important;
+    font-size: 13px !important;
+    line-height: 1.4 !important; }
+    & .iv-board .iv-exam b { display: inline !important;
+    color: var(--lx-text) !important;
+    font-size: inherit !important;
+    font-weight: 650 !important; }
+    & .iv-board .iv-exam em { padding: 1px 8px !important;
+    border: 1px solid color-mix(in srgb, var(--bl, var(--lx-muted)) 45%, transparent) !important;
+    border-radius: 999px !important;
+    color: var(--lx-text) !important;
+    font-size: 12px !important;
+    font-style: normal !important;
+    font-weight: 600 !important; }
+    & .iv-board .iv-exam small { margin-inline-start: auto !important;
+    color: var(--lx-muted) !important;
+    font-size: 13px !important;
+    white-space: nowrap !important; }
+    @media (min-width: 1001px) and (max-width: 1200px) { & .iv-board .iv-exam small span { display: none !important; } }
+    & .iv-board .iv-exam em[data-w="2"] { background: color-mix(in srgb, var(--bl, var(--lx-muted)) 22%, transparent) !important; }
     & .iv-board ul { display: grid !important;
     flex: 1 1 auto !important;
     grid-template-rows: repeat(4, minmax(92px, 1fr)) !important;
