@@ -174,7 +174,6 @@ html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
   .ir-text :is(.exemplo, .macete, .leg, .mc, details) { background: color-mix(in srgb, var(--ir-accent) 8%, var(--card)); border-color: color-mix(in srgb, var(--ir-accent) 30%, var(--border)); }
   .ir-text details.info { background: none; }
   .ir-text li > details.info > summary { min-height: 0 !important; }
-  .ir-text .viz :is(li, p, span) { text-align: center !important; text-align-last: center !important; hyphens: manual !important; }
   .ir-text .viz { background: color-mix(in srgb, var(--ir-accent) 7%, var(--card)); }
   .ir-text li::marker { color: var(--ir-accent); }
   .ir-all { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
@@ -440,8 +439,15 @@ html body:has(.pnl[data-view="lesson"]) [role="dialog"].tpn-leave { z-index: 214
     html.dark body .pnl[data-view="lesson"] .ir-drawer { background: #111a25 !important; }
     html.dark body .pnl[data-view="lesson"] :is(.ir-identity h1, .ir-drawer h2) { color: var(--foreground) !important; }
   }
-  /* Alinhado à esquerda e sem hífen: o justificado abria buracos entre as palavras. */
-  html body .pnl[data-view="lesson"] .ir-text, html body .pnl[data-view="lesson"] .ir-text :is(p, li):not(.viz *) { text-align: left !important; hyphens: manual !important; }
+  /* Textos justificados, com a última linha à esquerda e separação de sílabas para não abrir buracos.
+     Títulos, legendas e tabelas ficam à esquerda: são curtos ou estreitos demais para justificar. */
+  html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader :is(.ir-text, .ir-text :is(p, li, .viz-box > span:last-child), .ir-resources p) { text-align: justify !important; text-align-last: left !important; text-justify: inter-word !important; hyphens: auto !important; -webkit-hyphens: auto !important; overflow-wrap: break-word !important; text-wrap: pretty; }
+  html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader .ir-text :is(h2, h3, h4, figcaption, summary, td, th, .viz-box > b, .viz-icon) { text-align: left !important; text-align-last: left !important; hyphens: manual !important; -webkit-hyphens: manual !important; }
+  /* Caixas lado a lado têm poucas palavras por linha: justificar ali só abriria buracos. */
+  html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader .ir-text .viz-cards .viz-box > span:last-child { text-align: left !important; hyphens: manual !important; }
+  @container (min-width: 46rem) {
+    html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader .ir-text .viz-flow .viz-box > span:last-child { text-align: left !important; hyphens: manual !important; }
+  }
   /* O tema global pinta abas ativas, ícones e textos pequenos; aqui vale a cor de cada parte e de cada aba. */
   html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
     & .is-tabs { border: 0 !important; border-bottom: 1px solid var(--border) !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; }

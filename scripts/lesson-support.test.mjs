@@ -87,9 +87,10 @@ test("página da disciplina: cinco passos com atalho direto e sem foto decorativ
   assert.doesNotMatch(mesa, /lx-scene/);
 });
 
-test("leitura: aula sem texto justificado e treino com o enunciado visível no celular", () => {
+test("leitura: texto justificado com sílabas separadas, quadro pela largura da coluna e enunciado visível no celular", () => {
   const css = ler("src/styles/investigator-reading-workspace.css").split("@layer nc-interface").at(-1);
-  assert.match(css, /\.ir-text :is\(p, li\):not\(\.viz \*\) \{ text-align: left !important; hyphens: manual !important; \}/);
+  assert.match(css, /\.ir-text :is\(p, li, \.viz-box > span:last-child\)[^{]*\{ text-align: justify !important; text-align-last: left !important;[^}]*hyphens: auto !important/);
+  assert.match(ler("src/styles/study-visuals.css"), /container-type: inline-size[\s\S]*@container \(min-width: 46rem\)/);
   assert.match(css, /max-width: 760px[\s\S]*\.tpn-body \{ height: auto !important; overflow: visible !important; \}/);
 });
 
