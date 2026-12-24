@@ -1,0 +1,51 @@
+/**
+ * Narração gravada das aulas. O texto falado gera uma chave; o áudio da parte é guardado com esse nome.
+ * Se a aula mudar, a chave muda e a tela volta sozinha para a voz do aparelho até regravar
+ * (scripts/gerar-narracao.mjs).
+ */
+import catalog from "@/data/narracao.json";
+import { decodeEntities } from "@/lib/speechText";
+
+/** Texto da parte como deve ser dito: um parágrafo por linha, com pausa no fim, sem desenhos nem notas do botão (i). */
+export function narrationText(html: string): string {
+  return decodeEntities(html
+    .replace(/<details class="info">[\s\S]*?<\/details>/g, "")
+    .replace(/<(svg|style|script)\b[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<\/t[dh]>\s*(?=<t[dh])/gi, "; ")
+    .replace(/<\s*(?:br|\/p|\/li|\/h[1-6]|\/tr|\/blockquote|\/div|\/figcaption|\/summary)\s*\/?>/gi, "\n")
+    .replace(/<[^>]*>/g, ""))
+    .split("\n")
+    .map((line) => line
+      .replace(/\barts\.\s*(?=\d)/gi, "artigos ").replace(/\bart\.\s*(?=\d)/gi, "artigo ")
+      .replace(/§§\s*/g, "parágrafos ").replace(/§\s*/g, "parágrafo ")
+      .replace(/\bn[ºo°]\.?\s*(?=\d)/gi, "número ").replace(/\bp\. ?ex\./gi, "por exemplo")
+      .replace(/\bLC (?=\d)/g, "Lei Complementar ").replace(/\bEC (?=\d)/g, "Emenda Constitucional ")
+      .replace(/\s*[→⇒]\s*/g, ", ").replace(/\s*[·•]\s*/g, "; ").replace(/\s+×\s+(?=\p{L})/gu, " versus ")
+      .replace(/\s+/g, " ").replace(/\s+([,.;:!?])/g, "$1").trim())
+    .filter((line) => /[\p{L}\d]/u.test(line))
+    .map((line) => /[.!?…:;]["”»)]?$/.test(line) ? line : `${line}.`)
+    .join("\n");
+}
+
+/** Chave estável de 53 bits (cyrb53): igual no navegador e no gerador, sem depender de crypto. */
+export function narrationKey(text: string): string {
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    a = Math.imul(a ^ c, 2654435761);
+    b = Math.imul(b ^ c, 1597334677);
+  }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36).padStart(11, "0");
+}
+
+export type NarrationCatalog = { voz: string; base: string; faixas: string[] };
+
+/** Endereços dos áudios, na ordem das partes; null se faltar algum (aí vale a voz do aparelho). */
+export function narrationTracks(parts: string[] | undefined, from: NarrationCatalog = catalog): string[] | null {
+  if (!parts?.length || !from.faixas.length) return null;
+  const ready = new Set(from.faixas);
+  const keys = parts.map((html) => narrationKey(narrationText(html)));
+  return keys.every((key) => ready.has(key)) ? keys.map((key) => `${from.base}/${from.voz}/${key}.mp3`) : null;
+}

@@ -78,6 +78,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
   const tipsTrigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState<Record<Panel, boolean>>({ outline: false, tips: false });
   const [full, setFull] = useState(false);
+  const narrated = useMemo(() => (full ? parts : [current]).map(p => p.html), [parts, current, full]);
   /** Parte que acabou de ser concluída: só ela anima a marca de lida. */
   const [just, setJust] = useState<string | null>(null);
   useEffect(() => {
@@ -205,7 +206,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
             <button type="button" aria-pressed={!full} onClick={() => showFull(false)} title="Uma parte por vez"><RectangleVertical aria-hidden="true" /><span>Por partes</span></button>
             <button type="button" aria-pressed={full} onClick={() => showFull(true)} title="Todas as partes em uma tela"><LayoutGrid aria-hidden="true" /><span>Aula completa</span></button>
           </div>
-          <MaterialAudio compact title={title} text={full ? parts.map(p => p.text).join(" ") : current.text} resetKey={`${search.a}:${full ? "toda" : at}`} extra={<MaterialPrintButton compact title={title} kicker={[subject, full ? "Aula completa" : `Parte ${at + 1} de ${parts.length}: ${current.shown}`].filter(Boolean).join(" · ")} targetRef={textRef} />} />
+          <MaterialAudio compact title={title} parts={narrated} text={full ? parts.map(p => p.text).join(" ") : current.text} resetKey={`${search.a}:${full ? "toda" : at}`} extra={<MaterialPrintButton compact title={title} kicker={[subject, full ? "Aula completa" : `Parte ${at + 1} de ${parts.length}: ${current.shown}`].filter(Boolean).join(" · ")} targetRef={textRef} />} />
           <PanelTools />
         </div>
         {!!questions && <Link className="ir-control ir-train-cta" to="/dashboard/painel-investigador" search={train}><ListChecks aria-hidden="true" /> {backTo !== null ? "Retomar" : "Treinar"}</Link>}

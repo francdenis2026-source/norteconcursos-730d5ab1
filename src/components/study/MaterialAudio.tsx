@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { Pause, Play, Square, Volume2, VolumeX } from "lucide-react";
+import { narrationTracks } from "@/lib/narration";
 import { speechChunks } from "@/lib/speechText";
 import "@/styles/material-audio.css";
 
 /**
- * Ouvir o material com a voz do próprio aparelho (speechSynthesis).
+ * Ouvir o material. Quando todas as partes têm narração gravada, toca os arquivos; sem gravação, ou se ela
+ * falhar, usa a voz do próprio aparelho (speechSynthesis).
  * Sem infraestrutura: lê só o texto recebido (sem menu, questões nem
  * alternativas — a limpeza é de speechText), em frases curtas enfileiradas,
  * com voz em português quando o aparelho tem uma. Ao sair da tela ou trocar
@@ -22,6 +24,7 @@ export function MaterialAudio({
   extra,
   compact = false,
   host,
+  parts,
 }: {
   /** Título falado antes do texto (nome do material/parte). */
   title: string;
@@ -35,6 +38,8 @@ export function MaterialAudio({
   compact?: boolean;
   /** Mantém a narração na troca de cabeçalho normal/cronometrado. */
   host?: HTMLElement | null;
+  /** HTML de cada parte da aula, para procurar a narração gravada. */
+  parts?: string[];
 }) {
   const chunks = useMemo(() => speechChunks(`${title}.\n${text}`), [title, text]);
   const [status, setStatus] = useState<Status>("idle");
@@ -44,6 +49,10 @@ export function MaterialAudio({
   const [position, setPosition] = useState(0);
   // Geração da leitura: callbacks de uma leitura cancelada não mexem no estado.
   const runRef = useRef(0);
+  const tracks = useMemo(() => narrationTracks(parts), [parts]);
+  const [broken, setBroken] = useState(false);
+  const recorded = broken ? null : tracks;
+  const player = useRef<HTMLAudioElement>(null);
   const supported = typeof window !== "undefined" && "speechSynthesis" in window;
 
   // Voz em português do aparelho (a lista pode chegar depois, via voiceschanged).
@@ -68,6 +77,7 @@ export function MaterialAudio({
 
   const stop = () => {
     runRef.current += 1;
+    player.current?.pause();
     if (!supported) {
       setStatus("unsupported");
       return;
@@ -79,6 +89,7 @@ export function MaterialAudio({
 
   // Trocar de material/parte ou sair da tela cancela a leitura.
   useEffect(() => {
+    setBroken(false);
     stop();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- só na troca de material
   }, [resetKey]);
@@ -125,7 +136,44 @@ export function MaterialAudio({
     });
   };
 
+  const playTrack = (index: number, speed: number) => {
+    const audio = player.current, url = recorded?.[index];
+    if (!audio || !url) return;
+    const run = ++runRef.current;
+    if (supported) window.speechSynthesis.cancel();
+    audio.src = url;
+    audio.defaultPlaybackRate = speed;
+    audio.playbackRate = speed;
+    setPosition(index);
+    setStatus("speaking");
+    audio.play().catch((error: unknown) => {
+      // Falha do arquivo chega por onError; aqui só o bloqueio de som do navegador.
+      if (runRef.current === run && error instanceof DOMException && error.name === "NotAllowedError") setStatus("paused");
+    });
+  };
+  const start = () => (recorded ? playTrack(0, rate) : speakFrom(0, rate));
+  const trackEnded = () => {
+    if (recorded && position + 1 < recorded.length) return playTrack(position + 1, rate);
+    setStatus("done");
+    setPosition(0);
+  };
+  const trackFailed = () => {
+    if (!recorded || status === "idle" || status === "done") return;
+    setBroken(true);
+    if (supported) speakFrom(0, rate);
+    else setStatus("unsupported");
+  };
+
   const togglePause = () => {
+    if (recorded) {
+      if (status === "speaking") {
+        player.current?.pause();
+        setStatus("paused");
+      } else if (status === "paused") {
+        void player.current?.play().then(() => setStatus("speaking")).catch(() => {});
+      }
+      return;
+    }
     if (!supported) return;
     if (status === "speaking") {
       window.speechSynthesis.pause();
@@ -138,6 +186,10 @@ export function MaterialAudio({
 
   const changeRate = (next: number) => {
     setRate(next);
+    if (recorded) {
+      if (player.current) player.current.playbackRate = next;
+      return;
+    }
     // A velocidade nova vale já: retoma do trecho atual.
     if (status === "speaking" || status === "paused") speakFrom(position, next);
   };
@@ -145,13 +197,14 @@ export function MaterialAudio({
   if (!chunks.length && !extra) return null;
 
   const controls = (
-    <div className={`nc-audio no-print${compact ? " nc-audio--compact" : ""}`} data-status={status} data-voice-warning={hasPtVoice === false || undefined} role="group" aria-label={`Ouvir: ${title}`}>
+    <div className={`nc-audio no-print${compact ? " nc-audio--compact" : ""}`} data-status={status} data-voice-warning={(!recorded && hasPtVoice === false) || undefined} role="group" aria-label={`Ouvir: ${title}`}>
+      {recorded && <audio ref={player} preload="none" hidden onEnded={trackEnded} onError={trackFailed} />}
       {!compact && <span className="nc-audio__label" aria-hidden="true">
         <Volume2 size={15} /> {chunks.length ? "Ouvir" : "Material"}
       </span>}
       {!chunks.length ? (
         extra
-      ) : status === "unsupported" ? (
+      ) : status === "unsupported" && !recorded ? (
         <>
           {compact ? (
             <button type="button" disabled className="nc-audio__btn" title="Este navegador não tem leitura em voz alta." aria-label="Leitura em voz alta indisponível">
@@ -162,8 +215,8 @@ export function MaterialAudio({
         </>
       ) : (
         <>
-          {status === "idle" || status === "done" ? (
-            <button type="button" className="nc-audio__btn nc-audio__btn--main" onClick={() => speakFrom(0, rate)} title={status === "done" ? "Ouvir de novo" : "Ouvir o material"} aria-label={status === "done" ? "Ouvir de novo" : "Ouvir o material"}>
+          {status === "idle" || status === "done" || status === "unsupported" ? (
+            <button type="button" className="nc-audio__btn nc-audio__btn--main" onClick={start} title={status === "done" ? "Ouvir de novo" : "Ouvir o material"} aria-label={status === "done" ? "Ouvir de novo" : "Ouvir o material"}>
               {compact ? <Volume2 size={16} aria-hidden="true" /> : <><Play size={14} aria-hidden="true" /> <span>{status === "done" ? "Ouvir de novo" : "Ouvir o material"}</span></>}
             </button>
           ) : (
@@ -205,15 +258,19 @@ export function MaterialAudio({
               ))}
             </select>
           </label>
-          {compact && hasPtVoice === false && <span className="nc-audio__warning" title="Sem voz em português: será usada a voz padrão do aparelho." aria-label="Sem voz em português"><VolumeX size={14} aria-hidden="true" /></span>}
+          {compact && !recorded && hasPtVoice === false && <span className="nc-audio__warning" title="Sem voz em português: será usada a voz padrão do aparelho." aria-label="Sem voz em português"><VolumeX size={14} aria-hidden="true" /></span>}
           {extra}
           <span className={compact ? "sr-only" : "nc-audio__note"} role="status" aria-live="polite">
             {status === "speaking"
-              ? `Lendo trecho ${position + 1} de ${chunks.length}${voiceName ? ` · voz ${voiceName}` : ""}`
+              ? recorded
+                ? `Narração gravada, parte ${position + 1} de ${recorded.length}`
+                : `Lendo trecho ${position + 1} de ${chunks.length}${voiceName ? ` · voz ${voiceName}` : ""}`
               : status === "paused"
                 ? "Leitura pausada."
                 : status === "done"
                   ? "Leitura concluída."
+                  : recorded
+                    ? "Narração gravada."
                   : hasPtVoice === false
                     ? "Sem voz em português neste aparelho: a leitura usa a voz padrão."
                     : "Voz do aparelho, sem gastar dados."}
