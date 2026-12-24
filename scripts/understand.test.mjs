@@ -6,6 +6,8 @@ import { ANALOGIES } from "../src/data/lessonAnalogies.ts";
 import { lessonHtml, shownParts, splitTheory } from "../src/lib/theoryParts.ts";
 import { understandLaw } from "../src/lib/understandLaw.ts";
 import { drawingPart, isDrawing } from "../src/data/lessonDrawings.ts";
+import { TABLE_INFOS } from "../src/data/tableInfos.ts";
+import { addTableInfos } from "../src/lib/tableInfos.ts";
 import { VISUAL_CARDS } from "../src/data/visualCards.ts";
 import { PACKAGE_CARDS } from "../src/data/visualPackages.ts";
 import { lessonTerms, markTerms, toolsFor, understand, whichIs } from "../src/lib/understand.ts";
@@ -75,5 +77,17 @@ test("painel mostra só os 20 desenhos escolhidos, cada um em uma parte da aula"
   for (const c of drawings) {
     const parts = all.filter((x) => x.id === c.topic).map((x) => x.p);
     assert.ok(drawingPart(c.id, parts.map((p) => p.label)) >= 0, c.id);
+  }
+});
+
+test("(i) das tabelas: toda explicação escrita aparece na aula, uma vez por célula e sem mudar o texto", () => {
+  for (const [topic, tables] of Object.entries(TABLE_INFOS)) {
+    const html = all.filter((x) => x.id === topic).map((x) => addTableInfos(topic, x.p.html)).join("");
+    const ids = [...html.matchAll(/class="ci-box" id="([^"]+)"/g)].map((m) => m[1]);
+    const written = Object.values(tables).reduce((n, cells) => n + Object.keys(cells).length, 0);
+    assert.equal(new Set(ids).size, written, topic);
+    assert.equal(ids.length, written, `${topic}: caixa repetida`);
+    const words = (value) => value.replace(/<div class="ci-(?:box|heads)"[\s\S]*?<\/div>|<i aria-hidden="true">i<\/i>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    assert.equal(words(html), words(all.filter((x) => x.id === topic).map((x) => x.p.html).join("")), topic);
   }
 });

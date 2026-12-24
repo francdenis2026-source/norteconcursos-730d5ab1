@@ -94,7 +94,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
   const { pieces: areaPieces } = useLessonPieces(localDiscipline);
   const pieces = useMemo(() => areaPieces.filter(c => c.topic === search.a && isDrawing(c)), [areaPieces, search.a]);
   const helped = useMemo(() => new Map(!kit ? [] : (full ? parts.map((_, i) => i) : [at]).map(i => [i, {
-    html: kit.markTerms(parts[i]!.html, subject ?? title, kit.lessonTerms(search.a)),
+    html: kit.addTableInfos(search.a, kit.markTerms(parts[i]!.html, subject ?? title, kit.lessonTerms(search.a))),
     data: kit.understand(parts, i, search.a, subject ?? title),
     pieces: pieces.filter(c => drawingPart(c.id, parts.map(p => p.label)) === i),
   }])), [kit, full, at, parts, pieces, search.a, subject, title]);

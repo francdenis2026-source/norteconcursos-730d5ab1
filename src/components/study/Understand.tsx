@@ -8,6 +8,7 @@ import { findTerm } from "@/lib/glossary";
 import "@/styles/understand.css";
 
 export { lessonTerms, markTerms, toolsFor, understand } from "@/lib/understand";
+export { addTableInfos } from "@/lib/tableInfos";
 export type { Tool, Understand } from "@/lib/understand";
 
 const TOOLS: Record<Tool, { label: string; icon: LucideIcon }> = {
