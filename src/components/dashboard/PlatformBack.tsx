@@ -1,7 +1,7 @@
 import { Link, useLocation, useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
-import { stepsBack, recordVisit } from "@/lib/navHistory";
+import { panelUp, stepsBack, recordVisit } from "@/lib/navHistory";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Hint } from "@/components/ui/hint";
 
@@ -28,6 +28,12 @@ export function PlatformBack() {
     recordVisit(index, location.href);
     setSteps(stepsBack(index));
   }, [index, location.href]);
+  const up = panelUp(location.href);
+  if (up) return (
+    <Hint content={up.d ? "Voltar aos assuntos" : "Voltar às disciplinas"} side="bottom">
+      <Link to="/dashboard/painel-investigador" search={up} className="app-top-btn platform-back no-print" aria-label={up.d ? "Voltar aos assuntos" : "Voltar às disciplinas"}><ArrowLeft aria-hidden="true" /></Link>
+    </Hint>
+  );
   if (!steps) return (
     <Hint content={location.pathname === '/dashboard' ? 'Página inicial' : 'Área do aluno'} side="bottom">
       <Link onClick={(e) => { if (backInsideFrame()) e.preventDefault(); }} to={location.pathname === '/dashboard' ? '/' : '/dashboard'} className="app-top-btn platform-back no-print" aria-label={location.pathname === '/dashboard' ? 'Ir para a página inicial' : 'Voltar à área do aluno'}><ArrowLeft aria-hidden="true" /></Link>

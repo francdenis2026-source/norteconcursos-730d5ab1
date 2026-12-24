@@ -39,16 +39,32 @@ export function recordVisit(index: number, href: string) {
 /** Telas de acesso e pagamento não são destino de "Voltar". */
 const NO_RETURN = /^\/(?:auth|checkout)(?:[/?#]|$)/;
 
+const PANEL = "/dashboard/painel-investigador";
+const inPanel = (href: string | undefined) => !!href && href.split(/[?#]/)[0] === PANEL;
+
+/**
+ * No painel de estudo, Voltar sobe um nível: aula → disciplina → menu das disciplinas. Pelo histórico, quem saía
+ * da aula para a disciplina caía de novo na aula e nunca chegava ao menu. Null fora dele e no próprio menu.
+ */
+export function panelUp(href: string): { d: string | undefined } | null {
+  if (!inPanel(href)) return null;
+  const search = new URLSearchParams((href.split("#")[0] ?? "").split("?")[1] ?? "");
+  const d = search.get("d");
+  return d ? { d: search.get("a") ? d : undefined } : null;
+}
+
 /**
  * Quantas posições voltar no histórico para chegar à tela anterior da plataforma (0 = não há).
  * Entradas repetidas do mesmo endereço são puladas, senão o clique parece não fazer nada.
+ * No menu das disciplinas, pula também as aulas e disciplinas já abertas: Voltar sai do painel.
  */
 export function stepsBack(index: number): number {
   const here = visited.get(index);
+  const menu = inPanel(here) && !panelUp(here!);
   for (let i = index - 1; i >= -1; i--) {
     const href = visited.get(i);
     if (!href || !href.startsWith("/") || href.startsWith("//") || NO_RETURN.test(href)) return 0;
-    if (href !== here) return index - i;
+    if (href !== here && !(menu && inPanel(href))) return index - i;
   }
   return 0;
 }

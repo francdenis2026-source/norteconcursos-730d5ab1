@@ -398,7 +398,9 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
   }, [openLid, disciplineId, userId]);
   const Bar = ({ crumb, parent, stats }: { crumb?: string; parent?: string; stats?: ReactNode }) => (
     <header className="pnl-bar">
-      <SmartBackLink to="/dashboard" className="pnl-home" aria-label="Voltar à tela anterior"><ArrowLeft aria-hidden="true" /><span>Voltar</span></SmartBackLink>
+      {crumb
+        ? <Link to="/dashboard/painel-investigador" search={{ d: undefined } as never} className="pnl-home" aria-label="Voltar às disciplinas"><ArrowLeft aria-hidden="true" /><span>Voltar</span></Link>
+        : <SmartBackLink to="/dashboard" className="pnl-home" aria-label="Voltar à tela anterior"><ArrowLeft aria-hidden="true" /><span>Voltar</span></SmartBackLink>}
       <nav className="pnl-crumb" aria-label="Você está em">
         {crumb ? (<><Link to="/dashboard/painel-investigador" search={{ d: undefined } as never} className="pnl-crumb-root">Disciplinas</Link><ChevronRight aria-hidden="true" />{parent && <><Link to="/dashboard/painel-investigador" search={{ d: parent } as never} className="pnl-crumb-root">{crumb}</Link><ChevronRight aria-hidden="true" /><b>{training ? "Treinar" : "Estudar"}</b></>}{!parent && <b>{crumb}</b>}</>) : (<b><Target aria-hidden="true" /> Painel do Investigador</b>)}
       </nav>
