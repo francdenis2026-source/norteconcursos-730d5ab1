@@ -19,18 +19,6 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "generatedWith": "gpt"
   },
   {
-    "id": "nc-arq-pcac-conc-postit",
-    "kind": "postit",
-    "title": "Post-its de prova: Fundamentos de Arquivologia",
-    "area": "arquivologia",
-    "topic": "arq_conc",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-conc-postit.svg",
-    "alt": "Proveniência: Não misture documentos de produtores diferentes.; Organicidade: As relações documentam funções e atividades do produtor.; Espécie e gênero: Espécie: ofício, ata. Gênero: textual, sonoro, iconográfico.; Suporte e natureza: Suporte: papel ou meio digital. Natureza: observe o critério do enunciado.",
-    "caption": "Tipo documental = espécie + atividade. Ex.: relatório de inspeção.",
-    "order": 2,
-    "generatedWith": "gpt"
-  },
-  {
     "id": "nc-arq-pcac-conc-caderno",
     "kind": "caderno",
     "title": "Caderno de estudo: Fundamentos de Arquivologia",
@@ -40,18 +28,6 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "alt": "Proveniência: Não misture documentos de produtores diferentes.; Organicidade: As relações documentam funções e atividades do produtor.; Espécie e gênero: Espécie: ofício, ata. Gênero: textual, sonoro, iconográfico.; Suporte e natureza: Suporte: papel ou meio digital. Natureza: observe o critério do enunciado.",
     "caption": "Tipo documental = espécie + atividade. Ex.: relatório de inspeção.",
     "order": 3,
-    "generatedWith": "gpt"
-  },
-  {
-    "id": "nc-arq-pcac-conc-resumo",
-    "kind": "resumo",
-    "title": "Resumo ilustrado: Fundamentos de Arquivologia",
-    "area": "arquivologia",
-    "topic": "arq_conc",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-conc-resumo.svg",
-    "alt": "Proveniência: Não misture documentos de produtores diferentes.; Organicidade: As relações documentam funções e atividades do produtor.; Espécie e gênero: Espécie: ofício, ata. Gênero: textual, sonoro, iconográfico.; Suporte e natureza: Suporte: papel ou meio digital. Natureza: observe o critério do enunciado.",
-    "caption": "Tipo documental = espécie + atividade. Ex.: relatório de inspeção.",
-    "order": 4,
     "generatedWith": "gpt"
   },
   {
@@ -68,30 +44,6 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
   },
   ...ARQ_FUNDAMENTOS_COMPLEMENTOS,
   {
-    "id": "nc-arq-pcac-ciclo-mapa",
-    "kind": "esquema",
-    "title": "Mapa mental: As três idades do arquivo",
-    "area": "arquivologia",
-    "topic": "arq_ciclo",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-ciclo-mapa.svg",
-    "alt": "Corrente: Uso frequente ou necessário à atividade em andamento.; Intermediário: Uso menos frequente; aguarda cumprimento dos prazos.; Permanente: Guarda definitiva por valor secundário reconhecido.; Destinação: Transferência ao intermediário; recolhimento ao permanente; eliminação autorizada.",
-    "caption": "Idade não é data de criação. O uso, a avaliação e a destinação definem o ciclo.",
-    "order": 1,
-    "generatedWith": "gpt"
-  },
-  {
-    "id": "nc-arq-pcac-ciclo-postit",
-    "kind": "postit",
-    "title": "Post-its de prova: As três idades do arquivo",
-    "area": "arquivologia",
-    "topic": "arq_ciclo",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-ciclo-postit.svg",
-    "alt": "Corrente: Uso frequente ou necessário à atividade em andamento.; Intermediário: Uso menos frequente; aguarda cumprimento dos prazos.; Permanente: Guarda definitiva por valor secundário reconhecido.; Destinação: Transferência ao intermediário; recolhimento ao permanente; eliminação autorizada.",
-    "caption": "Idade não é data de criação. O uso, a avaliação e a destinação definem o ciclo.",
-    "order": 2,
-    "generatedWith": "gpt"
-  },
-  {
     "id": "nc-arq-pcac-ciclo-caderno",
     "kind": "caderno",
     "title": "Caderno de estudo: As três idades do arquivo",
@@ -101,18 +53,6 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "alt": "Corrente: Uso frequente ou necessário à atividade em andamento.; Intermediário: Uso menos frequente; aguarda cumprimento dos prazos.; Permanente: Guarda definitiva por valor secundário reconhecido.; Destinação: Transferência ao intermediário; recolhimento ao permanente; eliminação autorizada.",
     "caption": "Idade não é data de criação. O uso, a avaliação e a destinação definem o ciclo.",
     "order": 3,
-    "generatedWith": "gpt"
-  },
-  {
-    "id": "nc-arq-pcac-ciclo-resumo",
-    "kind": "resumo",
-    "title": "Resumo ilustrado: As três idades do arquivo",
-    "area": "arquivologia",
-    "topic": "arq_ciclo",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-ciclo-resumo.svg",
-    "alt": "Corrente: Uso frequente ou necessário à atividade em andamento.; Intermediário: Uso menos frequente; aguarda cumprimento dos prazos.; Permanente: Guarda definitiva por valor secundário reconhecido.; Destinação: Transferência ao intermediário; recolhimento ao permanente; eliminação autorizada.",
-    "caption": "Idade não é data de criação. O uso, a avaliação e a destinação definem o ciclo.",
-    "order": 4,
     "generatedWith": "gpt"
   },
   {
@@ -129,30 +69,6 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
   },
   ...ARQ_CICLO_COMPLEMENTOS,
   {
-    "id": "nc-arq-pcac-gest-mapa",
-    "kind": "esquema",
-    "title": "Mapa mental: Da produção à destinação",
-    "area": "arquivologia",
-    "topic": "arq_gest",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-gest-mapa.svg",
-    "alt": "Produção e protocolo: Receber, registrar, classificar, distribuir e controlar a tramitação.; Classificação: Plano de classes vinculado às funções e atividades.; Ordenação e guarda: Escolher método alfabético, numérico, geográfico ou por assunto, conforme o acervo.; Avaliação e prazos: Tabela de temporalidade orienta guarda e destinação; siga o procedimento autorizado.",
-    "caption": "Plano de classificação organiza; tabela de temporalidade define guarda e destinação.",
-    "order": 1,
-    "generatedWith": "gpt"
-  },
-  {
-    "id": "nc-arq-pcac-gest-postit",
-    "kind": "postit",
-    "title": "Post-its de prova: Da produção à destinação",
-    "area": "arquivologia",
-    "topic": "arq_gest",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-gest-postit.svg",
-    "alt": "Produção e protocolo: Receber, registrar, classificar, distribuir e controlar a tramitação.; Classificação: Plano de classes vinculado às funções e atividades.; Ordenação e guarda: Escolher método alfabético, numérico, geográfico ou por assunto, conforme o acervo.; Avaliação e prazos: Tabela de temporalidade orienta guarda e destinação; siga o procedimento autorizado.",
-    "caption": "Plano de classificação organiza; tabela de temporalidade define guarda e destinação.",
-    "order": 2,
-    "generatedWith": "gpt"
-  },
-  {
     "id": "nc-arq-pcac-gest-caderno",
     "kind": "caderno",
     "title": "Caderno de estudo: Da produção à destinação",
@@ -162,18 +78,6 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "alt": "Produção e protocolo: Receber, registrar, classificar, distribuir e controlar a tramitação.; Classificação: Plano de classes vinculado às funções e atividades.; Ordenação e guarda: Escolher método alfabético, numérico, geográfico ou por assunto, conforme o acervo.; Avaliação e prazos: Tabela de temporalidade orienta guarda e destinação; siga o procedimento autorizado.",
     "caption": "Plano de classificação organiza; tabela de temporalidade define guarda e destinação.",
     "order": 3,
-    "generatedWith": "gpt"
-  },
-  {
-    "id": "nc-arq-pcac-gest-resumo",
-    "kind": "resumo",
-    "title": "Resumo ilustrado: Da produção à destinação",
-    "area": "arquivologia",
-    "topic": "arq_gest",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-gest-resumo.svg",
-    "alt": "Produção e protocolo: Receber, registrar, classificar, distribuir e controlar a tramitação.; Classificação: Plano de classes vinculado às funções e atividades.; Ordenação e guarda: Escolher método alfabético, numérico, geográfico ou por assunto, conforme o acervo.; Avaliação e prazos: Tabela de temporalidade orienta guarda e destinação; siga o procedimento autorizado.",
-    "caption": "Plano de classificação organiza; tabela de temporalidade define guarda e destinação.",
-    "order": 4,
     "generatedWith": "gpt"
   },
   {
@@ -190,30 +94,6 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
   },
   ...ARQ_GESTAO_COMPLEMENTOS,
   {
-    "id": "nc-arq-pcac-pres-mapa",
-    "kind": "esquema",
-    "title": "Mapa mental: Preservação e conservação",
-    "area": "arquivologia",
-    "topic": "arq_pres",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-pres-mapa.svg",
-    "alt": "Riscos físicos: Luz, calor, umidade e oscilações ambientais.; Riscos químicos e biológicos: Acidez, poluentes, fungos, insetos; monitore e previna.; Acondicionamento: Materiais adequados, caixas, estantes, limpeza e armazenamento estável.; Intervenções: Preservação é ampla; conservação estabiliza; restauração é técnica especializada.",
-    "caption": "Prevenir dano é diferente de restaurar. Não aplique produtos domésticos ao acervo.",
-    "order": 1,
-    "generatedWith": "gpt"
-  },
-  {
-    "id": "nc-arq-pcac-pres-postit",
-    "kind": "postit",
-    "title": "Post-its de prova: Preservação e conservação",
-    "area": "arquivologia",
-    "topic": "arq_pres",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-pres-postit.svg",
-    "alt": "Riscos físicos: Luz, calor, umidade e oscilações ambientais.; Riscos químicos e biológicos: Acidez, poluentes, fungos, insetos; monitore e previna.; Acondicionamento: Materiais adequados, caixas, estantes, limpeza e armazenamento estável.; Intervenções: Preservação é ampla; conservação estabiliza; restauração é técnica especializada.",
-    "caption": "Prevenir dano é diferente de restaurar. Não aplique produtos domésticos ao acervo.",
-    "order": 2,
-    "generatedWith": "gpt"
-  },
-  {
     "id": "nc-arq-pcac-pres-caderno",
     "kind": "caderno",
     "title": "Caderno de estudo: Preservação e conservação",
@@ -223,18 +103,6 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "alt": "Riscos físicos: Luz, calor, umidade e oscilações ambientais.; Riscos químicos e biológicos: Acidez, poluentes, fungos, insetos; monitore e previna.; Acondicionamento: Materiais adequados, caixas, estantes, limpeza e armazenamento estável.; Intervenções: Preservação é ampla; conservação estabiliza; restauração é técnica especializada.",
     "caption": "Prevenir dano é diferente de restaurar. Não aplique produtos domésticos ao acervo.",
     "order": 3,
-    "generatedWith": "gpt"
-  },
-  {
-    "id": "nc-arq-pcac-pres-resumo",
-    "kind": "resumo",
-    "title": "Resumo ilustrado: Preservação e conservação",
-    "area": "arquivologia",
-    "topic": "arq_pres",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-pres-resumo.svg",
-    "alt": "Riscos físicos: Luz, calor, umidade e oscilações ambientais.; Riscos químicos e biológicos: Acidez, poluentes, fungos, insetos; monitore e previna.; Acondicionamento: Materiais adequados, caixas, estantes, limpeza e armazenamento estável.; Intervenções: Preservação é ampla; conservação estabiliza; restauração é técnica especializada.",
-    "caption": "Prevenir dano é diferente de restaurar. Não aplique produtos domésticos ao acervo.",
-    "order": 4,
     "generatedWith": "gpt"
   },
   {
@@ -251,30 +119,6 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
   },
   ...ARQ_PRESERVACAO_COMPLEMENTOS,
   {
-    "id": "nc-arq-pcac-dig-mapa",
-    "kind": "esquema",
-    "title": "Mapa mental: Documentos digitais",
-    "area": "arquivologia",
-    "topic": "arq_dig",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-dig-mapa.svg",
-    "alt": "Digital × digitalizado: Nato-digital nasce digital; digitalizado resulta da conversão de outro suporte.; SIGAD e e-ARQ: SIGAD gerencia o ciclo arquivístico; e-ARQ Brasil orienta requisitos.; Metadados e indexação: Registre identidade, contexto, datas, relações e termos para recuperação.; Confiança e versões: Autenticidade, integridade, confiabilidade; controle mudanças e trilha de auditoria.",
-    "caption": "Backup não equivale a preservação digital. Hash ajuda a verificar integridade, não prova tudo sozinho.",
-    "order": 1,
-    "generatedWith": "gpt"
-  },
-  {
-    "id": "nc-arq-pcac-dig-postit",
-    "kind": "postit",
-    "title": "Post-its de prova: Documentos digitais",
-    "area": "arquivologia",
-    "topic": "arq_dig",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-dig-postit.svg",
-    "alt": "Digital × digitalizado: Nato-digital nasce digital; digitalizado resulta da conversão de outro suporte.; SIGAD e e-ARQ: SIGAD gerencia o ciclo arquivístico; e-ARQ Brasil orienta requisitos.; Metadados e indexação: Registre identidade, contexto, datas, relações e termos para recuperação.; Confiança e versões: Autenticidade, integridade, confiabilidade; controle mudanças e trilha de auditoria.",
-    "caption": "Backup não equivale a preservação digital. Hash ajuda a verificar integridade, não prova tudo sozinho.",
-    "order": 2,
-    "generatedWith": "gpt"
-  },
-  {
     "id": "nc-arq-pcac-dig-caderno",
     "kind": "caderno",
     "title": "Caderno de estudo: Documentos digitais",
@@ -284,18 +128,6 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "alt": "Digital × digitalizado: Nato-digital nasce digital; digitalizado resulta da conversão de outro suporte.; SIGAD e e-ARQ: SIGAD gerencia o ciclo arquivístico; e-ARQ Brasil orienta requisitos.; Metadados e indexação: Registre identidade, contexto, datas, relações e termos para recuperação.; Confiança e versões: Autenticidade, integridade, confiabilidade; controle mudanças e trilha de auditoria.",
     "caption": "Backup não equivale a preservação digital. Hash ajuda a verificar integridade, não prova tudo sozinho.",
     "order": 3,
-    "generatedWith": "gpt"
-  },
-  {
-    "id": "nc-arq-pcac-dig-resumo",
-    "kind": "resumo",
-    "title": "Resumo ilustrado: Documentos digitais",
-    "area": "arquivologia",
-    "topic": "arq_dig",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-dig-resumo.svg",
-    "alt": "Digital × digitalizado: Nato-digital nasce digital; digitalizado resulta da conversão de outro suporte.; SIGAD e e-ARQ: SIGAD gerencia o ciclo arquivístico; e-ARQ Brasil orienta requisitos.; Metadados e indexação: Registre identidade, contexto, datas, relações e termos para recuperação.; Confiança e versões: Autenticidade, integridade, confiabilidade; controle mudanças e trilha de auditoria.",
-    "caption": "Backup não equivale a preservação digital. Hash ajuda a verificar integridade, não prova tudo sozinho.",
-    "order": 4,
     "generatedWith": "gpt"
   },
   {
@@ -323,18 +155,6 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "generatedWith": "gpt"
   },
   {
-    "id": "nc-arq-pcac-info-postit",
-    "kind": "postit",
-    "title": "Post-its de prova: Gestão da informação arquivística",
-    "area": "arquivologia",
-    "topic": "arq_info",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-info-postit.svg",
-    "alt": "Organizar acervos: Classifique e descreva; vincule localização física ou identificador digital.; Recuperar: Índices, instrumentos de pesquisa, metadados e busca por contexto.; Controlar acesso: Permissões por função, necessidade e regras aplicáveis; registre acessos.; Proteger e compartilhar: Verifique restrições, autorizações e proteção de dados antes de disponibilizar.",
-    "caption": "Acesso não significa divulgação irrestrita; controle de acesso não é sinônimo de sigilo automático.",
-    "order": 2,
-    "generatedWith": "gpt"
-  },
-  {
     "id": "nc-arq-pcac-info-caderno",
     "kind": "caderno",
     "title": "Caderno de estudo: Gestão da informação arquivística",
@@ -344,18 +164,6 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "alt": "Organizar acervos: Classifique e descreva; vincule localização física ou identificador digital.; Recuperar: Índices, instrumentos de pesquisa, metadados e busca por contexto.; Controlar acesso: Permissões por função, necessidade e regras aplicáveis; registre acessos.; Proteger e compartilhar: Verifique restrições, autorizações e proteção de dados antes de disponibilizar.",
     "caption": "Acesso não significa divulgação irrestrita; controle de acesso não é sinônimo de sigilo automático.",
     "order": 3,
-    "generatedWith": "gpt"
-  },
-  {
-    "id": "nc-arq-pcac-info-resumo",
-    "kind": "resumo",
-    "title": "Resumo ilustrado: Gestão da informação arquivística",
-    "area": "arquivologia",
-    "topic": "arq_info",
-    "image": "/media/visuais/arquivologia/nc-arq-pcac-info-resumo.svg",
-    "alt": "Organizar acervos: Classifique e descreva; vincule localização física ou identificador digital.; Recuperar: Índices, instrumentos de pesquisa, metadados e busca por contexto.; Controlar acesso: Permissões por função, necessidade e regras aplicáveis; registre acessos.; Proteger e compartilhar: Verifique restrições, autorizações e proteção de dados antes de disponibilizar.",
-    "caption": "Acesso não significa divulgação irrestrita; controle de acesso não é sinônimo de sigilo automático.",
-    "order": 4,
     "generatedWith": "gpt"
   },
   {
