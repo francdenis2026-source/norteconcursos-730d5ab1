@@ -1,4 +1,4 @@
-// Sessões de questões em andamento neste navegador (treino e simulado), para o aluno voltar de onde parou.
+// Sessões de questões em andamento neste navegador (treino, simulado e painéis de questões), para o aluno voltar de onde parou.
 //
 // As fontes são as mesmas que as telas já gravam a cada resposta: o marcador do treinador
 // (`trainer-bookmark:<usuário>`) e o rascunho do simulado (`norte:simulator:v1:<usuário>:<escopo>`).
@@ -7,7 +7,7 @@
 import { simulatorClock } from "./simulatorClock";
 
 export interface ResumeSession {
-  kind: "trainer" | "simulator";
+  kind: "trainer" | "simulator" | "panel";
   title: string;
   /** Número (1 a total) da questão em que o aluno parou. */
   position: number;
@@ -23,8 +23,22 @@ export interface ResumeSession {
   secondsLeft: number | null;
   /** Simulado já encerrado e aguardando gravação do resultado. */
   unsavedResult: boolean;
-  to: "/dashboard/question-trainer" | "/dashboard/mock-exams";
+  to: "/dashboard/question-trainer" | "/dashboard/mock-exams" | PanelResumeInfo["to"];
   search: Record<string, string>;
+  /** Painel: chave local da rodada e origem escolhida no Painel do Investigador. */
+  storageKey?: string;
+  origin?: string;
+}
+
+/** O que o painel de questões grava junto da rodada para o aviso saber voltar ao mesmo ponto. */
+export interface PanelResumeInfo {
+  to: "/dashboard/painel-investigador" | "/dashboard/material";
+  search: Record<string, string>;
+  origin?: string;
+  title: string;
+  correct: number;
+  wrong: number;
+  savedAt: number;
 }
 
 export interface ResumeStorage {
@@ -214,6 +228,66 @@ export function simulatorResume(
     to: "/dashboard/mock-exams",
     search: scope === "enem" ? { mode: "enem" } : {},
   };
+}
+
+const PANEL_ROUTES = new Set<unknown>(["/dashboard/painel-investigador", "/dashboard/material"]);
+
+/** Rodadas dos painéis de questões começadas e não terminadas. */
+export function panelResumes(
+  storage: ResumeStorage & { length: number; key(index: number): string | null },
+  userId: string,
+): ResumeSession[] {
+  if (!userId || userId === "demo-user") return [];
+  const found: ResumeSession[] = [];
+  for (let i = 0; i < storage.length; i++) {
+    const storageKey = storage.key(i);
+    if (!storageKey?.startsWith(`topic-panel:v1:${userId}:`)) continue;
+    const saved = parse(storage.getItem(storageKey)) as {
+      ids?: unknown;
+      at?: unknown;
+      skipped?: unknown;
+      resume?: Partial<PanelResumeInfo>;
+    } | null;
+    const info = saved?.resume;
+    if (!saved || !Array.isArray(saved.ids) || !info || !PANEL_ROUTES.has(info.to)) continue;
+    if (typeof info.title !== "string" || !info.search || typeof info.search !== "object") continue;
+    const total = saved.ids.length;
+    const correct = Number(info.correct) || 0;
+    const wrong = Number(info.wrong) || 0;
+    const skipped = Array.isArray(saved.skipped) ? saved.skipped.length : 0;
+    const remaining = total - correct - wrong - skipped;
+    if (remaining <= 0) continue;
+    found.push({
+      kind: "panel",
+      title: info.title,
+      position: Math.max(0, saved.ids.indexOf(saved.at)) + 1,
+      total,
+      answered: correct + wrong,
+      correct,
+      wrong,
+      skipped,
+      remaining,
+      savedAt: Number(info.savedAt) || 0,
+      secondsLeft: null,
+      unsavedResult: false,
+      to: info.to as PanelResumeInfo["to"],
+      search: info.search,
+      storageKey,
+      ...(typeof info.origin === "string" ? { origin: info.origin } : {}),
+    });
+  }
+  return found;
+}
+
+/** Tira só o aviso; a rodada, as puladas e o ponto em que o aluno parou continuam guardados. */
+export function hidePanelResume(
+  storage: ResumeStorage & { setItem(key: string, value: string): void },
+  storageKey: string,
+) {
+  const saved = parse(storage.getItem(storageKey)) as Record<string, unknown> | null;
+  if (!saved) return;
+  delete saved["resume"];
+  storage.setItem(storageKey, JSON.stringify(saved));
 }
 
 /** Sessões que o aluno pode retomar neste navegador. */

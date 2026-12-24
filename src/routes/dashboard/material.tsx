@@ -72,6 +72,9 @@ const LessonsPanel = React.lazy(() =>
 
 export const Route = createFileRoute("/dashboard/material")({
   component: MaterialHub,
+  // `questoes` reabre o painel de questões da disciplina (aviso "Você parou…" do painel do aluno).
+  validateSearch: (search: Record<string, unknown>): { questoes?: string } =>
+    typeof search["questoes"] === "string" && search["questoes"].length <= 80 ? { questoes: search["questoes"] } : {},
   head: () => ({ meta: [{ title: "Material didático | Norte Concurso" }] }),
 });
 
@@ -419,7 +422,7 @@ function MaterialPanel({
   }, []);
   const { user: authUser } = useAuthStatus();
   const [read] = React.useState(() => readSlugs());
-  const [qPanel, setQPanel] = React.useState<string | null>(null);
+  const [qPanel, setQPanel] = React.useState<string | null>(Route.useSearch().questoes ?? null);
   const tools: { to: string; search?: Record<string, string> | undefined; icon: LucideIcon; title: string; text: string }[] = [
     { to: "/dashboard/leis", icon: Scale, title: "Localizador de leis", text: `${LAW_ROWS.length} leis de A a Z` },
     { to: "/dashboard/library", search: { collection: "laws", q: "súmula" }, icon: Gavel, title: "Súmulas", text: "Jurisprudência citada" },
@@ -465,7 +468,7 @@ function MaterialPanel({
           />
           {qPanel && (
             <React.Suspense fallback={null}>
-              <DisciplineQuestionsPanel subject={qPanel} title={qPanel} onClose={() => setQPanel(null)} />
+              <DisciplineQuestionsPanel subject={qPanel} title={qPanel} onClose={() => { setQPanel(null); if (window.location.search.includes("questoes=")) void navigate({ to: "/dashboard/material", search: {}, replace: true }); }} />
             </React.Suspense>
           )}
         </div>

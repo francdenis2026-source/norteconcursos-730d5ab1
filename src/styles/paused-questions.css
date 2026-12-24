@@ -1,0 +1,37 @@
+/* Aviso de questões paradas: uma linha fina, com as cores do painel do aluno (--pn-*).
+   O !important vence as regras gerais de botão, lista e texto do painel, que também o usam. */
+@layer nc-interface {
+  html body .app-shell.app-shell .student-home .pq:is(.pq, #_#_) {
+    margin: 0 !important; padding: 0 !important; border: 1px solid var(--pn-line) !important; border-radius: 12px !important;
+    background: var(--pn-bg) !important; color: var(--pn-text) !important; box-shadow: none !important; overflow: hidden;
+    & ul { margin: 0 !important; padding: 0 !important; list-style: none; }
+    & li { display: flex; align-items: center; gap: 10px !important; min-height: 42px; margin: 0 !important; padding: 2px 6px 2px 16px !important; }
+    & li + li { border-top: 1px solid var(--pn-line) !important; }
+    & svg { width: 15px !important; height: 15px !important; flex: none; color: currentColor !important; }
+    & .pq-icon { color: var(--pn-gold) !important; }
+    & p { display: flex; align-items: baseline; gap: 10px; flex: 1; min-width: 0; margin: 0 !important; font-size: 13px !important; line-height: 1.4 !important; text-align: left !important; white-space: nowrap; }
+    & p > * { font-size: 13px !important; line-height: 1.4 !important; }
+    & p > span { flex: none; color: var(--pn-text) !important; }
+    & p > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--pn-text) !important; font-weight: 650 !important; }
+    & p > small { flex: none; color: var(--pn-muted) !important; font-size: 12px !important; }
+    & :is(a, button) { display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; width: auto; min-width: 0 !important; min-height: 36px !important; height: 36px !important;
+      margin: 0 !important; padding: 0 10px !important; border: 0 !important; border-radius: 8px !important; background: transparent !important; box-shadow: none !important; font-size: 13px !important; font-weight: 650 !important; cursor: pointer; }
+    & .pq-go { color: var(--pn-link) !important; }
+    & :is(.pq-more, .pq-x) { color: var(--pn-muted) !important; }
+    & .pq-x { width: 36px !important; padding: 0 !important; }
+    & .pq-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+    @media (hover: hover) { & :is(a, button):hover { background: var(--pn-soft) !important; color: var(--pn-text) !important; } }
+    & :is(a, button):focus-visible { outline: 2px solid var(--pn-gold) !important; outline-offset: -2px; }
+    @media (max-width: 760px) {
+      & li { display: grid; grid-template-columns: 15px minmax(0, 1fr) auto 44px; gap: 0 10px !important; padding: 8px 2px 2px 14px !important; }
+      & .pq-icon { align-self: start; margin-top: 2px; }
+      & p { grid-column: 2 / 4; flex-direction: column; gap: 1px; }
+      & p > b { max-width: 100%; }
+      & p > small { white-space: normal; }
+      & .pq-x { grid-area: 1 / 4; align-self: start; width: 44px !important; margin-top: -8px !important; }
+      & .pq-more { grid-area: 2 / 2; justify-self: start; padding: 0 !important; }
+      & .pq-go { grid-area: 2 / 3 / auto / 5; justify-self: end; }
+      & :is(a, button) { min-height: 44px !important; height: 44px !important; }
+    }
+  }
+}

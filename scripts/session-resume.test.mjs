@@ -140,3 +140,34 @@ test("a valid expired active simulator remains resumable without receiving extra
   assert.equal(session.answered, 2);
   assert.equal(session.position, 3);
 });
+
+import { hidePanelResume, panelResumes } from "../src/lib/sessionResume.ts";
+
+const panelStore = (entries) => {
+  const map = new Map(Object.entries(entries).map(([k, v]) => [k, typeof v === "string" ? v : JSON.stringify(v)]));
+  return { get length() { return map.size; }, key: (i) => [...map.keys()][i] ?? null, getItem: (k) => map.get(k) ?? null, setItem: (k, v) => map.set(k, v) };
+};
+const round = (extra = {}) => ({
+  ids: ["a", "b", "c", "d", "e"], skipped: ["b"], at: "d", paused: true,
+  resume: { to: "/dashboard/painel-investigador", search: { d: "arquivologia", a: "arq_1", v: "treino" }, origin: "all", title: "Gestão", correct: 1, wrong: 1, savedAt: 5000 },
+  ...extra,
+});
+
+test("a question panel left halfway is offered with the way back to it", () => {
+  const [s, ...rest] = panelResumes(panelStore({ "topic-panel:v1:u:Arquivologia:Gestão:all": round(), "topic-panel:v1:other:X:Y": round(), "topic-panel-auto": "on" }), "u");
+  assert.equal(rest.length, 0);
+  assert.deepEqual([s.position, s.total, s.answered, s.skipped, s.remaining, s.origin], [4, 5, 2, 1, 2, "all"]);
+  assert.deepEqual(s.search, { d: "arquivologia", a: "arq_1", v: "treino" });
+});
+
+test("a panel only opened, finished, corrupt or with a foreign address is not offered", () => {
+  const bad = [round({ resume: undefined }), round({ skipped: ["b", "c", "d"] }), "{", round({ resume: { ...round().resume, to: "https://x.test" } })];
+  for (const value of bad) assert.deepEqual(panelResumes(panelStore({ "topic-panel:v1:u:k": value }), "u"), []);
+});
+
+test("hiding the panel reminder keeps the round itself", () => {
+  const store = panelStore({ "topic-panel:v1:u:k": round() });
+  hidePanelResume(store, "topic-panel:v1:u:k");
+  assert.deepEqual(panelResumes(store, "u"), []);
+  assert.deepEqual(JSON.parse(store.getItem("topic-panel:v1:u:k")).ids, round().ids);
+});

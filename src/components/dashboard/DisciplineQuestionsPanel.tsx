@@ -25,7 +25,7 @@ export default function DisciplineQuestionsPanel({ subject, title, onClose }: { 
         <div className="idk idk-study" data-k="especificos">
           <div className="trn">
             <TopicPanel wholeSubject subject={subject} topicLabel="Todas as questões da disciplina"
-              desk={{ title: `${title} · todas as questões`, paused: false, onExit: onClose }} />
+              desk={{ title: `${title} · todas as questões`, paused: false, back: { to: "/dashboard/material", search: { questoes: subject } }, onExit: onClose }} />
           </div>
         </div>
       </div>

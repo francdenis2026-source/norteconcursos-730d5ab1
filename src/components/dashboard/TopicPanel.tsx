@@ -27,6 +27,7 @@ import { TrainingClock } from "@/components/dashboard/TrainingClock";
 import { clockText } from "@/lib/clockText";
 import { planNextRound, type RoundPlan } from "@/lib/nextRound";
 import { setStudyPaused } from "@/lib/studyClock";
+import type { PanelResumeInfo } from "@/lib/sessionResume";
 import "@/styles/topic-panel.css";
 import "@/styles/training-pause.css";
 
@@ -46,14 +47,14 @@ const labelOf = (q: Question) => (q.testedTopic || q.subtopic || questionTopic(q
 const storeKey = (userId: string, subject: string, topic: string) => `topic-panel:v1:${userId}:${subject}:${topic}`;
 
 /** Sessão guardada: rodada, puladas e onde o aluno parou (questão, tempos e pausa). */
-type Saved = { ids: string[]; skipped: string[]; at?: string; ms?: number; total?: number; paused?: boolean; doneAt?: number; explicitStart?: boolean; strikes?: Strikes };
+type Saved = { ids: string[]; skipped: string[]; at?: string; ms?: number; total?: number; paused?: boolean; doneAt?: number; explicitStart?: boolean; strikes?: Strikes; /** Presente só quando a rodada foi começada e não terminou: alimenta o aviso do painel do aluno. */ resume?: PanelResumeInfo };
 function readSaved(key: string): Saved | null {
   try {
     const raw = JSON.parse(localStorage.getItem(key) || "null") as Saved | null;
     if (!raw || !Array.isArray(raw.ids)) return null;
     const ms = (v: unknown) => (typeof v === "number" && Number.isFinite(v) && v > 0 ? v : 0);
     const strikes = Object.fromEntries(Object.entries(raw.strikes ?? {}).filter(([, list]) => Array.isArray(list)));
-    return { ids: raw.ids, strikes, skipped: Array.isArray(raw.skipped) ? raw.skipped : [], ms: ms(raw.ms), total: ms(raw.total), paused: raw.paused === true, explicitStart: raw.explicitStart === true, ...(typeof raw.at === "string" ? { at: raw.at } : {}), ...(ms(raw.doneAt) ? { doneAt: ms(raw.doneAt) } : {}) };
+    return { ids: raw.ids, strikes, ...(raw.resume ? { resume: raw.resume } : {}), skipped: Array.isArray(raw.skipped) ? raw.skipped : [], ms: ms(raw.ms), total: ms(raw.total), paused: raw.paused === true, explicitStart: raw.explicitStart === true, ...(typeof raw.at === "string" ? { at: raw.at } : {}), ...(ms(raw.doneAt) ? { doneAt: ms(raw.doneAt) } : {}) };
   } catch { return null; }
 }
 function writeSaved(key: string, value: Saved) {
@@ -61,7 +62,7 @@ function writeSaved(key: string, value: Saved) {
 }
 
 /** Modo tela cheia: lateral fixa com o mapa de questões e a consulta à teoria em outra tela. */
-export type TopicDesk = { title: string; paused: boolean; compact?: boolean; onTheory?: (question: Question, number: number) => void; onExit?: () => void };
+export type TopicDesk = { title: string; paused: boolean; compact?: boolean; /** Endereço que reabre esta rodada. */ back?: Pick<PanelResumeInfo, "to" | "search" | "origin">; onTheory?: (question: Question, number: number) => void; onExit?: () => void };
 
 /** Carregamento no formato do painel: a lateral e a questão já ficam no lugar definitivo. */
 export function TopicPanelLoading({ title, text }: { title: string; text: string }) {
@@ -135,6 +136,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   const [showReport, setShowReport] = React.useState(false);
   const [fresh, setFresh] = React.useState<{ id: string; ok: boolean } | null>(null);
   const [paused, setPaused] = React.useState(false);
+  const [engaged, setEngaged] = React.useState(false);
   const [doneAt, setDoneAt] = React.useState<number | null>(null);
   const [now, setNow] = React.useState(() => Date.now());
   const [round, setRound] = React.useState(0);
@@ -170,6 +172,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     resume.current = { at: next[here] ?? "", ms: trustedClock && here === at ? kept?.ms ?? 0 : 0, total: trustedClock ? kept?.total ?? 0 : 0 };
     setIndex(here);
     setPaused(!!trustedClock && !!kept?.paused && open >= 0);
+    setEngaged(!!kept?.resume);
     setDoneAt(kept?.doneAt ?? null);
     setShowReport(open < 0 && !!kept);
   }, [ready, ids.length, key, byId, build, locked, setStrikes]);
@@ -200,11 +203,12 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   // Guarda a sessão a cada mudança, a cada 5 s e ao sair, para retomar no mesmo ponto.
   const persist = () => {
     if (!key || !ids.length) return;
-    writeSaved(key, { ids, strikes, skipped: [...skipped], at: id, ms: past ? 0 : clock.readSeconds() * 1000, total: total.readSeconds() * 1000, paused, ...(desk?.compact ? { explicitStart: true } : {}), ...(doneAt ? { doneAt } : {}) });
+    writeSaved(key, { ids, strikes, skipped: [...skipped], at: id, ms: past ? 0 : clock.readSeconds() * 1000, total: total.readSeconds() * 1000, paused, ...(desk?.compact ? { explicitStart: true } : {}), ...(doneAt ? { doneAt } : {}),
+      ...(engaged && pendingIds.length && desk?.back ? { resume: { ...desk.back, title: desk.title, correct: correctN, wrong: answeredN - correctN, savedAt: Date.now() } } : {}) });
   };
   const save = React.useRef(persist);
   save.current = persist;
-  React.useEffect(() => { save.current(); }, [key, ids, skipped, strikes, index, paused, doneAt]);
+  React.useEffect(() => { save.current(); }, [key, ids, skipped, strikes, index, paused, doneAt, engaged, answeredN]);
   React.useEffect(() => {
     const run = () => save.current();
     const beat = window.setInterval(run, 5000);
@@ -258,6 +262,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
       const error = await insertTrainerAnswer(row);
       if (error) throw error;
       markLocked(q, { selected: letter, isCorrect });
+      setEngaged(true);
       setSkipped((s) => { const n = new Set(s); n.delete(id); return n; });
       setFresh({ id, ok: isCorrect });
       if (isCorrect && auto && sessionActive.current) {
@@ -280,6 +285,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     if (!q || !userId || past || !active || saving) return;
     const skips = new Set(skipped).add(id);
     setSkipped(skips);
+    setEngaged(true);
     void recordQuestionSkip({ id: crypto.randomUUID(), user_id: userId, question_id: q.id, question_source: q.source, question_table: q.table,
       contest_name: q.contest, subject: q.subject, topic: questionTopic(q), seconds_before_skip: clock.readSeconds() });
     const n = nextPending(index, skips);
@@ -290,16 +296,18 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     if (!canRenew || !plan) return;
     window.clearTimeout(timer.current);
     resume.current = { at: "", ms: 0, total: 0 };
-    setIds(plan.ids); setSkipped(new Set()); setStrikes({}); setIndex(0); setFresh(null); setShowReport(false); setDoneAt(null); setRound((n) => n + 1);
+    setIds(plan.ids); setSkipped(new Set()); setStrikes({}); setIndex(0); setFresh(null); setShowReport(false); setDoneAt(null); setEngaged(false); setRound((n) => n + 1);
     toast.success(`Nova rodada com ${plan.ids.length} ${plan.ids.length === 1 ? "questão" : "questões"}${plan.reinforced ? `, ${plan.reinforced} de reforço no que você errou` : ""}.`);
   };
-  const pause = () => { sessionActive.current = false; window.clearTimeout(timer.current); setPaused(true); };
+  const halt = () => { sessionActive.current = false; window.clearTimeout(timer.current); setPaused(true); };
+  /** Pausa pedida pelo aluno: a rodada passa a ser lembrada no painel, mesmo sem resposta. */
+  const pause = () => { halt(); setEngaged(true); };
   const [leaving, setLeaving] = React.useState(false);
   // Trocar de questão volta ao começo dela quando a área de treino rola inteira (celular).
   const questionCard = React.useRef<HTMLElement>(null);
   React.useEffect(() => { questionCard.current?.closest(".ir-train")?.scrollTo({ top: 0 }); }, [index]);
   const wasPaused = React.useRef(false);
-  const askExit = () => { wasPaused.current = paused; if (!paused && !showReport) pause(); setLeaving(true); };
+  const askExit = () => { wasPaused.current = paused; if (!paused && !showReport) halt(); setLeaving(true); };
   /** Em pausa o progresso já está guardado: sair não precisa de confirmação. */
   const leaveNow = () => { save.current(); desk?.onExit?.(); };
   const resumeAt = (i: number) => { go(i); setPaused(false); };

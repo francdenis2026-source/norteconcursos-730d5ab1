@@ -610,6 +610,7 @@ function StudentHome({ user }: { user: UserProfile }) {
           )}
         </section>
       </header>
+      <ResumeSessions userId={user.id} />
       {objective && isPcAcre && <InvestigatorCall />}
 
       {(plan || (time && goalSeconds)) && (
@@ -829,8 +830,8 @@ function StudentHome({ user }: { user: UserProfile }) {
         </React.Suspense>
       )}
 
+      {cronogramaLocked && !plan ? null : (
       <div className="study-resume dashboard-resume-grid" role="region" aria-label="Agenda e prioridades">
-        {cronogramaLocked && !plan ? null : (
           <section
             className="sh2-card !min-h-0 !h-auto"
             data-tone="gold"
@@ -1002,12 +1003,8 @@ function StudentHome({ user }: { user: UserProfile }) {
               )}
             </footer>
           </section>
-        )}
-
-        <div className="dashboard-resume-stack flex flex-col gap-2">
-          <ResumeSessions userId={user.id} compact className="student-desk__sessions" />
-        </div>
       </div>
+      )}
 
       <DetailsDeck>
         <DashboardDetails compact title="Evolução dos estudos" icon={TrendingUp} tone="gold" hint="Ritmo, acertos e disciplinas">

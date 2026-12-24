@@ -30,9 +30,7 @@ test('dashboard workspace keeps resume items independent and rhythm content boun
   const chart = read('src/components/dashboard/WeeklyRhythmChart.tsx');
   const legacy = read('src/styles/student-home-v3.css');
   assert.match(route,/dashboard-resume-grid/);
-  assert.match(route,/dashboard-resume-stack/);
   assert.match(css,/repeat\(auto-fit,minmax\(min\(100%,235px\),1fr\)\)/);
-  assert.match(css,/\.dashboard-resume-stack > \.student-desk__sessions \{ display:contents!important/);
   assert.match(route,/dashboard-rhythm-grid/);
   assert.doesNotMatch(route,/<WeeklyRhythmChart\s+fill\b/);
   // Só o espaço reservado ao gráfico é medido; sem preenchimento, a altura é fixa.

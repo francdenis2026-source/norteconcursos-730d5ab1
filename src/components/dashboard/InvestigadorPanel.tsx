@@ -192,7 +192,7 @@ function TopicStudy({ entry, row, tierLabel, stats, disc, subject, origin, userI
         <section className="ir-train" aria-label="Questões do assunto">
           {syncing && !row.items.length ? <TopicPanelLoading title={row.text} text="Preparando as questões…" />
             : <StudyPool key={origin + ":" + row.id} items={row.items} origin={origin} subject={subject} row={row} userId={userId}
-                desk={{ title: row.text, paused: false, compact: true, onExit: parts.length ? leave : () => void navigate({ to: "/dashboard/painel-investigador", search: { d: disc.id } as never }), ...(parts.length ? { onTheory: consult } : {}) }} />}
+                desk={{ title: row.text, paused: false, back: { to: "/dashboard/painel-investigador", search: { ...search, v: "treino" }, origin }, compact: true, onExit: parts.length ? leave : () => void navigate({ to: "/dashboard/painel-investigador", search: { d: disc.id } as never }), ...(parts.length ? { onTheory: consult } : {}) }} />}
         </section>
         <MaterialSignature />
       </>) : parts.length ? <TopicTheory userId={userId} legacyLabels={legacyLabels} localDiscipline={disc.lid} subject={subject} title={row.text} priority={priority} parts={parts} part={part} search={search} backTo={asked} syncing={syncing}
