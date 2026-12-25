@@ -1,4 +1,4 @@
-// Regras que mudaram até 12/2026: a aula e as questões não podem voltar a ensinar a versão antiga como atual.
+// Regras que mudaram até a data do edital (05/11/2026): a aula e as questões não podem voltar a ensinar a versão antiga como atual.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -13,12 +13,16 @@ const aula = (id) => {
 };
 const questoes = (t) => conteudo.questions.filter((q) => q.t === t);
 
-test("segurança pública segue a EC 142/2026", () => {
+// Edital de 05/11/2026, item 11.5.5: lei posterior à publicação não cai. A EC 142 é de 03/12/2026.
+test("segurança pública segue o texto cobrado no edital, anterior à EC 142/2026", () => {
   for (const html of [aula("const_seg"), texto("src/estudo/const-pcac.html"), texto("src/data/tracks/constitucional1.ts")]) {
-    assert.doesNotMatch(html, /PFF|<td>Polícia Ferroviária Federal<\/td>|atrulhamento ostensivo das (<b>)?rodovias federais/);
-    assert.match(html, /rodovias, ferrovias e hidrovias/);
-    assert.match(html, /[Pp]olícias municipais/);
+    assert.match(html, /atrulhamento ostensivo das (<b>)?rodovias federais/);
+    assert.match(html, /[Ff]erroviária [Ff]ederal|PFF/);
+    assert.doesNotMatch(html, /rodovias, ferrovias e hidrovias/);
   }
+  assert.doesNotMatch(aula("const_dp"), /142\/2026/);
+  assert.doesNotMatch(texto("src/data/bateriaIdecanPeso1.json"), /142\/2026/);
+  assert.match(texto("src/data/lessonVisuals.ts"), /item 11\.5\.5/);
 });
 
 test("Acre: o Instituto Socioeducativo só aparece com a decisão do STF", () => {

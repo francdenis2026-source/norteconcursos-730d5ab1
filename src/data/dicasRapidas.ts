@@ -259,9 +259,13 @@ export const DICAS_RAPIDAS: Record<string, QuickTip[]> = {
     { id: "7710287752935443732", user: "pedroromanholii", author: "Pedro Romanholi", title: "Valor esperado na soma de dois dados", seconds: 91,
       note: "Valor esperado é a média dos resultados, cada um com o peso da sua probabilidade. Ele não é, por definição, o resultado mais provável: nos dois dados os dois coincidem em 7." },
   ],
+  const_seg: [
+    { id: "7703967079879249170", user: "denisesousa950", author: "Papo de Prova", title: "Art. 144: o que cabe a cada polícia", seconds: 503,
+      note: "“Força investigativa suprema” não está na Constituição. O que cai: a Polícia Federal exerce, com exclusividade, a polícia judiciária da União (art. 144, § 1º, IV). O vídeo é anterior à EC 142/2026, que não cai nesta prova." },
+  ],
   const_dp: [
     { id: "7603551694764412167", user: "mapas.de.direitoo", author: "Emilly Laurentino", title: "Direitos políticos: perda, suspensão e a cassação proibida", seconds: 54,
-      note: "O vídeo trata só da perda por cancelamento da naturalização. Sobre a recusa de obrigação a todos imposta (art. 15, IV), há divergência entre perda e suspensão. Desde a EC 142/2026, a prisão provisória também suspende os direitos políticos." },
+      note: "O vídeo trata só da perda por cancelamento da naturalização. Sobre a recusa de obrigação a todos imposta (art. 15, IV), há divergência entre perda e suspensão." },
   ],
   arq_gest: [
     { id: "7563826955850681612", user: "prof.leandroguimaraes", author: "Professor Leandro Guimarães", title: "Protocolo: qual é a função principal", seconds: 51 },

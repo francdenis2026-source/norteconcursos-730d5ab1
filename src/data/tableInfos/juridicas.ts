@@ -17,7 +17,7 @@ export const INFOS: TableInfos = {
   const_seg: {
     "Teste rápido": {
       "Polícia civil é dirigida por quem?": ["O chefe precisa ser delegado que entrou por concurso na carreira. Não pode ser alguém de fora.", "O governador não pode pôr um coronel da PM ou um advogado para dirigir a Polícia Civil."],
-      "Polícia penal foi incluída por qual emenda?": ["A emenda criou a polícia penal, que cuida da segurança dos presídios. Antes, ela não estava na lista do art. 144.", "EC 104/2019: polícia penal. EC 142/2026: incluiu as polícias municipais e tirou a ferroviária federal. Não troque uma pela outra."],
+      "Polícia penal foi incluída por qual emenda?": ["A emenda criou a polícia penal, que cuida da segurança dos presídios. Antes, ela não estava na lista do art. 144.", "EC 104/2019: polícia penal. A EC 142/2026 é posterior ao edital e não cai nesta prova."],
       "A quem se subordina a polícia civil estadual?": ["Polícia civil, polícia militar, bombeiros e polícia penal do Estado respondem ao governador.", "A Polícia Federal é diferente: é órgão da União."],
     },
     "Polícia": {

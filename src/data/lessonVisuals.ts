@@ -131,7 +131,7 @@ export const lessonVisuals: Record<string, Record<number, string>> = {
     1: figure("progressão x promoção", "cards", [box("Progressão", "muda a referência na mesma classe", "➡️"), box("Promoção", "muda de classe", "⬆️")]),
   },
   const_seg: {
-    1: `<div class="exemplo"><b>Aviso de atualidade:</b> a Emenda Constitucional 142, de 3/12/2026, mudou o art. 144. O edital PC-AC foi publicado em 6/11/2026 e diz, no item 11.5.5, que mudanças posteriores não são cobradas. Para esta prova, estude o texto desta aula; para outros concursos, confira a redação nova.</div>`,
+    1: `<div class="exemplo"><b>O que vale nesta prova:</b> o texto desta aula. O edital é de 05/11/2026 e, no item 11.5.5, não cobra mudanças posteriores. A Emenda Constitucional 142, de 03/12/2026, tirou a Polícia Ferroviária Federal do art. 144 e incluiu as polícias municipais: isso só vale para concursos com edital depois dessa data.</div>`,
   },
   cont_dem: {
     1: figure("Ativo = Passivo + Patrimônio Líquido", "flow", [box("Ativo", "R$ 100 mil: o que tem", "💼"), box("Passivo", "R$ 60 mil: o que deve", "🧾"), box("PL", "R$ 40 mil: o que sobra", "🪙")]),
