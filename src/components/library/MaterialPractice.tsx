@@ -10,7 +10,7 @@ import { questionIdentity } from "@/lib/questionIdentity";
 import type { PreviousAnswer } from "@/lib/answerHistory";
 import { supabase } from "@/integrations/supabase/client";
 import { Link } from "@tanstack/react-router";
-import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
+import { useQuestionCatalog, useQuestionTexts } from "@/hooks/useQuestionCatalog";
 import { Button } from "@/components/ui/button";
 import { QuestionFigures } from "@/components/dashboard/QuestionFigures";
 import { QuestionSupportText } from "@/components/library/QuestionSupportText";
@@ -18,6 +18,7 @@ import { QuestionText } from "@/components/dashboard/QuestionText";
 import { parseQuestion, shuffled, type Answer, type Question } from "@/lib/questionFormat";
 import {
   materialPracticePool,
+  matchesMaterialScope,
   authoredMaterialPractice,
   mergeMaterialPractice,
   materialPracticeSearch,
@@ -44,11 +45,23 @@ export function MaterialPractice({
 }) {
   // O acervo só é baixado quando o aluno pede a bateria: abrir a aba não transfere dados.
   const [requested, setRequested] = useState(false);
-  const { catalog, loading, error, reload } = useQuestionCatalog(
+  const { catalog, loading: catalogLoading, error: catalogError, reload } = useQuestionCatalog(
     userId,
     requested && !!userId && userId !== "demo-user",
   );
-  const catalogPool = useMemo(() => materialPracticePool(catalog, scope), [catalog, scope]);
+  // O catálogo vem sem enunciado: busca o texto só das questões deste recorte antes de montar a bateria.
+  const { law, article, subject, contest, topic } = scope;
+  const candidates = useMemo(
+    () => catalog.filter((q) => q.source !== "personal" && matchesMaterialScope(q, { law, article, subject, contest, topic })),
+    [catalog, law, article, subject, contest, topic],
+  );
+  const texts = useQuestionTexts(candidates, requested);
+  const loading = catalogLoading || texts.loading;
+  const error = catalogError ?? (texts.error ? "Não foi possível carregar o texto das questões." : null);
+  const catalogPool = useMemo(
+    () => materialPracticePool(texts.questions.filter((q) => q.text.trim()), { law, article, subject, contest, topic }),
+    [texts.questions, law, article, subject, contest, topic],
+  );
   const authored = useMemo(
     () => authoredMaterialPractice(authoredQuiz, scope, authoredKey, label, authoredReview),
     [authoredQuiz, scope, authoredKey, label, authoredReview],
@@ -100,7 +113,7 @@ export function MaterialPractice({
       ) : error && !authored.length ? (
         <div role="alert">
           <p>Não foi possível carregar as questões.</p>
-          <Button variant="outline" onClick={() => void reload()}>
+          <Button variant="outline" onClick={() => void (catalogError ? reload() : texts.retry())}>
             Tentar novamente
           </Button>
         </div>

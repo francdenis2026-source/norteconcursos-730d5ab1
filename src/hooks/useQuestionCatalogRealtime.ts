@@ -34,7 +34,6 @@ export function useQuestionCatalogRealtime(enabled: boolean) {
       void queryClient.invalidateQueries({ queryKey: ["exam-paper-questions"] });
       void queryClient.invalidateQueries({ queryKey: ["question-catalog-v3"] });
       void queryClient.invalidateQueries({ queryKey: ["official-year-questions"] });
-      void queryClient.invalidateQueries({ queryKey: ["question-reviewed-ids"] });
       void queryClient.invalidateQueries({ queryKey: ["platform-question-stats"] });
       void queryClient.invalidateQueries({ queryKey: ["public-question-summary"] });
       void queryClient.invalidateQueries({ queryKey: ["simulator-catalog-light"] });

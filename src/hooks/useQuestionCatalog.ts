@@ -4,6 +4,7 @@ import { parseDidacticProvenance } from "@/lib/didacticQuestion";
 // caderno pessoal do aluno) exatamente como o Treinador de questões monta a
 // sua pool — extraído pra um só lugar porque o Caderno de erros também
 // precisa do texto completo das questões que o aluno errou.
+import { useMemo } from "react";
 import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
 import {
   canonicalBoard,
@@ -23,7 +24,7 @@ import {
   PRELIMINARY_KEY_MARK,
 } from "@/lib/questionFormat";
 import { catalogProgress } from "@/lib/catalogProgress";
-import { eachLimited, fetchAllRows, isMissingQuestionTable, isMissingQuestionSupport } from "@/lib/catalog";
+import { eachLimited, fetchAllRows, isMissingQuestionTable, isMissingQuestionSupport, requestQueue, uuidRanges } from "@/lib/catalog";
 import { clearCatalogCache, readCatalogCacheStale, writeCatalogCache } from "@/lib/catalogCache";
 import { matchesOfficialExamRow, type ExamAvailabilityIdentity } from "@/lib/examAvailability";
 
@@ -291,6 +292,9 @@ const whenIdle = (run: () => void) => {
   if (typeof requestIdleCallback === "function") requestIdleCallback(run, { timeout: 5000 });
   else setTimeout(run, 1500);
 };
+/** Pedidos do acervo no ar ao mesmo tempo, e em quantas faixas cada tabela é lida (perto de 900 linhas cada). */
+const CATALOG_REQUESTS = 6;
+const CATALOG_RANGES: Record<string, number> = { board_exam_questions: 8, official_exam_questions: 5, curated_question_catalog: 4 };
 /** Amostra pequena demais daria um treino repetitivo. */
 const PARTIAL_MINIMUM = 200;
 
@@ -303,6 +307,7 @@ async function loadQuestionCatalog(
   // Só uma matéria: o banco devolve as linhas dela, sem esperar o acervo das outras.
   const onlySubject = subject ? subjectPatterns(subject).map((p) => `subject.ilike."${p}"`).join(",") : null;
   if (!subject) catalogProgress.reset();
+  const queue = requestQueue(CATALOG_REQUESTS);
   const query = async (
     table:
       | "official_exam_questions"
@@ -314,9 +319,11 @@ async function loadQuestionCatalog(
     refine: (
       builder: ReturnType<ReturnType<typeof supabase.from>["select"]>,
     ) => ReturnType<ReturnType<typeof supabase.from>["select"]>,
+    ranges = subject ? 1 : (CATALOG_RANGES[table] ?? 1),
+    purpose = "acervo",
   ) => ({
     data: await queryClient.fetchQuery({
-      queryKey: ["question-catalog-v3", userId, table, base, extra, ...(subject ? [subject] : [])],
+      queryKey: ["question-catalog-v3", userId, table, base, extra, purpose, ...(subject ? [subject] : [])],
       // Acervo pesado (dezenas de milhares de linhas): cache mais longo é seguro porque
       // useQuestionCatalogRealtime invalida esta chave assim que uma questão muda no banco —
       // não depende de expirar rápido por conta própria pra ficar correto.
@@ -324,42 +331,50 @@ async function loadQuestionCatalog(
       retry: CATALOG_RETRY,
       retryDelay: CATALOG_RETRY_DELAY,
       queryFn: ({ signal }) =>
-        fetchAllRows(
-          (from, to) =>
-            (onlySubject ? (builder: ReturnType<typeof refine>) => refine(builder).or(onlySubject) : refine)(
+        Promise.all(uuidRanges(ranges).map((part) => fetchAllRows(
+          (from, to) => queue(async () => {
+            let builder = refine(
               supabase.from(table).select(base + ",content_status," + extra, from === 0 ? { count: "exact" } : {}),
-            )
+            );
+            if (onlySubject) builder = builder.or(onlySubject);
+            if (part.from) builder = builder.gte("id", part.from);
+            if (part.to) builder = builder.lt("id", part.to);
+            return await builder
               .abortSignal(AbortSignal.any([signal, AbortSignal.timeout(20000)]))
               .order("id")
-              .range(from, to),
+              .range(from, to);
+          }),
           1000,
           10,
-          (count) => { if (!subject) catalogProgress.add(count); },
-        ),
+          (count) => { if (!subject && base !== "id") catalogProgress.add(count); },
+        ))).then((pages) => pages.flat()),
     }),
     error: null,
     gated: true,
   });
-  // Flag "revisada" sem baixar explicações: RPC devolve só tabela+id.
-  // Sem a migration aplicada, segue sem flag (filtro revisadas fica vazio).
-  // Selo de revisada e de atualidade só servem aos filtros do Treinador: a busca por matéria não os pede.
-  const reviewedPromise = subject ? Promise.resolve([]) : queryClient
-    .fetchQuery({
-      queryKey: ["question-reviewed-ids", userId],
-      staleTime: 15 * 60_000,
-      retry: 0,
-      queryFn: async ({ signal }) => {
-        const { data, error } = await supabase
-          .rpc("get_reviewed_question_ids" as never)
-          .abortSignal(AbortSignal.any([signal, AbortSignal.timeout(20000)])) as unknown as {
-          data: Array<{ question_table: string; id: string }> | null;
-          error: unknown;
-        };
-        if (error) throw error;
-        return data ?? [];
-      },
-    })
-    .catch(() => [] as Array<{ question_table: string; id: string }>);
+  // Marca "comentada" sem baixar comentários: vêm só os códigos das questões que trazem "Exemplo:".
+  // Uma tabela que falhe não impede o treino nem apaga a marca das outras.
+  const reviewedPromise = Promise.all(
+    ([
+      ["official_exam_questions", "review_note"],
+      ["curated_question_catalog", "explanation"],
+      ["board_exam_questions", "explanation"],
+      ["question_bank", "explanation"],
+    ] as const).filter(([table]) => table !== "question_bank" || userId).map(([table, column]) =>
+      query(
+        table,
+        "id",
+        "created_at",
+        (builder) => {
+          const active = builder.eq("content_status", "active").filter(column, "imatch", "Exemplo( pr[aá]tico)?:");
+          return table === "question_bank" ? active.eq("user_id", userId!) : active;
+        },
+        1,
+        "comentadas",
+      )
+        .then(({ data }) => (data as unknown as Array<{ id: string }>).map((row) => ({ question_table: table as string, id: row.id })))
+        .catch(() => [] as Array<{ question_table: string; id: string }>)),
+  ).then((lists) => lists.flat());
   const currencyPromise = subject ? Promise.resolve([] as Record<string, unknown>[]) : queryClient
     .fetchQuery({
       queryKey: ["question-currency", userId],
@@ -385,7 +400,7 @@ async function loadQuestionCatalog(
   const officialQuery = () =>
     query(
       "official_exam_questions",
-      "id,syllabus_topic_id,current_syllabus_topic_id,contest_name,exam_year,career_name,exam_board,item_number,tested_topic,subject,official_answer,review_note,legal_basis,state,career_category",
+      "id,syllabus_topic_id,current_syllabus_topic_id,contest_name,exam_year,career_name,exam_board,item_number,tested_topic,subject,official_answer,legal_basis,state,career_category",
       "law_version_checked_at,legal_review_required,legal_audit_completed,context_review_required,difficulty",
       (builder) => builder.eq("content_status", "active").neq("official_answer", "X"),
     );
@@ -405,12 +420,28 @@ async function loadQuestionCatalog(
         (builder) => builder.eq("user_id", userId).eq("content_status", "active"),
       );
   // Provas de bancas com alternativas A–E (FGV etc.): só entram depois de revisadas e ativadas.
-  const boardPromise = query(
+  // A anotação de revisão era um terço do download e só servia para esta marca: vêm só os códigos marcados.
+  const preliminaryPromise = query(
     "board_exam_questions",
-    "id,syllabus_topic_id,board,contest_name,career_name,exam_year,item_number,tested_topic,subject,official_answer,needs_visual,legal_review_required,law_version_checked_at,legal_basis,difficulty,state,career_category,review_note,source_url",
+    "id",
+    "created_at",
+    (builder) => builder.eq("content_status", "active").like("review_note", `%${PRELIMINARY_KEY_MARK}%`),
+    1,
+    "gabarito-preliminar",
+  );
+  const boardPromise = Promise.all([query(
+    "board_exam_questions",
+    "id,syllabus_topic_id,board,contest_name,career_name,exam_year,item_number,tested_topic,subject,official_answer,needs_visual,legal_review_required,law_version_checked_at,legal_basis,difficulty,state,career_category,source_url",
     "created_at",
     (builder) => builder.eq("content_status", "active").neq("official_answer", "X"),
-  ).catch((error: unknown) => {
+  ), preliminaryPromise]).then(([board, preliminary]) => {
+    const marked = new Set((preliminary.data as unknown as Array<{ id: string }>).map((row) => row.id));
+    return {
+      ...board,
+      data: (board.data as unknown as Array<Record<string, unknown>>).map((row) =>
+        marked.has(String(row["id"])) ? { ...row, review_note: PRELIMINARY_KEY_MARK } : row),
+    };
+  }).catch((error: unknown) => {
     if (isMissingQuestionTable(error)) return { data: [], error: null, gated: true };
     throw error;
   }); // tabela ainda não criada: segue sem elas
@@ -519,7 +550,7 @@ async function loadQuestionCatalog(
   } catch {
     /* Marcação de atualidade é um recurso extra: nunca impede o treino. */
   }
-  try {
+  {
     const reviewed = new Set((await reviewedPromise).map((r) => `${r.question_table}:${r.id}`));
     if (reviewed.size) {
       for (const question of built) {
@@ -528,8 +559,6 @@ async function loadQuestionCatalog(
         }
       }
     }
-  } catch {
-    /* Sem a RPC, o treino segue; só o filtro de revisadas fica sem itens. */
   }
   return { catalog: built, hidden: hiddenCount };
 }
@@ -722,4 +751,31 @@ export async function hydrateQuestionTexts(questions: Question[]): Promise<Quest
     const patch = q.table ? patched.get(`${q.table}:${q.id}`) : undefined;
     return patch ? { ...q, ...patch } : q;
   });
+}
+
+/**
+ * Questões do catálogo leve com o texto já buscado, para telas que mostram enunciado ou comentário.
+ * Passe só as que aparecem na tela.
+ */
+export function useQuestionTexts(questions: Question[], enabled = true) {
+  const pending = questions.filter((q) => !q.text && q.table && HEAVY_COLUMNS[q.table]);
+  const result = useQuery({
+    queryKey: ["question-texts", pending.map((q) => `${q.table}:${q.id}`)],
+    enabled: enabled && pending.length > 0,
+    staleTime: 15 * 60_000,
+    retry: CATALOG_RETRY,
+    placeholderData: (previous: Question[] | undefined) => previous,
+    queryFn: async () => {
+      const full = await hydrateQuestionTexts(pending);
+      if (full.every((q) => !q.text)) throw new Error("Não foi possível carregar o texto das questões.");
+      return full;
+    },
+  });
+  const texts = useMemo(() => new Map((result.data ?? []).map((q) => [`${q.table}:${q.id}`, q])), [result.data]);
+  return {
+    questions: useMemo(() => questions.map((q) => (q.text ? q : texts.get(`${q.table}:${q.id}`) ?? q)), [questions, texts]),
+    loading: enabled && pending.length > 0 && (result.isPending || result.isPlaceholderData),
+    error: result.isError,
+    retry: result.refetch,
+  };
 }

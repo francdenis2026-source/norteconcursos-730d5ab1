@@ -56,6 +56,33 @@ export async function fetchAllRows<T>(
   }
 }
 
+/** Fila única para várias leituras: no máximo `limit` pedidos no ar, e o resto da página não fica esperando. */
+export function requestQueue(limit: number) {
+  let active = 0;
+  const waiting: Array<() => void> = [];
+  return async <T>(run: () => PromiseLike<T>): Promise<T> => {
+    if (active < limit) active += 1;
+    else await new Promise<void>((next) => waiting.push(next));
+    try {
+      return await run();
+    } finally {
+      const next = waiting.shift();
+      if (next) next();
+      else active -= 1;
+    }
+  };
+}
+
+/**
+ * Divide os códigos (uuid) em faixas iguais, em ordem. Pedir por faixa evita que o banco releia,
+ * a cada página, todas as linhas das páginas anteriores. `null` é a ponta aberta.
+ */
+export function uuidRanges(parts: number): Array<{ from: string | null; to: string | null }> {
+  const edge = (i: number) => (i <= 0 || i >= parts ? null
+    : `${Math.round((i * 256) / parts).toString(16).padStart(2, "0")}000000-0000-0000-0000-000000000000`);
+  return Array.from({ length: parts }, (_, i) => ({ from: edge(i), to: edge(i + 1) }));
+}
+
 /** Executa a tarefa para cada item, com no máximo `limit` em andamento ao mesmo tempo. */
 export async function eachLimited<T>(items: readonly T[], limit: number, run: (item: T) => Promise<void>): Promise<void> {
   let next = 0;

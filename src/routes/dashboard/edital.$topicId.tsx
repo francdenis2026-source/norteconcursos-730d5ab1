@@ -3,7 +3,7 @@ import { AreaWait } from "@/components/dashboard/AreaWait";
 import { TRACKS } from "@/data/tracks";
 import { editalLessonLinks } from "@/lib/editalStudy";
 import { useLegalCourses } from "@/lib/legalCourses";
-import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
+import { useQuestionCatalog, useQuestionTexts } from "@/hooks/useQuestionCatalog";
 import { syllabusQuestions, isEnemContest } from "@/lib/trainerFilters";
 import { needsMissingSupportText } from "@/lib/questionText";
 import { hasReviewedExplanation } from "@/lib/questionFormat";
@@ -114,9 +114,13 @@ function TopicPage() {
         : [],
     [questionCatalog, topicId, edition?.status],
   );
+  // O catálogo vem sem o comentário: busca o texto só dos cartões que aparecem.
+  const reviewed = React.useMemo(() => linkedQuestions.filter(hasReviewedExplanation), [linkedQuestions]);
+  const reviewedShown = React.useMemo(() => (showAllComments ? reviewed : reviewed.slice(0, 6)), [reviewed, showAllComments]);
+  const comments = useQuestionTexts(reviewedShown);
   const cards = React.useMemo(
     () =>
-      linkedQuestions.filter(hasReviewedExplanation).map((q) => ({
+      comments.questions.map((q) => ({
         id: `${q.source}:${q.id}`,
         subtopic: q.subtopic,
         subject: q.subject,
@@ -124,7 +128,7 @@ function TopicPage() {
         legalBasis: q.legalBasis,
         difficulty: q.difficulty,
       })),
-    [linkedQuestions],
+    [comments.questions],
   );
   const { materials, materialsBroad } = React.useMemo(() => {
     if (!topic || !edition) return { materials: [], materialsBroad: false };
@@ -436,9 +440,10 @@ function TopicPage() {
       ) : cards.length === 0 ? null : (
         <details className="edital-comments space-y-4">
           <summary className="cursor-pointer font-semibold">
-            Revisar comentários das questões ({cards.length})
+            Revisar comentários das questões ({reviewed.length})
           </summary>
-          {(showAllComments ? cards : cards.slice(0, 6)).map((card) => {
+          {comments.loading && <p role="status" className="text-sm text-muted-foreground">Carregando comentários…</p>}
+          {cards.map((card) => {
             const { main, example } = splitExplanation(card.explanation);
             return (
               <Card key={card.id}>
@@ -475,11 +480,11 @@ function TopicPage() {
               </Card>
             );
           })}
-          {cards.length > 6 && (
+          {reviewed.length > 6 && (
             <Button variant="outline" onClick={() => setShowAllComments((value) => !value)}>
               {showAllComments
                 ? "Mostrar menos comentários"
-                : `Ver todos os ${cards.length} comentários`}
+                : `Ver todos os ${reviewed.length} comentários`}
             </Button>
           )}
         </details>

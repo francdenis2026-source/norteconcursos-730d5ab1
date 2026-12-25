@@ -21,7 +21,7 @@ import { QuestionProse } from "@/components/dashboard/QuestionProse";
 import { ReportQuestionButton } from "@/components/dashboard/ReportQuestionButton";
 import { QuestionSupportText } from "@/components/library/QuestionSupportText";
 import { formatAnswerTime } from "@/components/dashboard/AnswerFeedback";
-import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
+import { useQuestionCatalog, useQuestionTexts } from "@/hooks/useQuestionCatalog";
 import { useFirstResponse } from "@/hooks/useFirstResponse";
 import {
   catalogById,
@@ -85,6 +85,15 @@ export function MetricQuestionList({
   const visible = items.filter(
     (item) => subject === "all" || subjectOf(item, index.get(item.questionId)) === subject,
   );
+  // O catálogo vem sem enunciado: busca o texto só das questões que estão na tela.
+  const onScreen = React.useMemo(
+    () => (selected ? [selected] : visible.slice(0, shown)).flatMap((item) => index.get(item.questionId) ?? []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [items, subject, shown, selected, index],
+  );
+  const texts = useQuestionTexts(onScreen, kind !== null);
+  const withText = React.useMemo(() => catalogById(texts.questions), [texts.questions]);
+  const questionOf = (id: string) => withText.get(id) ?? index.get(id);
   const labels = kind ? METRIC_LIST_LABEL[kind] : null;
 
   return (
@@ -93,7 +102,7 @@ export function MetricQuestionList({
         {labels && selected ? (
           <QuestionDetail
             item={selected}
-            question={index.get(selected.questionId)}
+            question={questionOf(selected.questionId)}
             userId={userId}
             onBack={() => setSelected(null)}
           />
@@ -129,7 +138,7 @@ export function MetricQuestionList({
                 )}
               </header>
               <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
-                {catalog.loading && (
+                {(catalog.loading || texts.loading) && (
                   <p
                     role="status"
                     className="flex items-center gap-2 px-2 pb-3 text-xs text-muted-foreground"
@@ -150,7 +159,7 @@ export function MetricQuestionList({
                 ) : (
                   <ul className="space-y-2">
                     {visible.slice(0, shown).map((item) => {
-                      const question = index.get(item.questionId);
+                      const question = questionOf(item.questionId);
                       const stem = question ? parseQuestion(question.text).stem : "";
                       const result = RESULT[item.result];
                       return (
@@ -172,8 +181,10 @@ export function MetricQuestionList({
                               </span>
                               <span className="mt-1 line-clamp-2 block break-words text-sm font-medium">
                                 {stem ||
-                                  (catalog.loading
+                                  (catalog.loading || texts.loading
                                     ? "Carregando enunciado…"
+                                    : question
+                                    ? "Não foi possível carregar o enunciado agora."
                                     : "Enunciado indisponível: esta questão não está mais no acervo.")}
                               </span>
                               {question && (
