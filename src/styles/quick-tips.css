@@ -1,57 +1,86 @@
-/* Dicas rápidas: janela do vídeo vertical do TikTok. */
-.qt.qt { width: min(94vw, 26rem); max-width: none; max-height: 94dvh; overflow-y: auto; gap: .375rem; padding: 1rem; }
-.qt .qt-title { margin: 0; padding-inline-end: 2rem; font-size: 1.0625rem; line-height: 1.35; text-align: left; }
-.qt .qt-by { margin: 0; color: var(--muted-foreground); font-size: .875rem; text-align: left; }
-.qt-body { display: grid; gap: .75rem; margin-top: .375rem; }
-.qt-body iframe { display: block; width: auto; height: min(62dvh, 38rem); max-width: 100%; aspect-ratio: 9 / 16; margin-inline: auto; border: 0; border-radius: .625rem; background: #000; }
-.qt-side { display: grid; gap: .5rem; align-content: start; }
-.qt-side :is(button, a) { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .5rem .875rem; border: 1px solid var(--border); border-radius: .5rem; background: transparent; color: var(--foreground); font-size: .9375rem; font-weight: 650; text-decoration: none; }
-.qt-side :is(button, a) svg { width: 1.0625rem; height: 1.0625rem; }
-.qt-side :is(button, a):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-@media (hover: hover) { .qt-side :is(button, a):hover { background: var(--muted); } }
-.qt-note { margin: 0; padding: .75rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--muted); color: var(--foreground); font-size: .9375rem; line-height: 1.5; text-align: left; }
-.qt-note b { display: block; margin-bottom: .125rem; }
-@media (min-width: 48rem) {
-  .qt.qt { width: min(94vw, 46rem); }
-  .qt-body { grid-template-columns: auto minmax(0, 1fr); gap: 1rem; }
-  .qt-body iframe { height: min(74dvh, 40rem); }
-}
+/* Dicas rápidas: janela flutuante e compacta do vídeo vertical do TikTok. */
+.qt.qt { --qt-w: min(21rem, calc(100vw - 1.5rem)); display: flex; flex-direction: column; gap: .5rem; width: var(--qt-w); max-width: none; max-height: calc(100dvh - 1.5rem); padding: .625rem; overflow-y: auto; border-radius: .75rem; box-shadow: 0 1rem 2.5rem rgb(0 0 0 / .45); }
+.qt .qt-head { display: flex; align-items: center; gap: .375rem; min-height: 2.25rem; padding-inline-end: 2.5rem; }
+.qt .qt-head > svg { flex: none; width: 1rem; height: 1rem; color: var(--muted-foreground); }
+.qt .qt-head > div { min-width: 0; }
+.qt .qt-title { margin: 0; font-size: .9375rem; font-weight: 650; line-height: 1.3; text-align: left; }
+.qt .qt-by { margin: .125rem 0 0; color: var(--muted-foreground); font-size: .8125rem; line-height: 1.3; text-align: left; }
+.qt .qt-note { margin: 0; padding: .5rem .625rem; border-radius: .5rem; background: var(--muted); color: var(--foreground); font-size: .8125rem; line-height: 1.45; text-align: left !important; hyphens: manual; }
+.qt iframe { display: block; flex: none; width: auto; height: min(62dvh, calc((var(--qt-w) - 1.25rem) * 16 / 9)); max-width: 100%; aspect-ratio: 9 / 16; margin-inline: auto; border: 0; border-radius: .5rem; background: #000; }
+.qt-bar { display: flex; flex: none; gap: .375rem; }
+.qt .qt-bar :is(button, a) { display: inline-flex; flex: none; align-items: center; justify-content: center; gap: .375rem; width: 2.25rem; height: 2.25rem; min-height: 0; padding: 0; border: 1px solid var(--border); border-radius: .5rem; background: transparent; color: var(--foreground); font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+.qt .qt-bar .qt-done { flex: 1 1 auto; width: auto; }
+.qt .qt-bar .qt-done[aria-pressed="true"] { border-color: #2f9e7e; background: color-mix(in srgb, #2f9e7e 20%, transparent); }
+.qt .qt-bar :is(button, a) svg { width: 1rem; height: 1rem; }
+.qt .qt-bar button:disabled { opacity: .4; }
+.qt .qt-bar :is(button, a):focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (hover: hover) { .qt .qt-bar :is(button, a):not(:disabled):hover { background: var(--muted); } }
+@media (pointer: coarse) { .qt .qt-bar :is(button, a) { width: 2.75rem; height: 2.75rem; } }
+/* No computador a janela abre à direita, sem cobrir a lista ou a aula. */
+@media (min-width: 64rem) { .qt.qt { left: calc(100vw - var(--qt-w) / 2 - 2rem); } }
 /* Na aula, a lista tem a mesma aparência das peças visuais. */
 .qt-list button.qt-tip.qt-tip { justify-content: flex-start; gap: .625rem; padding: .375rem; text-align: left; }
 .qt-list .qt-tip > i { display: grid; flex: none; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: .5rem; background: color-mix(in srgb, var(--pt, var(--primary)) 22%, transparent); color: var(--pt, var(--primary)); }
 .qt-list .qt-tip > i svg { width: 1.125rem; height: 1.125rem; }
 .qt-list .qt-tip small svg { display: inline-block; width: .875rem; height: .875rem; vertical-align: -2px; }
-/* No celular, o ajuste para a prova vem antes do vídeo e os botões cabem na tela. */
-@media (max-width: 47.99rem) {
-  .qt-side { display: contents; }
-  .qt-note { order: -1; }
-  .qt-body iframe { height: min(52dvh, 34rem); }
-}
 
-/* Videoteca: todas as dicas, por disciplina. */
-.qtl { display: grid; gap: 1.25rem; padding-block: 1rem; color: var(--foreground); }
-.qtl > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
-.qtl > header p { margin: 0; color: var(--muted-foreground); font-size: .9375rem; }
-.qtl > header b { color: var(--foreground); }
-.qtl-filter { display: flex; flex-wrap: wrap; gap: .5rem; }
-.qtl .qtl-filter button { min-height: 2.75rem; padding: .375rem .875rem; border: 1px solid var(--border); border-radius: .5rem; background: transparent; color: var(--foreground); font-size: .875rem; font-weight: 600; }
-.qtl .qtl-filter span { margin-inline-start: .25rem; color: inherit; font-size: .8125rem; font-weight: 500; }
-.qtl .qtl-filter button[aria-pressed="true"] { border-color: #dcb566; background: #dcb566; color: #21170a; }
-.qtl h2 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .125rem 1rem; margin: 0 0 .625rem; font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
-.qtl h2 small { color: var(--muted-foreground); font-size: .875rem; font-weight: 500; }
-.qtl ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .625rem; margin: 0; padding: 0; list-style: none; }
-.qtl li button { display: flex; align-items: flex-start; gap: .75rem; width: 100%; height: 100%; padding: .75rem; border: 1px solid var(--border); border-radius: .625rem; background: var(--card); color: var(--foreground); text-align: left; }
-.qtl li i { flex: none; color: var(--primary); }
-.qtl li i svg { width: 1.5rem; height: 1.5rem; }
-.qtl li span { display: grid; gap: .1875rem; min-width: 0; }
-.qtl li b { font-size: .9375rem; font-weight: 650; line-height: 1.35; }
-.qtl li small { color: var(--muted-foreground); font-size: .8125rem; line-height: 1.35; }
-.qtl button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-@media (hover: hover) { .qtl li button:hover { border-color: var(--primary); } }
+/* Videoteca: disciplinas à esquerda, sequência das dicas à direita. */
+.qtl { display: grid; grid-template-columns: 18.5rem minmax(0, 1fr); gap: 1rem; align-items: start; padding-block: .75rem; color: var(--foreground); }
+.qtl-rail, .qtl-main { border: 1px solid var(--border); border-radius: .75rem; background: var(--card); }
+.qtl-rail { padding: .625rem; }
+.qtl-rail > p { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 .5rem; margin: 0; padding: .125rem .5rem .5rem; font-size: .875rem; }
+.qtl-rail > p span { color: var(--muted-foreground); font-size: .8125rem; }
+.qtl :is(ul, ol) { margin: 0; padding: 0; list-style: none; }
+.qtl .qtl-rail button { display: flex; align-items: center; gap: .625rem; width: 100%; min-height: 2.25rem; padding: .25rem .5rem; border: 0; border-radius: .5rem; background: transparent; color: var(--foreground); font-size: .875rem; font-weight: 550; line-height: 1.25; text-align: left; }
+.qtl-rail button > svg { flex: none; width: 1.125rem; height: 1.125rem; color: var(--q) !important; }
+.qtl-rail button > span { flex: 1; min-width: 0; }
+.qtl-rail button small { display: grid; flex: none; color: var(--muted-foreground); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.qtl-rail button small svg { width: 1rem; height: 1rem; color: #2f9e7e; }
+.qtl .qtl-rail button[aria-pressed="true"] { background: color-mix(in srgb, var(--q) 18%, transparent); font-weight: 700; }
+.qtl [data-hue="gold"] { --qh: 40; }
+.qtl [data-hue="sky"] { --qh: 205; }
+.qtl [data-hue="violet"] { --qh: 262; }
+.qtl [data-hue="emerald"] { --qh: 155; }
+.qtl [data-hue="rose"] { --qh: 345; }
+.qtl [data-hue="orange"] { --qh: 24; }
+.qtl [data-hue="teal"] { --qh: 180; }
+.qtl-rail button, .qtl-main { --q: hsl(var(--qh) 62% 34%); }
+.dark :is(.qtl-rail button, .qtl-main) { --q: hsl(var(--qh) 72% 70%); }
+.qtl-main { overflow: hidden; }
+.qtl-main > header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding: .875rem 1rem; }
+.qtl-main > header > i { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: .625rem; background: color-mix(in srgb, var(--q) 18%, transparent); color: var(--q); }
+.qtl-main > header > i svg { width: 1.25rem; height: 1.25rem; color: inherit !important; }
+.qtl h2 { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+.qtl .qtl-main header p { margin: .125rem 0 0; color: var(--muted-foreground); font-size: .875rem; line-height: 1.4; text-align: left; }
+.qtl .qtl-main header button { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.5rem; padding: .375rem 1rem; border: 0; border-radius: .5rem; background: #dcb566; color: #21170a; font-size: .875rem; font-weight: 700; }
+.qtl-main header button svg { width: 1rem; height: 1rem; fill: currentColor; color: inherit !important; }
+.qtl-main header strong { display: inline-flex; align-items: center; gap: .375rem; font-size: .875rem; }
+.qtl-main header strong svg { width: 1.125rem; height: 1.125rem; color: #2f9e7e; }
+.qtl-progress { grid-column: 1 / -1; height: .25rem; overflow: hidden; border-radius: 1rem; background: var(--border); }
+.qtl-progress span { display: block; height: 100%; background: var(--q); }
+.qtl .qtl-main ol button { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) minmax(0, 12rem) 5.5rem 1.25rem; gap: .875rem; align-items: center; width: 100%; min-height: 3.5rem; padding: .5rem 1rem; border: 0; border-top: 1px solid var(--border); border-radius: 0 !important; background: transparent; color: var(--foreground); text-align: left; }
+.qtl-main ol i { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 1px solid var(--border); border-radius: 50%; font-size: .8125rem; font-style: normal; font-weight: 650; }
+.qtl-main ol i svg { width: 1rem; height: 1rem; }
+.qtl-main [data-seen] i { border-color: #2f9e7e; background: color-mix(in srgb, #2f9e7e 22%, transparent); }
+.qtl-text { display: grid; gap: .125rem; min-width: 0; }
+.qtl-text b { font-size: .9375rem; font-weight: 650; line-height: 1.35; }
+.qtl-text small, .qtl-by, .qtl-time { color: var(--muted-foreground); font-size: .8125rem; line-height: 1.35; }
+.qtl-time { text-align: right; font-variant-numeric: tabular-nums; }
+.qtl-main ol button > svg { width: 1.25rem; height: 1.25rem; color: var(--q) !important; }
+.qtl .qtl-main ol button[aria-current] { background: color-mix(in srgb, var(--q) 14%, transparent); }
+.qtl button:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
+@media (hover: hover) { .qtl .qtl-rail button:not([aria-pressed="true"]):hover, .qtl .qtl-main ol button:not([aria-current]):hover { background: var(--muted); } }
 .qtl-pick { display: none; }
-/* No celular, a lista de disciplinas cabe em um campo só. */
-@media (max-width: 47.99rem) {
-  .qtl-filter { display: none; }
+/* No celular, a disciplina é escolhida em um campo e cada dica ocupa uma linha. */
+@media (max-width: 63.99rem) {
+  .qtl { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .qtl-rail { display: none; }
   .qtl-pick { display: grid; gap: .375rem; color: var(--foreground); font-size: .875rem; font-weight: 600; }
   .qtl-pick select { width: 100%; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--card); color: var(--foreground); font-size: 1rem; }
+}
+@media (max-width: 47.99rem) {
+  .qtl-main > header { padding: .75rem; }
+  .qtl .qtl-main header :is(button, strong) { grid-column: 1 / -1; justify-content: center; min-height: 2.75rem; }
+  .qtl .qtl-main ol button { grid-template-columns: 1.75rem minmax(0, 1fr) auto; gap: .625rem; padding: .625rem .75rem; }
+  .qtl-by, .qtl-main ol button > svg { display: none; }
 }

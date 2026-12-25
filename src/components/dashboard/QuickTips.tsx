@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { Check, CheckCircle2, ExternalLink, PlayCircle, Zap } from "lucide-react";
+import { Check, CheckCircle2, ChevronLeft, ChevronRight, ExternalLink, GripVertical, PlayCircle, Zap } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { DICAS_RAPIDAS, tipLength, tipUrl, type QuickTip } from "@/data/dicasRapidas";
 import { useWatchedVideos } from "@/lib/watchedVideos";
@@ -7,8 +7,16 @@ import "@/styles/quick-tips.css";
 
 const PLAYER = "https://www.tiktok.com";
 
-/** Janela da dica. O player do TikTok só carrega aqui, quando o aluno abre o vídeo. */
-export function QuickTipDialog({ tip: open, onClose, children }: { tip: QuickTip | null; onClose: () => void; children?: ReactNode }) {
+type WindowProps<T extends QuickTip> = {
+  tip: T | null;
+  /** Sequência em que o vídeo está, para ir ao anterior e ao próximo. */
+  list: readonly T[];
+  onSelect: (tip: T | null) => void;
+  children?: ReactNode;
+};
+
+/** Janela flutuante da dica: arrasta pelo título e deixa a página utilizável. O player do TikTok só carrega aqui. */
+export function QuickTipDialog<T extends QuickTip>({ tip: open, list, onSelect, children }: WindowProps<T>) {
   const { watched, toggleWatched, markWatched } = useWatchedVideos();
   const frame = useRef<HTMLIFrameElement>(null);
   const openId = open?.id;
@@ -27,19 +35,26 @@ export function QuickTipDialog({ tip: open, onClose, children }: { tip: QuickTip
     return () => window.removeEventListener("message", onMessage);
   }, [openId, markWatched]);
   const done = !!open && watched.has(open.id);
+  const at = open ? list.findIndex((tip) => tip.id === open.id) : -1;
+  const previous = list[at - 1], next = at < 0 ? undefined : list[at + 1];
   return (
-    <Dialog open={!!open} onOpenChange={(value) => { if (!value) onClose(); }}>
+    <Dialog modal={false} open={!!open} onOpenChange={(value) => { if (!value) onSelect(null); }}>
       {open && <DialogContent className="qt">
-        <DialogTitle className="qt-title">{open.title}</DialogTitle>
-        <DialogDescription className="qt-by">Vídeo de {open.author}{open.author !== `@${open.user}` && ` (@${open.user})`} no TikTok</DialogDescription>
-        <div className="qt-body">
-          <iframe ref={frame} src={`${PLAYER}/player/v1/${open.id}?rel=0&description=0&music_info=0&autoplay=1`} title={open.title} allow="autoplay; fullscreen; encrypted-media" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
-          <div className="qt-side">
-            {open.note && <p className="qt-note"><b>Atenção para a prova</b>{open.note}</p>}
-            <button type="button" aria-pressed={done} onClick={() => toggleWatched(open.id)}>{done ? <CheckCircle2 aria-hidden="true" /> : <Check aria-hidden="true" />} {done ? "Assistida" : "Marcar como assistida"}</button>
-            <a href={tipUrl(open)} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" /> Abrir no TikTok</a>
-            {children}
+        <div className="qt-head" data-dialog-drag title="Arraste para mover a janela">
+          <GripVertical aria-hidden="true" />
+          <div>
+            <DialogTitle className="qt-title">{open.title}</DialogTitle>
+            <DialogDescription className="qt-by">{open.author}, no TikTok</DialogDescription>
           </div>
+        </div>
+        {open.note && <p className="qt-note"><b>Atenção para a prova:</b> {open.note}</p>}
+        <iframe key={open.id} ref={frame} src={`${PLAYER}/player/v1/${open.id}?rel=0&description=0&music_info=0&autoplay=1`} title={open.title} allow="autoplay; fullscreen; encrypted-media" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+        <div className="qt-bar">
+          {list.length > 1 && <button type="button" disabled={!previous} aria-label="Dica anterior" title="Dica anterior" onClick={() => previous && onSelect(previous)}><ChevronLeft aria-hidden="true" /></button>}
+          <button type="button" className="qt-done" aria-pressed={done} onClick={() => toggleWatched(open.id)}>{done ? <CheckCircle2 aria-hidden="true" /> : <Check aria-hidden="true" />} {done ? "Assistida" : "Marcar assistida"}</button>
+          {children}
+          <a href={tipUrl(open)} target="_blank" rel="noopener noreferrer" aria-label="Abrir no TikTok" title="Abrir no TikTok"><ExternalLink aria-hidden="true" /></a>
+          {list.length > 1 && <button type="button" disabled={!next} aria-label="Próxima dica" title="Próxima dica" onClick={() => next && onSelect(next)}><ChevronRight aria-hidden="true" /></button>}
         </div>
       </DialogContent>}
     </Dialog>
@@ -61,7 +76,7 @@ export function QuickTips({ topicId, desk = false }: { topicId: string; desk?: b
           <span><b>{tip.title}</b><small className={desk && watched.has(tip.id) ? "dk-seen" : undefined}>{watched.has(tip.id) && <><Check aria-hidden="true" /> Assistida, </>}{tip.author}, {tipLength(tip.seconds)}</small></span>
         </button></li>
       ))}</ul>
-      <QuickTipDialog tip={open} onClose={() => setOpen(null)} />
+      <QuickTipDialog tip={open} list={tips} onSelect={setOpen} />
     </section>
   );
 }
