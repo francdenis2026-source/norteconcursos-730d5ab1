@@ -51,8 +51,8 @@ test("catálogo estático não tem matéria+assunto+youtube_id duplicado", () =>
     mediaEntryKey(e.subject, e.topic, e.youtubeId),
   );
   assert.equal(new Set(entryKeys).size, entryKeys.length);
-  assert.equal(STATIC_MEDIA_VIDEO_IDS.size, 862);
-  assert.equal(STATIC_MEDIA_ENTRIES.length, 893);
+  assert.equal(STATIC_MEDIA_VIDEO_IDS.size, 878);
+  assert.equal(STATIC_MEDIA_ENTRIES.length, 911);
 });
 
 test("banco parcial: união deduplicada, banco vence em título/canal, nada some", () => {
@@ -202,4 +202,14 @@ test("curadoria PC-AC de dezembro aparece antes das aulas anteriores", () => {
       mediaEntryKey("Língua Portuguesa", "Concordância verbal e nominal", "x")
   )[1];
   assert.equal(portuguese[0].id, "_K1up6Hsgvk");
+});
+
+test("aulas que estavam sem vídeo: 18 vídeos, cada tema ligado a uma aula, avisos só de vídeo existente", async () => {
+  const { AULA_VIDEOS } = await import("../src/data/aulaVideos.ts");
+  const { VIDEO_NOTES } = await import("../src/data/pcAcVideoLessonGaps.ts");
+  const entries = STATIC_MEDIA_ENTRIES.filter((e) => e.source === "PCAC_VIDEO_LESSON_GAPS");
+  assert.equal(entries.length, 18);
+  const ligados = new Set(Object.values(AULA_VIDEOS).flatMap((a) => Object.values(a)).flat().map(([m, t]) => `${m}|${t}`));
+  for (const e of entries) assert.ok(ligados.has(`${e.subject}|${e.topic}`), e.topic);
+  for (const id of Object.keys(VIDEO_NOTES)) assert.ok(entries.some((e) => e.youtubeId === id), id);
 });

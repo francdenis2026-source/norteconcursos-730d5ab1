@@ -1,5 +1,6 @@
 import * as React from "react";
 import { ArrowLeft, Check, CheckCircle2, ChevronDown, ListVideo, PlayCircle } from "lucide-react";
+import { VIDEO_NOTES } from "@/data/pcAcVideoLessonGaps";
 import { isPlaylistId } from "@/lib/arsenal";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { canonicalSubject, topicIdentity } from "@/lib/subjects";
@@ -96,6 +97,7 @@ export function VideoWatchDialog({
                     onCast={onClose}
                   />
                 </div>
+                {VIDEO_NOTES[current.id] && <p className="vp__note"><b>Atenção:</b> {VIDEO_NOTES[current.id]}</p>}
                 <div className="vp__meta">
                   <div>
                     {originSubject && <small>{originSubject}{originTopic ? ` · ${originTopic === "*" ? "Revisões e aulas gerais" : originTopic}` : ""}</small>}

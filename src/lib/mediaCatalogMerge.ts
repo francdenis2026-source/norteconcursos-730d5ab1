@@ -29,6 +29,7 @@ import { PCAC_VIDEO_REFRESH } from "@/data/pcAcVideoRefresh";
 import { ENEM_VIDEOS } from "@/data/enemVideos";
 import { VIDEO_REFRESH_2026 } from "@/data/videoRefresh2026";
 import { PCAC_VIDEO_REFRESH_DEC20 } from "@/data/pcAcVideoRefreshDec20";
+import { PCAC_VIDEO_LESSON_GAPS } from "@/data/pcAcVideoLessonGaps";
 
 const RECENT_PCAC_IDS = new Set(Object.values(PCAC_VIDEO_REFRESH_DEC20).flatMap(
   (topics) => Object.values(topics).flatMap((videos) => videos.map((video) => video.id)),
@@ -94,6 +95,7 @@ const TOPIC_SOURCES: Array<[string, Record<string, Record<string, TopicVideo[]>>
   ["PCAC_VIDEO_REFRESH", PCAC_VIDEO_REFRESH],
   ["VIDEO_REFRESH_2026", VIDEO_REFRESH_2026],
   ["PCAC_VIDEO_REFRESH_DEC20", PCAC_VIDEO_REFRESH_DEC20],
+  ["PCAC_VIDEO_LESSON_GAPS", PCAC_VIDEO_LESSON_GAPS],
 ];
 
 /** Identidade de um vídeo no catálogo: matéria e assunto canônicos + youtube_id. */
