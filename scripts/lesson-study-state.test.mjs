@@ -55,6 +55,7 @@ test('dicas rápidas: aulas existentes, sem repetição, crédito e player ofici
   assert.match(read('src/components/media/QuickTipsLibrary.tsx'), /d: D_OF\[open\.area\]/);
   const tela = read('src/components/dashboard/QuickTips.tsx');
   assert.match(tela, /event\.origin !== PLAYER/);
+  assert.match(tela, /if \(!quiet\.current\)[^\n]*command\("unMute"\)/);
   assert.match(tela, /modal=\{false\}[\s\S]*data-dialog-drag/);
   assert.match(tela, /\/player\/v1\//);
 });

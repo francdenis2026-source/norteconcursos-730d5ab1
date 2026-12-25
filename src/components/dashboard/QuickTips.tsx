@@ -19,17 +19,31 @@ type WindowProps<T extends QuickTip> = {
 export function QuickTipDialog<T extends QuickTip>({ tip: open, list, onSelect, children }: WindowProps<T>) {
   const { watched, toggleWatched, markWatched } = useWatchedVideos();
   const frame = useRef<HTMLIFrameElement>(null);
+  const quiet = useRef(false);
   const openId = open?.id;
   // O player avisa quando toca (1) e quando termina (0). Ele toma o foco ao abrir: devolvemos à janela, senão Esc não fecha.
   useEffect(() => {
     if (!openId) return;
-    let started = false;
+    let started = false, soundAt = 0;
+    const command = (type: "unMute" | "mute" | "play") => frame.current?.contentWindow?.postMessage({ type, "x-tiktok-player": true }, PLAYER);
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== PLAYER || event.source !== frame.current?.contentWindow) return;
       const data = event.data as { type?: unknown; value?: unknown } | null;
       if (data?.type === "onStateChange" && data.value === 0) markWatched(openId);
       if (!started && document.activeElement === frame.current) frame.current?.closest<HTMLElement>('[role="dialog"]')?.focus();
-      if (data?.type === "onStateChange" && data.value === 1) started = true;
+      // Quem silencia um vídeo continua no silêncio nos próximos.
+      if (started && data?.type === "onMute") quiet.current = data.value === true;
+      if (data?.type !== "onStateChange") return;
+      // O TikTok começa mudo quando o vídeo inicia sozinho: o som é ligado assim que ele toca.
+      if (data.value === 1 && !started) {
+        started = true;
+        if (!quiet.current) { soundAt = Date.now(); command("unMute"); }
+      } else if (data.value === 2 && Date.now() - soundAt < 700) {
+        // Navegador que não deixa ligar o som sem toque pausa o vídeo: volta a tocar mudo.
+        soundAt = 0;
+        command("mute");
+        command("play");
+      }
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
