@@ -27,3 +27,31 @@
   .qt-note { order: -1; }
   .qt-body iframe { height: min(52dvh, 34rem); }
 }
+
+/* Videoteca: todas as dicas, por disciplina. */
+.qtl { display: grid; gap: 1.25rem; padding-block: 1rem; color: var(--foreground); }
+.qtl > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; }
+.qtl > header p { margin: 0; color: var(--muted-foreground); font-size: .9375rem; }
+.qtl > header b { color: var(--foreground); }
+.qtl-filter { display: flex; flex-wrap: wrap; gap: .5rem; }
+.qtl .qtl-filter button { min-height: 2.75rem; padding: .375rem .875rem; border: 1px solid var(--border); border-radius: .5rem; background: transparent; color: var(--foreground); font-size: .875rem; font-weight: 600; }
+.qtl .qtl-filter span { margin-inline-start: .25rem; color: inherit; font-size: .8125rem; font-weight: 500; }
+.qtl .qtl-filter button[aria-pressed="true"] { border-color: #dcb566; background: #dcb566; color: #21170a; }
+.qtl h2 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .125rem 1rem; margin: 0 0 .625rem; font-size: 1.125rem; font-weight: 700; line-height: 1.3; }
+.qtl h2 small { color: var(--muted-foreground); font-size: .875rem; font-weight: 500; }
+.qtl ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: .625rem; margin: 0; padding: 0; list-style: none; }
+.qtl li button { display: flex; align-items: flex-start; gap: .75rem; width: 100%; height: 100%; padding: .75rem; border: 1px solid var(--border); border-radius: .625rem; background: var(--card); color: var(--foreground); text-align: left; }
+.qtl li i { flex: none; color: var(--primary); }
+.qtl li i svg { width: 1.5rem; height: 1.5rem; }
+.qtl li span { display: grid; gap: .1875rem; min-width: 0; }
+.qtl li b { font-size: .9375rem; font-weight: 650; line-height: 1.35; }
+.qtl li small { color: var(--muted-foreground); font-size: .8125rem; line-height: 1.35; }
+.qtl button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (hover: hover) { .qtl li button:hover { border-color: var(--primary); } }
+.qtl-pick { display: none; }
+/* No celular, a lista de disciplinas cabe em um campo só. */
+@media (max-width: 47.99rem) {
+  .qtl-filter { display: none; }
+  .qtl-pick { display: grid; gap: .375rem; color: var(--foreground); font-size: .875rem; font-weight: 600; }
+  .qtl-pick select { width: 100%; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--border); border-radius: .5rem; background: var(--card); color: var(--foreground); font-size: 1rem; }
+}

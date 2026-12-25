@@ -1,13 +1,8 @@
 import conteudo from "@/data/estudoPcAcConteudo.json";
+import { D_OF } from "@/lib/panelAreas";
 
+export { D_OF };
 /** Liga uma aula do Material didático ao assunto correspondente no painel do Investigador. */
-export const D_OF: Record<string, string> = {
-  port: "portugues", rl: "raciocinio-logico", info: "informatica", acre: "realidade-acre",
-  const: "nocoes-constitucional", dadm: "nocoes-administrativo", penal: "nocoes-penal-processual",
-  leginst: "legislacao-institucional-nocoes", contabilidade: "contabilidade-analise-financeira",
-  estatistica: "estatistica", arquivologia: "arquivologia", ti: "tecnologia-informacao-seguranca",
-  analise: "analise-dados", adm: "nocoes-administracao",
-};
 const STOP = new Set(["de", "da", "do", "das", "dos", "e", "a", "o", "em", "no", "na", "com", "para", "por", "os", "as", "nocoes"]);
 const fold = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const words = (v: string) => fold(v).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !STOP.has(w));

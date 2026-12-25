@@ -49,6 +49,10 @@ test('dicas rápidas: aulas existentes, sem repetição, crédito e player ofici
   assert.match(DICAS_RAPIDAS.arq_dig[0].note, /nato-digital/);
   assert.match(DICAS_RAPIDAS.const_dir[0].note, /Tema 280/);
   assert.match(DICAS_RAPIDAS.dispersao[0].note, /n − 1/);
+  const { STUDY_TOPIC_NAMES } = await import('../src/lib/studyTopicNames.ts');
+  for (const id of Object.keys(DICAS_RAPIDAS)) assert.ok(STUDY_TOPIC_NAMES[id], `sem nome: ${id}`);
+  assert.match(read('src/routes/dashboard/media.tsx'), /value="dicas"[\s\S]*<QuickTipsLibrary \/>/);
+  assert.match(read('src/components/media/QuickTipsLibrary.tsx'), /d: D_OF\[open\.area\]/);
   const tela = read('src/components/dashboard/QuickTips.tsx');
   assert.match(tela, /event\.origin !== PLAYER/);
   assert.match(tela, /\/player\/v1\//);

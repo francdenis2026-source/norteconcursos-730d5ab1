@@ -1,12 +1,13 @@
 import { canonicalSubject } from "@/lib/subjects";
 import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { FileAudio, GraduationCap, Headphones, ListVideo, PlayCircle, Upload } from "lucide-react";
+import { FileAudio, GraduationCap, Headphones, ListVideo, PlayCircle, Upload, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AudioPlayer } from "@/components/media/AudioPlayer";
 import { VideoWorkspace } from "@/components/media/VideoWorkspace";
+import { QuickTipsLibrary } from "@/components/media/QuickTipsLibrary";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { type Podcast } from "@/data/mediaCatalog";
@@ -161,7 +162,7 @@ function MediaCenterPage() {
   return (
     <div className="nc-learning-workspace video-study-page">
       <h1 className="sr-only">{hasPodcasts ? "Biblioteca de videoaulas e podcasts" : "Biblioteca de videoaulas"}</h1>
-      <Tabs defaultValue={hasPodcasts && tab === "podcasts" ? "podcasts" : tab === "videos" ? "videos" : tab === "enem" ? "enem" : "assuntos"}>
+      <Tabs defaultValue={hasPodcasts && tab === "podcasts" ? "podcasts" : tab === "videos" ? "videos" : tab === "enem" ? "enem" : tab === "dicas" ? "dicas" : "assuntos"}>
         <TabsList className="video-study-page__tabs relative" ref={tabsListRef} aria-label="Tipo de material">
           <span className="signature-tab-indicator" style={indicatorStyle} aria-hidden="true" />
           <TabsTrigger value="assuntos">
@@ -169,6 +170,9 @@ function MediaCenterPage() {
           </TabsTrigger>
           <TabsTrigger value="videos">
             <PlayCircle size={16} /><span className="video-tab-label-wide">Cursos em playlist</span><span className="video-tab-label-short">Playlists</span>
+          </TabsTrigger>
+          <TabsTrigger value="dicas">
+            <Zap size={16} /><span className="video-tab-label-wide">Dicas rápidas</span><span className="video-tab-label-short">Dicas</span>
           </TabsTrigger>
           <TabsTrigger value="enem">
             <GraduationCap size={16} /> ENEM
@@ -184,6 +188,9 @@ function MediaCenterPage() {
         </TabsContent>
         <TabsContent value="assuntos">
           <VideoWorkspace mode="topics" initialSubject={subject} initialTopic={topic} />
+        </TabsContent>
+        <TabsContent value="dicas">
+          <QuickTipsLibrary />
         </TabsContent>
         <TabsContent value="enem">
           <VideoWorkspace mode="enem" />
