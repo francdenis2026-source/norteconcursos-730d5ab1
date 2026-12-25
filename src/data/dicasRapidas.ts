@@ -151,6 +151,11 @@ export const DICAS_RAPIDAS: Record<string, QuickTip[]> = {
   rl_conj: [
     { id: "7605682363556711700", user: "prof.filipetai", author: "@prof.filipetai", title: "Conjuntos: quantos gostam de apenas um esporte", seconds: 140 },
   ],
+  comb: [
+    { id: "7255091244156652805", user: "sandrocuriodicasdemat", author: "Sandro Curió", title: "Permutação, arranjo e combinação: como diferenciar", seconds: 51 },
+    { id: "7331112920622959878", user: "profdombrauskas", author: "Rafael Dombrauskas", title: "Números de três algarismos distintos: princípio da contagem", seconds: 143 },
+    { id: "7470260519287409975", user: "proffrancivaldo", author: "Prof. Francivaldo Silva", title: "Arranjo ou combinação? Escolher 3 de 5 frutas", seconds: 111 },
+  ],
   rl_comb: [
     { id: "7628277446810422535", user: "sandrocuriodicasdemat", author: "Sandro Curió", title: "Permutação ou arranjo: como diferenciar", seconds: 60 },
   ],
