@@ -201,7 +201,7 @@ function renderCourseSearch(query, linkedSearch = {}, linkedExplanation = {simpl
   '@/components/dashboard/LibraryDailyGate':{LibraryDailyGate:({children})=>children},
   '@/lib/studyMaterials':{useStudyMaterial:()=>({})},'@/lib/mediaStore':{useMediaCatalog:()=>({catalog:[]})},'@/lib/relatedVideos':{lawVideos:()=>[]},
   '@/lib/cobrancaData':{topArticles:()=>[],cobrancaOf:none},'@/lib/cobrancas':{CARGO_GROUPS:[],countFor:()=>0},
-  '@/components/study/StudyTools':{toolsAreaFor:none},'@/lib/legalStudyCaveats':{legalStudyCaveat:none},'@/lib/studySourceUrl':{isStudySourceUrl:()=>false},'@/integrations/supabase/client':{supabase:{}},
+  '@/components/study/StudyTools':{toolsAreaFor:none},'@/lib/legalStudyCaveats':{legalStudyCaveat:none},'@/lib/postEditalLaw':load('src/lib/postEditalLaw.ts'),'@/lib/studySourceUrl':{isStudySourceUrl:()=>false},'@/integrations/supabase/client':{supabase:{}},
  };
  // Peripheral panels do not affect the search or article selection under test.
  const nullModule=new Proxy({}, {get:()=>none});

@@ -58,6 +58,7 @@ import {
 } from "@/lib/legalCourseSearch";
 import { normalizeLibrarySearch } from "@/lib/librarySearch";
 import { legalStudyCaveat } from "@/lib/legalStudyCaveats";
+import { POST_EDITAL_LABEL, postEdital, postEditalSummary } from "@/lib/postEditalLaw";
 
 const UnderstandLaw = lazy(() => import("@/components/study/Understand").then((m) => ({ default: m.UnderstandLaw })));
 
@@ -624,6 +625,11 @@ function UnitLesson({
   cargo: CargoGroup | "all";
 }) {
   const caveat = legalStudyCaveat(law, unit.unit_key);
+  const late = postEditalSummary(law, unit.unit_key, body);
+  const lateFlag = (text: string) => {
+    const kind = postEdital(law, unit.unit_key, text);
+    return kind && POST_EDITAL_LABEL[kind];
+  };
   const queryClient = useQueryClient();
   // em tela larga o texto fica sempre à vista e o apoio abre ao lado; em tela estreita, um por vez
   const step = pane === "texto" ? "entender" : pane;
@@ -751,9 +757,18 @@ function UnitLesson({
               Consulte o ato modificador na fonte oficial.
             </p>
           )}
+          {late && (
+            <p className="lw-late" role="note">
+              <strong>{late.whole ? "Este artigo não cai na PC-AC 2026." : `${late.count === 1 ? "Um trecho deste artigo não cai" : `${late.count} trechos deste artigo não caem`} na PC-AC 2026.`}</strong>{" "}
+              {late.whole ? "Ele entrou" : late.count === 1 ? "Ele entrou" : "Eles entraram"} em vigor depois do edital, de 05/11/2026 (item 11.5.5).
+              {late.changed && <> Onde a redação mudou, estude a anterior, riscada na <a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm" target="_blank" rel="noopener noreferrer">página do Planalto</a>.</>}
+              {law === "direito-constitucional-cf" && unit.unit_key === "art-144" && <> A <Link to="/dashboard/painel-investigador" search={{ d: "const", a: "const_seg" } as never}>aula de Segurança pública</Link> já segue o texto que vale na prova.</>}
+            </p>
+          )}
           <div className={unit.unit_key.startsWith("anexo-") ? "library-body overflow-x-auto" : undefined}>
             <LegalStudyReading
               source={body}
+              flag={lateFlag}
               markdown={unit.unit_key.startsWith("anexo-")}
               highlightPar={highlightPar}
               searchQuery={searchQuery}

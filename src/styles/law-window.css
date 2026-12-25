@@ -440,6 +440,23 @@
     font-size: inherit !important;
     font-weight: inherit !important; }
     & .lw-read .legal-reading-prose a { color: var(--pg-link) !important; }
+    & .lw-read .legal-late { display: inline-block !important;
+    padding: 1px 8px !important;
+    border: 1px solid var(--pg-link) !important;
+    border-radius: 6px !important;
+    color: var(--pg-link) !important;
+    font-size: .74em !important;
+    font-weight: 600 !important;
+    line-height: 1.5 !important; }
+    & .lw-late { margin: 14px 0 !important;
+    padding: 10px 14px !important;
+    border: 1px solid var(--pg-link) !important;
+    border-radius: 10px !important;
+    color: var(--pg-text) !important;
+    font-size: .9375rem !important;
+    line-height: 1.5 !important;
+    text-align: left !important; }
+    & .lw-late a { color: var(--pg-link) !important; text-decoration: underline !important; }
     & .lw-off { margin-top: 14px !important;
     padding: 10px 14px !important;
     border: 1px solid var(--pg-link) !important;

@@ -9,6 +9,7 @@ import { INVESTIGATOR_LOCAL_IDS } from "../src/lib/investigatorStudyRoutes.ts";
 import { STATIC_MEDIA_ENTRIES } from "../src/lib/mediaCatalogMerge.ts";
 import { lessonHtml, splitTheory } from "../src/lib/theoryParts.ts";
 import { extraKey, extraQuestions, firstAnswers } from "../src/lib/extraQuestions.ts";
+import { postEdital, postEditalSummary } from "../src/lib/postEditalLaw.ts";
 import extras from "../src/data/questoesExtrasPcAc.json";
 import { topicsFor } from "../src/data/studyTopics.ts";
 import { D_OF } from "../src/lib/panelLink.ts";
@@ -247,4 +248,21 @@ test("Sala de estudo: cada assunto ligado existe na lista da Sala e abre uma aul
   assert.ok(topicsFor("Direito Processual Penal").includes("Inquérito policial"));
   assert.deepEqual(lessonForTopic("Inquérito policial"), { d: "nocoes-penal-processual", a: "penal_ip" });
   for (const fora of ["Licitações e contratos", "Conceitos fundamentais", "constructor"]) assert.equal(lessonForTopic(fora), null);
+});
+
+test("Constituição: só o que entrou em vigor depois do edital leva o aviso de que não cai", () => {
+  const cf = "direito-constitucional-cf";
+  const nota = (tipo, n, ano = 2026) => `(${tipo} pela Emenda Constitucional nº ${n}, de ${ano})`;
+  assert.equal(postEdital(cf, "art-144", `VII - polícias municipais. ${nota("Incluído", 142)}`), "novo");
+  assert.equal(postEdital(cf, "art-144", `III - (revogado); ${nota("Redação dada", 142)}`), "mudou");
+  assert.equal(postEdital(cf, "art-100", `§ 5º-A. Ato. ${nota("Incluído", 143)}`), "novo");
+  assert.equal(postEdital(cf, "art-144", `VI - polícias penais. ${nota("Redação dada", 104, 2019)}`), undefined);
+  // A EC 141 é anterior ao edital: só o inciso XV, com vigência adiada, fica de fora.
+  assert.equal(postEdital(cf, "art-7", `XIII - 40 horas; ${nota("Redação dada", 141)}`), undefined);
+  assert.equal(postEdital(cf, "art-7", `XV - repouso; ${nota("Redação dada", 141)} (Vigência)`), "mudou");
+  assert.equal(postEdital("codigo-penal", "art-1", `I - x ${nota("Incluído", 142)}`), undefined);
+  const todo = `Art. 144-B. X: ${nota("Incluído", 142)}\n\nI - y; ${nota("Incluída", 142)}`;
+  assert.deepEqual(postEditalSummary(cf, "art-144-b", todo), { count: 2, whole: true, changed: false });
+  assert.equal(postEditalSummary(cf, "art-144", `${todo}\n\nIV - polícias civis;`).whole, false);
+  assert.equal(postEditalSummary(cf, "art-6", "Art. 6º São direitos sociais"), null);
 });
