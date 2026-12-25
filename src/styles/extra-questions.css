@@ -13,6 +13,7 @@
     & .xq-map button[data-s="erro"] { border-color: var(--xq-erro) !important; background: color-mix(in srgb, var(--xq-erro) 18%, transparent) !important; }
     & .xq-map button[aria-current] { outline: 2px solid var(--primary) !important; outline-offset: 1px; }
     & .xq-card { min-width: 0; scroll-margin: 1rem; }
+    & .xq-new { margin: 0 0 .5rem !important; font-size: .8125rem !important; line-height: 1.4 !important; color: var(--muted-foreground) !important; text-align: left !important; }
     & .xq-stem { margin: 0 0 .75rem !important; font-size: 1rem !important; line-height: 1.6 !important; color: var(--foreground) !important; text-align: left !important; }
     & .xq-opts { display: grid !important; gap: .5rem !important; }
     & .xq-opts li { margin: 0 !important; padding: 0 !important; }

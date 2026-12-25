@@ -2,7 +2,7 @@ import conteudo from "@/data/estudoPcAcConteudo.json";
 import extras from "@/data/questoesExtrasPcAc.json";
 
 /** Questões da área de estudo que não estão no banco do Treinador; aparecem no fim da aula do assunto. */
-export type ExtraQuestion = { u: string; t: string; q: string; ops: string[]; c: number; exp: string; dica?: string };
+export type ExtraQuestion = { u: string; t: string; q: string; ops: string[]; c: number; exp: string; dica?: string; /** Escrita para a aula: não é questão de prova. */ nova?: boolean };
 export type ExtraAnswer = { selected: number; ok: boolean };
 
 export const EXTRAS_ID = "questoes-extras";

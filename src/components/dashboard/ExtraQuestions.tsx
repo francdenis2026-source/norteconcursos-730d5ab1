@@ -134,6 +134,7 @@ export function ExtraQuestions({ userId, topicId, topic, subject }: { userId: st
         <button type="button" disabled={at === list.length - 1} onClick={() => go(at + 1)} aria-label="Próxima questão" data-ready={chosen !== undefined || undefined}>Próxima <ArrowRight aria-hidden="true" /></button>
       </nav>
       <div ref={card} className="xq-card">
+        {q.nova && <p className="xq-new">Questão inédita, não é de prova. Gerado com Claude.</p>}
         <p className="xq-stem">{q.q}</p>
         <ul className="xq-opts">
           {q.ops.map((o, k) => {
