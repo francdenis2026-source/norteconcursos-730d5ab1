@@ -3,7 +3,7 @@
  * Cada item foi conferido em fonte pública em CHECKED_ON. Dados que mudam (população, notícias,
  * operações) trazem o ano de referência e devem ser revistos a cada nova divulgação oficial.
  */
-export const ACRE_CONTENT_CHECKED_ON = "2026-11-14";
+export const ACRE_CONTENT_CHECKED_ON = "2026-12-25";
 
 export interface AcreSource {
   label: string;
@@ -91,7 +91,7 @@ export const ACRE_STUDY_CONTENT: Record<string, AcreStudyCard[]> = {
       points: [
         "O Acre tinha 830.018 habitantes: 414.686 mulheres (50,0%) e 415.332 homens (50,0%).",
         "A densidade demográfica foi de 5,06 habitantes por km².",
-        "A estimativa do IBGE para 2025 foi de 884.372 pessoas; para 1º de julho de 2026, de 887.794 (divulgada em agosto de 2026, segundo a imprensa).",
+        "A estimativa do IBGE para 2025 foi de 884.372 pessoas; para 1º de julho de 2026, de 887.794. Rio Branco tem 390.058 e Cruzeiro do Sul, 99.404.",
         "Mais de 66% da população se declarou parda.",
       ],
       source: { label: "IBGE — Cidades e Estados: Acre", url: "https://www.ibge.gov.br/cidades-e-estados/ac" },
@@ -100,52 +100,52 @@ export const ACRE_STUDY_CONTENT: Record<string, AcreStudyCard[]> = {
     },
     {
       title: "Estrutura da economia",
-      reference: "Contas Regionais 2023 (IBGE)",
+      reference: "Contas Regionais 2024 (IBGE)",
       points: [
         "Os serviços, puxados pela administração pública, defesa, educação, saúde e seguridade social, são o principal setor da economia acreana.",
         "A agropecuária aparece em seguida entre as maiores contribuições ao PIB estadual.",
-        "Em 2023, o PIB do Acre cresceu 14,7%, a maior alta do país, puxado pela agropecuária (com destaque para a soja) e pela administração pública; o Estado responde por cerca de 0,2% do PIB nacional.",
-        "Esse peso dos serviços, com destaque para a administração pública, é uma característica de longa data da economia do Estado.",
+        "Em 2024, o PIB do Acre foi de R$ 28,3 bilhões e cresceu 4,9%, acima do Brasil (3,4%) e da Região Norte (4,5%). Foi a oitava maior alta do país.",
+        "Em 2023, a alta tinha sido de 14,7%, a maior do país, puxada pela agropecuária (soja) e pela administração pública.",
       ],
-      source: { label: "IBGE — PIB cresce em todos os 27 estados em 2023", url: "https://agenciadenoticias.ibge.gov.br/pt/agencia-noticias/45142-pib-cresce-em-todos-os-27-estados-do-pais-em-2023.html?lang=pt-BR" },
-      alternatives: [{ label: "Agência Gov — PIB cresce em todos os 27 estados em 2023", url: "https://agenciagov.ebc.com.br/noticias/202511/pib-cresce-em-todos-os-27-estados-do-pais-em-2023" }],
-      caution: "O dado oficial mais recente que encontrei é o de 2023 (divulgado em novembro de 2025); as Contas Regionais de 2024 ainda não apareceram. Use os percentuais com o ano de referência.",
+      source: { label: "A Gazeta do Acre — PIB de 2024 (IBGE)", url: "https://agazetadoacre.com/2026/11/noticias/geral/pib-do-acre-cresce-quase-5-e-fica-entre-os-oito-maiores-avancos-do-brasil-em-2024-aponta-ibge/" },
+      alternatives: [{ label: "IBGE — PIB cresce em todos os 27 estados em 2023", url: "https://agenciadenoticias.ibge.gov.br/pt/agencia-noticias/45142-pib-cresce-em-todos-os-27-estados-do-pais-em-2023.html?lang=pt-BR" }, { label: "Agência Gov — PIB cresce em todos os 27 estados em 2023", url: "https://agenciagov.ebc.com.br/noticias/202511/pib-cresce-em-todos-os-27-estados-do-pais-em-2023" }],
+      caution: "As Contas Regionais de 2024 saíram em 13 de novembro de 2026; os valores vêm da imprensa, que cita o IBGE. Use os percentuais com o ano de referência.",
     },
     {
       title: "Agricultura: o que o Acre produz",
-      reference: "Seagri, 2024",
+      reference: "IBGE, PAM 2025",
       points: [
-        "No ranking da produção do Estado em 2024, a pecuária vem em 1º; depois mandioca, milho, café, banana e soja.",
-        "O valor bruto da produção agropecuária chegou a cerca de R$ 3,24 bilhões em 2024, contra R$ 2,87 bilhões em 2023.",
-        "A mandioca lidera a lavoura: o boletim de safra de novembro de 2024 indicou 495.940 toneladas, à frente de milho e banana.",
+        "Em 2025, a mandioca liderou o valor da lavoura (R$ 358,5 milhões), seguida de milho (R$ 171,9 milhões), banana (R$ 128,0 milhões), café (R$ 119,5 milhões) e soja (R$ 112,2 milhões).",
+        "Somando lavoura e criação, a pecuária bovina é a principal atividade agropecuária do Estado.",
+        "Em quantidade, a mandioca também lidera: 493.882 toneladas em 2025, à frente de milho (123.578) e banana (89.568).",
         "A castanha-do-brasil é produto extrativista e figura entre os principais itens de exportação.",
       ],
-      source: { label: "A Gazeta do Acre — safra no Acre (nov./2024)", url: "https://agazetadoacre.com/2025/01/noticias/geral/com-mais-de-64-mil-hectares-de-area-plantada-safra-no-acre-em-novembro-fechou-em-187-509-toneladas" },
+      source: { label: "IBGE — SIDRA, tabela 5457 (Produção Agrícola Municipal)", url: "https://sidra.ibge.gov.br/tabela/5457" },
       alternatives: [{ label: "Agrolink — mandioca no Acre", url: "https://www.agrolink.com.br/culturas/mandioca/estatistica/ac" }],
-      caution: "O ranking é do governo estadual (Seagri) e a safra de novembro é um boletim mensal; para totais anuais use a PAM/SIDRA do IBGE.",
+      caution: "A ordem muda de um ano para outro e conforme a medida (valor ou toneladas). Cite sempre o ano.",
     },
     {
       title: "Pecuária bovina",
-      reference: "IBGE, PPM 2023",
+      reference: "IBGE, PPM 2025",
       points: [
-        "O rebanho bovino do Acre cresceu 4,9% e chegou a 4,9 milhões de cabeças.",
-        "Cerca de 53% do rebanho está no Baixo Acre; Rio Branco é o principal produtor, seguido de Sena Madureira e Senador Guiomard.",
+        "O rebanho bovino do Acre chegou a 5.191.559 cabeças em 2025, quase o mesmo de 2024 (5.186.919).",
+        "Maiores rebanhos em 2025: Rio Branco (692.787), Sena Madureira (602.495) e Senador Guiomard (386.481).",
         "O Estado é reconhecido como área livre de febre aftosa, o que sustenta a venda de carne.",
       ],
-      source: { label: "A Gazeta do Acre — pecuária e aquicultura em 2023", url: "https://agazetadoacre.com/2024/09/noticias/geral/producao-da-pecuaria-e-aquicultura-no-acre-cresce-124-e-alcanca-r-156-milhoes-em-2023" },
+      source: { label: "Portal Acre — rebanho bovino em 2025 (IBGE)", url: "https://portalacre.com.br/2026/09/rebanho-bovino-do-acre-superou-51-milhoes-de-cabecas-em-2025-mostra-ibge/" },
       alternatives: [{ label: "Notícias Agrícolas — Acre livre de aftosa", url: "https://www.noticiasagricolas.com.br/noticia/267512" }],
-      caution: "Não encontrei o número do rebanho em 2024; confirme na tabela da PPM no SIDRA antes de citar.",
+      caution: "Números conferidos na tabela 3939 do SIDRA (IBGE), com o rebanho de 31 de dezembro de cada ano.",
     },
     {
       title: "Exportações e comércio com Peru e Bolívia",
       reference: "2019–2026",
       points: [
-        "Entre janeiro e maio de 2026, a soja liderou as exportações (US$ 15,86 milhões, 29,3%), seguida da carne bovina (US$ 14,23 milhões) e da castanha (US$ 12,50 milhões).",
-        "No 1º semestre de 2026, o Acre exportou 3.155,66 toneladas de carne bovina (cerca de US$ 16,1 milhões), alta de 34,9% em volume e 56,3% em valor sobre 2025.",
+        "De janeiro a novembro de 2026, o Acre exportou US$ 116,35 milhões, recorde e 28,2% a mais que no mesmo período de 2025. Lideraram a carne bovina (US$ 46,2 milhões, 39,6%), a castanha (US$ 25,85 milhões, 22,2%) e a soja (US$ 18,79 milhões, 16,1%).",
+        "A carne bovina somou 8.580,4 toneladas e chegou a 16 mercados. Até outubro, o Peru era o principal destino das exportações; em novembro, a Turquia liderou.",
         "De 2019 a 2025, Peru e Bolívia responderam por 99,12% do comércio do Acre com países andinos: Peru 79,98% e Bolívia 19,15%; castanha e carne suína dominam.",
         "O Acre é o estado brasileiro mais próximo do Porto de Chancay (Peru), na rota bioceânica; o Mapa e a ApexBrasil trabalham a habilitação de frigoríficos do Acre e de Rondônia.",
       ],
-      source: { label: "Correio da Manhã — alta na venda de carne bovina (2026)", url: "https://www.correiodamanha.com.br/nacional/norte/2026/08/amp/312513-acre-registra-alta-na-venda-de-carne-bovina-ao-exterior.html" },
+      source: { label: "Portal Acre — carne, castanha e soja nas exportações (dez./2026)", url: "https://portalacre.com.br/2026/12/carne-bovina-castanha-e-soja-representam-785-das-exportacoes-do-acre-em-2026/" },
       alternatives: [{ label: "Portal Amazônia — mercado andino nas exportações", url: "https://portalamazonia.com/economia/exportacoes-acre-mercado-andino/" }, { label: "Datamar — rota do Pacífico", url: "https://datamarnews.com/noticias/acre-cements-pacific-route-as-new-export-corridor-linking-brazil-to-asia/" }],
       caution: "Valores de 2026 vêm de boletins e imprensa, não do ComexStat; a pauta é concentrada, e a diversificação é meta declarada do Estado.",
     },
@@ -177,15 +177,17 @@ export const ACRE_STUDY_CONTENT: Record<string, AcreStudyCard[]> = {
     },
     {
       title: "Indicadores demográficos e sociais do Acre",
-      reference: "IBGE Cidades e Estados — consulta em 14/11/2026",
+      reference: "IBGE e Radar IDHM — consulta em 25/12/2026",
       points: [
         "O Acre possui 22 municípios e área territorial de 164.064,761 km² (referência territorial de 2025).",
         "No Censo 2022, o estado registrou 830.018 habitantes e densidade demográfica de 5,06 hab./km².",
-        "A estimativa populacional do IBGE para 2026 é de 887.794 habitantes; o IDH informado na página estadual é 0,71 (2021).",
+        "A estimativa populacional do IBGE para 2026 é de 887.794 habitantes.",
+        "O IDH municipal do Acre foi de 0,754 em 2024 (Radar IDHM), faixa alta; o do Brasil foi de 0,805. A página estadual do IBGE ainda mostra 0,710, de 2021.",
+        "Em 2025, o analfabetismo foi de 8,9% (4,9% no Brasil), o índice de Gini, de 0,509 (0,511 no Brasil), e a renda domiciliar por pessoa, de R$ 1.392 por mês (R$ 2.316 no Brasil).",
         "Indicadores devem ser memorizados com o respectivo ano de referência: censo, estimativa, área, renda e IDH não correspondem necessariamente ao mesmo período.",
       ],
       source: { label: "IBGE — Cidades e Estados: Acre", url: "https://www.ibge.gov.br/cidades-e-estados/ac.html" },
-      alternatives: [{ label: "IBGE — Censo Demográfico 2022, indicadores selecionados", url: "https://biblioteca.ibge.gov.br/visualizacao/periodicos/3102/cd_2022_populacao_idade_sexo_ac.pdf" }],
+      alternatives: [{ label: "Governo federal — Radar IDHM 2024", url: "https://www.gov.br/secom/pt-br/assuntos/noticias-regionalizadas/radar-idhm" }, { label: "IBGE — Censo Demográfico 2022, indicadores selecionados", url: "https://biblioteca.ibge.gov.br/visualizacao/periodicos/3102/cd_2022_populacao_idade_sexo_ac.pdf" }],
       caution: "A população estimada e outros indicadores são atualizados periodicamente. Confira o ano indicado pelo IBGE antes de responder questões numéricas.",
     },
   ],
@@ -325,6 +327,27 @@ export const ACRE_STUDY_CONTENT: Record<string, AcreStudyCard[]> = {
 /** Atualidades do Acre: acontecimentos recentes ligados aos temas do edital, em ordem decrescente de data. */
 export const ACRE_CURRENT_AFFAIRS: { date: string; axis: string; title: string; summary: string; source: AcreSource }[] = [
   {
+    date: "2026-12",
+    axis: "economia",
+    title: "Exportações do Acre batem recorde",
+    summary: "US$ 116,35 milhões de janeiro a novembro de 2026. Carne bovina, castanha e soja somam cerca de 78% das vendas.",
+    source: { label: "Portal Acre", url: "https://portalacre.com.br/2026/12/carne-bovina-castanha-e-soja-representam-785-das-exportacoes-do-acre-em-2026/" },
+  },
+  {
+    date: "2026-12",
+    axis: "economia",
+    title: "ZPE do Acre segue sem indústria funcionando",
+    summary: "O governo federal revogou três autorizações de projetos em dezembro de 2026. A ZPE, em Senador Guiomard, continua existindo, em fase de instalação.",
+    source: { label: "Acre Agora", url: "https://acreagora.com/2026/12/23/zpe-acre-tem-projetos-cancelados-nao/" },
+  },
+  {
+    date: "2026-11",
+    axis: "economia",
+    title: "PIB do Acre cresce 4,9% em 2024",
+    summary: "Chegou a R$ 28,3 bilhões. A alta superou a do Brasil (3,4%) e foi a oitava maior do país, segundo o IBGE.",
+    source: { label: "A Gazeta do Acre", url: "https://agazetadoacre.com/2026/11/noticias/geral/pib-do-acre-cresce-quase-5-e-fica-entre-os-oito-maiores-avancos-do-brasil-em-2024-aponta-ibge/" },
+  },
+  {
     date: "2026-11",
     axis: "seguranca",
     title: "Gefron: 335 operações de fronteira em 2026",
@@ -363,8 +386,8 @@ export const ACRE_CURRENT_AFFAIRS: { date: string; axis: string; title: string; 
     date: "2026-08",
     axis: "economia",
     title: "Estimativa de 887.794 habitantes em 2026",
-    summary: "O IBGE divulgou em agosto de 2026 as estimativas de população; o valor do Acre vem da imprensa (confirme no IBGE) e supera os 884.372 de 2025 e os 830.018 do Censo 2022. O Acre segue entre os três estados menos populosos.",
-    source: { label: "JB — população do Brasil em 2026 (IBGE)", url: "https://www.jb.com.br/brasil/2026/08/1060732-populacao-do-brasil-chega-a-2142-milhoes-aponta-ibge.html" },
+    summary: "O IBGE divulgou em agosto de 2026 as estimativas de população; o valor do Acre supera os 884.372 de 2025 e os 830.018 do Censo 2022. O Acre segue entre os três estados menos populosos.",
+    source: { label: "IBGE — Estimativas da população 2026", url: "https://ftp.ibge.gov.br/Estimativas_de_Populacao/Estimativas_2026/POP2026_20261029.pdf" },
   },
   {
     date: "2023",

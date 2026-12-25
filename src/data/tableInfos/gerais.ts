@@ -246,14 +246,15 @@ export const INFOS: TableInfos = {
     "Ponto": {
     "Fronteiras": ["Fronteira é o limite com outro país.", "Assis Brasil fica na região em que Brasil, Peru e Bolívia se encontram."],
     "Divisas": ["Divisa é o limite com outro estado do Brasil.", "O Acre não faz divisa com Mato Grosso."],
-    "Municípios": ["É o número total de cidades com prefeitura própria.", "Rio Branco, Cruzeiro do Sul e Sena Madureira são três delas."],
+    "Municípios": ["É o número total de cidades com prefeitura própria.", "Rio Branco, Cruzeiro do Sul e Tarauacá são as três mais populosas."],
     "Fuso": ["O Acre fica 2 horas atrás de Brasília.", "Meio-dia em Brasília são 10h em Rio Branco."],
   } },
   acre_soc: {
     "Indicador": {
       "IDH": ["Junta três partes da vida: saúde, educação e renda. Não mede só dinheiro.", "Um lugar com boa renda e pouca escola perde pontos no IDH."],
-      "Taxa de analfabetismo": ["É uma porcentagem das pessoas de 15 anos ou mais.", "Taxa de 12,1% quer dizer cerca de 12 pessoas em cada 100."],
+      "Taxa de analfabetismo": ["É uma porcentagem das pessoas de 15 anos ou mais.", "Taxa de 8,9% quer dizer cerca de 9 pessoas em cada 100."],
       "Índice de Gini": ["Compara a renda entre as pessoas. Zero é igualdade total, e 1 é concentração total.", "Se todos ganhassem o mesmo, o Gini seria zero."],
+      "Renda domiciliar por pessoa": ["Mostra quanto cada morador teria se a renda da casa fosse dividida por igual.", "Casa com renda de R$ 4.000 e 4 moradores: R$ 1.000 por pessoa."],
     },
     "Manifestação": {
       "Novenário de Nossa Senhora da Glória": ["Novenário é o período de nove noites de oração antes da festa.", "Questão que cite a grande festa católica do Juruá aponta para Cruzeiro do Sul."],
@@ -272,7 +273,7 @@ export const INFOS: TableInfos = {
       "Polícia Militar (PMAC)": ["Trabalha à vista de todos, para evitar o crime.", "Faz a ronda no centro da cidade."],
       "Corpo de Bombeiros Militar (CBMAC)": ["Atua em incêndio, resgate e desastre.", "Retira famílias de casa na cheia do Rio Acre."],
       "Polícia Penal e IAPEN": ["Cuidam dos presídios. O IAPEN administra; a Polícia Penal faz a segurança.", "Escolta de um preso até o hospital."],
-      "Instituto Socioeducativo (ISE)": ["Atende adolescentes, que não vão para presídio.", "Um adolescente de 16 anos cumpre internação em unidade do ISE."],
+      "Instituto Socioeducativo (ISE)": ["Atende adolescentes, que não vão para presídio. O STF decidiu que ele não faz parte da segurança pública.", "Um adolescente de 16 anos cumpre internação em unidade do ISE."],
       "SEJUSP (Secretaria de Justiça e Segurança Pública)": ["Planeja e junta o trabalho das forças. Não investiga.", "Organiza uma operação com Polícia Civil e Militar."],
     },
     "Ponto": {

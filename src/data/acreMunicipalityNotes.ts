@@ -1,7 +1,7 @@
 /**
  * Notas estratégicas por município do Acre para a prova (Realidade do Acre, PC-AC 2026).
  * Só entram fatos conferidos em fonte pública; municípios sem destaque seguro ficam sem nota,
- * e a tela mostra apenas a posição na divisão regional. População: IBGE, Censo 2022.
+ * e a tela mostra apenas a posição na divisão regional. População: IBGE, Censo 2022 e estimativa de 2026.
  */
 export interface AcreMunicipalityNote {
   highlight: string;
@@ -10,15 +10,15 @@ export interface AcreMunicipalityNote {
 
 export const ACRE_MUNICIPALITY_NOTES: Record<string, AcreMunicipalityNote> = {
   "Rio Branco": {
-    highlight: "Capital do Estado e município mais populoso: 364.756 habitantes no Censo 2022.",
+    highlight: "Capital do Estado e município mais populoso: 364.756 habitantes no Censo 2022 e 390.058 na estimativa de 2026.",
     exam: "Sede da microrregião e do Baixo Acre; é o ponto de partida para estudar a rede urbana do Estado.",
   },
   "Cruzeiro do Sul": {
-    highlight: "Segundo município mais populoso do Estado (prévia do Censo 2022).",
+    highlight: "Segundo município mais populoso do Estado: 99.404 habitantes na estimativa de 2026.",
     exam: "Polo do Vale do Juruá e sede da microrregião de Cruzeiro do Sul.",
   },
   "Tarauacá": {
-    highlight: "Terceiro município mais populoso do Estado (prévia do Censo 2022).",
+    highlight: "Terceiro município mais populoso do Estado: 47.090 habitantes na estimativa de 2026.",
     exam: "Sede da microrregião de Tarauacá; a regional do edital é Envira (Tarauacá-Envira).",
   },
   "Sena Madureira": {
