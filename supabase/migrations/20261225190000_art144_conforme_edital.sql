@@ -36,7 +36,9 @@ where id = 'cb229184-f7d2-b1fd-7bda-9805091f5999' and exam_type = 'Autoral';
 -- Subordinação aos governadores: enunciado com o texto cobrado
 update public.board_exam_questions set
   stem = 'Segundo o art. 144, § 6º, da CF, as polícias militares e os corpos de bombeiros militares, juntamente com as polícias civis e as polícias penais estaduais e distrital:',
-  explanation = 'Passo 1: Art. 144, § 6º (redação da EC 104/2019): as polícias militares e os corpos de bombeiros militares, forças auxiliares e reserva do Exército, subordinam-se, juntamente com as polícias civis e as polícias penais estaduais e distrital, aos Governadores dos Estados, do Distrito Federal e dos Territórios. Resposta: E.'
+  explanation = 'Passo 1: Art. 144, § 6º (redação da EC 104/2019): as polícias militares e os corpos de bombeiros militares, forças auxiliares e reserva do Exército, subordinam-se, juntamente com as polícias civis e as polícias penais estaduais e distrital, aos Governadores dos Estados, do Distrito Federal e dos Territórios. Resposta: E.
+
+Macete: Estaduais (inclui polícias civis): subordinados ao Governador.'
 where id = '67c3b02c-d755-456c-6a36-f8241cb0e3b9' and exam_type = 'Autoral';
 
 -- Questão real de 2021: o gabarito oficial vale para esta prova
@@ -72,6 +74,11 @@ E) a polícia rodoviária federal.',
 
 Macete: Rol do art. 144: PF, PRF, PFF, PC, PM/CBM, polícias penais.'
 where id = 'cac09f47-8197-4aa8-8386-e95f27d120e6' and is_original;
+
+-- Questão real sobre a EC 104/2019: o comentário avisava da EC 142 como se valesse para esta prova
+update public.board_exam_questions set
+  explanation = 'Gabarito histórico E: a EC 104/2019 incluiu as polícias penais federal, estaduais e distrital no art. 144. Para a PC-AC 2026, é esse o texto que vale: a EC 142/2026, de 03/12/2026, mudou o art. 144 de novo, mas é posterior ao edital (item 11.5.5) e não cai nesta prova.'
+where id = '948cdeca-cf4e-4fac-abbd-8b38e63fc373';
 
 commit;
 
