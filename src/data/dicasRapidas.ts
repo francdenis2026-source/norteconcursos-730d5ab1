@@ -288,6 +288,19 @@ export const DICAS_RAPIDAS: Record<string, QuickTip[]> = {
   ana_geo: [
     { id: "7556368167002590475", user: "porquepi09", author: "Porque Pi", title: "Escala: da medida no mapa à distância real", seconds: 80 },
   ],
+  conceitos: [
+    { id: "7550102275642051896", user: "deborah.monografia", author: "Monografia do Triunfo", title: "Tipos de variáveis: nominal, ordinal, discreta e contínua", seconds: 429 },
+  ],
+  posicao: [
+    { id: "7715222618193825044", user: "cienciaemmotion", author: "Ciência em motion", title: "Quartis, decis, percentis e boxplot em um exemplo", seconds: 162 },
+  ],
+  binomial: [
+    { id: "7487968443996572983", user: "alci_junior_mat", author: "Professor Alcí Júnior", title: "Binomial: quatro vitórias em seis jogos", seconds: 179 },
+  ],
+  adm_ctrl: [
+    { id: "7629070002305387797", user: "alangestao", author: "Prof Alan Gestão", title: "Planejar, organizar, dirigir e controlar: como o controle fecha o ciclo", seconds: 535,
+      note: "O vídeo não separa os tipos de controle. Lembre: prévio é antes, concomitante é durante e posterior é depois da execução." },
+  ],
 };
 
 export const tipUrl = (tip: QuickTip) => `https://www.tiktok.com/@${tip.user}/video/${tip.id}`;
