@@ -14,13 +14,16 @@ export function QuickTips({ topicId, desk = false }: { topicId: string; desk?: b
   const { watched, toggleWatched, markWatched } = useWatchedVideos();
   const frame = useRef<HTMLIFrameElement>(null);
   const openId = open?.id;
-  // O player do TikTok avisa quando o vídeo termina (estado 0).
+  // O player avisa quando toca (1) e quando termina (0). Ele toma o foco ao abrir: devolvemos à janela, senão Esc não fecha.
   useEffect(() => {
     if (!openId) return;
+    let started = false;
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== PLAYER || event.source !== frame.current?.contentWindow) return;
       const data = event.data as { type?: unknown; value?: unknown } | null;
       if (data?.type === "onStateChange" && data.value === 0) markWatched(openId);
+      if (!started && document.activeElement === frame.current) frame.current?.closest<HTMLElement>('[role="dialog"]')?.focus();
+      if (data?.type === "onStateChange" && data.value === 1) started = true;
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
@@ -39,7 +42,7 @@ export function QuickTips({ topicId, desk = false }: { topicId: string; desk?: b
       <Dialog open={!!open} onOpenChange={(value) => { if (!value) setOpen(null); }}>
         {open && <DialogContent className="qt">
           <DialogTitle className="qt-title">{open.title}</DialogTitle>
-          <DialogDescription className="qt-by">Vídeo de {open.author} (@{open.user}) no TikTok</DialogDescription>
+          <DialogDescription className="qt-by">Vídeo de {open.author}{open.author !== `@${open.user}` && ` (@${open.user})`} no TikTok</DialogDescription>
           <div className="qt-body">
             <iframe ref={frame} src={`${PLAYER}/player/v1/${open.id}?rel=0&description=0&music_info=0&autoplay=1`} title={open.title} allow="autoplay; fullscreen; encrypted-media" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
             <div className="qt-side">
