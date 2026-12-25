@@ -97,7 +97,7 @@ test("leitura: texto justificado com sílabas separadas, quadro pela largura da 
   assert.match(css, /max-width: 760px[\s\S]*\.tpn-body \{ height: auto !important; overflow: visible !important; \}/);
 });
 
-test("questões extras: as 662 aparecem em alguma aula com teoria, completas e com gabarito", () => {
+test("questões extras: as 670 aparecem em alguma aula com teoria, completas e com gabarito", () => {
   const vistas = new Set();
   for (const area of areas) for (const aula of aulas(area)) {
     const lista = extraQuestions(aula.id);
@@ -108,8 +108,8 @@ test("questões extras: as 662 aparecem em alguma aula com teoria, completas e c
       assert.ok(extraKey(q).endsWith(q.u) && extraKey(q).length <= 80, q.u);
     }
   }
-  assert.equal(extras.length, 662);
-  assert.equal(vistas.size, 662);
+  assert.equal(extras.length, 670);
+  assert.equal(vistas.size, 670);
 });
 
 test("questões extras: vale a primeira resposta e o registro leva o código obrigatório", () => {

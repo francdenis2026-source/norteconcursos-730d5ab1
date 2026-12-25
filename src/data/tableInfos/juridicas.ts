@@ -305,8 +305,8 @@ export const INFOS: TableInfos = {
   leginst_pccr: {
     "Teste rápido": {
       "Qual é o núcleo comum de toda promoção?": ["São os quatro requisitos exigidos em qualquer mudança de classe, todos ao mesmo tempo. A média é a das avaliações do triênio, e a capacitação é a dos três últimos anos.", "Carla tem 36 meses na classe, conduta aprovada e média 85, mas só 100 horas de capacitação. Ainda não pode ser promovida."],
-      "Quem homologa a promoção?": ["Homologar é confirmar oficialmente. A comissão analisa os pedidos, e o Secretário confirma o resultado por ato próprio.", "Se a questão disser que a comissão homologa, está errada: ela só analisa."],
-      "Qual promoção exige pós-graduação?": ["Só essa passagem pede a pós, em área de interesse da Polícia Civil. Ela se soma aos requisitos comuns e à proposta de melhoria da unidade.", "Da Classe I para a II, a pós não é exigida. Da II para a III, sem ela não há promoção."],
+      "Quem homologa a promoção?": ["Homologar é confirmar oficialmente. A comissão analisa os pedidos, e quem confirma o resultado muda com a lei citada: diretor-geral na 2.250, Secretário na 3.228.", "Se a questão disser que a comissão homologa, está errada: ela só analisa."],
+      "Qual promoção do investigador exige pós-graduação?": ["Só essa passagem pede a pós, em área de interesse da Polícia Civil. Ela se soma aos requisitos comuns e à proposta de melhoria da unidade.", "Da Classe I para a II, a pós não é exigida. Da II para a III, sem ela não há promoção."],
       "Qual é o teto do adicional de titulação?": ["O adicional é um valor a mais por estudo: 7,5% por especialização, 15% por mestrado e 20% por doutorado. Os títulos podem somar, mas o total para em 20%.", "Mestrado e especialização somariam 22,5%, mas o servidor recebe 20%."],
     },
     "Termo": {
