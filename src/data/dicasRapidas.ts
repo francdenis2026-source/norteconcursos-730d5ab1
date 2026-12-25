@@ -248,6 +248,46 @@ export const DICAS_RAPIDAS: Record<string, QuickTip[]> = {
     { id: "7307398783548132613", user: "zampierbruno", author: "Zampier", title: "Permuta e cessão entre polícias civis (art. 25)", seconds: 78,
       note: "O veto citado no vídeo foi mantido pelo Congresso em 2024. A lei permite permuta e cessão, mas não a transferência definitiva depois de dois anos." },
   ],
+  frequencias: [
+    { id: "7600888552880213264", user: "nem.mesmo.errado", author: "Nem Mesmo Errado!", title: "Tabela de frequências: absoluta, acumulada e relativa", seconds: 94 },
+  ],
+  probabilidade: [
+    { id: "7271200091564723462", user: "luisfelipemrad", author: "Luis Felipe", title: "Probabilidade condicional com uma tabelinha", seconds: 78 },
+    { id: "7368999683278048517", user: "profdombrauskas", author: "Rafael Dombrauskas", title: "União de dois eventos: como achar P(B)", seconds: 117 },
+  ],
+  valor_esperado: [
+    { id: "7710287752935443732", user: "pedroromanholii", author: "Pedro Romanholi", title: "Valor esperado na soma de dois dados", seconds: 91,
+      note: "Valor esperado é a média dos resultados, cada um com o peso da sua probabilidade. Ele não é, por definição, o resultado mais provável: nos dois dados os dois coincidem em 7." },
+  ],
+  const_dp: [
+    { id: "7603551694764412167", user: "mapas.de.direitoo", author: "Emilly Laurentino", title: "Direitos políticos: perda, suspensão e a cassação proibida", seconds: 54,
+      note: "O vídeo trata só da perda por cancelamento da naturalização. Sobre a recusa de obrigação a todos imposta (art. 15, IV), há divergência entre perda e suspensão. Desde a EC 142/2026, a prisão provisória também suspende os direitos políticos." },
+  ],
+  arq_gest: [
+    { id: "7563826955850681612", user: "prof.leandroguimaraes", author: "Professor Leandro Guimarães", title: "Protocolo: qual é a função principal", seconds: 51 },
+  ],
+  arq_pres: [
+    { id: "7629096473753423120", user: "assembleiasp", author: "Alesp", title: "Restauração de uma partitura: do banho à reencolagem", seconds: 91 },
+  ],
+  ti_meta: [
+    { id: "7691802157179243794", user: "dutra_sec", author: "Gabriel Dutra", title: "Metadados: a localização escondida em uma foto", seconds: 69,
+      note: "Metadados podem ser alterados ou apagados. Sozinhos, são indício, não prova do local ou da autoria." },
+  ],
+  adm_plan: [
+    { id: "7342950789549182213", user: "cortaquepassa", author: "Corta que Passa", title: "Planejamento estratégico, tático e operacional", seconds: 110 },
+  ],
+  adm_dir: [
+    { id: "7720410686790094100", user: "enfcesarwillian", author: "Enfcesarwillian", title: "Estilos de liderança em uma questão da FGV", seconds: 109 },
+  ],
+  ana_tempo: [
+    { id: "7709636448672140565", user: "atlas.da.prova", author: "Atlas da prova", title: "Meio-dia em Brasília: que horas são no Acre?", seconds: 26 },
+  ],
+  ana_cruz: [
+    { id: "7443124390218173752", user: "fantasticinfo", author: "Fantastic Info", title: "Excel: quem está em uma lista e falta na outra", seconds: 53 },
+  ],
+  ana_geo: [
+    { id: "7556368167002590475", user: "porquepi09", author: "Porque Pi", title: "Escala: da medida no mapa à distância real", seconds: 80 },
+  ],
 };
 
 export const tipUrl = (tip: QuickTip) => `https://www.tiktok.com/@${tip.user}/video/${tip.id}`;

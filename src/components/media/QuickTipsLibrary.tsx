@@ -2,10 +2,11 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { BookOpen, Check, CheckCircle2, Play, PlayCircle } from "lucide-react";
 import { QuickTipDialog } from "@/components/dashboard/QuickTips";
+import { AULA_VIDEOS } from "@/data/aulaVideos";
 import { DICAS_RAPIDAS, tipLength, type QuickTip } from "@/data/dicasRapidas";
 import { supportArea } from "@/lib/lessonSupport";
 import { D_OF } from "@/lib/panelAreas";
-import { STUDY_TOPIC_NAMES, topicLabel } from "@/lib/studyTopicNames";
+import { topicLabel } from "@/lib/studyTopicNames";
 import { subjectStyle } from "@/lib/subjectStyle";
 import { useWatchedVideos } from "@/lib/watchedVideos";
 
@@ -16,7 +17,7 @@ const tipArea = (topicId: string) => (topicId.includes("_") && AREAS[topicId.spl
 type Tip = QuickTip & { topicId: string; area: string };
 // Mesma ordem do edital: das básicas às específicas; dentro da disciplina, a ordem das aulas.
 const ORDER = ["port", "rl", "info", "acre", "const", "dadm", "penal", "leginst", "contabilidade", "estatistica", "arquivologia", "ti", "analise", "adm"];
-const LESSONS = Object.keys(STUDY_TOPIC_NAMES);
+const LESSONS = Object.values(AULA_VIDEOS).flatMap(Object.keys);
 const TIPS: Tip[] = Object.entries(DICAS_RAPIDAS)
   .sort(([a], [b]) => LESSONS.indexOf(a) - LESSONS.indexOf(b))
   .flatMap(([topicId, tips]) => tips.map((tip) => ({ ...tip, topicId, area: tipArea(topicId) })));

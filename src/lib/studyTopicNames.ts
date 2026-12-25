@@ -36,6 +36,7 @@ export const STUDY_TOPIC_NAMES: Record<string, string> = {
   "const_seg": "Segurança pública (art. 144)",
   "const_adm": "Administração Pública e servidores (arts. 37 a 41)",
   "const_pf": "Princípios fundamentais (arts. 1º a 4º)",
+  "const_dp": "Direitos políticos",
   "const_ac": "Constituição do Acre: segurança pública e Polícia Civil",
   "dadm_pod": "Poderes administrativos e poder de polícia",
   "dadm_atos": "Atos administrativos",
