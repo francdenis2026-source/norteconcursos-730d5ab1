@@ -127,6 +127,12 @@ export const INFOS: TableInfos = {
     "Efetividade": ["É mudar a realidade. Olha para o impacto.", "Depois da campanha, os acidentes caíram de verdade."],
   } },
   adm_plan: {
+    "Situação": {
+      "Importante e urgente": ["Pesa no resultado e não pode esperar. Vem antes de tudo.", "O prazo do inquérito vence hoje: conclua antes de qualquer outra tarefa."],
+      "Importante e não urgente": ["Pesa no resultado, mas ainda há tempo. É o melhor quadrante para trabalhar, porque evita correria.", "Reservar a sexta-feira para conferir os prazos do mês seguinte."],
+      "Não importante e urgente": ["Tem pressa, mas pesa pouco no seu resultado. Se outra pessoa puder fazer, passe adiante.", "Um pedido de cópia para hoje, que o protocolo pode atender."],
+      "Não importante e não urgente": ["Não tem pressa nem peso. Só toma tempo.", "Reler mensagens antigas sem motivo."],
+    },
     "Teste rápido": {
       "Nova lei que afeta a instituição é força ou ameaça?": ["Força e fraqueza são de dentro da instituição. Oportunidade e ameaça vêm de fora. A lei vem de fora.", "Lei que dá mais verba: oportunidade. Lei que corta verba: ameaça."],
       "Visão é presente ou futuro?": ["Visão é aonde a instituição quer chegar. Missão é o motivo de ela existir hoje.", "Missão: “proteger o cidadão”. Visão: “ser referência em investigação até 2030”."],
@@ -138,6 +144,17 @@ export const INFOS: TableInfos = {
     "SWOT": ["Forças e fraquezas são internas. Oportunidades e ameaças são externas.", "Equipe treinada é força; corte de verba pelo governo é ameaça."],
   } },
   adm_org: {
+    "Tipo de material": {
+      "Consumo": ["Acaba, transforma-se ou perde a forma com o uso. Fica no almoxarifado até ser entregue.", "A folha impressa não volta a ser folha em branco."],
+      "Permanente": ["Continua sendo o mesmo objeto depois de usado e dura mais de dois anos. Recebe número de patrimônio.", "A mesa usada todo dia continua sendo mesa."],
+    },
+    "Etapa do bem": {
+      "Tombamento": ["É a entrada do bem no patrimônio, com descrição e número próprio.", "O computador novo recebe a plaqueta 01234."],
+      "Termo de responsabilidade": ["Documento que liga o bem a um responsável pela guarda.", "A chefe do cartório assina o termo dos computadores da sala."],
+      "Movimentação": ["Registro da mudança de local ou de responsável.", "A impressora passou do cartório para o plantão, e o sistema foi atualizado."],
+      "Inventário": ["Conferência do registro com o que existe de verdade.", "O sistema mostra 10 cadeiras, mas a sala tem 9: é preciso apurar."],
+      "Baixa": ["Retirada do bem do registro patrimonial, com motivo e autorização.", "Mesa quebrada e sem conserto sai do patrimônio depois do processo de baixa."],
+    },
     "Teste rápido": {
       "Qual estrutura quebra a unidade de comando?": ["Unidade de comando é cada pessoa ter um só chefe. Nessas duas estruturas, ela pode receber ordens de mais de um.", "Na matricial, o servidor responde ao chefe do setor e ao chefe do projeto."],
       "Organograma mostra o quê?": ["É o desenho dos cargos e de quem manda em quem. Não mostra amizades nem a influência informal.", "Uma secretária muito influente não aparece assim no organograma."],
@@ -149,6 +166,13 @@ export const INFOS: TableInfos = {
     "Amplitude": ["É quantas pessoas cada chefe comanda. Muita gente por chefe deixa a estrutura mais achatada.", "Um chefe com 20 subordinados tem amplitude larga."],
   } },
   adm_dir: {
+    "Estilo no conflito": {
+      "Competir": ["Um lado vence e o outro perde.", "No incêndio, o chefe manda sair do prédio sem abrir debate."],
+      "Acomodar": ["A pessoa abre mão do que queria para atender ao outro.", "Você troca o plantão porque o colega tem uma consulta médica."],
+      "Evitar": ["Ninguém resolve nada por enquanto. Se virar hábito, o problema cresce.", "Deixar a conversa para amanhã, quando todos estiverem calmos."],
+      "Compromisso": ["Meio-termo: cada um ganha uma parte e perde outra.", "Dois colegas querem a mesma folga, e cada um fica com meio dia."],
+      "Colaborar": ["Os dois explicam o que precisam e acham uma saída que atende a ambos.", "Um precisava da manhã, e o outro da tarde. A escala nova atendeu aos dois."],
+    },
     "Teste rápido": {
       "Topo da pirâmide de Maslow?": ["Maslow pôs as necessidades em degraus: fisiológicas, segurança, sociais, estima e autorrealização. O topo é usar todo o seu potencial.", "Quem tem comida, segurança, amigos e respeito busca realizar um sonho profissional."],
       "Boas condições de trabalho motivam, para Herzberg?": ["Fator higiênico evita a insatisfação, mas não motiva. O que motiva é o próprio trabalho: reconhecimento, desafio e crescimento.", "Ar-condicionado e salário em dia evitam reclamação. Um elogio por um bom trabalho motiva."],
@@ -170,6 +194,12 @@ export const INFOS: TableInfos = {
     "PDCA": ["É um ciclo de melhoria: quando acaba, começa de novo.", "Testar um formulário, ver os erros, corrigir e adotar a versão nova."],
   } },
   adm_qual: {
+    "Direção do fluxo": {
+      "Descendente": ["Desce na hierarquia: ordens, metas e orientações.", "A delegada distribui a ordem de serviço."],
+      "Ascendente": ["Sobe na hierarquia: resultados, dúvidas e problemas.", "O investigador entrega o relatório à chefia."],
+      "Horizontal": ["Fica no mesmo nível e ajuda a coordenar o trabalho.", "Dois chefes de setor combinam a data da mudança."],
+      "Diagonal": ["Cruza nível e setor ao mesmo tempo. Agiliza, mas a chefia direta deve ficar informada.", "Um agente tira dúvida com a chefia da perícia."],
+    },
     "Teste rápido": {
       "Espinha de peixe é qual ferramenta?": ["O desenho parece uma espinha: a cabeça é o problema, e os ossos são as causas possíveis.", "Problema: laudos atrasados. Ossos: pessoas, máquinas, método, material."],
       "O que é o \"H\" de 5W2H?": ["5W2H é uma lista de perguntas para montar um plano: o quê, por quê, onde, quando, quem, como e quanto custa.", "Curso para a equipe. How: aulas on-line. How much: R$ 3 mil."],
@@ -202,6 +232,13 @@ export const INFOS: TableInfos = {
     },
   },
   acre_geo: {
+    "Regional": {
+      "Alto Acre": ["Fica no sudeste do Estado, na fronteira com a Bolívia e o Peru.", "Xapuri, terra de Chico Mendes, está nesta regional."],
+      "Baixo Acre": ["Reúne a capital e os municípios do seu entorno.", "Senador Guiomard, onde fica a ZPE, está nesta regional."],
+      "Purus": ["Leva o nome do rio Purus.", "Sena Madureira está nesta regional."],
+      "Tarauacá-Envira": ["Leva o nome de dois rios: Tarauacá e Envira.", "Feijó fica às margens do rio Envira."],
+      "Juruá": ["Fica no extremo oeste e tem Cruzeiro do Sul como principal cidade.", "Mâncio Lima, perto da Serra do Divisor, está nesta regional."],
+    },
     "Teste rápido": {
       "Qual a capital?": ["Rio Branco é a sede do governo do Estado e o município mais populoso.", "Cruzeiro do Sul é a segunda maior cidade, no Vale do Juruá. Não é a capital."],
       "Qual o fuso do Acre em relação a Brasília?": ["O Acre fica mais a oeste, onde o sol nasce mais tarde. Por isso o relógio marca menos.", "Prova às 13h no horário de Brasília: no Acre são 11h."],
@@ -213,6 +250,19 @@ export const INFOS: TableInfos = {
     "Fuso": ["O Acre fica 2 horas atrás de Brasília.", "Meio-dia em Brasília são 10h em Rio Branco."],
   } },
   acre_soc: {
+    "Indicador": {
+      "IDH": ["Junta três partes da vida: saúde, educação e renda. Não mede só dinheiro.", "Um lugar com boa renda e pouca escola perde pontos no IDH."],
+      "Taxa de analfabetismo": ["É uma porcentagem das pessoas de 15 anos ou mais.", "Taxa de 12,1% quer dizer cerca de 12 pessoas em cada 100."],
+      "Índice de Gini": ["Compara a renda entre as pessoas. Zero é igualdade total, e 1 é concentração total.", "Se todos ganhassem o mesmo, o Gini seria zero."],
+    },
+    "Manifestação": {
+      "Novenário de Nossa Senhora da Glória": ["Novenário é o período de nove noites de oração antes da festa.", "Questão que cite a grande festa católica do Juruá aponta para Cruzeiro do Sul."],
+      "Santo Daime": ["Nasceu no Acre, no século XX, e se espalhou para outros lugares.", "Se a questão citar Mestre Irineu, a resposta é Santo Daime."],
+      "Festival Yawa": ["Celebra a cultura do próprio povo Yawanawá.", "O nome ajuda: Yawa lembra Yawanawá."],
+      "Marujada": ["Os participantes representam marinheiros e cantam histórias do mar.", "O nome vem de marujo, que é marinheiro."],
+      "Festival do Açaí": ["O açaí é um produto do extrativismo e da alimentação da região.", "Festa do açaí na questão: pense em Feijó."],
+      "Kenê": ["São desenhos com significado para o povo, feitos principalmente em tecelagem e pintura.", "Uma bolsa de algodão com desenhos geométricos do povo Huni Kuin."],
+    },
     "Teste rápido": {
       "O que eram os empates?": ["As famílias se colocavam na frente de quem ia derrubar a mata, para impedir o corte sem violência.", "Empate não tem relação com placar: vem de “empatar”, no sentido de barrar o desmatamento."],
       "Huni Kuin é o mesmo povo que Kaxinawá?": ["Huni Kuin é o nome que o próprio povo usa. Kaxinawá é o nome dado por outros e aparece em textos mais antigos.", "Se a prova tratar os dois nomes como povos diferentes, está errada."],

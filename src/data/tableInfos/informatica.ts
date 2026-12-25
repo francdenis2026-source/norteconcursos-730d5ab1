@@ -52,6 +52,23 @@ const REDES: TableInfos[string] = {
 
 export const INFOS: TableInfos = {
   info_net: {
+    "Tipo de conteúdo": {
+      "Desinformação": ["O ponto central é a intenção: alguém sabe que é falso e espalha mesmo assim.", "Inventar uma mudança na data da prova para prejudicar candidatos."],
+      "Informação falsa sem intenção": ["O conteúdo é falso, mas quem repassou acreditou nele.", "Um parente envia um boato no grupo da família, achando que ajuda."],
+      "Fora de contexto": ["O material é real, mas a legenda engana sobre data, lugar ou motivo.", "Foto da enchente de anos atrás publicada como se fosse de hoje."],
+      "Deepfake": ["A tecnologia imita rosto ou voz com muita semelhança.", "Áudio com a voz de um chefe pedindo dinheiro. Confirme por outro canal."],
+    },
+    "Forma de compartilhar": {
+      "Com pessoa": ["O acesso fica ligado à conta de quem recebeu.", "Compartilhar a escala só com a colega que vai revisar."],
+      "Com grupo": ["Uma permissão vale para todos os membros.", "O grupo do cartório recebe a pasta de modelos."],
+      "Por link restrito": ["O link só leva ao arquivo. A permissão continua sendo exigida.", "Quem não tem acesso abre o link e vê um pedido de permissão."],
+      "Por link público": ["Dispensa identificar a pessoa. Por isso, não serve para documento sigiloso.", "O link enviado a um grupo foi repassado, e estranhos abriram o arquivo."],
+    },
+    "Ferramenta": {
+      "Microsoft Teams": ["Reúne conversa, arquivos e reunião. Equipes são os grupos, e canais são os assuntos dentro deles.", "Equipe “Delegacia”, com os canais “Escalas” e “Avisos”."],
+      "Google Meet": ["Serviço de videochamada do Google. O link pode ser criado junto com o evento na Agenda.", "Criar o evento na Agenda e enviar o convite já com o link."],
+      "Zoom": ["Serviço de videochamada. O anfitrião controla a reunião e pode usar a sala de espera.", "O anfitrião só deixa entrar quem está na lista."],
+    },
     "Teste rápido": {
       "Protocolo para enviar e-mail?": ["O SMTP cuida do envio. Para receber, usam-se IMAP ou POP3.", "Você clica em “Enviar”: trabalha o SMTP. Abre a caixa de entrada: trabalha o IMAP ou o POP3."],
       "Cco aparece para os outros destinatários?": ["Cco é a cópia oculta: a pessoa recebe a mensagem, e os outros não veem o endereço dela. Em Cc, todos veem.", "Aviso para 50 candidatos: com todos em Cco, ninguém vê o e-mail dos outros."],
@@ -123,6 +140,15 @@ export const INFOS: TableInfos = {
     "Windows + L": ["Bloqueia a tela sem fechar nada. “L” é de lock (trancar).", "Sair da mesa por um minuto com segurança."],
   } },
   info_word: {
+    "Recurso do editor": {
+      "Referência cruzada": ["É um campo que aponta para um título, figura ou tabela. Depois de mudar a numeração, atualize os campos.", "“Ver Tabela 2” passa a “Ver Tabela 3” depois da atualização."],
+      "Legenda": ["Texto numerado da figura ou tabela, que também permite criar uma lista delas.", "“Figura 1: planta da sala”."],
+      "Modelo": ["Guarda a estrutura e a formatação. Ao abrir, cria um documento novo.", "Modelo de ofício com o brasão e o espaço para o texto."],
+      "Controle de alterações": ["Registra inclusões e exclusões durante a revisão.", "A chefe corrige o ofício, e você aceita cada mudança."],
+      "Comentário": ["Serve para perguntar ou sugerir sem mexer no texto.", "“Confirmar esta data” ao lado do parágrafo."],
+      "Comparar documentos": ["Junta duas versões e destaca o que mudou.", "Ver o que mudou entre a minuta de ontem e a de hoje."],
+      "Proteção": ["Pode deixar o arquivo só para leitura, liberar apenas alguns trechos ou pedir senha.", "Formulário em que só os campos em branco aceitam texto."],
+    },
     "Teste rápido": {
       "Atalho para salvar no Word?": ["No Word em português, a letra vem de uma palavra em português. Por isso muitos atalhos são diferentes do inglês.", "No Word em português, Ctrl + B salva e Ctrl + N deixa em negrito."],
       "Extensão padrão do Writer?": ["O Writer é o editor de texto do LibreOffice. O formato dele, .odt, é aberto. O Word usa .docx.", "O Writer também abre e salva .docx, mas o padrão dele é .odt."],
