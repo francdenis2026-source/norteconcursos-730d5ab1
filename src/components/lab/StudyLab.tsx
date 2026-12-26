@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
+import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import type { LabId } from "@/lib/lab/drills";
 import { Choice, Practice } from "./parts";
@@ -21,17 +22,28 @@ export const LABS: { id: LabId; group: "Lógica" | "Matemática"; sym: string; n
   { id: "porcentagem", group: "Matemática", sym: "%", name: "Porcentagem e juros", text: "Porcentagem, aumentos seguidos, juros e regra de três com a conta aberta.", edital: "Porcentagem; juros simples e compostos; regra de três simples e composta", Lab: PercentLab },
 ];
 
+const NAV_COLLAPSE_KEY = "norte_lab_nav_collapsed";
 export default function StudyLab({ modeSwitch, lab, onLab }: { modeSwitch: React.ReactNode; lab?: string | undefined; onLab: (id: LabId) => void }) {
   const current = LABS.find((l) => l.id === lab) ?? LABS[0]!;
   const [tab, setTab] = React.useState<"explorar" | "treinar">("explorar");
+  const [navCollapsed, setNavCollapsed] = React.useState(() => {
+    try { return localStorage.getItem(NAV_COLLAPSE_KEY) === "1"; } catch { return false; }
+  });
+  const toggleNav = () => setNavCollapsed((v) => {
+    try { localStorage.setItem(NAV_COLLAPSE_KEY, v ? "0" : "1"); } catch { /* storage unavailable */ }
+    return !v;
+  });
   return (
     <div className="lab" data-group={current.group === "Lógica" ? "logica" : "matematica"}>
       <header className="lab-head"><h1>Laboratório de lógica e matemática</h1>{modeSwitch}</header>
       <div className="lab-body">
-        <nav className="lab-nav" aria-label="Áreas do Laboratório">
+        <nav className="lab-nav" aria-label="Áreas do Laboratório" data-collapsed={navCollapsed || undefined}>
+          <button type="button" className="lab-nav__toggle" onClick={toggleNav} aria-label={navCollapsed ? "Expandir a lista de áreas" : "Recolher a lista de áreas"}>
+            {navCollapsed ? <ChevronsRight aria-hidden="true" /> : <><ChevronsLeft aria-hidden="true" /><span className="lab-nav__label">Recolher</span></>}
+          </button>
           {(["Lógica", "Matemática"] as const).map((g) => (
             <div key={g} data-g={g === "Lógica" ? "logica" : "matematica"}><h2>{g}</h2><ul>{LABS.filter((l) => l.group === g).map((l) => (
-              <li key={l.id}><button type="button" aria-current={l.id === current.id ? "page" : undefined} onClick={() => onLab(l.id)}><span aria-hidden="true">{l.sym}</span>{l.name}</button></li>
+              <li key={l.id}><button type="button" aria-current={l.id === current.id ? "page" : undefined} title={l.name} aria-label={navCollapsed ? l.name : undefined} onClick={() => onLab(l.id)}><span aria-hidden="true">{l.sym}</span><span className="lab-nav__label">{l.name}</span></button></li>
             ))}</ul></div>
           ))}
         </nav>

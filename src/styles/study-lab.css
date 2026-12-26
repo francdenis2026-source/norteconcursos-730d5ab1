@@ -20,17 +20,26 @@
 
     & .lab-head { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: .5rem 1rem !important; }
     & .lab-head h1 { font-size: 1.375rem !important; font-weight: 750 !important; line-height: 1.2 !important; }
-    & .lab-body { display: grid !important; grid-template-columns: 15.5rem minmax(0, 1fr) !important; align-items: start !important; gap: 1rem !important; }
-    & .lab-nav { position: sticky !important; top: .5rem !important; display: grid !important; gap: 1rem !important; }
+    & .lab-body { display: grid !important; grid-template-columns: 15.5rem minmax(0, 1fr) !important; align-items: start !important; gap: 1rem !important; transition: grid-template-columns .18s ease-out !important; }
+    & .lab-body:has(.lab-nav[data-collapsed]) { grid-template-columns: 3.75rem minmax(0, 1fr) !important; }
+    & .lab-nav { position: sticky !important; top: .5rem !important; display: grid !important; grid-auto-rows: min-content !important; gap: 1rem !important; min-width: 0 !important; padding: .875rem !important; border: 1px solid var(--line) !important; border-radius: .75rem !important; background: var(--card) !important; }
     & .lab-nav > div { --h: 262; --c: .13; --acc: oklch(var(--l) var(--c) var(--h)); --accs: color-mix(in oklab, var(--acc) 13%, var(--card)); }
     & .lab-nav > div[data-g="matematica"] { --h: 75; --c: .1; }
     & .lab-nav h2 { margin-bottom: .25rem !important; font-size: .9375rem !important; font-weight: 700 !important; color: var(--acc) !important; }
+    & .lab-nav__toggle { display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: .375rem !important; width: 100% !important; min-height: 2.25rem !important; padding: .25rem .625rem !important; border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent) !important; border-radius: .5rem !important; background: transparent !important; color: var(--mut) !important; font-size: .8125rem !important; font-weight: 650 !important; }
+    & .lab-nav__toggle:hover { border-color: var(--acc) !important; color: var(--foreground) !important; }
+    & .lab-nav__toggle svg { width: 1rem !important; height: 1rem !important; }
     & .lab-nav button { display: flex !important; align-items: center !important; gap: .625rem !important; width: 100% !important; min-height: 2.625rem !important; padding: .25rem .625rem .25rem .25rem !important; border: 0 !important; border-radius: .5rem !important; background: transparent !important; font-size: .9375rem !important; font-weight: 550 !important; text-align: left !important; line-height: 1.25 !important; }
     & .lab-pick { display: none !important; }
-    & .lab-nav button span { display: grid !important; place-items: center !important; flex: none !important; width: 3.125rem !important; height: 2.125rem !important; border-radius: .375rem !important; background: var(--accs) !important; color: var(--acc) !important; font-family: inherit !important; font-size: .875rem !important; font-weight: 700 !important; line-height: 1 !important; white-space: nowrap !important; }
+    & .lab-nav button span:first-child { display: grid !important; place-items: center !important; flex: none !important; width: 3.125rem !important; height: 2.125rem !important; border-radius: .375rem !important; background: var(--accs) !important; color: var(--acc) !important; font-family: inherit !important; font-size: .875rem !important; font-weight: 700 !important; line-height: 1 !important; white-space: nowrap !important; }
+    & .lab-nav__label { min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
     & .lab-nav button:hover { background: var(--soft) !important; }
     & .lab-nav button[aria-current] { background: var(--accs) !important; font-weight: 700 !important; }
-    & .lab-nav button[aria-current] span { background: var(--acc) !important; color: var(--card) !important; }
+    & .lab-nav button[aria-current] span:first-child { background: var(--acc) !important; color: var(--card) !important; }
+    /* Recolhida: só o chip do símbolo, nome só no title/aria-label. */
+    & .lab-nav[data-collapsed] { padding-inline: .5rem !important; }
+    & .lab-nav[data-collapsed] h2, & .lab-nav[data-collapsed] .lab-nav__label { display: none !important; }
+    & .lab-nav[data-collapsed] button, & .lab-nav[data-collapsed] .lab-nav__toggle { justify-content: center !important; padding-inline: .25rem !important; }
 
     & .lab-main-area { min-width: 0 !important; border: 1px solid var(--line) !important; border-radius: .75rem !important; background: var(--card) !important; scroll-margin-top: 4.5rem !important; }
     & .lab-title { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: .75rem 1.5rem !important; padding: 1rem 1.25rem !important; border-bottom: 1px solid var(--line) !important; }
@@ -263,8 +272,10 @@
       overflow: hidden !important;
     }
     html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-nav {
+      height: 100% !important;
       max-height: 100% !important;
       overflow-y: auto !important;
+      scrollbar-width: thin !important;
     }
     html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-main-area {
       display: flex !important;

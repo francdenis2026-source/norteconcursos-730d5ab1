@@ -118,7 +118,7 @@ const KIND_TEXT = {
 
 export function TruthTableLab() {
   const [src, setSrc] = React.useState("(p → q) ∧ ~q");
-  const [mode, setMode] = React.useState<"ver" | "montar">("ver");
+  const [mode, setMode] = React.useState<"completa" | "ver" | "montar">("completa");
   const { node, error } = React.useMemo(() => read(src), [src]);
   const t = React.useMemo(() => (node ? table(node) : null), [node]);
   return (
@@ -127,14 +127,43 @@ export function TruthTableLab() {
       <Choice label="Exemplos" value={src} onChange={setSrc} options={["(p → q) ∧ ~q", "~(p ∧ q)", "(p → q) ↔ (~p ∨ q)", "(p ∨ q) → r"].map((x) => ({ id: x, label: <Formula>{x}</Formula> }))} />
       {!t ? <Note tone="bad">{error}</Note> : (
         <>
-          <Choice label="Modo da tabela" value={mode} onChange={setMode} options={[{ id: "ver", label: "Ver montar" }, { id: "montar", label: "Eu monto" }]} />
-          {mode === "ver" ? <Guided key={show(t.root)} t={t} /> : <Build key={show(t.root)} t={t} />}
+          <Choice label="Modo da tabela" value={mode} onChange={setMode} options={[{ id: "completa", label: "Tabela completa" }, { id: "ver", label: "Ver montar" }, { id: "montar", label: "Eu monto" }]} />
+          {mode === "completa" ? <Full key={show(t.root)} t={t} /> : mode === "ver" ? <Guided key={show(t.root)} t={t} /> : <Build key={show(t.root)} t={t} />}
         </>
       )}
     </>
   );
 }
 type Table = ReturnType<typeof table>;
+const POWER = ["", "", "²", "³", "⁴", "⁵", "⁶"];
+/** Regra das linhas, por extenso: cada proposição a mais dobra as linhas (2ⁿ). */
+function RuleNote({ t }: { t: Table }) {
+  const n = t.vars.length;
+  return (
+    <Note>
+      <strong className="lab-kind">Quantas linhas tem a tabela:</strong> cada proposição só pode ser V ou F (2 valores), e a tabela precisa de uma linha para cada combinação possível entre todas elas. Com {n} {n === 1 ? "proposição" : "proposições"} ({t.vars.join(", ")}), são 2{POWER[n] ?? `^${n}`} = {t.rows.length} linhas. Uma proposição a mais sempre <em>dobra</em> o número de linhas: 1 → 2, 2 → 4, 3 → 8, 4 → 16.
+    </Note>
+  );
+}
+/** A tabela inteira já pronta, sem precisar clicar coluna por coluna. */
+function Full({ t }: { t: Table }) {
+  const [row, setRow] = React.useState<number | null>(null);
+  return (
+    <>
+      <RuleNote t={t} />
+      <div className="lab-scroll"><table className="lab-table">
+        <caption>{t.vars.length} {t.vars.length === 1 ? "proposição" : "proposições"}: 2{POWER[t.vars.length] ?? `^${t.vars.length}`} = {t.rows.length} linhas</caption>
+        <thead><tr>{t.columns.map((c) => <th key={c.text} scope="col"><Formula>{c.text}</Formula></th>)}</tr></thead>
+        <tbody>{t.rows.map((_, r) => (
+          <tr key={r} data-on={row === r || undefined} onMouseEnter={() => setRow(r)} onMouseLeave={() => setRow(null)}>
+            {t.columns.map((c, i) => <td key={c.text}><VF v={c.values[r]!} on={i === t.columns.length - 1} /></td>)}
+          </tr>
+        ))}</tbody>
+      </table></div>
+      <Note><strong className="lab-kind">{t.kind}</strong> {KIND_TEXT[t.kind]}</Note>
+    </>
+  );
+}
 const howTo = (t: Table, i: number) => {
   const n = t.columns[i]!.node;
   if (n.k === "var") {
