@@ -209,6 +209,26 @@ test("FVSD e RICCI + P: cada mnemônico abre a seção certa e volta à mesma im
   }
 });
 
+test("arts. 1º, 3º e 4º: cada mnemônico abre o seu artigo na aula", () => {
+  for (const [name, artigo, phrase] of [
+    ["fundamentos-republica", "Art. 1º", "pluralismo político"],
+    ["objetivos-fundamentais", "Art. 3º", "reduzir as desigualdades sociais e regionais"],
+    ["relacoes-internacionais", "Art. 4º", "concessão de asilo político"],
+  ]) {
+    const id = "nc-mnemonico-const-" + name;
+    const card = VISUAL_CARDS.find(c => c.id === id);
+    assert.equal(readFileSync(new URL("../public" + card.image, import.meta.url)).toString("ascii", 8, 12), "WEBP");
+    assert.deepEqual(visualStudyDestination(card), { d: "nocoes-constitucional", a: "const_pf", peca: id });
+    const parts = all.filter(x => x.id === "const_pf").map(x => x.p);
+    const i = drawingPart(id, parts.map(p => p.label));
+    // O art. 1º fica dentro da parte que abre o aprofundamento.
+    assert.equal(parts[i]?.label, artigo === "Art. 1º" ? "Aprofundando: o que cada artigo quer dizer" : card.sub);
+    assert.ok(card.sub.startsWith(artigo));
+    assert.ok(parts[i].text.toLowerCase().includes(phrase));
+    assert.ok(card.alt.includes(phrase));
+  }
+});
+
 test("Funções do se: cada peça abre o trecho certo e tem identificação única", () => {
   const cards = [...VISUAL_CARDS, ...PACKAGE_CARDS];
   const images = new Set();
