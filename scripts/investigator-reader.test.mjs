@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { investigatorStudyDestination, INVESTIGATOR_LOCAL_IDS } from '../src/lib/investigatorStudyRoutes.ts';
+import { readPanelTotals, samePanelTotals } from '../src/lib/panelTotals.ts';
 import { readingPartIds, importedPartIds } from '../src/lib/lessonReadingProgress.ts';
 const file = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 
@@ -47,4 +48,13 @@ test('arquivos TSX modificados têm sintaxe válida quando TypeScript está inst
     const result = ts.transpileModule(source, { fileName: name + '.tsx', reportDiagnostics: true, compilerOptions: { jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 } });
     assert.deepEqual((result.diagnostics ?? []).filter(d => d.category === ts.DiagnosticCategory.Error).map(d => ts.flattenDiagnosticMessageText(d.messageText, '\n')), [], name);
   }
+});
+
+test('o resumo guardado do Painel só entra com números possíveis e nunca traz respostas de outra conta', () => {
+  const data = { port: { t: 10, h: 7, d: 5, r: 4 }, rl: { t: 5, h: 9, d: 0, r: 0 }, ti: { t: 8, h: 8, d: 3, r: 6 }, adm: null };
+  assert.deepEqual(readPanelTotals({ own: true, data }), { own: true, data: { port: { t: 10, h: 7, d: 5, r: 4 }, ti: { t: 8, h: 8, d: null, r: null } } });
+  assert.deepEqual(readPanelTotals({ own: false, data }).data.port, { t: 10, h: 7, d: null, r: null });
+  for (const empty of [null, 'x', {}, { own: true, data: {} }]) assert.equal(readPanelTotals(empty), null);
+  assert.equal(samePanelTotals(data, { ...data, port: { t: 10, h: 7, d: 6, r: 4 } }), false);
+  assert.equal(samePanelTotals({ port: data.port }, { port: { ...data.port } }), true);
 });

@@ -24,7 +24,7 @@ import { lessonPanelFit } from "@/lib/lessonPanelFit";
 import { supabase } from "@/integrations/supabase/client";
 import { indexCatalog, type InvestigatorItem, type MappedQuestion, originKeys, origins, originOf, type Origin } from "@/lib/investigatorCatalog";
 import { questionIdentity } from "@/lib/questionIdentity";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { arqQuestionTopic } from "@/lib/arqQuestionTopic";
 import { materialPracticePool, materialTopic } from "@/lib/materialPractice";
 import { classifyTopic } from "@/lib/questionTopics";
@@ -33,6 +33,7 @@ import "@/styles/investigador-panel.css";
 import "@/styles/painel-home.css";
 import { DisciplineContents, InvestigatorDesk, TheoryShelf, type DeskBlock, type DeskDiscipline, type TopicOutline } from "@/components/dashboard/InvestigatorDesk";
 import { fetchAllRows } from "@/lib/catalog";
+import { readPanelTotals, samePanelTotals, type PanelTotals } from "@/lib/panelTotals";
 
 
 const DISC_ICON: Record<string, typeof BookOpen> = {
@@ -336,6 +337,17 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       return new Map(rows.map((r) => [`${r.question_table}:${r.question_id}`, r.is_correct]));
     },
   });
+  // Totais guardados na última visita: aparecem com a tela, antes de a lista de questões chegar.
+  const saved = useQuery({
+    queryKey: ["panel-totals", userId],
+    staleTime: Infinity,
+    retry: false,
+    queryFn: async ({ signal }) => {
+      const { data, error } = await supabase.rpc("get_panel_totals" as never).abortSignal(AbortSignal.any([signal, AbortSignal.timeout(20000)]));
+      if (error) throw error;
+      return readPanelTotals(data);
+    },
+  });
   const refetchProgress = mine.refetch;
   useEffect(() => {
     const onSaved = (event: Event) => {
@@ -464,6 +476,24 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       };
     }),
   }));
+  // Só o painel completo (todas as origens, tudo carregado) vira o resumo da próxima visita.
+  const exact = !syncing && !!mine.data && !mine.isError && !trainer.error && !mapping.isError;
+  const fresh: PanelTotals["data"] | null = exact && origin === "all"
+    ? Object.fromEntries(desk.flatMap((b) => b.discs).filter((d) => d.history + d.authored > 0)
+      .map((d) => [d.id, { t: d.history + d.authored, h: d.history, d: d.done, r: d.right }])) : null;
+  const freshKey = fresh && !saved.isPending && !saved.isError && Object.keys(fresh).length
+    && !(saved.data?.own && samePanelTotals(fresh, saved.data.data)) ? JSON.stringify(fresh) : "";
+  const queryClient = useQueryClient();
+  useEffect(() => {
+    if (!freshKey) return;
+    const timer = setTimeout(() => {
+      const totals = JSON.parse(freshKey) as PanelTotals["data"];
+      void supabase.from("panel_totals" as never).upsert({ user_id: userId, data: totals, updated_at: new Date().toISOString() } as never)
+        .then(({ error }) => { if (!error) queryClient.setQueryData<PanelTotals>(["panel-totals", userId], { own: true, data: totals }); });
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [freshKey, userId, queryClient]);
+
   if (disc) {
     const rows = data.get(disc.lid)?.subs ?? [];
     const at = topicId ? rows.findIndex((r) => r.id === topicId) : -1;
@@ -480,18 +510,25 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
     );
   }
 
-  const sum = (pick: (d: DeskBlock["discs"][number]) => number) => desk.reduce((n, b) => n + b.discs.reduce((m, d) => m + pick(d), 0), 0);
+  const early = (syncing || !mine.data) && origin === "all" ? saved.data ?? null : null;
+  const shown: DeskBlock[] = early ? desk.map((b) => ({ ...b, discs: b.discs.map((d) => {
+    const e = early.data[d.id];
+    return e ? { ...d, history: e.h, authored: e.t - e.h, done: e.d, right: e.r } : d;
+  }).sort((x, y) => y.exam - x.exam || y.history - x.history) })) : desk; // mesma ordem do painel completo: nada muda de lugar depois
+  const waiting = syncing && !early;
+  const noAnswers = early ? !early.own : waiting || !mine.data;
+  const sum = (pick: (d: DeskBlock["discs"][number]) => number) => shown.reduce((n, b) => n + b.discs.reduce((m, d) => m + pick(d), 0), 0);
   const answered = sum((d) => d.done ?? 0);
   return (
     <div className="pnl" data-view="home">
       <Bar stats={
         <dl className="idk-stats">
-          <div><dt>questões</dt><dd>{syncing ? "…" : num(sum((d) => d.history + d.authored))}</dd></div>
-          <div><dt>respondidas</dt><dd>{syncing || !mine.data ? "…" : num(answered)}</dd></div>
-          <div><dt>de acerto</dt><dd>{syncing || !mine.data ? "…" : answered ? `${Math.round((100 * sum((d) => d.right ?? 0)) / answered)}%` : "—"}</dd></div>
+          <div><dt>questões</dt><dd>{waiting ? "…" : num(sum((d) => d.history + d.authored))}</dd></div>
+          <div><dt>respondidas</dt><dd>{noAnswers ? "…" : num(answered)}</dd></div>
+          <div><dt>de acerto</dt><dd>{noAnswers ? "…" : answered ? `${Math.round((100 * sum((d) => d.right ?? 0)) / answered)}%` : "—"}</dd></div>
         </dl>
       } />
-      <InvestigatorDesk blocks={desk} originFilter={filter} syncing={syncing} />
+      <InvestigatorDesk blocks={shown} originFilter={filter} syncing={waiting} />
     </div>
   );
 }
