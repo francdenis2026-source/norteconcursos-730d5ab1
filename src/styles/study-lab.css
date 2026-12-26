@@ -228,6 +228,63 @@
     & .lab-practice__result { display: grid !important; gap: .75rem !important; }
   }
   html.dark body .lab:not(#_):not(#__):not(#___):not(#____) { --l: .79; --c: .1; --v: oklch(.82 .11 178); --f: oklch(.78 .13 38); & .lab-f b { --ol: .8; --oc: .12; } & [data-k="a"] { --dc: oklch(.7 .13 250); } & [data-k="b"] { --dc: oklch(.82 .13 85); } & [data-k="ab"] { --dc: oklch(.72 .16 335); } }
+
+  /* Janela única no desktop: cabeçalho, áreas, título e rodapé ficam sempre visíveis; só o
+     exercício (.lab-work) rola por dentro quando não coube. Mesmo padrão já usado no Treinador
+     (question-workspace.css, .trainer-setup) e evita o vão vazio que .app-filler cria quando o
+     conteúdo do Laboratório é mais curto que a janela. */
+  @media (min-width: 901px) {
+    html:not(:fullscreen) .app-shell.navigation-v2[data-area="student"]:has(.lab) .app-main {
+      height: 100dvh !important;
+      overflow: hidden !important;
+    }
+    html:not(:fullscreen) .app-shell.navigation-v2[data-area="student"]:has(.lab) .app-content {
+      height: calc(100dvh - var(--app-topbar-real, 56px)) !important;
+      max-height: calc(100dvh - var(--app-topbar-real, 56px)) !important;
+      display: flex !important;
+      overflow: hidden !important;
+      padding-bottom: .75rem !important;
+    }
+    html:not(:fullscreen) .app-shell.navigation-v2[data-area="student"]:has(.lab) .app-content__inner {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      display: flex !important;
+      overflow: hidden !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) {
+      flex: 1 1 auto !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-body {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-nav {
+      max-height: 100% !important;
+      overflow-y: auto !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-main-area {
+      display: flex !important;
+      flex-direction: column !important;
+      height: 100% !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-title,
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-foot {
+      flex: none !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-work {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      scrollbar-width: thin !important;
+    }
+  }
+
   @media (max-width: 900px) {
     html body .lab:not(#_):not(#__):not(#___):not(#____) {
       & .lab-body { grid-template-columns: minmax(0, 1fr) !important; gap: .75rem !important; }

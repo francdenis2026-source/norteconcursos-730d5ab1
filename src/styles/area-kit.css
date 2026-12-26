@@ -265,11 +265,11 @@
      a partir de 1024px (ver mobile-bars-dec22.css), então restringir aqui evita o travamento abaixo
      disso, para qualquer tela, sem precisar listar cada uma. */
   @media (min-width: 1024px) {
-    html body #dashboard-content:has(> .app-content__inner > .app-filler):not(:has(.pnl, .mtp)) { display: flex !important;
+    html body #dashboard-content:has(> .app-content__inner > .app-filler):not(:has(.pnl, .mtp, .lab)) { display: flex !important;
     box-sizing: border-box !important;
     flex-direction: column !important;
     min-height: calc(100dvh - 32px - max(46px, var(--app-topbar-real, 46px))) !important; }
-    html body #dashboard-content > .app-content__inner:has(> .app-filler):not(:has(.pnl, .mtp)) { display: flex !important;
+    html body #dashboard-content > .app-content__inner:has(> .app-filler):not(:has(.pnl, .mtp, .lab)) { display: flex !important;
     flex: 1 0 auto !important;
     flex-direction: column !important;
     min-width: 0 !important; }
@@ -284,7 +284,7 @@
     padding: 0 !important;
     overflow: hidden !important; }
     html body .app-content__inner:has(.lw, [aria-busy="true"]) > .app-filler:is(.app-filler, #_, #_#_), html body .app-content__inner > .app-filler:first-child:is(.app-filler, #_, #_#_) { display: none !important; }
-    html body .app-content__inner:has(.pnl, .mtp) > .app-filler:is(.app-filler, #_, #_#_) { display: none !important; }
+    html body .app-content__inner:has(.pnl, .mtp, .lab) > .app-filler:is(.app-filler, #_, #_#_) { display: none !important; }
   }
   @media (max-width: 47.99rem) {
     html body .app-shell .page-hero.page-hero:is(.page-hero, #_) {
