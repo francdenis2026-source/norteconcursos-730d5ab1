@@ -167,3 +167,10 @@ test("Estudo visual: a busca e a remoção de peças não deixam botões com con
   assert.deepEqual(filtered.formats.map((f) => f.id), ["ficha"]);
   assert.equal(visualCatalog([], topics, "all", fav).formats.length, 0);
 });
+
+test("Estudo visual: toda peça pertence a uma etapa e as etapas somam o total do assunto", () => {
+  const cards = [...VISUAL_CARDS, ...PACKAGE_CARDS];
+  const catalog = visualCatalog(cards, [], "all", new Set());
+  assert.equal(catalog.stages.reduce((n, s) => n + s.count, 0), cards.length);
+  for (const s of catalog.stages) assert.equal(filterFormat(catalog.selected, s.id, new Set()).length, s.count);
+});

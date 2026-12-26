@@ -41,12 +41,9 @@ const StudyLab = React.lazy(() => import("@/components/lab/StudyLab"));
 
 function ModeSwitch({ mode, onMode }: { mode: Mode; onMode: (m: Mode) => void }) {
   return (
-    <div className="vcx-mode" role="group" aria-label="Modo dos flashcards">
+    <div className="vcx-mode" role="group" aria-label="Área do Estudo visual">
       <button type="button" aria-pressed={mode === "visual"} onClick={() => onMode("visual")}>
-        Acervo visual
-      </button>
-      <button type="button" aria-pressed={mode === "deck"} onClick={() => onMode("deck")}>
-        Meus cartões
+        Acervo
       </button>
       <button type="button" aria-pressed={mode === "lab"} onClick={() => onMode("lab")}>
         Laboratório
@@ -71,7 +68,7 @@ function FlashcardsArea() {
       <StudyLab modeSwitch={sw} lab={s.lab} onLab={(lab) => void navigate({ search: { lab }, replace: true, resetScroll: false })} />
     </React.Suspense>
   );
-  return mode === "visual" ? <VisualCardsHub key={`${s.area}:${s.assunto}:${s.peca}`} modeSwitch={sw} initialArea={s.area} initialTopic={s.assunto} initialPiece={s.peca} /> : <FlashcardsPage modeSwitch={sw} />;
+  return mode === "visual" ? <VisualCardsHub key={`${s.area}:${s.assunto}:${s.peca}`} modeSwitch={sw} onDeck={() => setMode("deck")} initialArea={s.area} initialTopic={s.assunto} initialPiece={s.peca} /> : <FlashcardsPage modeSwitch={sw} />;
 }
 
 export const Route = createFileRoute("/dashboard/flashcards")({
@@ -471,36 +468,21 @@ function FlashcardsPage({ modeSwitch }: { modeSwitch: React.ReactNode }) {
 
   return (
     <div className="nc-learning-workspace question-workspace question-flashcards">
-      <div className="vcx vcx--deck">
+      <div className="vcx vcx--deck" style={{ height: "auto", paddingBottom: 0 }}>
         <header className="vcx-bar">
           <div className="vcx-title">
             <h1>Meus cartões</h1>
-            <p>Crie cartões e revise na hora certa</p>
+            <p>{dueNow.length} para revisar agora, {doneToday} {doneToday === 1 ? "revisado" : "revisados"} hoje, {cards.length} no total</p>
           </div>
           {modeSwitch}
         </header>
-      </div>
-
-      <div className="question-workspace__metrics question-workspace__metrics--three">
-        {[
-          ["Para revisar agora", dueNow.length],
-          ["Revisados hoje", doneToday],
-          ["Total de cartões", cards.length],
-        ].map(([l, v]) => (
-          <div key={String(l)} className="question-workspace__metric">
-            <p className="text-[0.6875rem] font-semibold uppercase tracking-wide text-muted-foreground">
-              {l}
-            </p>
-            <p className="text-2xl font-black tabular-nums">{v}</p>
-          </div>
-        ))}
       </div>
 
       <div className="flex gap-2" role="tablist" aria-label="Flashcards">
         {(
           [
             ["study", "Estudar"],
-            ["cards", "Meus cartões"],
+            ["cards", "Criar e editar"],
           ] as const
         ).map(([id, label]) => (
           <button

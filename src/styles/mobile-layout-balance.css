@@ -119,18 +119,4 @@
 /* Study Visual: maintain readable metadata without enlarging the artwork itself.
    The existing fitted grid and reader zoom remain responsible for image dimensions. */
 @layer nc-interface {
-@media (max-width: 767px) {
-  .app-shell[data-area] .vcx-library .vcx-title h1 { font-size: 19px !important; line-height: 1.2 !important; }
-  .app-shell[data-area] .vcx-library .vcx-title p { font-size: 12px !important; line-height: 1.35 !important; }
-  .app-shell[data-area] .vcx-library .vcl-heading h2 { font-size: 17px !important; line-height: 1.25 !important; }
-  .app-shell[data-area] .vcx-library .vcl-headingtext { min-width: 0 !important; }
-  .app-shell[data-area] .vcx-library .vcl-headingtext > span { font-size: 12px !important; line-height: 1.35 !important; white-space: normal !important; }
-  .app-shell[data-area] .vcx-library .vcl-quicktrigger { min-height: 44px !important; font-size: 12px !important; }
-  .app-shell[data-area] .vcx-library .vcl-quicktrigger svg { width: 17px !important; height: 17px !important; }
-  .app-shell[data-area] .vcx-library .vcx-card__text strong { font-size: 14px !important; line-height: 1.3 !important; }
-  .app-shell[data-area] .vcx-library .vcx-card__text > span { font-size: 12px !important; line-height: 1.3 !important; }
-  .app-shell[data-area] .vcx-library .vcl-pager { font-size: 12px !important; line-height: 1.35 !important; }
-  .app-shell[data-area] .vcx-library .vcl-pager .vcx-icon { min-width: 44px !important; min-height: 44px !important; }
-  .app-shell[data-area] .vcx-library .vcl-pager .vcx-icon svg { width: 18px !important; height: 18px !important; }
-}
 }

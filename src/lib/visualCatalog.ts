@@ -1,6 +1,15 @@
 import { VISUAL_KINDS, type VisualCard, type VisualKind } from "@/data/visualCards";
 
-export type CatalogFilter = VisualKind | "all" | "fav";
+/** Formatos agrupados pela etapa do estudo em que servem. */
+export const STAGES = [
+  { id: "entender", label: "Entender", hint: "Resumos, mapas mentais e histórias", kinds: ["resumo", "interativo", "esquema", "historia"] },
+  { id: "fixar", label: "Fixar", hint: "Cadernos, fichas, flashcards, mnemônicos e post-its", kinds: ["caderno", "ficha", "flashcard", "mnemonico", "postit"] },
+  { id: "comparar", label: "Comparar", hint: "Comparativos, tabelas, fluxogramas, linhas do tempo e leis", kinds: ["comparativo", "tabela", "fluxograma", "linha", "lei"] },
+  { id: "conferir", label: "Conferir", hint: "Exemplos, dicas e checklists", kinds: ["exemplo", "dica", "checklist"] },
+] as const satisfies readonly { id: string; label: string; hint: string; kinds: readonly VisualKind[] }[];
+export type StageId = (typeof STAGES)[number]["id"];
+export type CatalogFilter = VisualKind | "all" | "fav" | StageId;
+export const stageOf = (kind: VisualKind): StageId => STAGES.find((s) => (s.kinds as readonly VisualKind[]).includes(kind))!.id;
 type Topic = { id: string; title: string };
 
 export function countFormats(cards: readonly VisualCard[]) {
@@ -21,6 +30,7 @@ export function visualCatalog(scope: readonly VisualCard[], topics: readonly Top
   });
   const byKind = countFormats(selected);
   return {
+    stages: STAGES.map((s) => ({ ...s, count: s.kinds.reduce((n, k) => n + (byKind.get(k) ?? 0), 0) })),
     selected,
     topics: topics.map((t) => ({ ...t, count: counts.get(t.id) ?? 0 })),
     general,
@@ -30,7 +40,7 @@ export function visualCatalog(scope: readonly VisualCard[], topics: readonly Top
 }
 
 export function filterFormat(cards: readonly VisualCard[], kind: CatalogFilter, favorites: ReadonlySet<string>) {
-  return cards.filter((card) => kind === "all" || (kind === "fav" ? favorites.has(card.id) : card.kind === kind));
+  return cards.filter((card) => kind === "all" || (kind === "fav" ? favorites.has(card.id) : card.kind === kind || stageOf(card.kind) === kind));
 }
 
 /** Nenhum filtro de uma disciplina deve ocultar os materiais da próxima. */

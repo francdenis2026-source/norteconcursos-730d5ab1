@@ -3,10 +3,9 @@ import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { MaterialPrintButton } from "@/components/study/MaterialPrint";
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
-import { Dialog, DialogTrigger } from "@/components/ui/dialog";
-import { MaterialFinder } from "@/components/flashcards/MaterialFinder";
-import { filterFormat, initialCatalogSelection, visualCatalog } from "@/lib/visualCatalog";
-import { VisualResources } from "@/components/flashcards/VisualResources";
+import { filterFormat, initialCatalogSelection, STAGES, visualCatalog, type CatalogFilter } from "@/lib/visualCatalog";
+import { VisualPiece } from "@/components/flashcards/VisualPiece";
+import { VisualTools } from "@/components/flashcards/VisualTools";
 import {
   BookOpen,
   Brain,
@@ -14,12 +13,7 @@ import {
   ChevronRight,
   FileText,
   Columns2,
-  Check,
-  SlidersHorizontal,
   History,
-  Info,
-  LayoutGrid,
-  Grid3x3,
   Layers,
   Lightbulb,
   PanelLeftClose,
@@ -33,6 +27,7 @@ import {
   UserRound,
   CarFront,
   MapPin,
+  Wrench,
   X,
   MoreHorizontal,
   Maximize2,
@@ -59,7 +54,7 @@ import {
 } from "@/data/visualCards";
 import { PACKAGE_CARDS } from "@/data/visualPackages";
 import { useAuthStatus } from "@/hooks/useDashboard";
-import { markStudied } from "@/lib/studyProgress";
+import { markStudied, readDoneStudyIds, subscribeStudyProgress } from "@/lib/studyProgress";
 import { pieceProgressId } from "@/lib/lessonStudyState";
 import { visualStudyDestination } from "@/lib/investigatorStudyRoutes";
 import { DRAWINGS } from "@/data/lessonDrawings";
@@ -67,7 +62,7 @@ import { OwnerRemoveDialog } from "@/components/flashcards/OwnerRemoveDialog";
 import { useRemovedVisualPieces } from "@/lib/visualRemovals";
 import { downloadSignedVisual, isSignedInFile } from "@/lib/visualDownload";
 import "@/styles/visual-cards.css";
-import "@/styles/visual-library-retract.css";
+import "@/styles/visual-library.css";
 
 const KIND_ICON: Record<VisualKind, LucideIcon> = {
   caderno: BookOpen,
@@ -104,26 +99,6 @@ const BLOCK_OF: Record<string, string> = {
   ti: "especificos", analise: "especificos", adm: "especificos",
 };
 const blockOf = (area: string) => BLOCK_OF[area] ?? "demais";
-/** Convenção de capas por disciplina (arquivos gerados em outra frente). */
-const coverSrc = (area: string) => `/media/visuais/capas/${area}.svg`;
-/** Capa da disciplina; se o arquivo ainda não existir, some e fica o
-    gradiente da cor do bloco que está atrás (fallback em CSS). */
-function CoverImg({ area, className }: { area: string; className: string }) {
-  const [ok, setOk] = React.useState(true);
-  React.useEffect(() => setOk(true), [area]);
-  if (!ok) return null;
-  return (
-    <img
-      className={className}
-      src={coverSrc(area)}
-      alt=""
-      aria-hidden="true"
-      loading="lazy"
-      decoding="async"
-      onError={() => setOk(false)}
-    />
-  );
-}
 /** Pacote da peça: mesma disciplina + mesmo assunto, na ordem de estudo. */
 const packageOf = (all: VisualCard[], card: VisualCard) =>
   all
@@ -142,56 +117,65 @@ function readSet(key: string): Set<string> {
 }
 const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
-export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialPiece }: {
-  modeSwitch: React.ReactNode; initialArea?: string | undefined; initialTopic?: string | undefined; initialPiece?: string | undefined;
+const GROUPS = [
+  { id: "basicos", label: "Conhecimentos básicos" },
+  { id: "juridicos", label: "Conhecimentos jurídicos" },
+  { id: "especificos", label: "Conhecimentos específicos" },
+  { id: "demais", label: "Outras disciplinas" },
+];
+const PIECE = { width: 176, height: 204, gap: 10 };
+const PIN_KEY = "norte:visual-tools";
+const NO_IDS: ReadonlySet<string> = new Set();
+const isWide = () => window.innerWidth >= 900;
+
+export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialPiece, onDeck }: {
+  modeSwitch: React.ReactNode; initialArea?: string | undefined; initialTopic?: string | undefined; initialPiece?: string | undefined; onDeck: () => void;
 }) {
   // Um link de aula pode abrir direto na disciplina, no assunto e na peça. Assunto ainda sem peça abre a disciplina.
   const startArea = initialArea && AREA[initialArea] ? initialArea : "all";
   const [area, setArea] = React.useState(startArea);
-  const [kind, setKind] = React.useState<VisualKind | "all" | "fav">("all");
-  const [query, setQuery] = React.useState("");
-  const [quickOpen, setQuickOpen] = React.useState(false);
-  const [formatsOpen, setFormatsOpen] = React.useState(true);
   const [topic, setTopic] = React.useState(startArea !== "all" && initialTopic && [...VISUAL_CARDS, ...PACKAGE_CARDS].some((c) => c.area === startArea && c.topic === initialTopic) ? initialTopic : "all");
+  const [kind, setKind] = React.useState<CatalogFilter>("all");
+  const [query, setQuery] = React.useState("");
   const [fav, setFav] = React.useState<Set<string>>(() => new Set());
   const [navOpen, setNavOpen] = React.useState(false);
-  const [dense, setDense] = React.useState(true);
+  const [pinned, setPinned] = React.useState(false);
+  const [sheet, setSheet] = React.useState(false);
   const [viewerId, setViewerId] = React.useState<string | null>(initialPiece ?? null);
   const [page, setPage] = React.useState(0);
-  const [layout, setLayout] = React.useState({ columns: 4, rows: 2, fitted: false });
+  const [layout, setLayout] = React.useState({ columns: 5, rows: 2, space: 0 });
   const rootRef = React.useRef<HTMLElement>(null);
   const navToggleRef = React.useRef<HTMLButtonElement>(null);
   const gridRef = React.useRef<HTMLDivElement>(null);
+  const { user } = useAuthStatus();
+  const userId = user?.id;
+  const [seen, setSeen] = React.useState<ReadonlySet<string>>(NO_IDS);
   const removedIds = useRemovedVisualPieces();
   const [toRemove, setToRemove] = React.useState<VisualCard | null>(null);
-  const cards = React.useMemo(
-    () => [...VISUAL_CARDS, ...PACKAGE_CARDS].filter((c) => !removedIds.has(c.id)),
-    [removedIds],
-  );
+  const cards = React.useMemo(() => [...VISUAL_CARDS, ...PACKAGE_CARDS].filter((c) => !removedIds.has(c.id)), [removedIds]);
   React.useEffect(() => {
     setFav(readSet(FAV_KEY));
     try {
-      setDense(localStorage.getItem("norte:vcx-dense") !== "0");
-      const stored = localStorage.getItem(NAV_KEY);
-      setNavOpen(window.innerWidth >= 900 && stored !== "0");
+      setNavOpen(isWide() && localStorage.getItem(NAV_KEY) !== "0");
+      setPinned(localStorage.getItem(PIN_KEY) === "1");
     } catch { /* preferências locais opcionais */ }
   }, []);
-  const toggleNav = () => setNavOpen((open) => {
-    try { localStorage.setItem(NAV_KEY, open ? "0" : "1"); } catch { /* opcional */ }
-    return !open;
-  });
-  const toggleDense = () => setDense((value) => {
-    try { localStorage.setItem("norte:vcx-dense", value ? "0" : "1"); } catch { /* opcional */ }
-    return !value;
-  });
+  React.useEffect(() => {
+    if (!userId) return;
+    const read = () => setSeen(readDoneStudyIds(userId, "peca:"));
+    read();
+    return subscribeStudyProgress(read);
+  }, [userId]);
+  const remember = (key: string, on: boolean) => { try { localStorage.setItem(key, on ? "1" : "0"); } catch { /* opcional */ } };
+  const toggleNav = () => { remember(NAV_KEY, !navOpen); setNavOpen(!navOpen); };
+  const togglePin = () => { remember(PIN_KEY, !pinned); setPinned(!pinned); };
   const toggleFav = (id: string) => setFav((prev) => {
     const next = new Set(prev);
     if (next.has(id)) next.delete(id); else next.add(id);
     try { localStorage.setItem(FAV_KEY, JSON.stringify([...next])); } catch { /* opcional */ }
     return next;
   });
-  // A área usa o espaço real disponível abaixo da navegação global. A grade
-  // muda o número de peças por página, em vez de alongar a janela no desktop.
+  // A janela cabe na tela: a altura livre decide quantas fileiras entram por página, em vez de alongar a área.
   React.useLayoutEffect(() => {
     const root = rootRef.current;
     const grid = gridRef.current;
@@ -200,16 +184,15 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
     const fit = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        const signature = document.querySelector(".app-signature")?.getBoundingClientRect().height ?? 0;
         const viewport = window.visualViewport?.height ?? window.innerHeight;
-        const signature = document.querySelector(".app-signature");
-        const reserve = Math.max(16, (signature?.getBoundingClientRect().height ?? 0) + 12);
-        const available = Math.floor(viewport - Math.max(0, root.getBoundingClientRect().top) - reserve);
-        const fitted = window.innerWidth >= 900 && available >= 430;
-        root.style.height = fitted ? `${available}px` : "";
-        const width = grid.clientWidth;
-        const columns = Math.max(1, Math.min(dense ? (navOpen ? 5 : 7) : (navOpen ? 4 : 6), Math.floor((width + 12) / (dense ? (window.innerWidth < 600 ? 140 : 170) : 235))));
-        const rows = fitted ? Math.max(1, Math.min(3, Math.floor((grid.clientHeight + 12) / (dense ? 185 : 250)))) : 2;
-        setLayout((prev) => prev.columns === columns && prev.rows === rows && prev.fitted === fitted ? prev : { columns, rows, fitted });
+        const free = Math.floor(viewport - Math.max(0, root.getBoundingClientRect().top) - Math.max(isWide() ? 44 : 16, signature + 12));
+        const fitted = isWide() && free >= 380;
+        root.style.setProperty("--ev-free", fitted ? `${free}px` : "none");
+        const columns = Math.max(2, Math.floor((grid.clientWidth + PIECE.gap) / (PIECE.width + PIECE.gap)));
+        const space = free - (grid.getBoundingClientRect().top - root.getBoundingClientRect().top) - 52;
+        const rows = fitted ? Math.max(1, Math.min(4, Math.floor((space + PIECE.gap) / (PIECE.height + PIECE.gap)))) : 4;
+        setLayout((prev) => prev.columns === columns && prev.rows === rows && prev.space === space ? prev : { columns, rows, space: fitted ? space : 0 });
       });
     };
     fit();
@@ -223,7 +206,7 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
       window.removeEventListener("resize", fit);
       window.visualViewport?.removeEventListener("resize", fit);
     };
-  }, [dense, navOpen]);
+  }, []);
   const counts = React.useMemo(() => {
     const map = new Map<string, number>();
     for (const c of cards) map.set(c.area, (map.get(c.area) ?? 0) + 1);
@@ -235,206 +218,131 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
     norm(`${c.title} ${AREA[c.area]?.label ?? ""} ${c.sub ?? ""} ${KIND_SINGULAR[c.kind]} ${c.caption ?? ""} ${c.topic ? TOPIC_TITLE[c.topic] ?? "" : ""} ${c.body ? JSON.stringify(c.body) : ""}`).includes(q)
   ), [scope, q]);
   const catalog = React.useMemo(() => visualCatalog(matching, ESTUDO_PCAC_INDEX[area] ?? [], topic, fav), [matching, area, topic, fav]);
-  const shown = React.useMemo(() => filterFormat(catalog.selected, kind, fav)
-    .sort((a, b) => studyOrder(a) - studyOrder(b) || a.title.localeCompare(b.title, "pt-BR")), [catalog, kind, fav]);
+  const inOrder = (list: VisualCard[]) => list.sort((a, b) => studyOrder(a) - studyOrder(b) || a.title.localeCompare(b.title, "pt-BR"));
+  const shown = React.useMemo(() => inOrder(filterFormat(catalog.selected, kind, fav)), [catalog, kind, fav]);
   const perPage = layout.columns * layout.rows;
   const lastPage = Math.max(0, Math.ceil(shown.length / perPage) - 1);
   const currentPage = Math.min(page, lastPage);
   const start = currentPage * perPage;
   const visible = shown.slice(start, start + perPage);
-  const current = area === "all" ? null : AREA[area];
+  // Filtro com poucas peças: as fileiras que sobram mostram o resto da mesma disciplina.
+  const spare = (layout.rows - Math.ceil(visible.length / layout.columns)) * layout.columns;
+  const others = area !== "all" && !q && !lastPage && shown.length > 0 && spare > 0 && (kind !== "all" || topic !== "all")
+    ? inOrder(scope.filter((c) => !shown.includes(c))).slice(0, spare) : [];
+  // As peças crescem até ocupar a altura livre e mostram mais do conteúdo, em vez de deixar a tela vazia.
+  const usedRows = Math.ceil(visible.length / layout.columns) + (others.length ? Math.ceil(others.length / layout.columns) : 0);
+  const height = Math.round(Math.max(PIECE.height, Math.min(300, (layout.space - (others.length ? 40 : 0) - PIECE.gap * usedRows) / Math.max(1, usedRows))));
+  const face = height - 98;
+  const current = area === "all" ? null : AREA[area]!;
+  const topics = catalog.topics.filter((t) => t.count || t.id === topic);
+  const activeTopic = catalog.topics.find((t) => t.id === topic);
   const viewerIndex = viewerId ? shown.findIndex((c) => c.id === viewerId) : -1;
+  const isSeen = (c: VisualCard) => seen.has(pieceProgressId(c.id));
+  const seenCount = catalog.selected.filter(isSeen).length;
   React.useEffect(() => { setPage(0); }, [area, kind, topic, q, perPage]);
   const pickArea = (id: string) => {
     const next = initialCatalogSelection(id);
     setArea(next.area); setTopic(next.topic); setKind(next.kind); setQuery(next.query);
-    setFormatsOpen(true); setPage(0);
-    if (!quickOpen && window.innerWidth < 900) { setNavOpen(false); navToggleRef.current?.focus(); }
   };
-  const pickTopic = (id: string) => { setTopic(id); setKind("all"); setFormatsOpen(true); setPage(0); };
-  const clearFilters = () => pickArea("all");
+  const pickTopic = (id: string) => { setTopic(id); setKind("all"); };
+  const leaveNav = () => { if (!isWide()) { setNavOpen(false); navToggleRef.current?.focus(); } };
   const jumpToCard = (card: VisualCard) => {
-    const index = shown.findIndex((c) => c.id === card.id);
-    if (index < 0) pickArea(card.area);
+    if (!shown.some((c) => c.id === card.id)) pickArea(card.area);
     setViewerId(card.id);
   };
-  const packInfo = (c: VisualCard) => {
-    const pack = packageOf(cards, c);
-    return { pos: pack.findIndex((x) => x.id === c.id) + 1, total: pack.length };
-  };
-  const groups = [
-    { id: "basicos", label: "Conhecimentos básicos" },
-    { id: "juridicos", label: "Conhecimentos jurídicos" },
-    { id: "especificos", label: "Conhecimentos específicos" },
-    { id: "demais", label: "Outras disciplinas" },
-  ];
-  const filtered = area !== "all" || kind !== "all" || topic !== "all" || !!q;
+  const stage = STAGES.find((s) => s.id === kind);
+  const format = kind !== "all" && !stage ? kind === "fav" ? "Favoritos" : KIND_SINGULAR[kind as VisualKind] : null;
+  const filtered = area !== "all" || kind !== "all" || !!q;
+  const piece = (c: VisualCard) => (
+    <VisualPiece key={c.id} card={c} icon={KIND_ICON[c.kind]} kindLabel={KIND_SINGULAR[c.kind]} fav={fav.has(c.id)} seen={isSeen(c)}
+      detail={area === "all" ? AREA[c.area]?.label : topic === "all" && c.topic ? TOPIC_TITLE[c.topic] : c.sub} onFav={() => toggleFav(c.id)} onOpen={() => jumpToCard(c)} />
+  );
   return (
-    <section ref={rootRef} className={`vcx vcx-library${navOpen ? "" : " vcx--closed"}${dense ? " vcx--dense" : ""}${layout.fitted ? " vcx-library--fit" : ""}`} aria-label="Acervo visual">
-      <header className="vcx-bar">
-        <button ref={navToggleRef} type="button" className="vcx-icon vcl-navtoggle" onClick={toggleNav} aria-expanded={navOpen} aria-controls={navOpen ? "vcl-subject-panel" : undefined} aria-label={navOpen ? "Recolher disciplinas" : "Mostrar disciplinas"} title={navOpen ? "Recolher disciplinas" : "Mostrar disciplinas"}>
-          {navOpen ? <PanelLeftClose aria-hidden="true" /> : <PanelLeftOpen aria-hidden="true" />}<span>Disciplinas</span>
+    <section ref={rootRef} className="vcx ev" aria-label="Estudo visual" data-nav={navOpen || undefined} data-pinned={pinned || undefined} data-area={area}>
+      <header className="ev-bar">
+        <button ref={navToggleRef} type="button" className="ev-btn" onClick={toggleNav} aria-expanded={navOpen} aria-controls="ev-nav" aria-label={navOpen ? "Recolher disciplinas" : "Mostrar disciplinas"} title={navOpen ? "Recolher disciplinas" : "Mostrar disciplinas"}>
+          {navOpen ? <PanelLeftClose aria-hidden="true" /> : <PanelLeftOpen aria-hidden="true" />}
         </button>
-        <div className="vcx-title"><h1>Estudo visual</h1><p>{cards.length} peças · {counts.size} disciplinas</p></div>
+        <h1>Estudo visual</h1>
         {modeSwitch}
-        <button type="button" className="vcx-icon vcx-density" aria-pressed={!dense} aria-label={dense ? "Mostrar peças grandes" : "Mostrar miniaturas"} title={dense ? "Peças grandes" : "Miniaturas"} onClick={toggleDense}>
-          {dense ? <LayoutGrid aria-hidden="true" /> : <Grid3x3 aria-hidden="true" />}
-        </button>
-        <label className="vcx-search"><Search aria-hidden="true" /><input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setKind("all"); setTopic("all"); }} placeholder="Buscar assunto ou peça" aria-label="Buscar no acervo visual" /></label>
+        <label className="ev-search"><Search aria-hidden="true" /><input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setKind("all"); setTopic("all"); }} placeholder={current ? "Buscar nesta disciplina" : "Buscar assunto ou peça"} aria-label="Buscar no acervo visual" /></label>
+        <button type="button" className="ev-btn ev-toolsbtn" onClick={() => setSheet(true)} aria-expanded={sheet}><Wrench aria-hidden="true" /> Ferramentas</button>
       </header>
-      <div className="vcx-body">
-        {navOpen && <aside id="vcl-subject-panel" className="vcx-nav" aria-label="Disciplinas" onKeyDown={(event) => { if (event.key === "Escape") { toggleNav(); navToggleRef.current?.focus(); } }}>
-          <div className="vcl-navhead"><strong>Disciplinas</strong></div>
-          <div className="vcx-navlist">
-            <button type="button" className="vcx-area" aria-current={area === "all" || undefined} onClick={() => pickArea("all")}><Layers aria-hidden="true" /><span>Todas as disciplinas</span><small>{cards.length}</small></button>
-            {groups.map((group) => {
-              const subjects = VISUAL_AREAS.filter((a) => blockOf(a.id) === group.id);
-              if (!subjects.length) return null;
-              return <div key={group.id} className="vcl-navgroup"><h2>{group.label}</h2>{subjects.map((a) => <button key={a.id} type="button" className="vcx-area" aria-current={area === a.id || undefined} onClick={() => pickArea(a.id)} title={a.label}><i style={{ background: a.color }} /><span>{a.label}</span><small>{counts.get(a.id) ?? 0}</small></button>)}</div>;
-            })}
-          </div>
-          <details className="vcx-about"><summary><Info aria-hidden="true" /> Como estudar</summary><p>Comece pelos resumos, fixe com mapas e mnemônicos, revise com fichas e flashcards e conclua com checklists e questões. Abra qualquer peça para ler, ouvir, imprimir ou revisar.</p></details>
-        </aside>}
-        <section className="vcl-catalog" aria-label="Materiais do acervo">
-          <div className="vcl-toolbar vcl-toolbar--quick">
-            <div className="vcl-heading">
-              <div className="vcl-headingtext">
-                <h2>{current?.label ?? "Biblioteca visual"}</h2>
-                <span role="status" aria-live="polite">
-                  {shown.length} {shown.length === 1 ? "material" : "materiais"}
-                  {kind !== "all" && ` · ${kind === "fav" ? "Favoritos" : KIND_SINGULAR[kind]}`}
-                </span>
+      <div className="ev-body">
+        <aside id="ev-nav" className="ev-nav" aria-label="Disciplinas e assuntos" hidden={!navOpen} onKeyDown={(event) => { if (event.key === "Escape") { toggleNav(); navToggleRef.current?.focus(); } }}>
+          <button type="button" className="ev-area" aria-current={area === "all" || undefined} onClick={() => { pickArea("all"); leaveNav(); }}><span>Todas as disciplinas</span><small>{cards.length}</small></button>
+          {GROUPS.map((group) => {
+            const subjects = VISUAL_AREAS.filter((a) => blockOf(a.id) === group.id && (counts.get(a.id) ?? 0) > 0);
+            if (!subjects.length) return null;
+            return (
+              <div key={group.id} data-block={group.id}>
+                <h2>{group.label}</h2>
+                {subjects.map((a) => {
+                  const on = area === a.id;
+                  return (
+                    <React.Fragment key={a.id}>
+                      <button type="button" className="ev-area" aria-current={(on && topic === "all") || undefined} aria-expanded={on} onClick={() => pickArea(a.id)}><span>{a.label}</span><small>{counts.get(a.id)}</small></button>
+                      {on && (topics.length > 0 || catalog.general > 0) && (
+                        <ul className="ev-topics" aria-label={`Assuntos de ${a.label}`}>
+                          {topics.map((t) => <li key={t.id}><button type="button" aria-pressed={topic === t.id} onClick={() => { pickTopic(topic === t.id ? "all" : t.id); leaveNav(); }}><span>{t.title}</span><small>{t.count}</small></button></li>)}
+                          {catalog.general > 0 && <li><button type="button" aria-pressed={topic === "__geral"} onClick={() => { pickTopic(topic === "__geral" ? "all" : "__geral"); leaveNav(); }}><span>Visão geral</span><small>{catalog.general}</small></button></li>}
+                        </ul>
+                      )}
+                    </React.Fragment>
+                  );
+                })}
               </div>
-              <div className="vcl-quickactions">
-                {filtered && <button type="button" className="vcx-icon" onClick={clearFilters} aria-label="Limpar filtros" title="Limpar filtros"><X aria-hidden="true" /></button>}
-                <Dialog open={quickOpen} onOpenChange={setQuickOpen}>
-                  <DialogTrigger asChild>
-                    <button type="button" className="vcl-quicktrigger" aria-label="Acesso rápido" title="Acesso rápido">
-                      <SlidersHorizontal aria-hidden="true" /> <span>Acesso rápido</span>
-                      <ChevronRight aria-hidden="true" />
-                    </button>
-                  </DialogTrigger>
-                  <MaterialFinder
-                    cards={cards}
-                    scope={catalog.selected}
-                    area={area}
-                    topic={topic}
-                    topics={catalog.topics}
-                    hasGeneral={catalog.general > 0}
-                    kind={kind}
-                    fav={fav}
-                    icons={KIND_ICON}
-                    onArea={pickArea}
-                    onTopic={pickTopic}
-                    onKind={(id) => { setKind(id); setQuickOpen(false); }}
-                    onOpenCard={(card) => { setQuickOpen(false); jumpToCard(card); }}
-                    onClear={clearFilters}
-                    onClose={() => setQuickOpen(false)}
-                  />
-                </Dialog>
-              </div>
+            );
+          })}
+        </aside>
+        <section className="ev-main" aria-label="Peças do acervo">
+          <div className="ev-context">
+            <div className="ev-where">
+              <h2>{current?.label ?? "Todas as disciplinas"}</h2>
+              <p aria-live="polite">
+                {activeTopic ? `${activeTopic.title}, ` : topic === "__geral" ? "Visão geral, " : ""}{catalog.selected.length} {catalog.selected.length === 1 ? "peça" : "peças"}{seenCount > 0 && `, ${seenCount} ${seenCount === 1 ? "vista" : "vistas"}`}
+              </p>
+            </div>
+            {current && !navOpen && topics.length > 0 && (
+              <select className="ev-select" aria-label="Assunto" value={topic} onChange={(e) => pickTopic(e.target.value)}>
+                <option value="all">Todos os assuntos</option>
+                {topics.map((t) => <option key={t.id} value={t.id}>{t.title} ({t.count})</option>)}
+                {catalog.general > 0 && <option value="__geral">Visão geral ({catalog.general})</option>}
+              </select>
+            )}
+            {format && <button type="button" className="ev-chip" onClick={() => setKind("all")} aria-label={`Tirar o filtro ${format}`}>{format} <X aria-hidden="true" /></button>}
+            <div className="ev-stages" role="group" aria-label="Etapa do estudo">
+              <button type="button" aria-pressed={kind === "all"} onClick={() => setKind("all")}>Tudo <small>{catalog.selected.length}</small></button>
+              {catalog.stages.map((s) => <button key={s.id} type="button" data-stage={s.id} title={s.hint} disabled={!s.count} aria-pressed={kind === s.id} onClick={() => setKind(kind === s.id ? "all" : s.id)}>{s.label} <small>{s.count}</small></button>)}
             </div>
           </div>
-          {current && <VisualResources area={area} topic={topic} catalog={catalog} kind={kind} icons={KIND_ICON}
-            open={formatsOpen} onToggle={() => setFormatsOpen(!formatsOpen)} onTopic={pickTopic} onKind={setKind} />}
-          <div ref={gridRef} className="vcl-gridspace">
-            {shown.length ? <div className="vcl-grid" style={{ "--vcl-cols": layout.columns, "--vcl-rows": layout.rows } as React.CSSProperties}>{visible.map((c) => <CardThumb key={c.id} card={c} pack={packInfo(c)} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewerId(c.id)} onRemove={() => setToRemove(c)} showArea={area === "all"} />)}</div> : <div className="vcx-empty">{kind === "fav" ? <Star aria-hidden="true" /> : <Search aria-hidden="true" />}<strong>{kind === "fav" ? "Nenhum favorito encontrado" : "Nenhum material encontrado"}</strong><span>{kind === "fav" ? "Use a estrela de uma peça para guardar sua revisão." : "Altere os filtros ou busque outro assunto."}</span>{filtered && <button type="button" className="vcx-btn" onClick={clearFilters}>Ver todos os materiais</button>}{current && <Link to="/dashboard/estudo-pc-acre" search={{ area, topic: topic === "all" || topic === "__geral" ? undefined : topic } as never} className="vcx-btn">Estudar conteúdo do edital</Link>}</div>}
+          <div ref={gridRef} className="ev-gridspace" data-tall={height > 250 || undefined} style={{ "--ev-cols": layout.columns, "--ev-h": `${height}px`, "--ev-lines": Math.floor(face / 18) } as React.CSSProperties}>
+            {shown.length ? <div key={`${area}:${topic}:${kind}:${currentPage}`} className="ev-grid">{visible.map(piece)}</div> : (
+              <div className="ev-empty">
+                {kind === "fav" ? <Star aria-hidden="true" /> : <Search aria-hidden="true" />}
+                <strong>{kind === "fav" ? "Nenhum favorito aqui" : "Nenhuma peça encontrada"}</strong>
+                <span>{kind === "fav" ? "Toque na estrela de uma peça para guardá-la." : "Tente outra palavra ou veja todas as peças."}</span>
+                {filtered && <button type="button" className="ev-btn" onClick={() => pickArea("all")}>Ver todas as peças</button>}
+              </div>
+            )}
+            {others.length > 0 && <><h3 className="ev-more">Mais de {current!.label}</h3><div className="ev-grid">{others.map(piece)}</div></>}
           </div>
-          <footer className="vcl-pager">
-            <span>{shown.length ? `${start + 1}–${Math.min(start + perPage, shown.length)} de ${shown.length}` : "0 materiais"}</span>
-            <div role="group" aria-label="Paginação do acervo"><button type="button" className="vcx-icon" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)} aria-label="Página anterior"><ChevronLeft /></button><span>Página {currentPage + 1} de {lastPage + 1}</span><button type="button" className="vcx-icon" disabled={currentPage >= lastPage} onClick={() => setPage(currentPage + 1)} aria-label="Próxima página"><ChevronRight /></button></div>
-          </footer>
+          {lastPage > 0 && (
+            <footer className="ev-pager">
+              <span>{start + 1} a {Math.min(start + perPage, shown.length)} de {shown.length}</span>
+              <div role="group" aria-label="Páginas"><button type="button" className="ev-btn" disabled={currentPage === 0} onClick={() => setPage(currentPage - 1)} aria-label="Página anterior"><ChevronLeft aria-hidden="true" /></button>
+                <span aria-live="polite">{currentPage + 1} / {lastPage + 1}</span>
+                <button type="button" className="ev-btn" disabled={currentPage === lastPage} onClick={() => setPage(currentPage + 1)} aria-label="Próxima página"><ChevronRight aria-hidden="true" /></button></div>
+            </footer>
+          )}
         </section>
+        {sheet && <button type="button" className="ev-veil" aria-label="Fechar ferramentas" onClick={() => setSheet(false)} />}
+        <VisualTools area={area} topic={activeTopic?.id} topicTitle={activeTopic?.title} title={activeTopic?.title ?? current?.label ?? "Todas as disciplinas"} catalog={catalog} kind={kind} icons={KIND_ICON}
+          pinned={pinned} sheet={sheet} onPin={togglePin} onCloseSheet={() => setSheet(false)} onKind={setKind} onDeck={onDeck} />
       </div>
       {viewerIndex >= 0 && <Viewer cards={shown} allCards={cards} onJump={jumpToCard} index={viewerIndex} onIndex={(i) => setViewerId(shown[i]?.id ?? null)} onClose={() => { setPage(Math.floor(viewerIndex / perPage)); setViewerId(null); }} fav={fav} onFav={toggleFav} onRemove={(c) => { setViewerId(null); setToRemove(c); }} />}
       <OwnerRemoveDialog card={toRemove} onClose={() => setToRemove(null)} onRemoved={() => setViewerId(null)} />
     </section>
-  );
-}
-
-function CardThumb({
-  card,
-  pack,
-  fav,
-  onFav,
-  onOpen,
-  onRemove,
-  showArea,
-}: {
-  card: VisualCard;
-  pack?: { pos: number; total: number };
-  fav: boolean;
-  onFav: () => void;
-  onOpen: () => void;
-  onRemove?: (() => void) | undefined;
-  showArea?: boolean;
-}) {
-  const Icon = KIND_ICON[card.kind];
-  const a = AREA[card.area];
-  const seal = (
-    <span className="vcx-kind vc9-kind">
-      <Icon aria-hidden="true" />
-      {KIND_SINGULAR[card.kind]}
-    </span>
-  );
-  const orderBadge = pack && pack.total > 1 && (
-    <span className="vc9-order" title={`Peça ${pack.pos} de ${pack.total} no pacote do assunto`}>
-      {pack.pos}
-      <small>/{pack.total}</small>
-    </span>
-  );
-  return (
-    <article
-      className="vcx-card vc9-card"
-      data-block={blockOf(card.area)}
-      data-kind={card.kind}
-      style={{ "--c": a?.color ?? "var(--g)" } as React.CSSProperties}
-    >
-      <button type="button" className={`vcx-card__img${card.image ? "" : " vcx-card__img--text"}`} data-kind={card.kind} onClick={onOpen} aria-label={`Abrir ${card.title}`}>
-        {card.image ? (
-          <>
-            <img src={card.image} alt={card.alt} loading="lazy" decoding="async" />
-            {seal}
-            {orderBadge}
-          </>
-        ) : (
-          <span className="vc9-coverwrap" aria-hidden="true">
-            <span className="vc9-cover">
-              <CoverImg area={card.area} className="vc9-coverimg" />
-              <Icon className="vc9-cover__icon" />
-              <span className="vcl-cover-label">{KIND_SINGULAR[card.kind]}</span>
-              {orderBadge}
-            </span>
-            <span className="vc9-peek">
-              <span>{card.caption ?? card.alt}</span>
-              <small>{card.body?.[0]?.items?.[0] ?? card.body?.[0]?.p ?? card.body?.[0]?.alert ?? ""}</small>
-            </span>
-          </span>
-        )}
-        {/* Peça SVG já traz a assinatura gravada no arquivo: sem pílula duplicada. */}
-        {!isSignedInFile(card.image) && <MaterialSignature variant="overlay" claude={card.generatedWith === "claude"} gpt={card.generatedWith === "gpt"} />}
-      </button>
-      <div className="vcx-card__meta">
-        <div className="vcx-card__text">
-          <strong title={card.title}>{card.title}</strong>
-          <span>{KIND_SINGULAR[card.kind]}{showArea && a?.label ? ` · ${a.label}` : card.sub ? ` · ${card.sub}` : ""}</span>
-        </div>
-        <button
-          type="button"
-          className="vcx-fav"
-          aria-pressed={fav}
-          aria-label={fav ? "Remover dos favoritos" : "Favoritar"}
-          onClick={onFav}
-        >
-          <Star aria-hidden="true" />
-        </button>
-      </div>
-      {onRemove && (
-        <button type="button" className="vcx-remove" onClick={onRemove} aria-label={`Excluir definitivamente ${card.title}`} title="Excluir definitivamente">
-          <Trash2 aria-hidden="true" />
-        </button>
-      )}
-    </article>
   );
 }
 
