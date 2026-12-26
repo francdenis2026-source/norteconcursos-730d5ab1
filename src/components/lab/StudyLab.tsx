@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronsLeft, ChevronsRight } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import type { LabId } from "@/lib/lab/drills";
 import { Choice, Practice } from "./parts";
@@ -33,30 +33,46 @@ export default function StudyLab({ modeSwitch, lab, onLab }: { modeSwitch: React
     try { localStorage.setItem(NAV_COLLAPSE_KEY, v ? "0" : "1"); } catch { /* storage unavailable */ }
     return !v;
   });
+  // A bancada ocupa a altura livre da tela, inclusive em tela cheia; só o exercício rola por dentro.
+  const root = React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const fit = () => {
+      const free = Math.floor(window.innerHeight - Math.max(0, el.getBoundingClientRect().top) - 12);
+      el.style.setProperty("--lab-free", window.innerWidth > 900 && free >= 380 ? `${free}px` : "auto");
+    };
+    fit();
+    const late = window.setTimeout(fit, 400);
+    window.addEventListener("resize", fit);
+    return () => { window.clearTimeout(late); window.removeEventListener("resize", fit); };
+  }, []);
   return (
-    <div className="lab" data-group={current.group === "Lógica" ? "logica" : "matematica"}>
-      <header className="lab-head"><h1>Laboratório de lógica e matemática</h1>{modeSwitch}</header>
+    <div ref={root} className="lab" data-group={current.group === "Lógica" ? "logica" : "matematica"} data-nav={!navCollapsed || undefined}>
+      <header className="lab-bar">
+        <button type="button" className="lab-btn lab-navtoggle" onClick={toggleNav} aria-expanded={!navCollapsed} aria-controls="lab-nav" aria-label={navCollapsed ? "Mostrar as áreas" : "Recolher as áreas"} title={navCollapsed ? "Mostrar as áreas" : "Recolher as áreas"}>{navCollapsed ? <PanelLeftOpen aria-hidden="true" /> : <PanelLeftClose aria-hidden="true" />}</button>
+        <h1>Estudo visual</h1>{modeSwitch}
+      </header>
       <div className="lab-body">
-        <nav className="lab-nav" aria-label="Áreas do Laboratório" data-collapsed={navCollapsed || undefined}>
-          <button type="button" className="lab-nav__toggle" onClick={toggleNav} aria-label={navCollapsed ? "Expandir a lista de áreas" : "Recolher a lista de áreas"}>
-            {navCollapsed ? <ChevronsRight aria-hidden="true" /> : <><ChevronsLeft aria-hidden="true" /><span className="lab-nav__label">Recolher</span></>}
-          </button>
+        <nav id="lab-nav" className="lab-nav" aria-label="Áreas do Laboratório" hidden={navCollapsed}>
           {(["Lógica", "Matemática"] as const).map((g) => (
             <div key={g} data-g={g === "Lógica" ? "logica" : "matematica"}><h2>{g}</h2><ul>{LABS.filter((l) => l.group === g).map((l) => (
-              <li key={l.id}><button type="button" aria-current={l.id === current.id ? "page" : undefined} title={l.name} aria-label={navCollapsed ? l.name : undefined} onClick={() => onLab(l.id)}><span aria-hidden="true">{l.sym}</span><span className="lab-nav__label">{l.name}</span></button></li>
+              <li key={l.id}><button type="button" aria-current={l.id === current.id ? "page" : undefined} onClick={() => onLab(l.id)}><i aria-hidden="true">{l.sym}</i><span>{l.name}</span></button></li>
             ))}</ul></div>
           ))}
         </nav>
-        <label className="lab-pick">Área
-          <select value={current.id} onChange={(e) => onLab(e.target.value as LabId)}>
-            {(["Lógica", "Matemática"] as const).map((g) => <optgroup key={g} label={g}>{LABS.filter((l) => l.group === g).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>)}
-          </select>
-        </label>
-        <section className="lab-main-area" aria-labelledby="lab-title">
+        <section className="lab-panel" aria-labelledby="lab-title">
+          <label className="lab-pick"><span>Área</span>
+            <select value={current.id} onChange={(e) => onLab(e.target.value as LabId)}>
+              {(["Lógica", "Matemática"] as const).map((g) => <optgroup key={g} label={g}>{LABS.filter((l) => l.group === g).map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}</optgroup>)}
+            </select>
+          </label>
           <div className="lab-title"><div><h2 id="lab-title">{current.name}</h2><p>{current.text}</p></div>
             <Choice label="Explorar ou treinar" value={tab} onChange={setTab} options={[{ id: "explorar", label: "Explorar" }, { id: "treinar", label: "Treinar" }]} /></div>
-          <div className="lab-work" key={current.id + tab}>{tab === "treinar" ? <Practice id={current.id} /> : <current.Lab />}</div>
-          <footer className="lab-foot"><p>No edital do Investigador: {current.edital}. <Link to="/dashboard/painel-investigador" search={{ d: "raciocinio" } as never}>Ver as aulas e questões de prova</Link></p><MaterialSignature claude /></footer>
+          <div className="lab-work" key={current.id + tab}>
+            {tab === "treinar" ? <Practice id={current.id} /> : <current.Lab />}
+            <footer className="lab-foot"><p>No edital: {current.edital}. <Link to="/dashboard/painel-investigador" search={{ d: "raciocinio-logico" } as never}>Aulas e questões de prova</Link></p><MaterialSignature claude /></footer>
+          </div>
         </section>
       </div>
     </div>

@@ -1,0 +1,37 @@
+/* Menus suspensos da barra do topo e os demais do site: colunas alinhadas, linhas de mesma altura, abertura curta. */
+@layer nc-interface {
+  html body .nc-menu:not(#_):not(#__):not(#___):not(#____) {
+    --tone: oklch(.53 .11 75); --mut: color-mix(in oklab, var(--foreground) 70%, var(--card));
+    display: grid !important; grid-template-columns: 17.5rem !important; width: auto !important; min-width: 0 !important; max-width: calc(100vw - 24px) !important; max-height: min(var(--radix-dropdown-menu-content-available-height), 40rem) !important; padding: .375rem !important; border: 1px solid var(--border) !important; border-radius: .75rem !important; background: var(--card) !important; color: var(--foreground) !important; overflow: hidden auto !important; scrollbar-width: thin;
+    &[data-cols="2"] { grid-template-columns: repeat(2, 17.75rem) !important; }
+    &[data-cols="3"] { grid-template-columns: repeat(3, 16.25rem) !important; }
+    & section { display: grid !important; align-content: start !important; gap: .125rem !important; min-width: 0 !important; padding: 0 !important; background: none !important; }
+    & section + section { margin-left: .375rem !important; padding-left: .375rem !important; border-left: 1px solid var(--border) !important; }
+    & section[data-tone="read"] { --tone: oklch(.5 .12 255); } & section[data-tone="use"] { --tone: oklch(.48 .1 178); } & section[data-tone="exam"] { --tone: oklch(.52 .15 30); }
+    & section > :not([role="menuitem"]) { padding: .375rem .5rem .25rem !important; color: var(--tone) !important; font-size: .8125rem !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: 0 !important; text-transform: none !important; }
+    & [role="menuitem"] { position: relative !important; display: grid !important; grid-template-columns: 2rem minmax(0, 1fr) !important; align-items: center !important; gap: .625rem !important; width: 100% !important; height: 3.125rem !important; min-height: 0 !important; margin: 0 !important; padding: 0 .5rem !important; border: 0 !important; border-radius: .5rem !important; background: none !important; box-shadow: none !important; color: var(--foreground) !important; font: inherit !important; text-align: left !important; transform: none !important; cursor: pointer !important; transition: background-color .12s ease-out !important; }
+    & i { display: grid !important; place-items: center !important; width: 2rem !important; height: 2rem !important; border-radius: .4375rem !important; background: color-mix(in oklab, var(--tone) 15%, var(--card)) !important; }
+    & i svg.lucide, & i svg.lucide * { width: 1.0625rem; height: 1.0625rem; color: var(--tone) !important; stroke: var(--tone) !important; }
+    & [role="menuitem"] > span { display: grid !important; gap: .0625rem !important; min-width: 0 !important; }
+    & :is(b, small) { overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; letter-spacing: 0 !important; text-transform: none !important; }
+    & b { color: var(--foreground) !important; font-size: .875rem !important; font-weight: 600 !important; line-height: 1.3 !important; }
+    & small { color: var(--mut) !important; font-size: .78125rem !important; font-weight: 450 !important; line-height: 1.35 !important; }
+    & [role="menuitem"]:is(:hover, :focus, [data-highlighted]) { background: color-mix(in oklab, var(--foreground) 7%, var(--card)) !important; color: var(--foreground) !important; outline: none !important; }
+    & [role="menuitem"]:focus-visible { box-shadow: inset 0 0 0 2px var(--tone) !important; }
+    & [role="menuitem"][data-current] { background: color-mix(in oklab, var(--tone) 13%, var(--card)) !important; }
+    & [data-current] b { font-weight: 700 !important; } & [data-current] i { background: var(--tone) !important; } & [data-current] i svg.lucide, & [data-current] i svg.lucide * { color: var(--card) !important; stroke: var(--card) !important; }
+  }
+  html.dark body .nc-menu:not(#_):not(#__):not(#___):not(#____) { --tone: oklch(.82 .11 85); & section[data-tone="read"] { --tone: oklch(.78 .1 250); } & section[data-tone="use"] { --tone: oklch(.82 .1 178); } & section[data-tone="exam"] { --tone: oklch(.79 .12 40); } }
+  @media (max-width: 60rem) {
+    html body .nc-menu:not(#_):not(#__):not(#___):not(#____):is([data-cols="2"], [data-cols="3"]) { grid-template-columns: min(20rem, calc(100vw - 40px)) !important; & section + section { margin: .375rem 0 0 !important; padding: .25rem 0 0 !important; border-left: 0 !important; border-top: 1px solid var(--border) !important; } }
+  }
+  /* Todos os menus abrem juntos, de uma vez, saindo do botão: sem cascata de itens nem salto. */
+  html body [data-radix-popper-content-wrapper] > [role="menu"]:not(#_):not(#__):not(#___):not(#____) { transform-origin: var(--radix-dropdown-menu-content-transform-origin) !important;
+    &[data-state="open"] { animation: menu-open .14s cubic-bezier(.2, .8, .3, 1) !important; }
+    &[data-state="closed"] { animation: menu-close .09s ease-in forwards !important; }
+    & [role="menuitem"] { animation: none !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { html body [data-radix-popper-content-wrapper] > [role="menu"]:not(#_):not(#__):not(#___):not(#____)[data-state] { animation-duration: .01ms !important; } }
+}
+@keyframes menu-open { from { opacity: 0; transform: translateY(-4px) scale(.985); } }
+@keyframes menu-close { to { opacity: 0; } }

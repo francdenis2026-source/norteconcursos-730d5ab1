@@ -118,37 +118,73 @@ const NavButton = React.forwardRef<
 
 const describe = (item: NavigationItem) => navigationDetails(item).description;
 
-/** Conteúdo de um menu: o primeiro bloco explica cada destino; o segundo lista o restante em colunas. */
-function MenuPanel({ groups: source, tone, currentKey }: { groups: [string, NavigationItem[]][]; tone?: string | undefined; currentKey?: string | undefined }) {
-  // O bloco menor vem primeiro, com explicações: as duas metades ficam da mesma altura.
-  const groups = [...source].sort((a, b) => a[1].length - b[1].length);
-  const lead = groups[0]?.[1].length ?? 0;
+/** No menu, o texto de apoio cabe em uma linha; a descrição completa continua na busca. */
+const MENU_TEXT: Record<string, string> = {
+  "/dashboard/painel-investigador": "Disciplinas do cargo, aula e treino",
+  "/dashboard/mapa-idecan": "O que mais cai e quanto vale",
+  "/dashboard/pc-acre-edital": "Marque o que já estudou",
+  "/dashboard/inteligencia-idecan": "Assuntos e pesos por banca",
+  "/dashboard/cruzamento-provas-pc-2026": "Assuntos que se repetem",
+  "/dashboard/material": "Aulas de todas as disciplinas",
+  "/dashboard/library": "Leis artigo por artigo",
+  "/dashboard/leis": "Ache a lei por número ou tema",
+  "/dashboard/dicionario": "Termos técnicos explicados",
+  "/dashboard/flashcards": "Peças do acervo e Laboratório",
+  "/dashboard/media": "Aulas em vídeo e áudio",
+  "/dashboard/ctb": "Multas, pontos e resoluções",
+  "/dashboard/calculadora-penal": "Cálculo de pena e prazos",
+  "/dashboard/disciplinas": "Matéria por matéria, com foco",
+  "/dashboard/trilhas": "Aulas em sequência",
+  "/dashboard/essays": "Temas, critérios e treino",
+  "/dashboard/question-trainer": "Responda e aprenda na hora",
+  "/dashboard/errors": "Reveja o que você errou",
+  "/dashboard/notebooks": "Questões separadas por você",
+  "/dashboard/bateria-idecan": "Lista de questões para imprimir",
+  "/dashboard/question-codes": "Ache uma questão pelo código",
+  "/dashboard/ai-solver": "Resolução passo a passo",
+  "/dashboard/question-bank": "Provas oficiais para resolver",
+  "/dashboard/mock-exams": "Tempo e ritmo de prova",
+  "/dashboard/student-exams": "Provas que você já fez",
+  "/dashboard/performance": "Resultados e evolução",
+  "/dashboard/ranking": "Sua posição entre os alunos",
+  "/dashboard/medals": "Conquistas por constância",
+  "/dashboard/subscriptions": "Plano, uso e pagamento",
+  "/dashboard/profile": "Seus dados e preferências",
+  "/dashboard/study-coach": "Sua semana de estudo",
+  "/dashboard/plano-estudo-pcac": "O edital dia a dia",
+};
+/** Material didático tem duas intenções: ler e usar. Separadas, cada coluna fica curta. */
+const TO_READ = ["/dashboard/material", "/dashboard/library", "/dashboard/leis", "/dashboard/dicionario"];
+const columnsOf = ([name, list]: [string, NavigationItem[]]): { name: string; tone: string; list: NavigationItem[] }[] =>
+  name === "Material didático" && list.length > 5
+    ? [
+        { name: "Ler e consultar", tone: "read", list: list.filter((item) => TO_READ.includes(item.href)) },
+        { name: "Ver e praticar", tone: "use", list: list.filter((item) => !TO_READ.includes(item.href)) },
+      ]
+    : [{ name, tone: { Questões: "use", Provas: "exam", "Central de Estudos": "study" }[name] ?? "main", list }];
+
+/** Um menu: uma coluna por assunto, com linhas da mesma altura. */
+function MenuPanel({ groups, currentKey }: { groups: [string, NavigationItem[]][]; currentKey?: string | undefined }) {
+  const columns = groups.flatMap(columnsOf);
   return (
-    <DropdownMenuContent align="start" sideOffset={8} className="nc-menu" data-tone={tone} data-split={groups.length > 1 || undefined} data-wide={(groups.length === 1 && lead > 5) || undefined}>
-      {groups.map(([name, list], index) => (
-        <section key={name} aria-label={name}>
-          {groups.length > 1 && <DropdownMenuLabel>{name}</DropdownMenuLabel>}
-          <div>
-            {list.map((item) => {
-              const selected = currentKey === navigationKey(item);
-              const button = (
-                <DropdownMenuItem asChild data-current={selected || undefined}>
-                  <NavButton to={item.href} search={item.search ?? {}} aria-current={selected ? "page" : undefined}>
-                    <item.icon aria-hidden="true" />
-                    <span>
-                      <b>{item.label}</b>
-                      {index === 0 && <small>{describe(item)}</small>}
-                    </span>
-                  </NavButton>
-                </DropdownMenuItem>
-              );
-              return index === 0 ? (
-                <React.Fragment key={navigationKey(item)}>{button}</React.Fragment>
-              ) : (
-                <AreaHint key={navigationKey(item)} side="right" align="start" description={describe(item)}>{button}</AreaHint>
-              );
-            })}
-          </div>
+    <DropdownMenuContent align="start" sideOffset={6} collisionPadding={12} className="nc-menu" data-cols={columns.length}>
+      {columns.map(({ name, tone, list }) => (
+        <section key={name} aria-label={name} data-tone={tone}>
+          {columns.length > 1 && <DropdownMenuLabel>{name}</DropdownMenuLabel>}
+          {list.map((item) => {
+            const selected = currentKey === navigationKey(item);
+            return (
+              <DropdownMenuItem key={navigationKey(item)} asChild data-current={selected || undefined}>
+                <NavButton to={item.href} search={item.search ?? {}} aria-current={selected ? "page" : undefined}>
+                  <i aria-hidden="true"><item.icon /></i>
+                  <span>
+                    <b>{item.label}</b>
+                    <small>{MENU_TEXT[item.href] ?? describe(item)}</small>
+                  </span>
+                </NavButton>
+              </DropdownMenuItem>
+            );
+          })}
         </section>
       ))}
     </DropdownMenuContent>
@@ -180,8 +216,6 @@ export function StudentTopNavigation({
   const isHome = pathname === "/dashboard" || pathname === "/dashboard/";
   const isPlanningPage =
     pathname === "/dashboard/study-coach" || pathname === "/dashboard/cronograma";
-  const isCoachActive = isPlanningPage && pathname === "/dashboard/study-coach";
-  const isScheduleActive = isPlanningPage && pathname === "/dashboard/cronograma";
   const section = sections.find((candidate) => current && candidate.groups.includes(current.group));
   const activeEdital = hasActiveEdital(useStudentObjective(user?.id, isHome).data);
   // Na home, as categorias abrem os seus submenus. Dentro das páginas, apenas
@@ -309,24 +343,13 @@ export function StudentTopNavigation({
                     </button>
                   </DropdownMenuTrigger>
                 </AreaHint>
-                <DropdownMenuContent align="start" sideOffset={8} className="nc-menu" data-tone="gold">
-                  <section aria-label="Planejamento">
-                    <div>
-                      <DropdownMenuItem asChild data-current={isCoachActive || undefined}>
-                        <NavButton to="/dashboard/study-coach" aria-current={isCoachActive ? "page" : undefined}>
-                          <Sparkles aria-hidden="true" />
-                          <span><b>Meu plano</b><small>Disponibilidade e distribuição da semana.</small></span>
-                        </NavButton>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem asChild data-current={isScheduleActive || undefined}>
-                        <NavButton to="/dashboard/plano-estudo-pcac" aria-current={isScheduleActive ? "page" : undefined}>
-                          <CalendarClock aria-hidden="true" />
-                          <span><b>Plano de estudo</b><small>O edital dia a dia até a prova.</small></span>
-                        </NavButton>
-                      </DropdownMenuItem>
-                    </div>
-                  </section>
-                </DropdownMenuContent>
+                <MenuPanel
+                  groups={[["Planejamento", [
+                    { group: "Planejamento", label: "Meu plano", icon: Sparkles, href: "/dashboard/study-coach" },
+                    { group: "Planejamento", label: "Plano de estudo", icon: CalendarClock, href: "/dashboard/plano-estudo-pcac" },
+                  ]]]}
+                  currentKey={current ? navigationKey(current) : undefined}
+                />
               </DropdownMenu>
             )}
           </>
@@ -366,7 +389,6 @@ export function StudentTopNavigation({
                       const list = groupEntries.filter((item) => item.group === name);
                       return list.length ? [[name, list]] : [];
                     })}
-                    tone={candidate.tone}
                   />
                 </DropdownMenu>
               );
@@ -423,7 +445,7 @@ export function StudentTopNavigation({
                         />
                       </button>
                     </DropdownMenuTrigger>
-                  <MenuPanel groups={[[group, groupEntries]]} tone={section?.tone} currentKey={current ? navigationKey(current) : undefined} />
+                  <MenuPanel groups={[[group, groupEntries]]} currentKey={current ? navigationKey(current) : undefined} />
                 </DropdownMenu>
               );
             })}
