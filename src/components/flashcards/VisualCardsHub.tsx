@@ -5,6 +5,8 @@ import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import { MaterialFinder } from "@/components/flashcards/MaterialFinder";
+import { filterFormat, initialCatalogSelection, visualCatalog } from "@/lib/visualCatalog";
+import { VisualResources } from "@/components/flashcards/VisualResources";
 import {
   BookOpen,
   Brain,
@@ -51,7 +53,6 @@ import { ESTUDO_PCAC_INDEX } from "@/data/estudoPcAcIndex";
 import {
   VISUAL_AREAS,
   VISUAL_CARDS,
-  VISUAL_KINDS,
   type VisualBlock,
   type VisualCard,
   type VisualKind,
@@ -150,6 +151,7 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
   const [kind, setKind] = React.useState<VisualKind | "all" | "fav">("all");
   const [query, setQuery] = React.useState("");
   const [quickOpen, setQuickOpen] = React.useState(false);
+  const [formatsOpen, setFormatsOpen] = React.useState(true);
   const [topic, setTopic] = React.useState(startArea !== "all" && initialTopic && [...VISUAL_CARDS, ...PACKAGE_CARDS].some((c) => c.area === startArea && c.topic === initialTopic) ? initialTopic : "all");
   const [fav, setFav] = React.useState<Set<string>>(() => new Set());
   const [navOpen, setNavOpen] = React.useState(false);
@@ -228,21 +230,13 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
     return map;
   }, [cards]);
   const scope = React.useMemo(() => cards.filter((c) => area === "all" || c.area === area), [cards, area]);
-  const topics = area === "all" ? [] : ESTUDO_PCAC_INDEX[area] ?? [];
-  const knownTopics = new Set(topics.map((t) => t.id));
-  const topicScope = scope.filter((c) => topic === "all" || (topic === "__geral" ? !c.topic || !knownTopics.has(c.topic) : c.topic === topic));
   const q = norm(query.trim());
-  const shown = React.useMemo(() => scope
-    .filter((c) =>
-      (kind === "all" || (kind === "fav" ? fav.has(c.id) : c.kind === kind)) &&
-      (topic === "all" || (topic === "__geral" ? !c.topic || !knownTopics.has(c.topic) : c.topic === topic)) &&
-      (!q || norm(`${c.title} ${AREA[c.area]?.label ?? ""} ${c.sub ?? ""} ${KIND_SINGULAR[c.kind]} ${c.caption ?? ""} ${c.topic ? TOPIC_TITLE[c.topic] ?? "" : ""} ${c.body ? JSON.stringify(c.body) : ""}`).includes(q))
-    )
-    .sort((a, b) => studyOrder(a) - studyOrder(b) || a.title.localeCompare(b.title, "pt-BR")),
-    // knownTopics deriva unicamente da disciplina selecionada.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [scope, kind, topic, fav, q, area],
-  );
+  const matching = React.useMemo(() => !q ? scope : scope.filter((c) =>
+    norm(`${c.title} ${AREA[c.area]?.label ?? ""} ${c.sub ?? ""} ${KIND_SINGULAR[c.kind]} ${c.caption ?? ""} ${c.topic ? TOPIC_TITLE[c.topic] ?? "" : ""} ${c.body ? JSON.stringify(c.body) : ""}`).includes(q)
+  ), [scope, q]);
+  const catalog = React.useMemo(() => visualCatalog(matching, ESTUDO_PCAC_INDEX[area] ?? [], topic, fav), [matching, area, topic, fav]);
+  const shown = React.useMemo(() => filterFormat(catalog.selected, kind, fav)
+    .sort((a, b) => studyOrder(a) - studyOrder(b) || a.title.localeCompare(b.title, "pt-BR")), [catalog, kind, fav]);
   const perPage = layout.columns * layout.rows;
   const lastPage = Math.max(0, Math.ceil(shown.length / perPage) - 1);
   const currentPage = Math.min(page, lastPage);
@@ -252,15 +246,16 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
   const viewerIndex = viewerId ? shown.findIndex((c) => c.id === viewerId) : -1;
   React.useEffect(() => { setPage(0); }, [area, kind, topic, q, perPage]);
   const pickArea = (id: string) => {
-    setArea(id);
-    setTopic("all");
-    setPage(0);
-    if (window.innerWidth < 900) { setNavOpen(false); navToggleRef.current?.focus(); }
+    const next = initialCatalogSelection(id);
+    setArea(next.area); setTopic(next.topic); setKind(next.kind); setQuery(next.query);
+    setFormatsOpen(true); setPage(0);
+    if (!quickOpen && window.innerWidth < 900) { setNavOpen(false); navToggleRef.current?.focus(); }
   };
-  const clearFilters = () => { setArea("all"); setTopic("all"); setKind("all"); setQuery(""); setPage(0); };
+  const pickTopic = (id: string) => { setTopic(id); setKind("all"); setFormatsOpen(true); setPage(0); };
+  const clearFilters = () => pickArea("all");
   const jumpToCard = (card: VisualCard) => {
     const index = shown.findIndex((c) => c.id === card.id);
-    if (index < 0) { setArea(card.area); setTopic("all"); setKind("all"); setQuery(""); }
+    if (index < 0) pickArea(card.area);
     setViewerId(card.id);
   };
   const packInfo = (c: VisualCard) => {
@@ -285,7 +280,7 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
         <button type="button" className="vcx-icon vcx-density" aria-pressed={!dense} aria-label={dense ? "Mostrar peças grandes" : "Mostrar miniaturas"} title={dense ? "Peças grandes" : "Miniaturas"} onClick={toggleDense}>
           {dense ? <LayoutGrid aria-hidden="true" /> : <Grid3x3 aria-hidden="true" />}
         </button>
-        <label className="vcx-search"><Search aria-hidden="true" /><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar assunto ou peça" aria-label="Buscar no acervo visual" /></label>
+        <label className="vcx-search"><Search aria-hidden="true" /><input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setKind("all"); setTopic("all"); }} placeholder="Buscar assunto ou peça" aria-label="Buscar no acervo visual" /></label>
       </header>
       <div className="vcx-body">
         {navOpen && <aside id="vcl-subject-panel" className="vcx-nav" aria-label="Disciplinas" onKeyDown={(event) => { if (event.key === "Escape") { toggleNav(); navToggleRef.current?.focus(); } }}>
@@ -308,31 +303,30 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
                 <span role="status" aria-live="polite">
                   {shown.length} {shown.length === 1 ? "material" : "materiais"}
                   {kind !== "all" && ` · ${kind === "fav" ? "Favoritos" : KIND_SINGULAR[kind]}`}
-                  {topic !== "all" && ` · ${topic === "__geral" ? "Visão geral" : TOPIC_TITLE[topic] ?? "Assunto selecionado"}`}
                 </span>
               </div>
               <div className="vcl-quickactions">
                 {filtered && <button type="button" className="vcx-icon" onClick={clearFilters} aria-label="Limpar filtros" title="Limpar filtros"><X aria-hidden="true" /></button>}
                 <Dialog open={quickOpen} onOpenChange={setQuickOpen}>
                   <DialogTrigger asChild>
-                    <button type="button" className="vcl-quicktrigger">
+                    <button type="button" className="vcl-quicktrigger" aria-label="Acesso rápido" title="Acesso rápido">
                       <SlidersHorizontal aria-hidden="true" /> <span>Acesso rápido</span>
                       <ChevronRight aria-hidden="true" />
                     </button>
                   </DialogTrigger>
                   <MaterialFinder
                     cards={cards}
-                    scope={topicScope}
+                    scope={catalog.selected}
                     area={area}
                     topic={topic}
-                    topics={topics.map((t) => ({ id: t.id, title: t.title, count: scope.filter((c) => c.topic === t.id).length }))}
-                    hasGeneral={scope.some((c) => !c.topic || !knownTopics.has(c.topic))}
+                    topics={catalog.topics}
+                    hasGeneral={catalog.general > 0}
                     kind={kind}
                     fav={fav}
                     icons={KIND_ICON}
-                    onArea={(id) => { setArea(id); setTopic("all"); setPage(0); }}
-                    onTopic={setTopic}
-                    onKind={(id) => { setKind(id); setQuery(""); setQuickOpen(false); }}
+                    onArea={pickArea}
+                    onTopic={pickTopic}
+                    onKind={(id) => { setKind(id); setQuickOpen(false); }}
                     onOpenCard={(card) => { setQuickOpen(false); jumpToCard(card); }}
                     onClear={clearFilters}
                     onClose={() => setQuickOpen(false)}
@@ -341,6 +335,8 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
               </div>
             </div>
           </div>
+          {current && <VisualResources area={area} topic={topic} catalog={catalog} kind={kind} icons={KIND_ICON}
+            open={formatsOpen} onToggle={() => setFormatsOpen(!formatsOpen)} onTopic={pickTopic} onKind={setKind} />}
           <div ref={gridRef} className="vcl-gridspace">
             {shown.length ? <div className="vcl-grid" style={{ "--vcl-cols": layout.columns, "--vcl-rows": layout.rows } as React.CSSProperties}>{visible.map((c) => <CardThumb key={c.id} card={c} pack={packInfo(c)} fav={fav.has(c.id)} onFav={() => toggleFav(c.id)} onOpen={() => setViewerId(c.id)} onRemove={() => setToRemove(c)} showArea={area === "all"} />)}</div> : <div className="vcx-empty">{kind === "fav" ? <Star aria-hidden="true" /> : <Search aria-hidden="true" />}<strong>{kind === "fav" ? "Nenhum favorito encontrado" : "Nenhum material encontrado"}</strong><span>{kind === "fav" ? "Use a estrela de uma peça para guardar sua revisão." : "Altere os filtros ou busque outro assunto."}</span>{filtered && <button type="button" className="vcx-btn" onClick={clearFilters}>Ver todos os materiais</button>}{current && <Link to="/dashboard/estudo-pc-acre" search={{ area, topic: topic === "all" || topic === "__geral" ? undefined : topic } as never} className="vcx-btn">Estudar conteúdo do edital</Link>}</div>}
           </div>

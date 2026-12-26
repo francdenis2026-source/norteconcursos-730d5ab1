@@ -1,5 +1,6 @@
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
+import { countFormats } from "@/lib/visualCatalog";
 import { ArrowRight, GraduationCap, Search, Star, Target, Timer, type LucideIcon } from "lucide-react";
 import { DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { VISUAL_AREAS, VISUAL_KINDS, type VisualCard, type VisualKind } from "@/data/visualCards";
@@ -79,11 +80,7 @@ export function MaterialFinder({
     for (const card of cards) map.set(card.area, (map.get(card.area) ?? 0) + 1);
     return map;
   }, [cards]);
-  const byKind = React.useMemo(() => {
-    const map = new Map<VisualKind, number>();
-    for (const card of scope) map.set(card.kind, (map.get(card.kind) ?? 0) + 1);
-    return map;
-  }, [scope]);
+  const byKind = React.useMemo(() => countFormats(scope), [scope]);
   const found = term
     ? scope.filter((c) => norm(`${c.title} ${c.sub ?? ""} ${KIND[c.kind].label} ${AREA[c.area]?.label ?? ""}`).includes(term))
     : [];

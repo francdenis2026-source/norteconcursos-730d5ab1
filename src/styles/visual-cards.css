@@ -805,8 +805,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 @media(prefers-reduced-motion:reduce){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcx-card{transition:none}}
 
 
-/* Acesso rápido: as categorias deixam o painel principal e vivem em uma
-   janela acessível, de seleção por linhas, sem pílulas ou múltiplos botões. */
+/* Acesso rápido mantém a busca avançada e o acesso a todas as disciplinas. */
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-toolbar--quick{gap:0}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-toolbar--quick .vcl-heading{align-items:center;gap:12px;min-width:0}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-library .vcl-headingtext{display:grid;gap:3px;min-width:0}

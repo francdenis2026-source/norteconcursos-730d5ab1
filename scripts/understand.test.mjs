@@ -1,3 +1,4 @@
+import { visualCatalog, filterFormat, initialCatalogSelection } from "../src/lib/visualCatalog.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -132,4 +133,37 @@ test("Teste rápido: toda explicação cadastrada encontra a pergunta da aula e 
     checked += Object.keys(quiz).length;
   }
   assert.ok(checked >= 278);
+});
+
+test("Estudo visual: formatos e favoritos seguem a disciplina e o assunto, não o filtro de formato", () => {
+  const scope = [...VISUAL_CARDS, ...PACKAGE_CARDS].filter((c) => c.area === "const");
+  const topics = ESTUDO_PCAC_INDEX.const;
+  const fav = new Set(["nc-mnemonico-const-formal-de-pedra"]);
+  const catalog = visualCatalog(scope, topics, "all", fav);
+  assert.equal(catalog.formats.reduce((total, f) => total + f.count, 0), scope.length);
+  const mnemonics = filterFormat(catalog.selected, "mnemonico", fav);
+  assert.equal(mnemonics.length, catalog.formats.find((f) => f.id === "mnemonico").count);
+  assert.ok(mnemonics.some((c) => fav.has(c.id)));
+  const pf = visualCatalog(scope, topics, "const_pf", fav);
+  assert.ok(pf.selected.every((c) => c.topic === "const_pf"));
+  assert.equal(pf.favorites, 1);
+  assert.deepEqual(filterFormat(pf.selected, "fav", fav).map((c) => c.id), [...fav]);
+  const other = visualCatalog(scope, topics, "const_dir", fav);
+  assert.equal(other.favorites, 0);
+  assert.equal(other.formats.length, new Set(other.selected.map((c) => c.kind)).size);
+  assert.deepEqual(initialCatalogSelection("port"), { area: "port", topic: "all", kind: "all", query: "" });
+});
+
+test("Estudo visual: a busca e a remoção de peças não deixam botões com contagens antigas", () => {
+  const cards = [{ id: "a", kind: "resumo", topic: "t" }, { id: "b", kind: "ficha" }, { id: "c", kind: "resumo", topic: "antigo" }];
+  const topics = [{ id: "t", title: "Tema" }];
+  const fav = new Set(["a"]);
+  const general = visualCatalog(cards, topics, "__geral", fav);
+  assert.equal(general.general, 2);
+  assert.deepEqual(general.selected.map((c) => c.id), ["b", "c"]);
+  const filtered = visualCatalog(cards.slice(1, 2), topics, "all", fav);
+  assert.equal(filtered.topics[0].count, 0);
+  assert.equal(filtered.favorites, 0);
+  assert.deepEqual(filtered.formats.map((f) => f.id), ["ficha"]);
+  assert.equal(visualCatalog([], topics, "all", fav).formats.length, 0);
 });
