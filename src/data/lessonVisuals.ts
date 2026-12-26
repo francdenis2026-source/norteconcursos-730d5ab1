@@ -300,9 +300,39 @@ const classificacaoCF = `<h3>Classificação da Constituição de 1988</h3>
 <p><b>Na prova:</b> se a ordem for origem, forma, extensão e estabilidade, use P, E, A e R. A ordem do enunciado prevalece sobre a do macete.</p>
 <p><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60" target="_blank" rel="noopener noreferrer">CF/88, art. 60</a> · <a href="https://lexcultccjf.trf2.jus.br/index.php/LexCult/pt_BR/article/download/291/202/#page=15" target="_blank" rel="noopener noreferrer">Classificação doutrinária (LexCult)</a></p>`;
 
+const clausulasPetreas = `<h3>Cláusulas pétreas</h3>
+<p>O art. 60, § 4º, impede que o Congresso delibere sobre uma proposta de emenda que tenda a abolir qualquer uma destas quatro proteções. Use as pedras de <b>FVSD</b> para lembrar a ordem dos incisos:</p>
+<ul>
+<li><b>F — Forma federativa de Estado</b> (I).</li>
+<li><b>V — Voto direto, secreto, universal e periódico</b> (II).</li>
+<li><b>S — Separação dos Poderes</b> (III).</li>
+<li><b>D — Direitos e garantias individuais</b> (IV).</li>
+</ul>
+<p><b>Na prova:</b> uma proposta que torne o voto indireto como regra atinge o inciso II. Já a obrigatoriedade do voto, prevista no art. 14, § 1º, não aparece na lista do § 4º do art. 60.</p>
+<p><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60" target="_blank" rel="noopener noreferrer">CF/88, art. 60, § 4º</a></p>`;
+
+const direitosPoliticos = `<h3>Perda ou suspensão de direitos políticos</h3>
+<p>O art. 15 proíbe a cassação de direitos políticos. O mnemônico <b>RICCI + P</b> reúne as seis hipóteses de perda ou suspensão. As letras seguem a ordem do macete, não a dos incisos:</p>
+<ul>
+<li><b>R — Recusa</b> de cumprir obrigação a todos imposta ou prestação alternativa, nos termos do art. 5º, VIII (IV).</li>
+<li><b>I — Improbidade administrativa</b>, nos termos do art. 37, § 4º (V).</li>
+<li><b>C — Cancelamento da naturalização</b> por sentença transitada em julgado (I).</li>
+<li><b>C — Condenação criminal</b> transitada em julgado, enquanto durarem seus efeitos (III).</li>
+<li><b>I — Incapacidade civil absoluta</b> (II).</li>
+<li><b>P — Prisão provisória</b>, durante o período de recolhimento (III-A, incluído pela EC 142/2026).</li>
+</ul>
+<p><b>Na prova:</b> a condenação criminal do inciso III exige trânsito em julgado. A prisão provisória tem previsão própria no inciso III-A, limitada ao período de recolhimento.</p>
+<p><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art15" target="_blank" rel="noopener noreferrer">CF/88, art. 15</a> · <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm" target="_blank" rel="noopener noreferrer">EC 142/2026</a></p>`;
+
+const revisoesConstitucionais: Record<string, string> = {
+  const_pf: classificacaoCF + clausulasPetreas,
+  const_dp: direitosPoliticos,
+};
+
 export function addVisuals(topicId: string, source: string): string {
-  const html = addInfos(topicId, topicId === "const_pf"
-    ? source.replace("<h3>Resumo para revisão</h3>", classificacaoCF + "<h3>Resumo para revisão</h3>")
+  const revisao = revisoesConstitucionais[topicId];
+  const html = addInfos(topicId, revisao
+    ? source.replace("<h3>Resumo para revisão</h3>", revisao + "<h3>Resumo para revisão</h3>")
     : source);
   const visuals = lessonVisuals[topicId];
   if (!visuals) return html;

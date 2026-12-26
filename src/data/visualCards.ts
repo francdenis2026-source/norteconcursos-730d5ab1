@@ -62,6 +62,30 @@ export interface VisualCard {
 
 export const VISUAL_CARDS: VisualCard[] = [
   {
+    id: "nc-mnemonico-const-clausulas-petreas",
+    kind: "mnemonico",
+    title: "FVSD — Cláusulas pétreas",
+    area: "const",
+    topic: "const_pf",
+    sub: "Cláusulas pétreas",
+    image: "/media/visuais/const/clausulas-petreas-fvsd.webp",
+    alt: "Quatro pedras com as letras F, V, S e D. O art. 60, § 4º, da CF/88 impede a deliberação de proposta de emenda tendente a abolir a forma federativa de Estado, o voto direto, secreto, universal e periódico, a separação dos Poderes e os direitos e garantias individuais.",
+    caption: "Leia as quatro pedras na ordem dos incisos do art. 60, § 4º. No voto, lembre-se de direto, secreto, universal e periódico. A obrigatoriedade não aparece nessa lista.",
+    generatedWith: "gpt",
+  },
+  {
+    id: "nc-mnemonico-const-ricci-p",
+    kind: "mnemonico",
+    title: "RICCI + P — Perda ou suspensão de direitos políticos",
+    area: "const",
+    topic: "const_dp",
+    sub: "Perda ou suspensão de direitos políticos",
+    image: "/media/visuais/const/direitos-politicos-ricci-p.webp",
+    alt: "Urna eletrônica ao lado de RICCI + P. O art. 15 da CF/88 veda a cassação. R: recusa de cumprir obrigação a todos imposta ou prestação alternativa, nos termos do art. 5º, VIII. I: improbidade administrativa, nos termos do art. 37, § 4º. C: cancelamento da naturalização por sentença transitada em julgado. C: condenação criminal transitada em julgado, enquanto durarem seus efeitos. I: incapacidade civil absoluta. P: prisão provisória durante o recolhimento.",
+    caption: "O P dourado lembra a prisão provisória durante o recolhimento, hipótese do art. 15, III-A, incluída pela EC 142/2026. O macete reúne os casos de perda ou suspensão, sem confundi-los com cassação.",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-mnemonico-const-formal-de-pedra",
     kind: "mnemonico",
     title: "FORMAL de PEDRA — Constituição Federal de 1988",

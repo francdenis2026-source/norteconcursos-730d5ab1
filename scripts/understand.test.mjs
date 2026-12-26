@@ -78,7 +78,7 @@ test("lei: pena não vira prazo e artigo simples fica sem faixa", () => {
 
 test("painel mostra só os desenhos escolhidos, cada um em uma parte da aula", () => {
   const drawings = [...VISUAL_CARDS, ...PACKAGE_CARDS].filter(isDrawing);
-  assert.equal(drawings.length, 21);
+  assert.equal(drawings.length, 23);
   for (const c of drawings) {
     const parts = all.filter((x) => x.id === c.topic).map((x) => x.p);
     assert.ok(drawingPart(c.id, parts.map((p) => p.label)) >= 0, c.id);
@@ -173,4 +173,36 @@ test("Estudo visual: toda peça pertence a uma etapa e as etapas somam o total d
   const catalog = visualCatalog(cards, [], "all", new Set());
   assert.equal(catalog.stages.reduce((n, s) => n + s.count, 0), cards.length);
   for (const s of catalog.stages) assert.equal(filterFormat(catalog.selected, s.id, new Set()).length, s.count);
+});
+
+test("FVSD e RICCI + P: cada mnemônico abre a seção certa e volta à mesma imagem", () => {
+  const cards = [...VISUAL_CARDS, ...PACKAGE_CARDS];
+  for (const [id, topic, phrase, source] of [
+    ["nc-mnemonico-const-clausulas-petreas", "const_pf", "FVSD", "#art60"],
+    ["nc-mnemonico-const-ricci-p", "const_dp", "RICCI + P", "#art15"],
+  ]) {
+    const found = cards.filter(c => c.id === id);
+    assert.equal(found.length, 1);
+    const [card] = found;
+    assert.equal(card.kind, "mnemonico");
+    assert.equal(card.generatedWith, "gpt");
+    assert.equal(card.area, "const");
+    assert.ok(ESTUDO_PCAC_INDEX.const.some(t => t.id === topic));
+    assert.equal(readFileSync(new URL("../public" + card.image, import.meta.url)).toString("ascii", 8, 12), "WEBP");
+    assert.deepEqual(visualStudyDestination(card), { d: "nocoes-constitucional", a: topic, peca: id });
+    const parts = all.filter(x => x.id === topic).map(x => x.p);
+    const i = drawingPart(id, parts.map(p => p.label));
+    assert.equal(parts[i].label, card.sub);
+    assert.equal(parts.filter(p => p.label === card.sub).length, 1);
+    assert.ok(parts[i].text.includes(phrase));
+    assert.ok(parts[i].html.includes(source));
+    assert.ok(toolsFor(understand(parts, i, topic, "Direito Constitucional"), 1).includes("pieces"));
+    assert.deepEqual({ ...visualSearch(card.area, topic), peca: id }, { area: "const", assunto: topic, peca: id });
+    if (topic === "const_dp") {
+      assert.match(parts[i].text, /Prisão provisória.*recolhimento.*III-A.*EC 142\/2026/);
+      assert.match(parts[i].html, /emc142\.htm/);
+    } else {
+      assert.match(parts[i].text, /voto direto, secreto, universal e periódico/i);
+    }
+  }
 });
