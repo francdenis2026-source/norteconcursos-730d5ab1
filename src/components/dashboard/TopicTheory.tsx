@@ -5,7 +5,7 @@ import { MaterialPrintButton } from "@/components/study/MaterialPrint";
 import { memo, type Ref, lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from "react";
 import { EXTRAS_ID, extraQuestions } from "@/lib/extraQuestions";
 import { ARQ_FOCO, arqFonte, isArqTopic } from "@/data/arquivologiaCobranca";
-import { examNote, isSupportSubject } from "@/lib/lessonSupport";
+import { examNote, isSupportSubject, visualSearch } from "@/lib/lessonSupport";
 import { libraryCollection, libraryDiscipline } from "@/lib/libraryOrganization";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, FlaskConical, LayoutGrid, Lightbulb, ListChecks, ListTree, NotebookPen, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, RectangleVertical, TriangleAlert } from "lucide-react";
@@ -222,7 +222,17 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
     event.preventDefault();
     ask(Number(mark.closest<HTMLElement>("[data-part]")?.dataset["part"] ?? at), "explain", mark.dataset["term"]);
   };
-  const strip = (i: number) => { const h = helped.get(i); return kit && h && <kit.UnderstandStrip data={h.data} pieces={h.pieces.length} active={open.tips && asked?.part === i ? asked.tool : undefined} onPick={tool => ask(i, tool)} />; };
+  const strip = (i: number) => {
+    const h = helped.get(i);
+    if (!kit || !h) return null;
+    const mnemonic = h.pieces.find(c => c.kind === "mnemonico");
+    return <>
+      {mnemonic && <Link className="ir-control no-print" to="/dashboard/flashcards" search={{ ...visualSearch(localDiscipline, search.a), peca: mnemonic.id }}>
+        <Lightbulb aria-hidden="true" /> Abrir mnemônico no Estudo Visual
+      </Link>}
+      <kit.UnderstandStrip data={h.data} pieces={h.pieces.length} active={open.tips && asked?.part === i ? asked.tool : undefined} onPick={tool => ask(i, tool)} />
+    </>;
+  };
   const narrowClose = () => { if (!window.matchMedia(WIDE).matches) setOpen({ outline: false, tips: false }); };
   const showFull = (value: boolean) => {
     if (value) setSpy(at);

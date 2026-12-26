@@ -6,6 +6,7 @@ import type { VisualCard } from "@/data/visualCards";
  * Valor: trecho do título da parte da aula em que o desenho aparece (uma vez só).
  */
 export const DRAWINGS: Record<string, string> = {
+  "nc-mnemonico-const-formal-de-pedra": "Classificação da Constituição de 1988",
   "nc-arq-pcac-conc-mapa": "Princípios e atributos",
   "nc-arq-ciclo-fluxograma": "Três idades",
   "nc-arq-gest-fluxo": "Protocolo e controle",

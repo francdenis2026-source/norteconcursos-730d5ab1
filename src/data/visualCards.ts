@@ -56,11 +56,23 @@ export interface VisualCard {
   caption?: string;
   /** Subassunto dentro do assunto (ex.: "Art. 5º: temas que mais caem"); separa os pacotes de estudo. */
   sub?: string;
-  /** Peça criada com apoio de IA: mostra a marca "Gerado com Claude". */
+  /** Identifica a IA usada na produção da peça. */
   generatedWith?: "claude" | "gpt";
 }
 
 export const VISUAL_CARDS: VisualCard[] = [
+  {
+    id: "nc-mnemonico-const-formal-de-pedra",
+    kind: "mnemonico",
+    title: "FORMAL de PEDRA — Constituição Federal de 1988",
+    area: "const",
+    topic: "const_pf",
+    sub: "Classificação da Constituição de 1988",
+    image: "/media/visuais/const/formal-de-pedra.webp",
+    alt: "Uma pedra com as letras PEDRA gravadas em dourado. A CF/88 é formal pelo critério de inclusão no texto constitucional. P: promulgada; E: escrita; D: dogmática; R: rígida; A: analítica.",
+    caption: "A pedra lembra a rigidez. Na prova, associe cada letra ao critério pedido: origem, forma, elaboração, estabilidade e extensão.",
+    generatedWith: "gpt",
+  },
   ...ARQUIVOLOGIA_CARDS,
   {"id":"nc-caderno-port-objeto-indireto","kind":"caderno","title":"Objeto indireto — Conceitos e exemplos","area":"port","topic":"port_sint","image":"/media/visuais/editorial/nc-caderno-port-objeto-indireto.svg","alt":"Objeto indireto: conceitos e exemplos. Identifique o verbo; Distinga os complementos; Observe a oração inteira; Pronome e ênfase.","caption":"Nem sempre um termo com preposição é objeto indireto: pode ser adjunto, complemento nominal ou objeto direto preposicionado. Olhe a dependência sintática.","order":1,"generatedWith":"gpt"},
   {"id":"nc-resumo-port-objeto-indireto","kind":"resumo","title":"Objeto indireto — Quadro de classificação","area":"port","topic":"port_sint","image":"/media/visuais/editorial/nc-resumo-port-objeto-indireto.svg","alt":"Objeto indireto: quadro de classificação. OI: preposição exigida; OD: ligação direta; Adjunto adverbial; Complemento nominal; OI oracional; OI pleonástico.","caption":"Nem sempre um termo com preposição é objeto indireto: pode ser adjunto, complemento nominal ou objeto direto preposicionado. Olhe a dependência sintática.","order":2,"generatedWith":"gpt"},

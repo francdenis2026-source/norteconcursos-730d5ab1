@@ -12,6 +12,7 @@ import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCat
 import { pcAcVerticalCargos } from "@/data/pcAcreVerticalizado";
 import conteudo from "@/data/estudoPcAcConteudo.json";
 import { alignArquivologia } from "@/data/arquivologiaInvestigador";
+import { drawingPart } from "@/data/lessonDrawings";
 import { INVESTIGATOR_LOCAL_IDS as LOCAL_ID } from "@/lib/investigatorStudyRoutes";
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import "@/styles/investigator-reading-workspace.css";
@@ -302,7 +303,7 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   return { subs, ...totals(pool) };
 }
 
-export function InvestigadorPanel({ userId, disciplineId, topicId, training = false, part = 0 }: { userId: string; disciplineId: string | undefined; topicId?: string | undefined; training?: boolean; part?: number }) {
+export function InvestigadorPanel({ userId, disciplineId, topicId, training = false, part = 0, pieceId }: { userId: string; disciplineId: string | undefined; topicId?: string | undefined; training?: boolean; part?: number; pieceId?: string | undefined }) {
   const trainer = useQuestionCatalog(userId, true);
   const cargo = pcAcVerticalCargos.find((c) => c.id === "investigador");
   const [origin, setOrigin] = useState<Origin>(() => {
@@ -498,13 +499,14 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
     const rows = data.get(disc.lid)?.subs ?? [];
     const at = topicId ? rows.findIndex((r) => r.id === topicId) : -1;
     const row = rows[at];
+    const linkedPart = pieceId && row?.lesson ? drawingPart(pieceId, partLabels(row.lesson)) : -1;
     const block = desk.find((b) => b.key === disc.block.key)!;
     const entry = block.discs.find((d) => d.id === disc.id)!;
     return (
       <div className="pnl" data-view={row ? "lesson" : "steps"}>
         {!row && <Bar crumb={disc.name} />}
         {row ? <TopicStudy key={userId + ":" + disc.id + ":" + row.id} entry={entry} row={row} tierLabel={tierName(row)} stats={entry.topics[at] ?? { done: null, right: null }}
-          disc={{ id: disc.id, key: disc.block.key, lid: disc.lid }} subject={TREINO[disc.lid] ?? disc.name} origin={origin} userId={userId} syncing={syncing} training={training} part={part} />
+          disc={{ id: disc.id, key: disc.block.key, lid: disc.lid }} subject={TREINO[disc.lid] ?? disc.name} origin={origin} userId={userId} syncing={syncing} training={training} part={linkedPart >= 0 ? linkedPart : part} />
           : <DisciplineContents key={disc.id} disc={entry} block={block} originFilter={filter} syncing={syncing} outline={outline} userId={userId} seen={seen} />}
       </div>
     );

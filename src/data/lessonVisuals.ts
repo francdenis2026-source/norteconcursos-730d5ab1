@@ -286,8 +286,24 @@ export const lessonVisuals: Record<string, Record<number, string>> = {
   },
 };
 
+// Classificação doutrinária: LexCult (TRF2), “Vertentes classificatórias da Constituição”.
+// CF/88, preâmbulo e art. 60, § 2º, conferidos no Planalto em 26/12/2026.
+const classificacaoCF = `<h3>Classificação da Constituição de 1988</h3>
+<p><b>FORMAL de PEDRA</b> ajuda a lembrar seis critérios. Quanto ao conteúdo, a Constituição é <b>formal</b>: o que conta é a inclusão da norma no texto constitucional, independentemente do assunto.</p>
+<ul>
+<li><b>P — Promulgada (origem):</b> representantes eleitos elaboraram o texto na Assembleia Nacional Constituinte.</li>
+<li><b>E — Escrita (forma):</b> as normas estão reunidas em um documento constitucional.</li>
+<li><b>D — Dogmática (elaboração):</b> o texto foi elaborado em um momento histórico definido, com base nas ideias e nos princípios da época.</li>
+<li><b>R — Rígida (estabilidade):</b> mudar a Constituição exige um procedimento mais rigoroso que o de uma lei ordinária. A proposta de emenda precisa de três quintos dos votos dos membros de cada Casa, em dois turnos (art. 60, § 2º).</li>
+<li><b>A — Analítica (extensão):</b> trata de muitos temas em detalhe, como a organização do Estado e a seguridade social.</li>
+</ul>
+<p><b>Na prova:</b> se a ordem for origem, forma, extensão e estabilidade, use P, E, A e R. A ordem do enunciado prevalece sobre a do macete.</p>
+<p><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art60" target="_blank" rel="noopener noreferrer">CF/88, art. 60</a> · <a href="https://lexcultccjf.trf2.jus.br/index.php/LexCult/pt_BR/article/download/291/202/#page=15" target="_blank" rel="noopener noreferrer">Classificação doutrinária (LexCult)</a></p>`;
+
 export function addVisuals(topicId: string, source: string): string {
-  const html = addInfos(topicId, source);
+  const html = addInfos(topicId, topicId === "const_pf"
+    ? source.replace("<h3>Resumo para revisão</h3>", classificacaoCF + "<h3>Resumo para revisão</h3>")
+    : source);
   const visuals = lessonVisuals[topicId];
   if (!visuals) return html;
   const used = new Set<number>();

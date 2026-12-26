@@ -3,7 +3,11 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { alignArquivologia } from "../src/data/arquivologiaInvestigador.ts";
 import { ANALOGIES } from "../src/data/lessonAnalogies.ts";
-import { lessonHtml, shownParts, splitTheory } from "../src/lib/theoryParts.ts";
+import { lessonHtml, locatePart, shownParts, splitTheory } from "../src/lib/theoryParts.ts";
+import { visualStudyDestination } from "../src/lib/investigatorStudyRoutes.ts";
+import { visualSearch } from "../src/lib/lessonSupport.ts";
+import { ESTUDO_PCAC_INDEX } from "../src/data/estudoPcAcIndex.ts";
+import { extraQuestions } from "../src/lib/extraQuestions.ts";
 import { understandLaw } from "../src/lib/understandLaw.ts";
 import { drawingPart, isDrawing } from "../src/data/lessonDrawings.ts";
 import { AREAS, areaOf } from "../src/data/tableInfos/index.ts";
@@ -71,13 +75,36 @@ test("lei: pena não vira prazo e artigo simples fica sem faixa", () => {
   assert.equal(toolsFor(understandLaw("Art. 3º Esta norma vale para todos.")).length, 0);
 });
 
-test("painel mostra só os 20 desenhos escolhidos, cada um em uma parte da aula", () => {
+test("painel mostra só os desenhos escolhidos, cada um em uma parte da aula", () => {
   const drawings = [...VISUAL_CARDS, ...PACKAGE_CARDS].filter(isDrawing);
-  assert.equal(drawings.length, 20);
+  assert.equal(drawings.length, 21);
   for (const c of drawings) {
     const parts = all.filter((x) => x.id === c.topic).map((x) => x.p);
     assert.ok(drawingPart(c.id, parts.map((p) => p.label)) >= 0, c.id);
   }
+});
+
+test("FORMAL de PEDRA: a ficha e a questão de classificação abrem o mesmo trecho da CF/88", () => {
+  const id = "nc-mnemonico-const-formal-de-pedra";
+  const cards = [...VISUAL_CARDS, ...PACKAGE_CARDS].filter(c => c.id === id);
+  assert.equal(cards.length, 1);
+  const [card] = cards;
+  assert.equal(card.kind, "mnemonico");
+  assert.equal(card.generatedWith, "gpt");
+  assert.ok(ESTUDO_PCAC_INDEX[card.area].some(t => t.id === card.topic));
+  assert.equal(readFileSync(new URL("../public" + card.image, import.meta.url)).toString("ascii", 8, 12), "WEBP");
+  const link = visualStudyDestination(card);
+  assert.deepEqual(link, { d: "nocoes-constitucional", a: "const_pf", peca: id });
+  const parts = all.filter(x => x.id === link.a).map(x => x.p);
+  const i = drawingPart(link.peca, parts.map(p => p.label));
+  assert.equal(parts[i].label, card.sub);
+  assert.equal(parts.filter(p => p.label === card.sub).length, 1);
+  assert.match(parts[i].text, /FORMAL de PEDRA/);
+  assert.ok(toolsFor(understand(parts, i, link.a, "Direito Constitucional"), 1).includes("pieces"));
+  assert.deepEqual({ ...visualSearch(card.area, link.a), peca: link.peca }, { area: "const", assunto: "const_pf", peca: id });
+  const q = extraQuestions(link.a).find(q => q.q.startsWith("A Constituição de 1988 é classificada"));
+  assert.ok(q);
+  assert.equal(locatePart(parts, q.q), i);
 });
 
 test("(i) das tabelas: toda explicação escrita aparece na aula, com código próprio e sem mudar o texto", async () => {

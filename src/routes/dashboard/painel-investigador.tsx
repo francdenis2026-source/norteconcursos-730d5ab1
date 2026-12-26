@@ -11,21 +11,22 @@ if (typeof window !== "undefined" && window.location.pathname.startsWith("/dashb
 
 export const Route = createFileRoute("/dashboard/painel-investigador")({
   component: PainelInvestigador,
-  validateSearch: (search: Record<string, unknown>): { d: string | undefined; a?: string | undefined; v?: "treino" | undefined; s?: number | undefined } => ({
+  validateSearch: (search: Record<string, unknown>): { d: string | undefined; a?: string | undefined; v?: "treino" | undefined; s?: number | undefined; peca?: string | undefined } => ({
     d: typeof search["d"] === "string" && /^[a-z0-9-]{1,60}$/i.test(search["d"]) ? search["d"] : undefined,
     a: typeof search["a"] === "string" && search["a"].length <= 160 ? search["a"] : undefined,
     v: search["v"] === "treino" ? "treino" : undefined,
     s: Number.isInteger(search["s"]) && Number(search["s"]) >= 0 ? Number(search["s"]) : undefined,
+    peca: typeof search["peca"] === "string" && /^[a-z0-9_-]{1,120}$/i.test(search["peca"]) ? search["peca"] : undefined,
   }),
   head: () => ({ meta: [{ title: "Painel do Investigador | Norte Concursos" }, { name: "description", content: "Edital do Investigador PC-AC por blocos, disciplinas e assuntos ordenados pelo que a IDECAN e outras bancas cobraram." }] }),
 });
 
 function PainelInvestigador() {
-  const { d, a, v, s } = Route.useSearch();
+  const { d, a, v, s, peca } = Route.useSearch();
   const { user, isLoading } = useAuthStatus();
   const real = !!user && user.id !== "demo-user";
   useQuestionCatalog(user?.id, real);
-  if (real) return <Suspense fallback={<p role="status" className="px-page text-sm text-muted-foreground">Abrindo o Painel do Investigador…</p>}><InvestigadorPanel userId={user.id} disciplineId={d} topicId={a} training={v === "treino"} part={s ?? 0} /></Suspense>;
+  if (real) return <Suspense fallback={<p role="status" className="px-page text-sm text-muted-foreground">Abrindo o Painel do Investigador…</p>}><InvestigadorPanel userId={user.id} disciplineId={d} topicId={a} training={v === "treino"} part={s ?? 0} pieceId={peca} /></Suspense>;
   return (
     <p className="px-page text-sm text-muted-foreground">
       {isLoading

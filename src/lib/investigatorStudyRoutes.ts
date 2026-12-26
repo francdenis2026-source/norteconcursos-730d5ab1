@@ -1,3 +1,6 @@
+import { isDrawing } from "@/data/lessonDrawings";
+import type { VisualCard } from "@/data/visualCards";
+
 /** Entrada única do estudo PC-AC: todo link antigo abre a aula ou a disciplina no Painel do Investigador. */
 export const INVESTIGATOR_LOCAL_IDS: Record<string, string> = {
   portugues: "port", "raciocinio-logico": "rl", informatica: "info", "realidade-acre": "acre",
@@ -11,4 +14,10 @@ export function investigatorStudyDestination(area: string | undefined, topic: st
   if (!area) return { d: undefined };
   const discipline = Object.keys(INVESTIGATOR_LOCAL_IDS).find(d => INVESTIGATOR_LOCAL_IDS[d] === area);
   return discipline ? { d: discipline, a: topic } : { d: undefined };
+}
+
+/** O leitor resolve a parte pelo título, sem fixar uma posição que pode mudar com a revisão da aula. */
+export function visualStudyDestination(card: VisualCard) {
+  const lesson = investigatorStudyDestination(card.area, card.topic);
+  return isDrawing(card) ? { ...lesson, peca: card.id } : lesson;
 }

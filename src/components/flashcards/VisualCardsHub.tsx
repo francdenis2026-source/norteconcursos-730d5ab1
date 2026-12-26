@@ -60,6 +60,8 @@ import { PACKAGE_CARDS } from "@/data/visualPackages";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { markStudied } from "@/lib/studyProgress";
 import { pieceProgressId } from "@/lib/lessonStudyState";
+import { visualStudyDestination } from "@/lib/investigatorStudyRoutes";
+import { DRAWINGS } from "@/data/lessonDrawings";
 import { OwnerRemoveDialog } from "@/components/flashcards/OwnerRemoveDialog";
 import { useRemovedVisualPieces } from "@/lib/visualRemovals";
 import { downloadSignedVisual, isSignedInFile } from "@/lib/visualDownload";
@@ -471,6 +473,8 @@ function Viewer({
   onRemove?: ((card: VisualCard) => void) | undefined;
 }) {
   const card = cards[index]!;
+  const lesson = visualStudyDestination(card);
+  const lessonLabel = DRAWINGS[card.id] ?? (card.topic ? TOPIC_TITLE[card.topic] ?? card.topic : "");
   const { user } = useAuthStatus();
   const userId = user?.id;
   // Peça aberta por alguns segundos conta como vista na ficha do assunto.
@@ -634,7 +638,7 @@ function Viewer({
             <button type="button" className="vcx-icon" disabled={position + 1 === total} onClick={() => go(1)} aria-label="Próximo material" title="Próximo (→)"><ChevronRight /></button>
           </nav>
           <div className="vcr-actions">
-            {card.topic && <Link className="vcx-icon" to="/dashboard/estudo-pc-acre" search={{ area: card.area, topic: card.topic } as never} onClick={onClose} aria-label={`Estudar o assunto: ${TOPIC_TITLE[card.topic] ?? card.topic}`} title={`Estudar o assunto: ${TOPIC_TITLE[card.topic] ?? card.topic}`}><BookOpen /></Link>}
+            {card.topic && <Link className="vcx-icon" to="/dashboard/painel-investigador" search={lesson} onClick={onClose} aria-label={`Estudar o assunto: ${lessonLabel}`} title={`Estudar o assunto: ${lessonLabel}`}><BookOpen /></Link>}
             <button type="button" className="vcx-icon" aria-pressed={fav.has(card.id)} aria-label="Favoritar" title="Favoritar" onClick={() => onFav(card.id)}><Star /></button>
             <button type="button" className="vcx-icon" aria-pressed={fullscreen} aria-label={fullscreen ? "Sair da tela cheia" : "Tela cheia"} title={fullscreen ? "Sair da tela cheia" : "Tela cheia real"} onClick={() => void toggleFullscreen()}>{fullscreen ? <Minimize2 /> : <Maximize2 />}</button>
             <div className="vcr-more">
@@ -645,7 +649,7 @@ function Viewer({
                 {card.image && <button type="button" disabled={downloading} onClick={download}><Download /> {downloading ? "Baixando…" : "Baixar assinada"}</button>}
                 {card.back && <button type="button" onClick={() => { setFlipped(!flipped); setMore(false); }}><RotateCw /> Virar cartão</button>}
                 {card.topic && <>
-                  <Link to="/dashboard/estudo-pc-acre" search={{ area: card.area, topic: card.topic } as never} onClick={onClose}><BookOpen /> Estudar o assunto</Link>
+                  <Link to="/dashboard/painel-investigador" search={lesson} onClick={onClose}><BookOpen /> Estudar o assunto</Link>
                   <Link to="/dashboard/question-trainer" onClick={onClose}><Target /> Treinar questões</Link>
                 </>}
                 {onRemove && <button type="button" className="vcr-danger" onClick={() => onRemove(card)}><Trash2 /> Excluir definitivamente</button>}
