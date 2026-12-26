@@ -15,7 +15,7 @@ const CONFIRM_WORD = "EXCLUIR";
 
 const MESSAGE = {
   password: "Senha do administrador incorreta. Confira e tente novamente.",
-  forbidden: "Só a conta do administrador pode excluir imagens.",
+  forbidden: "Só a conta do administrador pode excluir peças.",
   failed: "Não foi possível excluir agora. Tente novamente em instantes.",
 } as const;
 
@@ -68,7 +68,7 @@ export function OwnerRemoveDialog({
               <AlertTriangle className="h-5 w-5 text-destructive" aria-hidden="true" /> Excluir definitivamente
             </DialogTitle>
             <DialogDescription>
-              A imagem <strong>{card?.title}</strong> deixa de aparecer para todos os alunos. Esta ação não pode ser
+              A peça <strong>{card?.title}</strong> deixa de aparecer para todos os alunos. Esta ação não pode ser
               desfeita pelo painel.
             </DialogDescription>
           </DialogHeader>

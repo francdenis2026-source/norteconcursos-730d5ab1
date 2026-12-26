@@ -100,12 +100,14 @@
     & .ev-letters b { display: grid !important; place-items: center !important; min-width: 1.25rem !important; height: 1.5rem !important; border-radius: .25rem !important; background: var(--s) !important; color: #fff !important; font-size: .875rem !important; font-weight: 800 !important; }
     & .ev-kind, & .ev-seen { position: absolute !important; bottom: .4375rem !important; display: inline-flex !important; align-items: center !important; gap: .25rem !important; height: 1.375rem !important; font-size: .75rem !important; font-weight: 700 !important; line-height: 1 !important; }
     & .ev-kind { left: .5rem !important; padding: 0 .4375rem 0 .3125rem !important; border-radius: .3125rem !important; background: color-mix(in oklab, var(--s) 16%, var(--card)) !important; color: var(--s) !important; }
-    & .ev-seen { right: .5rem !important; padding: 0 .3125rem !important; border-radius: .3125rem !important; background: var(--card) !important; color: var(--green) !important; }
+    & .ev-seen { top: .5rem !important; bottom: auto !important; left: .5rem !important; padding: 0 .3125rem !important; border-radius: .3125rem !important; background: var(--card) !important; color: var(--green) !important; }
     & :is(.ev-kind, .ev-seen) svg { width: .8125rem !important; height: .8125rem !important; }
     & .ev-name { display: block !important; flex: none !important; height: 3.25rem !important; min-width: 0 !important; padding: 0 .125rem !important; }
     & .ev-name strong { display: -webkit-box !important; -webkit-box-orient: vertical !important; -webkit-line-clamp: 2 !important; overflow: hidden !important; font-size: .875rem !important; font-weight: 650 !important; line-height: 1.25 !important; color: var(--foreground) !important; }
     & .ev-name small { display: block !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; line-height: 1.35 !important; }
     & .ev-fav { position: absolute !important; top: .3125rem !important; right: .3125rem !important; display: grid !important; place-items: center !important; width: 1.75rem !important; height: 1.75rem !important; padding: 0 !important; border: 0 !important; border-radius: .375rem !important; background: color-mix(in oklab, var(--card) 82%, transparent) !important; color: var(--mut) !important; }
+    & .ev-face:not([data-image]) { padding-top: 2.375rem !important; }
+    & .ev-fav.ev-remove { right: 2.3125rem !important; } & .ev-fav.ev-remove:is(:hover, :focus-visible) { background: var(--red) !important; color: var(--card) !important; } & .ev-fav.ev-remove:is(:hover, :focus-visible) svg, & .ev-fav.ev-remove:is(:hover, :focus-visible) svg * { color: inherit !important; stroke: currentColor !important; }
     & .ev-fav[aria-pressed="true"] { color: var(--fixar) !important; } & .ev-fav[aria-pressed="true"] svg { fill: currentColor !important; }
     & .ev-empty { display: grid !important; justify-items: center !important; gap: .375rem !important; padding: 2.5rem 1rem !important; text-align: center !important; color: var(--mut) !important; font-size: .9375rem !important; }
     & .ev-empty strong { font-size: 1.0625rem !important; color: var(--foreground) !important; }
@@ -165,7 +167,7 @@
       & .ev-stages { width: 100% !important; } & .ev-stages button { flex: 1 1 auto !important; justify-content: center !important; height: 2.5rem !important; padding: .625rem .25rem !important; font-size: .8125rem !important; } & .ev-stages small { display: none !important; }
       @media (max-width: 365px) { & .ev-stages button { font-size: .75rem !important; padding-inline: .125rem !important; } }
       & .ev-gridspace { margin: 0 .75rem .75rem !important; }
-      & .ev-fav { width: 2.5rem !important; height: 2.5rem !important; top: 0 !important; right: 0 !important; background: none !important; }
+      & .ev-fav { width: 2.5rem !important; height: 2.5rem !important; top: 0 !important; right: 0 !important; border: .3125rem solid transparent !important; border-radius: .625rem !important; background-clip: padding-box !important; } & .ev-fav.ev-remove { right: 2.125rem !important; } & .ev-kind { white-space: nowrap !important; }
       & .ev-pager { padding: 0 .75rem .75rem !important; } & .ev-pager .ev-btn { height: 2.75rem !important; }
       & .ev-tools { display: none !important; }
       & .ev-tools[data-sheet] { display: block !important; position: fixed !important; z-index: 90 !important; inset: auto 0 0 !important; width: auto !important; max-height: 82vh !important; overflow-y: auto !important; border: 0 !important; border-radius: 1rem 1rem 0 0 !important; background: var(--card) !important; padding-bottom: calc(6rem + env(safe-area-inset-bottom)) !important; animation: ev-up .18s ease-out; }

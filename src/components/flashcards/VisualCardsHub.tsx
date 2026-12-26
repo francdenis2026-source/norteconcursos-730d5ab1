@@ -253,7 +253,7 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
   const filtered = area !== "all" || kind !== "all" || !!q;
   const piece = (c: VisualCard) => (
     <VisualPiece key={c.id} card={c} icon={KIND_ICON[c.kind]} kindLabel={KIND_SINGULAR[c.kind]} fav={fav.has(c.id)} seen={isSeen(c)}
-      detail={area === "all" ? AREA[c.area]?.label : topic === "all" && c.topic ? TOPIC_TITLE[c.topic] : c.sub} onFav={() => toggleFav(c.id)} onOpen={() => jumpToCard(c)} />
+      detail={area === "all" ? AREA[c.area]?.label : topic === "all" && c.topic ? TOPIC_TITLE[c.topic] : c.sub} onFav={() => toggleFav(c.id)} onOpen={() => jumpToCard(c)} onRemove={() => setToRemove(c)} />
   );
   return (
     <section ref={rootRef} className="vcx ev" aria-label="Estudo visual" data-nav={navOpen || undefined} data-pinned={pinned || undefined} data-area={area}>

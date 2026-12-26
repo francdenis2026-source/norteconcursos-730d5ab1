@@ -1,4 +1,4 @@
-import { Check, Star, type LucideIcon } from "lucide-react";
+import { Check, Star, Trash2, type LucideIcon } from "lucide-react";
 import type { VisualCard } from "@/data/visualCards";
 import { stageOf } from "@/lib/visualCatalog";
 
@@ -24,9 +24,9 @@ function Sample({ card }: { card: VisualCard }) {
   return <p data-lead>{card.caption ?? question ?? blocks[0]?.p ?? items[0] ?? card.alt}</p>;
 }
 
-export function VisualPiece({ card, icon: Icon, kindLabel, detail, fav, seen, onFav, onOpen }: {
+export function VisualPiece({ card, icon: Icon, kindLabel, detail, fav, seen, onFav, onOpen, onRemove }: {
   card: VisualCard; icon: LucideIcon; kindLabel: string; detail: string | undefined;
-  fav: boolean; seen: boolean; onFav: () => void; onOpen: () => void;
+  fav: boolean; seen: boolean; onFav: () => void; onOpen: () => void; onRemove: () => void;
 }) {
   return (
     <article className="ev-piece" data-stage={stageOf(card.kind)} data-seen={seen || undefined}>
@@ -39,6 +39,7 @@ export function VisualPiece({ card, icon: Icon, kindLabel, detail, fav, seen, on
         <span className="ev-name"><strong>{card.title}</strong>{detail && <small>{detail}</small>}</span>
       </button>
       <button type="button" className="ev-fav" aria-pressed={fav} aria-label={fav ? `Tirar ${card.title} dos favoritos` : `Favoritar ${card.title}`} title={fav ? "Tirar dos favoritos" : "Favoritar"} onClick={onFav}><Star aria-hidden="true" /></button>
+      <button type="button" className="ev-fav ev-remove" aria-label={`Excluir definitivamente ${card.title}`} title="Excluir definitivamente" onClick={onRemove}><Trash2 aria-hidden="true" /></button>
     </article>
   );
 }

@@ -64,7 +64,8 @@ export async function removeVisualPieceAsOwner(
   }
   const { error } = await isolated.rpc("remove_visual_piece", {
     p_piece_id: piece.id,
-    p_image_path: piece.image ?? null,
+    // Peça só de texto não tem arquivo, e o banco exige este campo preenchido.
+    p_image_path: piece.image ?? "sem-imagem",
     p_back_path: piece.back ?? null,
   });
   void isolated.auth.signOut().catch(() => undefined);
