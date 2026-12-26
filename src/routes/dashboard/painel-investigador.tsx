@@ -1,6 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { InvestigadorPanel } from "@/components/dashboard/InvestigadorPanel";
+import { lazy, Suspense } from "react";
 import { useAuthStatus } from "@/hooks/useDashboard";
+import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
+
+// O texto das aulas é grande: baixa ao mesmo tempo que as questões, em vez de segurar a abertura.
+const loadPanel = () => import("@/components/dashboard/InvestigadorPanel").then((m) => ({ default: m.InvestigadorPanel }));
+const InvestigadorPanel = lazy(loadPanel);
 
 export const Route = createFileRoute("/dashboard/painel-investigador")({
   component: PainelInvestigador,
@@ -17,7 +22,8 @@ function PainelInvestigador() {
   const { d, a, v, s } = Route.useSearch();
   const { user, isLoading } = useAuthStatus();
   const real = !!user && user.id !== "demo-user";
-  if (real) return <InvestigadorPanel userId={user.id} disciplineId={d} topicId={a} training={v === "treino"} part={s ?? 0} />;
+  useQuestionCatalog(user?.id, real);
+  if (real) return <Suspense fallback={<p role="status" className="px-page text-sm text-muted-foreground">Abrindo o Painel do Investigador…</p>}><InvestigadorPanel userId={user.id} disciplineId={d} topicId={a} training={v === "treino"} part={s ?? 0} /></Suspense>;
   return (
     <p className="px-page text-sm text-muted-foreground">
       {isLoading

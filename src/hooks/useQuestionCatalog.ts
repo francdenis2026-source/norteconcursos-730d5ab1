@@ -295,6 +295,8 @@ const whenIdle = (run: () => void) => {
 /** Pedidos do acervo no ar ao mesmo tempo, e em quantas faixas cada tabela é lida (perto de 900 linhas cada). */
 const CATALOG_REQUESTS = 6;
 const CATALOG_RANGES: Record<string, number> = { board_exam_questions: 8, official_exam_questions: 5, curated_question_catalog: 4 };
+/** Última carga iniciada de cada acervo: marcas que chegam atrasadas não sobrescrevem uma carga mais nova. */
+const catalogTurn = new Map<string, number>();
 /** Amostra pequena demais daria um treino repetitivo. */
 const PARTIAL_MINIMUM = 200;
 
@@ -307,7 +309,9 @@ async function loadQuestionCatalog(
   // Só uma matéria: o banco devolve as linhas dela, sem esperar o acervo das outras.
   const onlySubject = subject ? subjectPatterns(subject).map((p) => `subject.ilike."${p}"`).join(",") : null;
   if (!subject) catalogProgress.reset();
-  const queue = requestQueue(CATALOG_REQUESTS);
+  const questionsQueue = requestQueue(CATALOG_REQUESTS);
+  // Consultas só de códigos são lentas no banco: correm à parte, para não segurar as questões.
+  const codesQueue = requestQueue(2);
   const query = async (
     table:
       | "official_exam_questions"
@@ -321,6 +325,7 @@ async function loadQuestionCatalog(
     ) => ReturnType<ReturnType<typeof supabase.from>["select"]>,
     ranges = subject ? 1 : (CATALOG_RANGES[table] ?? 1),
     purpose = "acervo",
+    queue = purpose === "acervo" ? questionsQueue : codesQueue,
   ) => ({
     data: await queryClient.fetchQuery({
       queryKey: ["question-catalog-v3", userId, table, base, extra, purpose, ...(subject ? [subject] : [])],
@@ -354,7 +359,7 @@ async function loadQuestionCatalog(
   });
   // Marca "comentada" sem baixar comentários: vêm só os códigos das questões que trazem "Exemplo:".
   // Uma tabela que falhe não impede o treino nem apaga a marca das outras.
-  const reviewedPromise = Promise.all(
+  const loadReviewed = () => Promise.all(
     ([
       ["official_exam_questions", "review_note"],
       ["curated_question_catalog", "explanation"],
@@ -375,7 +380,7 @@ async function loadQuestionCatalog(
         .then(({ data }) => (data as unknown as Array<{ id: string }>).map((row) => ({ question_table: table as string, id: row.id })))
         .catch(() => [] as Array<{ question_table: string; id: string }>)),
   ).then((lists) => lists.flat());
-  const currencyPromise = subject ? Promise.resolve([] as Record<string, unknown>[]) : queryClient
+  const loadCurrency = () => subject ? Promise.resolve([] as Record<string, unknown>[]) : queryClient
     .fetchQuery({
       queryKey: ["question-currency", userId],
       staleTime: 300_000,
@@ -392,6 +397,8 @@ async function loadQuestionCatalog(
               data: Record<string, unknown>[] | null;
               error: unknown;
             }>,
+          1000,
+          2,
         ),
     })
     .catch(() => []);
@@ -528,39 +535,32 @@ async function loadQuestionCatalog(
       .filter(isEligibleQuestion)
       .map(personalRowToQuestion),
   ];
-  // Etiquetas do filtro "Atual" (question_currency). Tabela ainda não criada ou sem permissão: segue sem elas.
-  try {
-    const rows = await currencyPromise;
-    const marks = new Map<string, { tags: string[]; note?: string }>();
-    for (const row of rows) {
+  const loaded = { catalog: built, hidden: hiddenCount };
+  // As marcas só servem aos filtros: a tela abre com as questões e as marcas entram logo depois.
+  const withMarks = async (): Promise<typeof loaded> => {
+    const [currency, reviewedRows] = await Promise.all([loadCurrency(), loadReviewed()]);
+    const marks = new Map<string, { currencyTags: string[]; currencyNote?: string }>();
+    for (const row of currency) {
       const tags = Array.isArray(row["tags"]) ? (row["tags"] as string[]) : [];
       if (!tags.length) continue;
-      const note = row["note"] ? String(row["note"]) : undefined;
       marks.set(`${String(row["question_table"])}:${String(row["question_id"])}`, {
-        tags,
-        ...(note ? { note } : {}),
+        currencyTags: tags,
+        ...(row["note"] ? { currencyNote: String(row["note"]) } : {}),
       });
     }
-    for (const question of built) {
-      const mark = question.table ? marks.get(`${question.table}:${question.id}`) : undefined;
-      if (!mark) continue;
-      question.currencyTags = mark.tags;
-      if (mark.note) question.currencyNote = mark.note;
-    }
-  } catch {
-    /* Marcação de atualidade é um recurso extra: nunca impede o treino. */
-  }
-  {
-    const reviewed = new Set((await reviewedPromise).map((r) => `${r.question_table}:${r.id}`));
-    if (reviewed.size) {
-      for (const question of built) {
-        if (question.table && reviewed.has(`${question.table}:${question.id}`)) {
-          question.hasExampleExplanation = true;
-        }
-      }
-    }
-  }
-  return { catalog: built, hidden: hiddenCount };
+    const reviewed = new Set(reviewedRows.map((r) => `${r.question_table}:${r.id}`));
+    return {
+      ...loaded,
+      catalog: built.map((question) => {
+        const key = `${question.table}:${question.id}`;
+        const mark = marks.get(key);
+        return mark || reviewed.has(key)
+          ? { ...question, ...mark, ...(reviewed.has(key) ? { hasExampleExplanation: true } : {}) }
+          : question;
+      }),
+    };
+  };
+  return { loaded, withMarks };
 }
 
 
@@ -629,11 +629,26 @@ export function useQuestionCatalog(
     retry: CATALOG_RETRY,
     retryDelay: CATALOG_RETRY_DELAY,
     queryFn: async () => {
-      type Loaded = Awaited<ReturnType<typeof loadQuestionCatalog>>;
+      type Loaded = Awaited<ReturnType<typeof loadQuestionCatalog>>["loaded"];
       const pick = (loaded: Loaded): Loaded => subject
         ? { ...loaded, catalog: loaded.catalog.filter((q) => q.subject === canonicalSubject(subject)) }
         : loaded;
-      const load = async () => pick(await loadQuestionCatalog(queryClient, userId, onPartial, subject));
+      const load = async () => {
+        const { loaded, withMarks } = await loadQuestionCatalog(queryClient, userId, onPartial, subject);
+        return { fresh: pick(loaded), withMarks };
+      };
+      // Depois que a tela abriu: completa as marcas dos filtros e só então guarda a cópia no aparelho.
+      const finish = (withMarks: () => Promise<Loaded>) => {
+        const turn = (catalogTurn.get(viewKey.join("|")) ?? 0) + 1;
+        catalogTurn.set(viewKey.join("|"), turn);
+        setTimeout(() => void withMarks().then((marked) => {
+          // Saiu da conta ou começou outra carga: esta já não vale.
+          if (catalogTurn.get(viewKey.join("|")) !== turn || !queryClient.getQueryData(viewKey)) return;
+          const complete = pick(marked);
+          queryClient.setQueryData(viewKey, complete);
+          if (cacheKey) whenIdle(() => void writeCatalogCache(cacheKey, complete));
+        }).catch(() => undefined), 100);
+      };
       // O acervo completo já está na memória (Treinador, Painel do Investigador): não busca de novo.
       const full = subject ? queryClient.getQueryState<Loaded>(["question-catalog-view-v3", userId]) : undefined;
       if (full?.data && !full.isInvalidated) return pick(full.data);
@@ -642,15 +657,12 @@ export function useQuestionCatalog(
         if (cached?.fresh) return cached.value;
         if (cached) {
           // Cópia vencida: abre na hora com ela e atualiza em segundo plano.
-          void load().then((fresh) => {
-            whenIdle(() => void writeCatalogCache(cacheKey, fresh));
-            queryClient.setQueryData(viewKey, fresh);
-          }).catch(() => {});
+          void load().then(({ withMarks }) => finish(withMarks)).catch(() => {});
           return cached.value;
         }
       }
-      const fresh = await load();
-      if (cacheKey) whenIdle(() => void writeCatalogCache(cacheKey, fresh));
+      const { fresh, withMarks } = await load();
+      finish(withMarks);
       return fresh;
     },
   });

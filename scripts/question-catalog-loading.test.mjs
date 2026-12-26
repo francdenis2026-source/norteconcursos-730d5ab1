@@ -57,3 +57,14 @@ test("telas que mostram enunciado ou comentário buscam o texto das questões", 
   for (const tela of ["src/components/dashboard/MetricQuestionList.tsx", "src/components/library/MaterialPractice.tsx", "src/routes/dashboard/edital.$topicId.tsx"])
     assert.match(ler(tela), /useQuestionTexts\(/, tela);
 });
+
+test("o Painel pede as questões sem esperar o texto das aulas, e as marcas dos filtros vêm depois", () => {
+  const rota = ler("src/routes/dashboard/painel-investigador.tsx");
+  assert.doesNotMatch(rota, /^import .*InvestigadorPanel"/m);
+  assert.match(rota, /lazy\(loadPanel\)/);
+  assert.match(rota, /useQuestionCatalog\(user\?\.id, real\)/);
+  const hook = ler("src/hooks/useQuestionCatalog.ts");
+  assert.match(hook, /await Promise\.all\(\[loadCurrency\(\), loadReviewed\(\)\]\)/);
+  // carga antiga ou conta encerrada não pode sobrescrever o acervo atual
+  assert.match(hook, /!== turn \|\| !queryClient\.getQueryData\(viewKey\)\) return/);
+});
