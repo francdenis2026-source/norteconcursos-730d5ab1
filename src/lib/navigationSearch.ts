@@ -22,7 +22,7 @@ const DETAILS: Record<string, { description: string; terms: string }> = {
   '/dashboard/bateria-idecan': { description: 'Bateria de questões de peso 2 em PDF, por chance de cair na IDECAN.', terms: 'bateria exercicios lista pdf baixar exportar idecan peso questoes codigo gabarito' },
   '/dashboard/question-codes': { description: 'Lista de códigos das questões, busca e PDF.', terms: 'codigo codigos questao lista pdf baixar consultar' },
   '/dashboard/errors': { description: 'Revise as questões que você errou.', terms: 'revisar revisao erros erradas corrigir caderno automatico' },
-  '/dashboard/flashcards': { description: 'Resumos visuais, mapas mentais, flashcards e mnemônicos.', terms: 'flashcards cartao cartoes memorizar memoria revisao revisar resumo resumos visual mapa mental mnemonico dicas' },
+  '/dashboard/flashcards': { description: 'Resumos visuais, mapas mentais, flashcards e mnemônicos e Laboratório de lógica e matemática.', terms: 'flashcards cartao cartoes memorizar memoria revisao revisar resumo resumos visual mapa mental mnemonico dicas laboratorio tabela verdade logica conectivos negacao tautologia contradicao conjuntos probabilidade fatorial pa pg porcentagem juros' },
   '/dashboard/mock-exams': { description: 'Treino com tempo e ritmo de prova.', terms: 'simulado simulados simulacao simular prova provas' },
   '/dashboard/student-exams': { description: 'Provas realizadas e diagnóstico de resultado.', terms: 'minhas provas e diagnostico gabarito resultado concursos realizados' },
   '/dashboard/performance': { description: 'Resultados e evolução.', terms: 'estatistica estatisticas desempenho evolucao acertos progresso plano por resultados ajustes pelos resultados historico diagnostico' },

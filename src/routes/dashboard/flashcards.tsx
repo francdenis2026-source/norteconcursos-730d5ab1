@@ -36,7 +36,8 @@ import { topicsFor } from "@/data/studyTopics";
 import { cn } from "@/lib/utils";
 import { VisualCardsHub } from "@/components/flashcards/VisualCardsHub";
 
-type Mode = "visual" | "deck";
+type Mode = "visual" | "deck" | "lab";
+const StudyLab = React.lazy(() => import("@/components/lab/StudyLab"));
 
 function ModeSwitch({ mode, onMode }: { mode: Mode; onMode: (m: Mode) => void }) {
   return (
@@ -47,14 +48,29 @@ function ModeSwitch({ mode, onMode }: { mode: Mode; onMode: (m: Mode) => void })
       <button type="button" aria-pressed={mode === "deck"} onClick={() => onMode("deck")}>
         Meus cartões
       </button>
+      <button type="button" aria-pressed={mode === "lab"} onClick={() => onMode("lab")}>
+        Laboratório
+      </button>
     </div>
   );
 }
 
 function FlashcardsArea() {
   const s = Route.useSearch();
-  const [mode, setMode] = React.useState<Mode>(s.planned || s.subject || s.topic ? "deck" : "visual");
-  const sw = <ModeSwitch mode={mode} onMode={setMode} />;
+  const navigate = Route.useNavigate();
+  const [chosen, setMode] = React.useState<Mode>(s.planned || s.subject || s.topic ? "deck" : "visual");
+  // O endereço guarda a área do Laboratório: dá para voltar, salvar e mandar o link.
+  const mode: Mode = s.lab ? "lab" : chosen;
+  const sw = <ModeSwitch mode={mode} onMode={(m) => {
+    setMode(m === "lab" ? "visual" : m);
+    if (m === "lab") void navigate({ search: { lab: "conectivos" } });
+    else if (s.lab) void navigate({ search: {} });
+  }} />;
+  if (mode === "lab") return (
+    <React.Suspense fallback={<AreaWait label="Abrindo o Laboratório…" />}>
+      <StudyLab modeSwitch={sw} lab={s.lab} onLab={(lab) => void navigate({ search: { lab }, replace: true, resetScroll: false })} />
+    </React.Suspense>
+  );
   return mode === "visual" ? <VisualCardsHub key={`${s.area}:${s.assunto}:${s.peca}`} modeSwitch={sw} initialArea={s.area} initialTopic={s.assunto} initialPiece={s.peca} /> : <FlashcardsPage modeSwitch={sw} />;
 }
 
@@ -69,7 +85,10 @@ export const Route = createFileRoute("/dashboard/flashcards")({
     area?: string | undefined;
     assunto?: string | undefined;
     peca?: string | undefined;
+    /** Área do Laboratório de lógica e matemática. */
+    lab?: string | undefined;
   } => ({
+    lab: typeof s["lab"] === "string" && /^[a-z]{1,20}$/.test(s["lab"]) ? s["lab"] : undefined,
     area: typeof s["area"] === "string" ? s["area"] : undefined,
     assunto: typeof s["assunto"] === "string" ? s["assunto"] : undefined,
     peca: typeof s["peca"] === "string" ? s["peca"] : undefined,

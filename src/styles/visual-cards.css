@@ -214,7 +214,7 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-title h1{font-size:17px!important}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-title p{font-size:12.5px!important;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-density{grid-area:dens}
-html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-mode{grid-area:mode;display:grid;grid-template-columns:1fr 1fr;width:100%}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-mode{grid-area:mode;display:grid;grid-template-columns:repeat(3,auto);width:100%}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-mode button{height:36px;font-size:14px}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-search{grid-area:search;flex:none;height:38px}
 html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______) .vcx-search input{font-size:16px}
