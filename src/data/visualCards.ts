@@ -102,6 +102,28 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-mapa-const-remedios-qual-cabe",
+    kind: "esquema",
+    title: "Mapa dos remédios constitucionais: qual cabe?",
+    area: "const",
+    topic: "const_dir",
+    sub: "Remédios constitucionais: o que cada um faz",
+    image: "/media/visuais/const/remedios-qual-cabe.webp",
+    alt: "Plantão em uma delegacia de Rio Branco, com cinco pessoas e cinco pedidos. Habeas corpus: “Querem me prender sem motivo!”; liberdade de locomoção sob ameaça ou coação ilegal. Habeas data: “Meu nome está errado no cadastro público.”; consultar ou corrigir dados próprios. Mandado de segurança: “Negaram meu direito, mas tenho os documentos.”; direito líquido e certo, sem caber habeas corpus ou habeas data. Mandado de injunção: “Sem a norma, não consigo exercer meu direito.”; falta de norma que inviabiliza direito constitucional. Ação popular: “Quero anular o ato que prejudica a praça.”; cidadão contra ato lesivo ao patrimônio público.",
+    caption: "Pergunte primeiro o que está em risco. A ação popular também protege a moralidade administrativa, o meio ambiente e o patrimônio histórico e cultural (art. 5º, LXXIII).",
+    generatedWith: "gpt",
+  },
+  {
+    // Sem assunto: o Poder Judiciário não está no programa de Constitucional do Investigador (Anexo III).
+    id: "nc-mnemonico-const-quantos-ministros",
+    kind: "mnemonico",
+    title: "Quantos ministros? STF, STJ, TST, TSE e STM",
+    area: "const",
+    image: "/media/visuais/const/quantos-ministros.webp",
+    alt: "Número de ministros dos tribunais na Constituição Federal. STF, “Somos um Time de Futebol”: 11 (art. 101). STJ, “São Três times de Jogadores”: 3 vezes 11, 33 no mínimo (art. 104). TST, “Trinta Sem Três”: 27 (art. 111-A). TSE, “Temos Sete Estrelas”: 7 no mínimo (art. 119). STM, “Somos Trinta pela Metade”: 15 (art. 123). Na prova: só STJ e TSE têm número mínimo; nos outros três, a Constituição fixa o número.",
+    caption: "Conhecimento extra: a composição dos tribunais não está no programa de Direito Constitucional do edital de Investigador da PC-AC. Estude depois dos assuntos cobrados.",
+  },
+  {
     id: "nc-mnemonico-const-clausulas-petreas",
     kind: "mnemonico",
     title: "FVSD — Cláusulas pétreas",

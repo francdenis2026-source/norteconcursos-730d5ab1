@@ -14,6 +14,7 @@ export const DRAWINGS: Record<string, string> = {
   "nc-mnemonico-const-fundamentos-republica": "o que cada artigo quer dizer",
   "nc-mnemonico-const-objetivos-fundamentais": "Art. 3º",
   "nc-mnemonico-const-relacoes-internacionais": "Art. 4º",
+  "nc-mapa-const-remedios-qual-cabe": "Remédios constitucionais: o que cada um faz",
   "nc-mnemonico-const-clausulas-petreas": "Cláusulas pétreas",
   "nc-mnemonico-const-ricci-p": "Perda ou suspensão de direitos políticos",
   "nc-mnemonico-const-formal-de-pedra": "Classificação da Constituição de 1988",
