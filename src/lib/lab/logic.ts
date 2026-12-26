@@ -6,7 +6,7 @@ export const CONN: Record<Op, { sym: string; name: string; read: string; rule: s
   and: { sym: "∧", name: "Conjunção", read: "p e q", rule: "Só é V quando as duas são V.", tip: "Basta uma parte falsa para derrubar tudo. “Mas” também vale como “e”." },
   or: { sym: "∨", name: "Disjunção", read: "p ou q", rule: "Só é F quando as duas são F.", tip: "Este “ou” aceita as duas verdadeiras ao mesmo tempo." },
   xor: { sym: "⊻", name: "Disjunção exclusiva", read: "ou p, ou q", rule: "É V quando os valores são diferentes.", tip: "O “ou” repetido avisa: uma ou outra, nunca as duas." },
-  if: { sym: "→", name: "Condicional", read: "se p, então q", rule: "Só é F quando a primeira é V e a segunda é F.", tip: "Se a primeira é F, nem precisa olhar a segunda: o resultado é V." },
+  if: { sym: "→", name: "Condicional", read: "se p, então q", rule: "Só é F quando a primeira é V e a segunda é F.", tip: "Mnemônico Vera Fischer (V, F): o único caso falso. Se a primeira é F, nem precisa olhar a segunda: o resultado já é V." },
   iff: { sym: "↔", name: "Bicondicional", read: "p se, e somente se, q", rule: "É V quando os valores são iguais.", tip: "V com V dá V, e F com F também dá V." },
 };
 export const NOT = { sym: "~", name: "Negação", read: "não p", rule: "Troca o valor: V vira F e F vira V.", tip: "Também aparece como ¬p. As duas escritas valem a mesma coisa." };
@@ -112,8 +112,8 @@ export function compare(a: string | Node, b: string | Node) {
 
 export type NegationStep = { rule: string; text: string };
 const RULE: Record<Op, string> = {
-  and: "Negue as duas partes e troque “e” por “ou”.",
-  or: "Negue as duas partes e troque “ou” por “e”.",
+  and: "Troque o sinal (De Morgan): negue as duas partes e troque “e” por “ou”.",
+  or: "Troque o sinal (De Morgan): negue as duas partes e troque “ou” por “e”.",
   if: "Mantenha a primeira, troque “se… então” por “e” e negue a segunda.",
   iff: "Os valores precisam ser diferentes: vira “ou…, ou…”.",
   xor: "Os valores precisam ser iguais: vira “se, e somente se”.",
