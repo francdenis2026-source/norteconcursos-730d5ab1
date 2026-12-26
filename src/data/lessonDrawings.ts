@@ -35,6 +35,8 @@ export const DRAWINGS: Record<string, string> = {
   "nc-mapa-port-mesoclise": "Mesóclise",
   "nc-historia-art5-domicilio": "Casa e sigilo",
   "nc-mapa-administracao-publica": "Administração indireta",
+  "nc-mnemonico-dadm-comfifomob": "Os 5 elementos explicados",
+  "nc-comparativo-dadm-vinculado-discricionario": "Classificações que caem",
   "nc-mapa-dadm-extincao-atos": "Aprofundando os atos",
   "nc-mapa-dadm-desconcentracao-descentralizacao": "desconcentração",
   "nc-mapa-conectivos": "conectivos",

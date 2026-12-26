@@ -234,7 +234,7 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
         <Lightbulb aria-hidden="true" /> {mnemonic ? "Abrir mnemônico no Estudo Visual" : visual.kind === "postit" ? "Abrir post-it no Estudo Visual" : "Abrir mapa no Estudo Visual"}
       </Link>}
       {activity && <Link className="ir-control no-print" to="/dashboard/flashcards" search={{ ...visualSearch(localDiscipline, search.a), peca: activity.id }}>
-        <ListChecks aria-hidden="true" /> {activity.kind === "comparativo" ? "Comparar as nove funções" : "Resolver passo a passo"}
+        <ListChecks aria-hidden="true" /> {activity.kind !== "comparativo" ? "Resolver passo a passo" : activity.id === "nc-comparativo-port-funcoes-se" ? "Comparar as nove funções" : "Abrir comparativo no Estudo Visual"}
       </Link>}
       <kit.UnderstandStrip data={h.data} pieces={h.pieces.length} active={open.tips && asked?.part === i ? asked.tool : undefined} onPick={tool => ask(i, tool)} />
     </>;
