@@ -116,10 +116,11 @@
     & .lab-pad button:active { transform: translateY(1px) !important; }
 
     & .lab-scroll { max-width: 100% !important; overflow-x: auto !important; }
-    & .lab-table { width: auto !important; min-width: min(100%, 24rem) !important; border-collapse: separate !important; border-spacing: 0 !important; border: 1px solid var(--line) !important; border-radius: .625rem !important; background: var(--card) !important; overflow: hidden !important; }
+    & .lab-table { width: auto !important; min-width: min(100%, 24rem) !important; border-collapse: separate !important; border-spacing: 0 !important; border: 1px solid var(--line) !important; border-radius: .625rem !important; background: var(--card) !important; overflow: clip !important; }
     & .lab-table caption { caption-side: top !important; padding-bottom: .5rem !important; font-weight: 600 !important; text-align: left !important; color: var(--foreground) !important; }
     & .lab-table :is(th, td) { padding: .25rem .75rem !important; border: 0 !important; border-bottom: 1px solid var(--line) !important; background: transparent !important; color: inherit !important; text-align: center !important; vertical-align: middle !important; font-size: 1.0625rem !important; }
     & .lab-table th { padding-block: .625rem !important; background: var(--soft) !important; font-weight: 600 !important; white-space: nowrap !important; }
+    & .lab-table thead th { position: sticky !important; top: 0 !important; z-index: 1 !important; }
     & .lab-table tr:last-child td { border-bottom: 0 !important; }
     & .lab-table :is(td, th)[data-from] { background: color-mix(in oklab, var(--acc) 7%, var(--card)) !important; }
     & .lab-table :is(td, th)[data-now] { background: var(--accs) !important; }
@@ -299,6 +300,16 @@
       padding: .75rem 1.125rem !important;
       overflow-y: auto !important;
       scrollbar-width: thin !important;
+    }
+    /* Nada encolhe para caber: a tabela sumia em tela baixa. Quem rola é a área, com os títulos da tabela presos no topo. */
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-work > * {
+      flex-shrink: 0 !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-scroll {
+      overflow: visible !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-table thead th {
+      top: -.75rem !important;
     }
     /* Faixas de cima/baixo mais enxutas: sobra mais altura de verdade pro exercício. */
     html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-title {

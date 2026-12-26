@@ -5,7 +5,7 @@
 //     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import type { Plugin } from "vite";
 
 // Grava um identificador único de build em public/version.json (estático) e
@@ -74,14 +74,48 @@ function compactDashboardSelectors(): Plugin {
   };
 }
 
+// O arquivo das aulas guarda milhares de questões, mas a tela só usa as listadas em questoesExtrasPcAc.json.
+// O pacote publicado leva só essas: metade do download da aula era de questões que ninguém via.
+function leanLessonContent(): Plugin {
+  return {
+    name: "lean-lesson-content",
+    enforce: "pre",
+    transform(json, id) {
+      if (!/\/src\/data\/estudoPcAcConteudo\.json$/.test(id)) return;
+      const used = new Set<string>(JSON.parse(readFileSync(new URL("./src/data/questoesExtrasPcAc.json", import.meta.url), "utf8")));
+      const content = JSON.parse(json) as { questions: { u: string }[] };
+      return { code: JSON.stringify({ ...content, questions: content.questions.filter((q) => used.has(q.u)) }), map: null };
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [jspdfWorkerResolvePlugin(), writeBuildVersionPlugin(), compactDashboardSelectors()],
+  plugins: [jspdfWorkerResolvePlugin(), writeBuildVersionPlugin(), compactDashboardSelectors(), leanLessonContent()],
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
   },
   vite: {
+    environments: {
+      client: {
+        build: {
+          rolldownOptions: {
+            output: {
+              // Cada ícone e cada utilitário virava um arquivo: abrir uma área pedia mais de 200.
+              // Juntos, chegam em poucos pedidos e a tela começa antes.
+              codeSplitting: {
+                groups: [
+                  { name: "icones", test: /node_modules[\\/]lucide-react[\\/]/, priority: 30 },
+                  { name: "base", test: /node_modules[\\/](?:react|react-dom|scheduler|use-sync-external-store|@tanstack|@radix-ui|@floating-ui|tslib|clsx|tailwind-merge|class-variance-authority)[\\/]/, minShareCount: 4, priority: 20 },
+                  { name: "comum", test: /[\\/]src[\\/](?:lib|hooks|components[\\/]ui|config)[\\/](?!.*(?:media|video|arsenal))/i, minShareCount: 14, maxModuleSize: 8_000, priority: 10, includeDependenciesRecursively: false },
+                ],
+              },
+            },
+          },
+        },
+      },
+    },
     server: {
       watch: {
         // Bibliotecas de referência (reference/) são só consulta: nunca observá-las,

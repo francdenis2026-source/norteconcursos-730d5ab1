@@ -6,6 +6,8 @@ import { useQuestionCatalog } from "@/hooks/useQuestionCatalog";
 // O texto das aulas é grande: baixa ao mesmo tempo que as questões, em vez de segurar a abertura.
 const loadPanel = () => import("@/components/dashboard/InvestigadorPanel").then((m) => ({ default: m.InvestigadorPanel }));
 const InvestigadorPanel = lazy(loadPanel);
+// Quem abre o site direto no Painel já começa a baixar as aulas, sem esperar a conferência da conta.
+if (typeof window !== "undefined" && window.location.pathname.startsWith("/dashboard/painel-investigador")) void loadPanel().catch(() => undefined);
 
 export const Route = createFileRoute("/dashboard/painel-investigador")({
   component: PainelInvestigador,
