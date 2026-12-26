@@ -6,6 +6,11 @@ import type { VisualCard } from "@/data/visualCards";
  * Valor: trecho do título da parte da aula em que o desenho aparece (uma vez só).
  */
 export const DRAWINGS: Record<string, string> = {
+  "nc-mapa-port-funcoes-se": "Funções do “se”",
+  "nc-postit-port-se-conjuncoes": "Conjunções: integrante, condicional e causal",
+  "nc-postit-port-se-pronomes": "Reflexivo, recíproco e verbo pronominal",
+  "nc-postit-port-se-concordancia": "O “se” e a concordância verbal",
+  "nc-postit-port-se-passiva": "Voz passiva: quem recebe a ação?",
   "nc-mnemonico-const-clausulas-petreas": "Cláusulas pétreas",
   "nc-mnemonico-const-ricci-p": "Perda ou suspensão de direitos políticos",
   "nc-mnemonico-const-formal-de-pedra": "Classificação da Constituição de 1988",
@@ -31,5 +36,12 @@ export const DRAWINGS: Record<string, string> = {
   "claude-analise-relatorio-palacio": "Estrutura de um relatório",
 };
 export const isDrawing = (card: Pick<VisualCard, "id" | "image">) => !!card.image && card.id in DRAWINGS;
-/** Parte da aula em que o desenho entra. */
-export const drawingPart = (id: string, labels: string[]) => labels.findIndex((label) => label.includes(DRAWINGS[id] ?? "\0"));
+/** Peças interativas têm destino na aula, mas não são imagens do painel Desenho. */
+const INTERACTIVE_SECTIONS: Record<string, string> = {
+  "nc-comparativo-port-funcoes-se": "Funções do “se”",
+  "nc-ficha-port-funcoes-se": "Funções do “se”",
+  "nc-exemplo-port-se-concordancia": "Voz passiva: quem recebe a ação?",
+};
+export const lessonSection = (id: string) => DRAWINGS[id] ?? INTERACTIVE_SECTIONS[id];
+/** Trecho de destino da peça, mesmo depois de uma revisão que mude a ordem da aula. */
+export const drawingPart = (id: string, labels: string[]) => labels.findIndex((label) => label.includes(lessonSection(id) ?? "\0"));

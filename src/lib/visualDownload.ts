@@ -6,7 +6,8 @@
  * - Peças SVG já trazem a faixa de assinatura gravada no próprio arquivo
  *   (rodapé vetorial abaixo da imagem, sem cobrir o conteúdo), então o
  *   download é o arquivo como está — e o link direto também vai assinado.
- * - Peças raster (WebP/PNG de public/media/resumos e visuais) são limpas no
+ * - Imagens já assinadas na origem também são baixadas sem outra faixa.
+ * - Peças raster sem assinatura (WebP/PNG de public/media/resumos e visuais) são limpas no
  *   servidor; aqui o navegador desenha a imagem num canvas, acrescenta a
  *   mesma faixa abaixo dela e baixa um PNG assinado. O link direto do
  *   arquivo raster continua sem assinatura — por isso o botão é o caminho
@@ -17,8 +18,8 @@ export const VISUAL_SIGNATURE_TEXT =
   "Norte Concursos · Desenvolvido por Franc D'nis, Feijó, Acre";
 
 /** Verdadeiro quando a peça já carrega a assinatura no próprio arquivo. */
-export function isSignedInFile(src: string | undefined): boolean {
-  return !!src && /\.svg($|\?)/i.test(src);
+export function isSignedInFile(src: string | undefined, signedImage = false): boolean {
+  return !!src && (signedImage || /\.svg($|\?)/i.test(src));
 }
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -46,14 +47,16 @@ function triggerDownload(url: string, filename: string) {
 export async function downloadSignedVisual(
   src: string,
   filenameBase: string,
+  signedImage = false,
 ): Promise<void> {
-  if (isSignedInFile(src)) {
-    // SVG já assinado no arquivo: baixa ele mesmo, sem segunda faixa.
+  if (isSignedInFile(src, signedImage)) {
+    // Mantém o formato e os bytes da peça assinada, sem segunda faixa.
     const res = await fetch(src);
     if (!res.ok) throw new Error(`Falha ao baixar ${src} (${res.status})`);
     const url = URL.createObjectURL(await res.blob());
     try {
-      triggerDownload(url, `${filenameBase}-norte-concursos.svg`);
+      const ext = src.match(/\.(svg|webp|png|jpe?g)(?:$|\?)/i)?.[1] ?? "svg";
+      triggerDownload(url, `${filenameBase}-norte-concursos.${ext}`);
     } finally {
       window.setTimeout(() => URL.revokeObjectURL(url), 4000);
     }

@@ -1,4 +1,4 @@
-import { isDrawing } from "@/data/lessonDrawings";
+import { lessonSection } from "@/data/lessonDrawings";
 import type { VisualCard } from "@/data/visualCards";
 
 /** Entrada única do estudo PC-AC: todo link antigo abre a aula ou a disciplina no Painel do Investigador. */
@@ -19,5 +19,5 @@ export function investigatorStudyDestination(area: string | undefined, topic: st
 /** O leitor resolve a parte pelo título, sem fixar uma posição que pode mudar com a revisão da aula. */
 export function visualStudyDestination(card: VisualCard) {
   const lesson = investigatorStudyDestination(card.area, card.topic);
-  return isDrawing(card) ? { ...lesson, peca: card.id } : lesson;
+  return lessonSection(card.id) ? { ...lesson, peca: card.id } : lesson;
 }

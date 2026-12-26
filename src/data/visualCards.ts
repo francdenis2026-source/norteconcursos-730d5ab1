@@ -1,4 +1,5 @@
 import { ARQUIVOLOGIA_CARDS } from "./visualArquivologia";
+import { FUNCOES_SE } from "./visualFuncoesSe";
 /**
  * Acervo visual (flashcards em imagem, dicas, mnemônicos, esquemas…).
  * Cada peça aponta para uma área e, se houver, um assunto do Estudo PC-AC
@@ -44,6 +45,8 @@ export interface VisualCard {
   topic?: string;
   /** Imagem principal (frente). Peças de texto usam `body` e não têm imagem. */
   image?: string;
+  /** A arte já contém a marca da plataforma e o crédito de geração. */
+  signedImage?: boolean;
   /** Conteúdo de texto interativo, quando a peça não é imagem. */
   body?: VisualBlock[];
   /** Ordem de estudo dentro do pacote do assunto (1 = começar por aqui). */
@@ -61,6 +64,7 @@ export interface VisualCard {
 }
 
 export const VISUAL_CARDS: VisualCard[] = [
+  ...FUNCOES_SE,
   {
     id: "nc-mnemonico-const-clausulas-petreas",
     kind: "mnemonico",

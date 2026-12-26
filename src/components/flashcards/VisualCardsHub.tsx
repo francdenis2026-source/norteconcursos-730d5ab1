@@ -57,7 +57,7 @@ import { useAuthStatus } from "@/hooks/useDashboard";
 import { markStudied, readDoneStudyIds, subscribeStudyProgress } from "@/lib/studyProgress";
 import { pieceProgressId } from "@/lib/lessonStudyState";
 import { visualStudyDestination } from "@/lib/investigatorStudyRoutes";
-import { DRAWINGS } from "@/data/lessonDrawings";
+import { lessonSection } from "@/data/lessonDrawings";
 import { OwnerRemoveDialog } from "@/components/flashcards/OwnerRemoveDialog";
 import { useRemovedVisualPieces } from "@/lib/visualRemovals";
 import { downloadSignedVisual, isSignedInFile } from "@/lib/visualDownload";
@@ -378,7 +378,7 @@ function Viewer({
 }) {
   const card = cards[index]!;
   const lesson = visualStudyDestination(card);
-  const lessonLabel = DRAWINGS[card.id] ?? (card.topic ? TOPIC_TITLE[card.topic] ?? card.topic : "");
+  const lessonLabel = lessonSection(card.id) ?? (card.topic ? TOPIC_TITLE[card.topic] ?? card.topic : "");
   const { user } = useAuthStatus();
   const userId = user?.id;
   // Peça aberta por alguns segundos conta como vista na ficha do assunto.
@@ -499,12 +499,13 @@ function Viewer({
   });
   const resizeText = (delta: number) => setFont((value) => Math.min(150, Math.max(85, value + delta)));
   const currentImage = flipped && card.back ? card.back : card.image;
+  const signed = isSignedInFile(currentImage, card.signedImage && currentImage === card.image);
   const download = async () => {
     if (!currentImage || downloading) return;
     setDownloading(true);
     setDownloadError(false);
     try {
-      await downloadSignedVisual(currentImage, flipped && card.back ? card.id + "-verso" : card.id);
+      await downloadSignedVisual(currentImage, flipped && card.back ? card.id + "-verso" : card.id, signed);
     } catch {
       setDownloadError(true);
     } finally {
@@ -609,9 +610,9 @@ function Viewer({
                 </button>
               </div>
             </div>
-            {(showCaption || !isSignedInFile(currentImage)) && <div className="vcr-imagecaption">
+            {(showCaption || !signed) && <div className="vcr-imagecaption">
               {showCaption && <p className="vcr-caption">{card.caption}</p>}
-              {!isSignedInFile(currentImage) && <MaterialSignature claude={card.generatedWith === "claude"} gpt={card.generatedWith === "gpt"} />}
+              {!signed && <MaterialSignature claude={card.generatedWith === "claude"} gpt={card.generatedWith === "gpt"} />}
             </div>}
           </div>
         )}

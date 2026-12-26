@@ -10,7 +10,9 @@ import { visualSearch } from "../src/lib/lessonSupport.ts";
 import { ESTUDO_PCAC_INDEX } from "../src/data/estudoPcAcIndex.ts";
 import { extraQuestions } from "../src/lib/extraQuestions.ts";
 import { understandLaw } from "../src/lib/understandLaw.ts";
-import { drawingPart, isDrawing } from "../src/data/lessonDrawings.ts";
+import { DRAWINGS, drawingPart, isDrawing, lessonSection } from "../src/data/lessonDrawings.ts";
+import { FUNCOES_SE } from "../src/data/visualFuncoesSe.ts";
+import { isSignedInFile } from "../src/lib/visualDownload.ts";
 import { AREAS, areaOf } from "../src/data/tableInfos/index.ts";
 import { addTableInfos } from "../src/lib/tableInfos.ts";
 import { VISUAL_CARDS } from "../src/data/visualCards.ts";
@@ -78,7 +80,7 @@ test("lei: pena não vira prazo e artigo simples fica sem faixa", () => {
 
 test("painel mostra só os desenhos escolhidos, cada um em uma parte da aula", () => {
   const drawings = [...VISUAL_CARDS, ...PACKAGE_CARDS].filter(isDrawing);
-  assert.equal(drawings.length, 23);
+  assert.deepEqual(drawings.map(c => c.id).sort(), Object.keys(DRAWINGS).sort());
   for (const c of drawings) {
     const parts = all.filter((x) => x.id === c.topic).map((x) => x.p);
     assert.ok(drawingPart(c.id, parts.map((p) => p.label)) >= 0, c.id);
@@ -205,4 +207,37 @@ test("FVSD e RICCI + P: cada mnemônico abre a seção certa e volta à mesma im
       assert.match(parts[i].text, /voto direto, secreto, universal e periódico/i);
     }
   }
+});
+
+test("Funções do se: cada peça abre o trecho certo e tem identificação única", () => {
+  const cards = [...VISUAL_CARDS, ...PACKAGE_CARDS];
+  const images = new Set();
+  for (const card of FUNCOES_SE) {
+    assert.equal(cards.filter(c => c.id === card.id).length, 1);
+    assert.equal(card.generatedWith, "gpt");
+    assert.equal(card.area, "port");
+    assert.ok(ESTUDO_PCAC_INDEX.port.some(t => t.id === card.topic));
+    assert.deepEqual(visualStudyDestination(card), { d: "portugues", a: card.topic, peca: card.id });
+    const parts = all.filter(x => x.id === card.topic).map(x => x.p);
+    const labels = parts.map(p => p.label);
+    assert.equal(labels.filter(label => label === lessonSection(card.id)).length, 1, card.id);
+    assert.equal(parts[drawingPart(card.id, labels)].label, lessonSection(card.id));
+    if (card.image) {
+      assert.equal(isSignedInFile(card.image, card.signedImage), true);
+      assert.equal(isSignedInFile(card.image), false);
+      assert.equal(readFileSync(new URL("../public" + card.image, import.meta.url)).toString("ascii", 8, 12), "WEBP");
+      images.add(card.image);
+    } else {
+      assert.ok(card.body?.length);
+      assert.equal(isDrawing(card), false);
+    }
+  }
+  assert.equal(images.size, 5);
+  assert.equal(isSignedInFile("exemplo.svg"), true);
+  const comparison = FUNCOES_SE.find(c => c.kind === "comparativo");
+  const text = JSON.stringify(comparison.body);
+  for (const term of ["IIS", "PA", "VI", "VTI", "VL", "VTD", "VTDI", "a si mesmo", "um ajudou o outro", "caso", "isso", "já que", "uma vez que", "expletiva", "orgulhar-se"]) assert.ok(text.toLowerCase().includes(term.toLowerCase()), term);
+  const practice = FUNCOES_SE.find(c => c.kind === "ficha").body.flatMap(b => b.qa);
+  assert.equal(new Set(practice.map(q => q.q)).size, 9);
+  assert.ok(practice.every(q => q.a.length > 50));
 });

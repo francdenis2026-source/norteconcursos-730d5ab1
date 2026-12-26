@@ -16,7 +16,7 @@ import { readingPartIds, importedPartIds } from "@/lib/lessonReadingProgress";
 import { markStudied, readDoneStudyIds, studyTopicId, subscribeStudyProgress, unmarkStudied } from "@/lib/studyProgress";
 import { autoReadSeconds } from "@/lib/lessonStudyState";
 import { useAutoRead } from "@/hooks/useAutoRead";
-import { drawingPart, isDrawing } from "@/data/lessonDrawings";
+import { drawingPart, isDrawing, lessonSection } from "@/data/lessonDrawings";
 import { useLessonPieces } from "@/lib/lessonPieces";
 import { disciplineTheme } from "@/lib/disciplineTheme";
 
@@ -99,13 +99,14 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
   const [kit, setKit] = useState<UnderstandKit | null>(null);
   useEffect(() => { let on = true; void import("@/components/study/Understand").then(m => { if (on) setKit(m); }).catch(() => { /* A aula continua sem os recursos extras. */ }); return () => { on = false; }; }, []);
   const { pieces: areaPieces } = useLessonPieces(localDiscipline);
-  const pieces = useMemo(() => areaPieces.filter(c => c.topic === search.a && isDrawing(c)), [areaPieces, search.a]);
+  const pieces = useMemo(() => areaPieces.filter(c => c.topic === search.a && lessonSection(c.id)), [areaPieces, search.a]);
   const [infos, setInfos] = useState<{ topic: string; data?: Parameters<UnderstandKit["addTableInfos"]>[2] }>();
   useEffect(() => { let on = true; const topic = search.a; void kit?.loadTableInfos(topic).then(data => { if (on) setInfos({ topic, data }); }).catch(() => { /* As tabelas continuam sem o (i). */ }); return () => { on = false; }; }, [kit, search.a]);
   const helped = useMemo(() => new Map(!kit ? [] : (full ? parts.map((_, i) => i) : [at]).map(i => [i, {
     html: kit.addTableInfos(search.a, kit.markTerms(parts[i]!.html, subject ?? title, kit.lessonTerms(search.a)), infos?.topic === search.a ? infos.data : undefined),
     data: kit.understand(parts, i, search.a, subject ?? title),
-    pieces: pieces.filter(c => drawingPart(c.id, parts.map(p => p.label)) === i),
+    linked: pieces.filter(c => drawingPart(c.id, parts.map(p => p.label)) === i),
+    pieces: pieces.filter(c => isDrawing(c) && drawingPart(c.id, parts.map(p => p.label)) === i),
   }])), [kit, infos, full, at, parts, pieces, search.a, subject, title]);
   /** Recurso pedido no texto: vale para a parte `part`; `n` muda a cada toque. */
   const [asked, setAsked] = useState<{ part: number; tool: import("@/lib/understand").Tool; term?: string | undefined; n: number } | null>(null);
@@ -226,9 +227,14 @@ export function TopicTheory({ userId, legacyLabels, localDiscipline, subject, ti
     const h = helped.get(i);
     if (!kit || !h) return null;
     const mnemonic = h.pieces.find(c => c.kind === "mnemonico");
+    const visual = mnemonic ?? h.pieces[0];
+    const activity = h.linked.find(c => c.kind === "comparativo" || c.kind === "exemplo");
     return <>
-      {mnemonic && <Link className="ir-control no-print" to="/dashboard/flashcards" search={{ ...visualSearch(localDiscipline, search.a), peca: mnemonic.id }}>
-        <Lightbulb aria-hidden="true" /> Abrir mnemônico no Estudo Visual
+      {visual && (mnemonic || visual.signedImage) && <Link className="ir-control no-print" to="/dashboard/flashcards" search={{ ...visualSearch(localDiscipline, search.a), peca: visual.id }}>
+        <Lightbulb aria-hidden="true" /> {mnemonic ? "Abrir mnemônico no Estudo Visual" : visual.kind === "postit" ? "Abrir post-it no Estudo Visual" : "Abrir mapa no Estudo Visual"}
+      </Link>}
+      {activity && <Link className="ir-control no-print" to="/dashboard/flashcards" search={{ ...visualSearch(localDiscipline, search.a), peca: activity.id }}>
+        <ListChecks aria-hidden="true" /> {activity.kind === "comparativo" ? "Comparar as nove funções" : "Resolver passo a passo"}
       </Link>}
       <kit.UnderstandStrip data={h.data} pieces={h.pieces.length} active={open.tips && asked?.part === i ? asked.tool : undefined} onPick={tool => ask(i, tool)} />
     </>;
