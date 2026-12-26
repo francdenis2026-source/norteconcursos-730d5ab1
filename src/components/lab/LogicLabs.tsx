@@ -44,22 +44,16 @@ export function ConnectivesLab() {
   return (
     <>
       <OpChoice op={op} onChange={setOp} />
-      <div className="lab-circuit" data-v={result ? "v" : "f"}>
-        {(["p", "q"] as const).map((v) => (
-          <div key={v} className="lab-circuit__in" style={{ gridArea: v }}>
-            <Switch name={v} v={!!e[v]} onChange={(x) => setE({ ...e, [v]: x })} />
-            <button type="button" className="lab-negate" aria-pressed={no[v]} onClick={() => setNo({ ...no, [v]: !no[v] })}>Negar <Formula>{`~${v}`}</Formula></button>
-          </div>
-        ))}
-        <span className="lab-circuit__op" style={{ gridArea: "o" }}><Formula big>{CONN[op].sym}</Formula></span>
-        <div className="lab-circuit__out" style={{ gridArea: "r" }} aria-live="polite"><Formula big>{show(node)}</Formula><VF v={result} on /></div>
-      </div>
-      <p className="lab-sentence">{toWords(node, words)}.</p>
-      <div className="lab-two">
-        <div>
-          <h4>{CONN[op].name}: lê-se “{CONN[op].read}”</h4>
-          <p>{CONN[op].rule}</p><p>{CONN[op].tip}</p>
-          <Note>Agora: {a ? "V" : "F"} {CONN[op].sym} {b ? "V" : "F"} dá {result ? "V" : "F"}.</Note>
+      <div className="lab-circuit-row">
+        <div className="lab-circuit" data-v={result ? "v" : "f"}>
+          {(["p", "q"] as const).map((v) => (
+            <div key={v} className="lab-circuit__in" style={{ gridArea: v }}>
+              <Switch name={v} v={!!e[v]} onChange={(x) => setE({ ...e, [v]: x })} />
+              <button type="button" className="lab-negate" aria-pressed={no[v]} onClick={() => setNo({ ...no, [v]: !no[v] })}>Negar <Formula>{`~${v}`}</Formula></button>
+            </div>
+          ))}
+          <span className="lab-circuit__op" style={{ gridArea: "o" }}><Formula big>{CONN[op].sym}</Formula></span>
+          <div className="lab-circuit__out" style={{ gridArea: "r" }} aria-live="polite"><Formula big>{show(node)}</Formula><VF v={result} on /></div>
         </div>
         <table className="lab-table" data-small>
           <caption>Os quatro casos</caption>
@@ -69,8 +63,15 @@ export function ConnectivesLab() {
           ))}</tbody>
         </table>
       </div>
-      <h4>Escreva as suas frases</h4>
-      <PhraseInputs words={words} onChange={setWords} />
+      <p className="lab-sentence">{toWords(node, words)}.</p>
+      <div>
+        <h4>{CONN[op].name}: lê-se “{CONN[op].read}”</h4>
+        <p>{CONN[op].rule}</p><p>{CONN[op].tip}</p>
+        <Note>Agora: {a ? "V" : "F"} {CONN[op].sym} {b ? "V" : "F"} dá {result ? "V" : "F"}.</Note>
+      </div>
+      <details className="lab-more"><summary>Escreva as suas frases</summary>
+        <PhraseInputs words={words} onChange={setWords} />
+      </details>
       <details className="lab-more"><summary>Ver todos os símbolos</summary>
         <div className="lab-scroll"><table className="lab-table" data-text>
           <thead><tr><th scope="col">Símbolo</th><th scope="col">Nome</th><th scope="col">Leitura</th><th scope="col">Regra</th></tr></thead>
@@ -118,7 +119,7 @@ const KIND_TEXT = {
 
 export function TruthTableLab() {
   const [src, setSrc] = React.useState("(p → q) ∧ ~q");
-  const [mode, setMode] = React.useState<"ver" | "montar">("ver");
+  const [mode, setMode] = React.useState<"completa" | "ver" | "montar">("completa");
   const { node, error } = React.useMemo(() => read(src), [src]);
   const t = React.useMemo(() => (node ? table(node) : null), [node]);
   return (
@@ -127,14 +128,43 @@ export function TruthTableLab() {
       <Choice label="Exemplos" value={src} onChange={setSrc} options={["(p → q) ∧ ~q", "~(p ∧ q)", "(p → q) ↔ (~p ∨ q)", "(p ∨ q) → r"].map((x) => ({ id: x, label: <Formula>{x}</Formula> }))} />
       {!t ? <Note tone="bad">{error}</Note> : (
         <>
-          <Choice label="Modo da tabela" value={mode} onChange={setMode} options={[{ id: "ver", label: "Ver montar" }, { id: "montar", label: "Eu monto" }]} />
-          {mode === "ver" ? <Guided key={show(t.root)} t={t} /> : <Build key={show(t.root)} t={t} />}
+          <Choice label="Modo da tabela" value={mode} onChange={setMode} options={[{ id: "completa", label: "Tabela completa" }, { id: "ver", label: "Ver montar" }, { id: "montar", label: "Eu monto" }]} />
+          {mode === "completa" ? <Full key={show(t.root)} t={t} /> : mode === "ver" ? <Guided key={show(t.root)} t={t} /> : <Build key={show(t.root)} t={t} />}
         </>
       )}
     </>
   );
 }
 type Table = ReturnType<typeof table>;
+const POWER = ["", "", "²", "³", "⁴", "⁵", "⁶"];
+/** Regra das linhas, por extenso: cada proposição a mais dobra as linhas (2ⁿ). */
+function RuleNote({ t }: { t: Table }) {
+  const n = t.vars.length;
+  return (
+    <Note>
+      <strong className="lab-kind">Quantas linhas tem a tabela:</strong> cada proposição só pode ser V ou F (2 valores), e a tabela precisa de uma linha para cada combinação possível entre todas elas. Com {n} {n === 1 ? "proposição" : "proposições"} ({t.vars.join(", ")}), são 2{POWER[n] ?? `^${n}`} = {t.rows.length} linhas. Uma proposição a mais sempre <em>dobra</em> o número de linhas: 1 → 2, 2 → 4, 3 → 8, 4 → 16.
+    </Note>
+  );
+}
+/** A tabela inteira já pronta, sem precisar clicar coluna por coluna. */
+function Full({ t }: { t: Table }) {
+  const [row, setRow] = React.useState<number | null>(null);
+  return (
+    <>
+      <RuleNote t={t} />
+      <div className="lab-scroll"><table className="lab-table">
+        <caption>{t.vars.length} {t.vars.length === 1 ? "proposição" : "proposições"}: 2{POWER[t.vars.length] ?? `^${t.vars.length}`} = {t.rows.length} linhas</caption>
+        <thead><tr>{t.columns.map((c) => <th key={c.text} scope="col"><Formula>{c.text}</Formula></th>)}</tr></thead>
+        <tbody>{t.rows.map((_, r) => (
+          <tr key={r} data-on={row === r || undefined} onMouseEnter={() => setRow(r)} onMouseLeave={() => setRow(null)}>
+            {t.columns.map((c, i) => <td key={c.text}><VF v={c.values[r]!} on={i === t.columns.length - 1} /></td>)}
+          </tr>
+        ))}</tbody>
+      </table></div>
+      <Note><strong className="lab-kind">{t.kind}</strong> {KIND_TEXT[t.kind]}</Note>
+    </>
+  );
+}
 const howTo = (t: Table, i: number) => {
   const n = t.columns[i]!.node;
   if (n.k === "var") {
@@ -230,6 +260,49 @@ function Opposite({ a, b }: { a: Node; b: Node }) {
     </table></div>
   );
 }
+/** O erro mais comum na condicional: confundir a negação (MANÉ) com fórmulas que dizem o mesmo (NEYMAR, contrapositiva). */
+const COND_MNEMONICS = [
+  { f: "p ∧ ~q", tag: "MANÉ", meaning: "MAntém a primeira, E NEga a segunda.", verdict: "negação" as const },
+  { f: "~p ∨ q", tag: "NEYMAR", meaning: "NEga a primeira OU MAntém a segunda.", verdict: "equivale" as const },
+  { f: "~q → ~p", tag: "contrapositiva", meaning: "Inverte a ordem e nega as duas.", verdict: "equivale" as const },
+];
+function CondMnemonics({ words }: { words: Record<string, Phrase> }) {
+  const src = parse("p → q");
+  return (
+    <details className="lab-more" open>
+      <summary>MANÉ, NEYMAR e contrapositiva: qual delas é mesmo a negação?</summary>
+      <Steps title="Em passos">
+        {[
+          <>Pense em <Formula>{show(src)}</Formula> como uma promessa: “{toWords(src, words)}.”</>,
+          <>Essa promessa só vira mentira (F) numa única situação: a primeira parte acontece e a segunda <strong>não</strong>. Nas outras três situações ela continua de pé (V).</>,
+          <>Negar é descrever exatamente essa situação que quebra a promessa — nada de inverter ordem nem trocar palavra por palavra.</>,
+          <>Tem gente que chama esse resultado de <strong>MANÉ</strong> (MAntém a primeira, E NEga a segunda). Já <strong>NEYMAR</strong> e a <strong>contrapositiva</strong> são outra coisa: formas de reescrever a <em>mesma</em> promessa, não de negá-la. Compare as três abaixo.</>,
+        ]}
+      </Steps>
+      {COND_MNEMONICS.map((m) => {
+        const f = parse(m.f), c = compare(src, f);
+        return (
+          <div key={m.f} className="lab-two">
+            <div>
+              <h4><Formula>{m.f}</Formula> — {m.tag}</h4>
+              <p>{m.meaning}</p>
+              <Note tone={m.verdict === "negação" ? "ok" : "bad"}>
+                {m.verdict === "negação"
+                  ? <>É a <strong>negação</strong>: em toda linha, o valor é o contrário do original. “{toWords(f, words)}.”</>
+                  : <>Diz <strong>o mesmo</strong> que o original, nunca o contrário — por isso NÃO é a negação. “{toWords(f, words)}.”</>}
+              </Note>
+            </div>
+            <div className="lab-scroll"><table className="lab-table" data-small>
+              <thead><tr>{["p", "q", "p → q", m.f].map((h) => <th key={h} scope="col"><Formula>{h}</Formula></th>)}</tr></thead>
+              <tbody>{c.rows.map((r, i) => <tr key={i} data-diff={r.a !== r.b || undefined}><td><VF v={!!r.env["p"]} /></td><td><VF v={!!r.env["q"]} /></td><td><VF v={r.a} on /></td><td><VF v={r.b} on /></td></tr>)}</tbody>
+            </table></div>
+          </div>
+        );
+      })}
+      <p>Resumo: só o MANÉ troca o valor em toda linha — é a negação de verdade. NEYMAR e a contrapositiva nunca trocam o valor; são a mesma promessa escrita de outro jeito. Para testar mais fórmulas e macetes, use a área “Fórmulas equivalentes”.</p>
+    </details>
+  );
+}
 function NegatePhrase() {
   const [op, setOp] = React.useState<Op>("if");
   const [words, setWords] = React.useState(WORDS[0]!);
@@ -239,6 +312,11 @@ function NegatePhrase() {
     <>
       <OpChoice op={op} onChange={setOp} />
       <PhraseInputs words={words} onChange={setWords} />
+      {op === "if" && (
+        <Note>
+          <strong>Pense numa promessa:</strong> “{toWords(src, words)}.” só vira mentira numa situação — a primeira parte acontece e a segunda não. Negar é descrever só essa situação, sem inverter nada.
+        </Note>
+      )}
       <div className="lab-flip" aria-live="polite">
         <div><span>Frase</span><p>{toWords(src, words)}.</p><Formula big>{show(src)}</Formula></div>
         <div data-neg><span>Negação</span><p>{toWords(out, words)}.</p><Formula big>{show(out)}</Formula></div>
@@ -248,6 +326,7 @@ function NegatePhrase() {
           <Note tone="bad"><strong>Erro comum:</strong> {ERRORS[op]}</Note></div>
         <Opposite a={src} b={out} />
       </div>
+      {op === "if" && <CondMnemonics words={words} />}
     </>
   );
 }

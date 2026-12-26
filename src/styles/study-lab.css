@@ -20,17 +20,26 @@
 
     & .lab-head { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: .5rem 1rem !important; }
     & .lab-head h1 { font-size: 1.375rem !important; font-weight: 750 !important; line-height: 1.2 !important; }
-    & .lab-body { display: grid !important; grid-template-columns: 15.5rem minmax(0, 1fr) !important; align-items: start !important; gap: 1rem !important; }
-    & .lab-nav { position: sticky !important; top: .5rem !important; display: grid !important; gap: 1rem !important; }
+    & .lab-body { display: grid !important; grid-template-columns: 15.5rem minmax(0, 1fr) !important; align-items: start !important; gap: 1rem !important; transition: grid-template-columns .18s ease-out !important; }
+    & .lab-body:has(.lab-nav[data-collapsed]) { grid-template-columns: 3.75rem minmax(0, 1fr) !important; }
+    & .lab-nav { position: sticky !important; top: .5rem !important; display: grid !important; grid-auto-rows: min-content !important; gap: 1rem !important; min-width: 0 !important; padding: .875rem !important; border: 1px solid var(--line) !important; border-radius: .75rem !important; background: var(--card) !important; }
     & .lab-nav > div { --h: 262; --c: .13; --acc: oklch(var(--l) var(--c) var(--h)); --accs: color-mix(in oklab, var(--acc) 13%, var(--card)); }
     & .lab-nav > div[data-g="matematica"] { --h: 75; --c: .1; }
     & .lab-nav h2 { margin-bottom: .25rem !important; font-size: .9375rem !important; font-weight: 700 !important; color: var(--acc) !important; }
+    & .lab-nav__toggle { display: flex !important; align-items: center !important; justify-content: flex-start !important; gap: .375rem !important; width: 100% !important; min-height: 2.25rem !important; padding: .25rem .625rem !important; border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent) !important; border-radius: .5rem !important; background: transparent !important; color: var(--mut) !important; font-size: .8125rem !important; font-weight: 650 !important; }
+    & .lab-nav__toggle:hover { border-color: var(--acc) !important; color: var(--foreground) !important; }
+    & .lab-nav__toggle svg { width: 1rem !important; height: 1rem !important; }
     & .lab-nav button { display: flex !important; align-items: center !important; gap: .625rem !important; width: 100% !important; min-height: 2.625rem !important; padding: .25rem .625rem .25rem .25rem !important; border: 0 !important; border-radius: .5rem !important; background: transparent !important; font-size: .9375rem !important; font-weight: 550 !important; text-align: left !important; line-height: 1.25 !important; }
     & .lab-pick { display: none !important; }
-    & .lab-nav button span { display: grid !important; place-items: center !important; flex: none !important; width: 3.125rem !important; height: 2.125rem !important; border-radius: .375rem !important; background: var(--accs) !important; color: var(--acc) !important; font-family: inherit !important; font-size: .875rem !important; font-weight: 700 !important; line-height: 1 !important; white-space: nowrap !important; }
+    & .lab-nav button span:first-child { display: grid !important; place-items: center !important; flex: none !important; width: 3.125rem !important; height: 2.125rem !important; border-radius: .375rem !important; background: var(--accs) !important; color: var(--acc) !important; font-family: inherit !important; font-size: .875rem !important; font-weight: 700 !important; line-height: 1 !important; white-space: nowrap !important; }
+    & .lab-nav__label { min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
     & .lab-nav button:hover { background: var(--soft) !important; }
     & .lab-nav button[aria-current] { background: var(--accs) !important; font-weight: 700 !important; }
-    & .lab-nav button[aria-current] span { background: var(--acc) !important; color: var(--card) !important; }
+    & .lab-nav button[aria-current] span:first-child { background: var(--acc) !important; color: var(--card) !important; }
+    /* Recolhida: só o chip do símbolo, nome só no title/aria-label. */
+    & .lab-nav[data-collapsed] { padding-inline: .5rem !important; }
+    & .lab-nav[data-collapsed] h2, & .lab-nav[data-collapsed] .lab-nav__label { display: none !important; }
+    & .lab-nav[data-collapsed] button, & .lab-nav[data-collapsed] .lab-nav__toggle { justify-content: center !important; padding-inline: .25rem !important; }
 
     & .lab-main-area { min-width: 0 !important; border: 1px solid var(--line) !important; border-radius: .75rem !important; background: var(--card) !important; scroll-margin-top: 4.5rem !important; }
     & .lab-title { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: .75rem 1.5rem !important; padding: 1rem 1.25rem !important; border-bottom: 1px solid var(--line) !important; }
@@ -65,9 +74,12 @@
     & button.lab-main:disabled, & .lab-actions button:disabled, & .lab-stepper button:disabled { opacity: .5 !important; }
     & .lab-actions { display: flex !important; flex-wrap: wrap !important; gap: .5rem !important; }
 
-    & .lab-two { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)) !important; gap: 1.25rem 1.75rem !important; align-items: start !important; }
+    & .lab-two { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)) !important; gap: 1.25rem 1.75rem !important; align-items: stretch !important; }
     & .lab-two > * { min-width: 0 !important; }
-    & .lab-two > div { display: grid !important; gap: .75rem !important; }
+    /* Cartão com borda nos dois lados: a coluna mais curta estica e preenche com fundo/borda
+       próprios, em vez de deixar vazio puro ao lado da tabela (mesmo padrão da barra lateral). */
+    & .lab-two > div:not(.lab-scroll) { display: grid !important; align-content: start !important; gap: .75rem !important; padding: .875rem 1rem !important; border: 1px solid var(--line) !important; border-radius: .625rem !important; background: var(--soft) !important; }
+    & .lab-two > table { align-self: start !important; }
     & .lab-note { max-width: none !important; padding: .625rem .875rem !important; border-radius: .5rem !important; background: var(--soft) !important; }
     & .lab-note[data-tone="ok"] { background: var(--vs) !important; }
     & .lab-note[data-tone="bad"] { background: var(--fs) !important; }
@@ -85,7 +97,8 @@
     & .lab-switch[data-v="f"] { border-color: var(--f) !important; background: var(--fs) !important; }
     & .lab-switch .lab-vf { background: var(--v) !important; color: var(--card) !important; }
     & .lab-switch[data-v="f"] .lab-vf { background: var(--f) !important; }
-    & .lab-circuit { display: grid !important; grid-template: "p o q r" auto / auto auto auto minmax(0, 1fr) !important; align-items: center !important; justify-items: start !important; gap: 1rem !important; padding: 1rem !important; border-radius: .625rem !important; background: var(--soft) !important; }
+    & .lab-circuit-row { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem) !important; gap: 1rem 1.25rem !important; align-items: stretch !important; }
+    & .lab-circuit { display: grid !important; grid-template: "p o q r" auto / auto auto auto minmax(0, 1fr) !important; align-items: center !important; align-content: center !important; justify-items: start !important; gap: 1rem !important; padding: 1rem !important; border-radius: .625rem !important; background: var(--soft) !important; }
     & .lab-circuit__in { display: grid !important; gap: .5rem !important; }
     & .lab-circuit__op .lab-f { font-size: 2.25rem !important; }
     & .lab-circuit__out, & .lab-probe > div:last-child { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: .75rem !important; width: 100% !important; min-height: 4.5rem !important; padding: .75rem 1rem !important; border-radius: .625rem !important; background: var(--vs) !important; transition: background-color .18s ease-out !important; }
@@ -263,8 +276,10 @@
       overflow: hidden !important;
     }
     html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-nav {
+      height: 100% !important;
       max-height: 100% !important;
       overflow-y: auto !important;
+      scrollbar-width: thin !important;
     }
     html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-main-area {
       display: flex !important;
@@ -280,8 +295,49 @@
     html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-work {
       flex: 1 1 auto !important;
       min-height: 0 !important;
+      gap: .75rem !important;
+      padding: .75rem 1.125rem !important;
       overflow-y: auto !important;
       scrollbar-width: thin !important;
+    }
+    /* Faixas de cima/baixo mais enxutas: sobra mais altura de verdade pro exercício. */
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-title {
+      padding: .625rem 1.125rem !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-foot {
+      padding: .5rem 1.125rem !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-two {
+      gap: .75rem 1.25rem !important;
+    }
+    /* Circuito mais raso: interruptor e botão "Negar" lado a lado, não empilhados — sobra altura pro resto do exercício. */
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-circuit {
+      gap: .625rem !important;
+      padding: .625rem .875rem !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-circuit__in {
+      display: flex !important;
+      align-items: center !important;
+      gap: .5rem !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-circuit__out,
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-probe > div:last-child {
+      min-height: 3rem !important;
+      padding: .5rem .875rem !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-switch {
+      min-height: 2.5rem !important;
+      padding-block: .25rem !important;
+    }
+    /* Tabela mais compacta (mesmo texto, menos respiro por linha) quando a janela é única. */
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-table :is(th, td) {
+      padding-block: .125rem !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-table th {
+      padding-block: .375rem !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-table caption {
+      padding-bottom: .25rem !important;
     }
   }
 
@@ -291,6 +347,7 @@
       & .lab-nav { display: none !important; }
       & .lab-pick { display: grid !important; gap: .25rem !important; font-size: .9375rem !important; font-weight: 600 !important; } & .lab-pick select { width: 100% !important; height: 3rem !important; font-weight: 650 !important; }
       & .lab-title, & .lab-work, & .lab-foot { padding: 1rem !important; }
+      & .lab-circuit-row { grid-template-columns: minmax(0, 1fr) !important; }
     }
   }
   @media (max-width: 600px) {
