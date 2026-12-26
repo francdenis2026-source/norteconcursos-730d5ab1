@@ -369,11 +369,11 @@ function Quantifiers() {
 }
 
 const EQUIV = [
-  { f: "~q → ~p", name: "Contrapositiva", how: "Inverta a ordem e negue as duas." },
-  { f: "~p ∨ q", name: "Troca por “ou”", how: "Negue a primeira e mantenha a segunda." },
-  { f: "q → p", name: "Recíproca", how: "Só inverteu a ordem." },
-  { f: "~p → ~q", name: "Inversa", how: "Só negou as duas." },
-  { f: "p ∧ ~q", name: "Negação", how: "É o contrário, não o mesmo." },
+  { f: "~q → ~p", name: "Contrapositiva", how: "Inverta a ordem e negue as duas.", trap: false, exam: "A banca troca “se p, então q” por “se não q, então não p” achando que mudou algo — é a mesma frase, só reescrita." },
+  { f: "~p ∨ q", name: "NEYMAR — troca por “ou”", how: "Negue a primeira e mantenha a segunda.", trap: false, exam: "Serve pra resolver a condicional sem usar “se… então”, ou pra negar outra fórmula que já tem “ou”." },
+  { f: "q → p", name: "Recíproca — armadilha", how: "Só inverteu a ordem, sem negar nada.", trap: true, exam: "Pegadinha clássica: a banca troca p → q por q → p e pergunta se “é a mesma coisa” ou “é a negação”. Não é nem uma coisa nem outra." },
+  { f: "~p → ~q", name: "Inversa — armadilha", how: "Só negou as duas, sem inverter a ordem.", trap: true, exam: "Outra pegadinha parecida com a recíproca: nega as duas partes mas não inverte — também não equivale nem nega." },
+  { f: "p ∧ ~q", name: "MANÉ — negação", how: "É o contrário, não o mesmo.", trap: false, exam: "É a resposta certa quando a prova pede “a negação de p → q”." },
 ];
 export function EquivalenceLab() {
   const [pick, setPick] = React.useState("~q → ~p");
@@ -383,14 +383,25 @@ export function EquivalenceLab() {
   const A = read(own[0]!), B = read(own[1]!), mine = A.node && B.node ? compare(A.node, B.node) : null;
   return (
     <>
-      <p>Duas fórmulas são equivalentes quando a última coluna é igual em todas as linhas. Compare com <Formula>p → q</Formula>:</p>
+      <Steps title="O que é equivalência lógica">
+        {[
+          <>Duas frases são <strong>equivalentes</strong> quando têm sempre o mesmo valor (V ou F) em toda situação — dizem a mesma coisa com outras palavras.</>,
+          <>A <strong>negação</strong> é o oposto disso: os valores são sempre contrários, nunca iguais.</>,
+          <>Tem fórmula que não é nem uma coisa nem outra — nem diz o mesmo, nem é o contrário. Escolha abaixo e compare com <Formula>p → q</Formula>.</>,
+        ]}
+      </Steps>
+      <Note><strong>Vera Fischer</strong> (V, F): <Formula>p → q</Formula> só é falsa num único caso — a primeira V e a segunda F. É contra essa única linha falsa que toda comparação abaixo é testada.</Note>
       <Choice label="Comparar com" value={pick} onChange={setPick} options={EQUIV.map((x) => ({ id: x.f, label: <><Formula>{x.f}</Formula> {x.name}</> }))} />
       <div className="lab-flip" data-same={c.equal || undefined} aria-live="polite">
         <div><span>Original</span><p>{toWords(src, words)}.</p></div>
         <div data-neg={!c.equal || undefined}><span>{c.equal ? "Diz o mesmo" : c.opposite ? "Diz o contrário" : "Não diz o mesmo"}</span><p>{toWords(other, words)}.</p></div>
       </div>
       <div className="lab-two">
-        <div><h4>{e.name}</h4><p>{e.how}</p><Note tone={c.equal ? "ok" : "bad"}>{c.equal ? "As quatro linhas batem: equivalente." : c.opposite ? "As quatro linhas são contrárias: é a negação." : `${c.rows.filter((r) => r.a !== r.b).length} linhas diferentes: não é equivalente.`}</Note></div>
+        <div>
+          <h4>{e.name}</h4><p>{e.how}</p>
+          <Note tone={c.equal ? "ok" : "bad"}>{c.equal ? "As quatro linhas batem: equivalente." : c.opposite ? "As quatro linhas são contrárias: é a negação." : `${c.rows.filter((r) => r.a !== r.b).length} linhas diferentes: não é equivalente.`}</Note>
+          {e.trap ? <Note tone="bad"><strong>Armadilha de prova:</strong> {e.exam}</Note> : <p className="lab-note">{e.exam}</p>}
+        </div>
         <table className="lab-table" data-small>
           <thead><tr>{["p", "q", "p → q", pick].map((h) => <th key={h} scope="col"><Formula>{h}</Formula></th>)}</tr></thead>
           <tbody>{c.rows.map((r, i) => <tr key={i} data-diff={r.a !== r.b || undefined}><td><VF v={!!r.env["p"]} /></td><td><VF v={!!r.env["q"]} /></td><td><VF v={r.a} on /></td><td><VF v={r.b} on /></td></tr>)}</tbody>
