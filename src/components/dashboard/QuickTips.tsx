@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { Check, CheckCircle2, ChevronLeft, ChevronRight, ExternalLink, GripVertical, Maximize, PlayCircle, Volume2, Zap } from "lucide-react";
+import { Check, CheckCircle2, ChevronLeft, ChevronRight, ExternalLink, GripVertical, Maximize, Minimize, PlayCircle, Volume2, Zap } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { DICAS_RAPIDAS, tipLength, tipUrl, type QuickTip } from "@/data/dicasRapidas";
 import { useWatchedVideos } from "@/lib/watchedVideos";
@@ -62,7 +62,16 @@ export function QuickTipDialog<T extends QuickTip>({ tip: open, list, onSelect, 
     quiet.current = false;
     frame.current?.contentWindow?.postMessage({ type: "unMute", "x-tiktok-player": true }, PLAYER);
   };
+  // O próprio navegador restaura a janela ao apertar Esc ou o botão nativo "sair da tela cheia";
+  // este botão só espelha o estado real (document.fullscreenElement) pra alternar os dois sentidos.
+  const [fullscreenOn, setFullscreenOn] = useState(false);
+  useEffect(() => {
+    const onChange = () => setFullscreenOn(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", onChange);
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
   const fullscreen = () => {
+    if (document.fullscreenElement) { void document.exitFullscreen(); return; }
     const el = frame.current as (HTMLIFrameElement & { webkitRequestFullscreen?: () => void }) | null;
     if (el?.requestFullscreen) el.requestFullscreen();
     else el?.webkitRequestFullscreen?.();
@@ -89,7 +98,7 @@ export function QuickTipDialog<T extends QuickTip>({ tip: open, list, onSelect, 
           {list.length > 1 && <button type="button" disabled={!previous} aria-label="Dica anterior" title="Dica anterior" onClick={() => previous && onSelect(previous)}><ChevronLeft aria-hidden="true" /></button>}
           <button type="button" className="qt-done" aria-pressed={done} onClick={() => toggleWatched(open.id)}>{done ? <CheckCircle2 aria-hidden="true" /> : <Check aria-hidden="true" />} {done ? "Assistida" : "Marcar assistida"}</button>
           {children}
-          <button type="button" aria-label="Tela cheia" title="Tela cheia" onClick={fullscreen}><Maximize aria-hidden="true" /></button>
+          <button type="button" aria-label={fullscreenOn ? "Sair da tela cheia" : "Tela cheia"} title={fullscreenOn ? "Sair da tela cheia" : "Tela cheia"} onClick={fullscreen}>{fullscreenOn ? <Minimize aria-hidden="true" /> : <Maximize aria-hidden="true" />}</button>
           <a href={tipUrl(open)} target="_blank" rel="noopener noreferrer" aria-label="Abrir no TikTok" title="Abrir no TikTok"><ExternalLink aria-hidden="true" /></a>
           {list.length > 1 && <button type="button" disabled={!next} aria-label="Próxima dica" title="Próxima dica" onClick={() => next && onSelect(next)}><ChevronRight aria-hidden="true" /></button>}
         </div>
