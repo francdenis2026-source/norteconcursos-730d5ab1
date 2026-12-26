@@ -245,6 +245,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    // Sem assunto: licitações não estão no programa de Investigador (só no de Delegado).
+    id: "nc-mnemonico-dadm-modalidades-licitacao",
+    kind: "mnemonico",
+    title: "P-C-C-L-D: as cinco modalidades de licitação",
+    area: "dadm",
+    sub: "Licitações (Lei 14.133/2021)",
+    image: "/media/visuais/dadm/modalidades-licitacao.webp",
+    alt: "Modalidades de licitação, Lei 14.133/2021, art. 28. Mnemônico P-C-C-L-D: Paulo Comprou Cadeiras, Livros e Discos. Pregão: bens e serviços comuns; exemplo, papel para impressora. Concorrência: bens e serviços especiais e obras e serviços de engenharia, comuns ou especiais; exemplo, construção de ponte. Concurso: trabalho técnico, científico ou artístico; exemplo, projeto artístico premiado. Leilão: alienação de bens imóveis ou móveis inservíveis ou legalmente apreendidos; exemplo, venda de veículos inservíveis. Diálogo competitivo: diálogo com licitantes pré-selecionados para desenvolver soluções; exemplo, solução tecnológica complexa, nas hipóteses legais. Na prova: convite e tomada de preços não integram o art. 28.",
+    caption: "Fora do programa de Investigador da PC-AC: licitações estão no de Delegado. Use como estudo extra, depois dos assuntos do seu edital.",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-comparativo-dadm-vinculado-discricionario",
     kind: "comparativo",
     title: "Ato vinculado × discricionário, elemento por elemento",
