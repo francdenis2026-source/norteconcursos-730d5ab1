@@ -17,6 +17,7 @@ export const DRAWINGS: Record<string, string> = {
   "nc-mapa-const-remedios-qual-cabe": "Remédios constitucionais: o que cada um faz",
   "nc-mnemonico-const-clausulas-petreas": "Cláusulas pétreas",
   "nc-mnemonico-const-ricci-p": "Perda ou suspensão de direitos políticos",
+  "nc-historia-const-ricci-p-casos": "Perda ou suspensão de direitos políticos",
   "nc-mnemonico-const-formal-de-pedra": "Classificação da Constituição de 1988",
   "nc-arq-pcac-conc-mapa": "Princípios e atributos",
   "nc-arq-ciclo-fluxograma": "Três idades",

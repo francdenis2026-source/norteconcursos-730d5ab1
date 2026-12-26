@@ -322,6 +322,7 @@ const direitosPoliticos = `<h3>Perda ou suspensão de direitos políticos</h3>
 <li><b>P — Prisão provisória</b>, durante o período de recolhimento (III-A, incluído pela EC 142/2026).</li>
 </ul>
 <p><b>Na prova:</b> a condenação criminal do inciso III exige trânsito em julgado. A prisão provisória tem previsão própria no inciso III-A, limitada ao período de recolhimento.</p>
+<p><b>Atenção ao edital da PC-AC:</b> a EC 142/2026 é de 03/12/2026, posterior ao edital, e não será cobrada (item 11.5.5). Para esta prova, fique com <b>RICCI</b>, sem o P.</p>
 <p><a href="https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm#art15" target="_blank" rel="noopener noreferrer">CF/88, art. 15</a> · <a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm" target="_blank" rel="noopener noreferrer">EC 142/2026</a></p>`;
 
 const revisoesConstitucionais: Record<string, string> = {
