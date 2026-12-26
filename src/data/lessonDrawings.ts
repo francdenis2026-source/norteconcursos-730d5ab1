@@ -40,6 +40,8 @@ export const DRAWINGS: Record<string, string> = {
   "nc-mnemonico-dadm-pati": "Atributos (macete PATI)",
   "nc-comparativo-dadm-vinculado-discricionario": "Classificações que caem",
   "nc-mapa-dadm-extincao-atos": "Aprofundando os atos",
+  "nc-mapa-dadm-orgaos-posicao": "Aprofundando a organização administrativa",
+  "nc-mapa-dadm-orgaos-estrutura-atuacao": "Aprofundando a organização administrativa",
   "nc-comparativo-dadm-desconcentracao-descentralizacao": "desconcentração",
   "nc-mapa-dadm-desconcentracao-descentralizacao": "desconcentração",
   "nc-mapa-conectivos": "conectivos",
