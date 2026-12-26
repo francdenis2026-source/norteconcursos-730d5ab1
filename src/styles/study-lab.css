@@ -97,7 +97,8 @@
     & .lab-switch[data-v="f"] { border-color: var(--f) !important; background: var(--fs) !important; }
     & .lab-switch .lab-vf { background: var(--v) !important; color: var(--card) !important; }
     & .lab-switch[data-v="f"] .lab-vf { background: var(--f) !important; }
-    & .lab-circuit { display: grid !important; grid-template: "p o q r" auto / auto auto auto minmax(0, 1fr) !important; align-items: center !important; justify-items: start !important; gap: 1rem !important; padding: 1rem !important; border-radius: .625rem !important; background: var(--soft) !important; }
+    & .lab-circuit-row { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem) !important; gap: 1rem 1.25rem !important; align-items: stretch !important; }
+    & .lab-circuit { display: grid !important; grid-template: "p o q r" auto / auto auto auto minmax(0, 1fr) !important; align-items: center !important; align-content: center !important; justify-items: start !important; gap: 1rem !important; padding: 1rem !important; border-radius: .625rem !important; background: var(--soft) !important; }
     & .lab-circuit__in { display: grid !important; gap: .5rem !important; }
     & .lab-circuit__op .lab-f { font-size: 2.25rem !important; }
     & .lab-circuit__out, & .lab-probe > div:last-child { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: .75rem !important; width: 100% !important; min-height: 4.5rem !important; padding: .75rem 1rem !important; border-radius: .625rem !important; background: var(--vs) !important; transition: background-color .18s ease-out !important; }
@@ -346,6 +347,7 @@
       & .lab-nav { display: none !important; }
       & .lab-pick { display: grid !important; gap: .25rem !important; font-size: .9375rem !important; font-weight: 600 !important; } & .lab-pick select { width: 100% !important; height: 3rem !important; font-weight: 650 !important; }
       & .lab-title, & .lab-work, & .lab-foot { padding: 1rem !important; }
+      & .lab-circuit-row { grid-template-columns: minmax(0, 1fr) !important; }
     }
   }
   @media (max-width: 600px) {

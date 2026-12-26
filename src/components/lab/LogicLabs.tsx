@@ -44,22 +44,16 @@ export function ConnectivesLab() {
   return (
     <>
       <OpChoice op={op} onChange={setOp} />
-      <div className="lab-circuit" data-v={result ? "v" : "f"}>
-        {(["p", "q"] as const).map((v) => (
-          <div key={v} className="lab-circuit__in" style={{ gridArea: v }}>
-            <Switch name={v} v={!!e[v]} onChange={(x) => setE({ ...e, [v]: x })} />
-            <button type="button" className="lab-negate" aria-pressed={no[v]} onClick={() => setNo({ ...no, [v]: !no[v] })}>Negar <Formula>{`~${v}`}</Formula></button>
-          </div>
-        ))}
-        <span className="lab-circuit__op" style={{ gridArea: "o" }}><Formula big>{CONN[op].sym}</Formula></span>
-        <div className="lab-circuit__out" style={{ gridArea: "r" }} aria-live="polite"><Formula big>{show(node)}</Formula><VF v={result} on /></div>
-      </div>
-      <p className="lab-sentence">{toWords(node, words)}.</p>
-      <div className="lab-two">
-        <div>
-          <h4>{CONN[op].name}: lê-se “{CONN[op].read}”</h4>
-          <p>{CONN[op].rule}</p><p>{CONN[op].tip}</p>
-          <Note>Agora: {a ? "V" : "F"} {CONN[op].sym} {b ? "V" : "F"} dá {result ? "V" : "F"}.</Note>
+      <div className="lab-circuit-row">
+        <div className="lab-circuit" data-v={result ? "v" : "f"}>
+          {(["p", "q"] as const).map((v) => (
+            <div key={v} className="lab-circuit__in" style={{ gridArea: v }}>
+              <Switch name={v} v={!!e[v]} onChange={(x) => setE({ ...e, [v]: x })} />
+              <button type="button" className="lab-negate" aria-pressed={no[v]} onClick={() => setNo({ ...no, [v]: !no[v] })}>Negar <Formula>{`~${v}`}</Formula></button>
+            </div>
+          ))}
+          <span className="lab-circuit__op" style={{ gridArea: "o" }}><Formula big>{CONN[op].sym}</Formula></span>
+          <div className="lab-circuit__out" style={{ gridArea: "r" }} aria-live="polite"><Formula big>{show(node)}</Formula><VF v={result} on /></div>
         </div>
         <table className="lab-table" data-small>
           <caption>Os quatro casos</caption>
@@ -68,6 +62,12 @@ export function ConnectivesLab() {
             <tr key={i} data-on={r["p"] === a && r["q"] === b || undefined}><td><VF v={!!r["p"]} /></td><td><VF v={!!r["q"]} /></td><td><VF v={apply(op, !!r["p"], !!r["q"])} on /></td></tr>
           ))}</tbody>
         </table>
+      </div>
+      <p className="lab-sentence">{toWords(node, words)}.</p>
+      <div>
+        <h4>{CONN[op].name}: lê-se “{CONN[op].read}”</h4>
+        <p>{CONN[op].rule}</p><p>{CONN[op].tip}</p>
+        <Note>Agora: {a ? "V" : "F"} {CONN[op].sym} {b ? "V" : "F"} dá {result ? "V" : "F"}.</Note>
       </div>
       <details className="lab-more"><summary>Escreva as suas frases</summary>
         <PhraseInputs words={words} onChange={setWords} />
