@@ -160,6 +160,19 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    // Aferição da idade: Lei 9.504/1997, art. 11, § 2º, com a redação da Lei 15.230/2025 (Planalto, conferido em 26/12/2026).
+    id: "nc-mnemonico-const-idade-minima",
+    kind: "mnemonico",
+    title: "Telefone da elegibilidade: 35-30-21-18",
+    area: "const",
+    topic: "const_dp",
+    sub: "Condições de elegibilidade (art. 14, §3º)",
+    image: "/media/visuais/const/idade-minima-cargos.webp",
+    alt: "Idade mínima para cargos eletivos, art. 14, § 3º, VI, da CF/88, no “telefone da elegibilidade” 35-30-21-18. 35 anos: Presidente e Vice-Presidente da República e Senador. 30 anos: Governador e Vice-Governador de Estado ou do Distrito Federal. 21 anos: Deputado Federal, Estadual ou Distrital, Prefeito, Vice-Prefeito e juiz de paz. 18 anos: Vereador. Na prova: idade na posse; para vereador, 18 anos até 15 de agosto do ano da eleição.",
+    caption: "Quando a idade é conferida (Lei 9.504/1997, art. 11, § 2º): no Executivo, na data da posse; para deputado e senador, na posse presumida, até 90 dias após a eleição da Mesa Diretora; para vereador, no prazo final do registro.",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-historia-const-ricci-p-casos",
     kind: "historia",
     title: "Direitos políticos em seis casos: RICCI + P",
