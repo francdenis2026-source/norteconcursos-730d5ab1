@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { Check, CheckCircle2, ChevronLeft, ChevronRight, ExternalLink, GripVertical, PlayCircle, Zap } from "lucide-react";
+import { Check, CheckCircle2, ChevronLeft, ChevronRight, ExternalLink, GripVertical, Maximize, PlayCircle, Volume2, Zap } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { DICAS_RAPIDAS, tipLength, tipUrl, type QuickTip } from "@/data/dicasRapidas";
 import { useWatchedVideos } from "@/lib/watchedVideos";
@@ -21,9 +21,13 @@ export function QuickTipDialog<T extends QuickTip>({ tip: open, list, onSelect, 
   const frame = useRef<HTMLIFrameElement>(null);
   const quiet = useRef(false);
   const openId = open?.id;
+  // Reflete o estado real de mudo que o próprio player reporta, pra mostrar o botão "Ativar som"
+  // enquanto o navegador não deixar o aviso automático de som funcionar.
+  const [muted, setMuted] = useState(true);
   // O player avisa quando toca (1) e quando termina (0). Ele toma o foco ao abrir: devolvemos à janela, senão Esc não fecha.
   useEffect(() => {
     if (!openId) return;
+    setMuted(true);
     let started = false, soundAt = 0;
     const command = (type: "unMute" | "mute" | "play") => frame.current?.contentWindow?.postMessage({ type, "x-tiktok-player": true }, PLAYER);
     const onMessage = (event: MessageEvent) => {
@@ -31,8 +35,11 @@ export function QuickTipDialog<T extends QuickTip>({ tip: open, list, onSelect, 
       const data = event.data as { type?: unknown; value?: unknown } | null;
       if (data?.type === "onStateChange" && data.value === 0) markWatched(openId);
       if (!started && document.activeElement === frame.current) frame.current?.closest<HTMLElement>('[role="dialog"]')?.focus();
-      // Quem silencia um vídeo continua no silêncio nos próximos.
-      if (started && data?.type === "onMute") quiet.current = data.value === true;
+      if (data?.type === "onMute") {
+        setMuted(data.value === true);
+        // Quem silencia um vídeo continua no silêncio nos próximos.
+        if (started) quiet.current = data.value === true;
+      }
       if (data?.type !== "onStateChange") return;
       // O TikTok começa mudo quando o vídeo inicia sozinho: o som é ligado assim que ele toca.
       if (data.value === 1 && !started) {
@@ -48,6 +55,18 @@ export function QuickTipDialog<T extends QuickTip>({ tip: open, list, onSelect, 
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, [openId, markWatched]);
+  // Ligar o som exige um toque direto do aluno no player (o navegador bloqueia o aviso
+  // automático quando o celular/PC nunca tocou som de tiktok.com antes) — por isso o botão
+  // "Ativar som" some sozinho assim que o player confirma que o som já está ligado.
+  const unmute = () => {
+    quiet.current = false;
+    frame.current?.contentWindow?.postMessage({ type: "unMute", "x-tiktok-player": true }, PLAYER);
+  };
+  const fullscreen = () => {
+    const el = frame.current as (HTMLIFrameElement & { webkitRequestFullscreen?: () => void }) | null;
+    if (el?.requestFullscreen) el.requestFullscreen();
+    else el?.webkitRequestFullscreen?.();
+  };
   const done = !!open && watched.has(open.id);
   const at = open ? list.findIndex((tip) => tip.id === open.id) : -1;
   const previous = list[at - 1], next = at < 0 ? undefined : list[at + 1];
@@ -62,11 +81,15 @@ export function QuickTipDialog<T extends QuickTip>({ tip: open, list, onSelect, 
           </div>
         </div>
         {open.note && <p className="qt-note"><b>Atenção para a prova:</b> {open.note}</p>}
-        <iframe key={open.id} ref={frame} src={`${PLAYER}/player/v1/${open.id}?rel=0&description=0&music_info=0&autoplay=1`} title={open.title} allow="autoplay; fullscreen; encrypted-media" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+        <div className="qt-video">
+          <iframe key={open.id} ref={frame} src={`${PLAYER}/player/v1/${open.id}?rel=0&description=0&music_info=0&autoplay=1`} title={open.title} allow="autoplay; fullscreen; encrypted-media" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
+          {muted && <button type="button" className="qt-unmute" onClick={unmute}><Volume2 aria-hidden="true" /> Ativar som</button>}
+        </div>
         <div className="qt-bar">
           {list.length > 1 && <button type="button" disabled={!previous} aria-label="Dica anterior" title="Dica anterior" onClick={() => previous && onSelect(previous)}><ChevronLeft aria-hidden="true" /></button>}
           <button type="button" className="qt-done" aria-pressed={done} onClick={() => toggleWatched(open.id)}>{done ? <CheckCircle2 aria-hidden="true" /> : <Check aria-hidden="true" />} {done ? "Assistida" : "Marcar assistida"}</button>
           {children}
+          <button type="button" aria-label="Tela cheia" title="Tela cheia" onClick={fullscreen}><Maximize aria-hidden="true" /></button>
           <a href={tipUrl(open)} target="_blank" rel="noopener noreferrer" aria-label="Abrir no TikTok" title="Abrir no TikTok"><ExternalLink aria-hidden="true" /></a>
           {list.length > 1 && <button type="button" disabled={!next} aria-label="Próxima dica" title="Próxima dica" onClick={() => next && onSelect(next)}><ChevronRight aria-hidden="true" /></button>}
         </div>
