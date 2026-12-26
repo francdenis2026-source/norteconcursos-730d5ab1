@@ -7,6 +7,7 @@ import {
   randomSimulator,
   simulatorFingerprint,
   restoreSimulatorDraft,
+  resumeSimulatorDraft,
   saveSimulatorResult,
 } from "../src/lib/simulatorSession.ts";
 const q = {
@@ -111,6 +112,21 @@ test("draft preserves answers/flags even past deadline without granting extra ti
   assert.equal(restored.draft.startedAt, now - 3_600_000);
   assert.equal(restored.draft.answers[q.id], "B");
   assert.deepEqual(restored.draft.flagged, [q.id]);
+});
+
+test("a paused exam resumes from the light catalog, which opens without question texts", async () => {
+  const light = { ...q, text: "" };
+  assert.equal(restoreSimulatorDraft(draft(), "alice", "contests", [light], now), null);
+  const resume = (complete, catalog = [light]) => resumeSimulatorDraft(draft(), "alice", "contests", catalog, now, complete);
+  const restored = await resume(async (listed) => listed.map((item) => ({ ...item, text: q.text })));
+  assert.equal(restored.draft.answers[q.id], "B");
+  assert.equal(restored.questions[0].text, q.text);
+  // Sem rede não é "questão alterada": dá erro e a prova continua guardada.
+  await assert.rejects(resume(async (listed) => listed));
+  await assert.rejects(resume(async () => { throw new Error("rede"); }));
+  assert.equal(await resume(async (listed) => listed.map((item) => ({ ...item, text: "outro enunciado" }))), null);
+  assert.equal(await resume(async () => []), null);
+  assert.equal(await resume(async (listed) => listed, []), null);
 });
 
 test("draft safely restores the PC-AC weighted scoring rule", () => {

@@ -210,6 +210,29 @@ export function restoreSimulatorDraft(
   return { draft: d, questions };
 }
 
+/**
+ * Retoma a prova guardada. O acervo abre sem os enunciados, e a conferência depende deles: antes de comparar,
+ * `complete` busca o texto e o gabarito atuais só das questões desta prova. Texto que não chegou é falha de
+ * leitura (dá erro, para tentar de novo), não questão alterada.
+ */
+export async function resumeSimulatorDraft(
+  value: unknown,
+  owner: string,
+  scope: SimulatorDraft["scope"],
+  catalog: SimulatorQuestion[],
+  now: number,
+  complete: (listed: SimulatorQuestion[]) => Promise<SimulatorQuestion[]>,
+) {
+  const refs = (value as SimulatorDraft | null)?.questions;
+  if (!Array.isArray(refs) || !refs.length) return null;
+  const byId = new Map(catalog.map((q) => [q.id, q]));
+  const listed = refs.flatMap((ref) => byId.get(ref?.id) ?? []);
+  if (listed.length !== refs.length) return null;
+  const full = await complete(listed);
+  if (full.some((q) => !q.text)) throw new Error("Enunciados incompletos");
+  return restoreSimulatorDraft(value, owner, scope, full, now);
+}
+
 export async function saveSimulatorResult(
   attempt: Record<string, unknown>,
   responses: Record<string, unknown>[],

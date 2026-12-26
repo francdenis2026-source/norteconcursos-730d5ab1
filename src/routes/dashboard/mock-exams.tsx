@@ -32,6 +32,7 @@ import {
   randomSimulator,
   simulatorFingerprint,
   restoreSimulatorDraft,
+  resumeSimulatorDraft,
   simulatorComparable,
   simulatorProgress,
   nextUnansweredIndex,
@@ -120,6 +121,34 @@ import { cn } from "@/lib/utils";
 
 import { ENEM_AREAS } from "@/data/enem";
 import { enemSimulatorCatalog, enemSimulatorFilters } from "@/lib/enemScope";
+
+/** Gabarito atual e enunciado das questões escolhidas: o acervo da tela abre sem os textos. */
+async function completeQuestions(listed: SimulatorQuestion[]): Promise<SimulatorQuestion[]> {
+  const [batch, hydrated] = await Promise.all([
+    withCurrentAnswers(listed, (table, ids) =>
+      supabase
+        .from(table as "board_exam_questions")
+        .select("id,official_answer,content_status")
+        .in("id", ids)
+        .abortSignal(AbortSignal.timeout(20000)),
+    ),
+    hydrateQuestionTexts(
+      listed.map((q) => ({
+        ...q,
+        id: q.originalId,
+        table: q.id.split(":")[0],
+        source: q.sourceKind === "curated" ? "curated" : "official",
+      })) as unknown as Question[],
+    ),
+  ]);
+  const byOriginal = new Map(hydrated.map((q) => [q.id, q]));
+  return batch.map((q) => {
+    const full = byOriginal.get(q.originalId);
+    if (!full) return q;
+    const figures = full.figures ?? q.figures;
+    return { ...q, text: full.text, explanation: full.explanation || q.explanation, ...(figures ? { figures } : {}) };
+  });
+}
 
 export const Route = createFileRoute("/dashboard/mock-exams")({
   validateSearch: (
@@ -230,6 +259,8 @@ function ProfessionalSimulator() {
   const [resumeDraft, setResumeDraft] =
     React.useState<ReturnType<typeof restoreSimulatorDraft>>(null);
   const [invalidDraft, setInvalidDraft] = React.useState(false);
+  // Prova guardada sendo conferida; "failed" é falha de rede, e a prova continua guardada.
+  const [draftCheck, setDraftCheck] = React.useState<"idle" | "checking" | "failed">("idle");
   const [storageError, setStorageError] = React.useState(false);
   const [saveStatus, setSaveStatus] = React.useState<"idle" | "saving" | "saved" | "error">("idle");
   React.useEffect(() => {
@@ -940,42 +971,18 @@ function ProfessionalSimulator() {
       subject === "all" &&
       topic === "all" &&
       difficulty === "all";
-    const hydrateBatch = async (listed: SimulatorQuestion[]) => {
-      const currentKeys = withCurrentAnswers(listed, (table, ids) =>
-        supabase
-          .from(table as "board_exam_questions")
-          .select("id,official_answer,content_status")
-          .in("id", ids)
-          .abortSignal(AbortSignal.timeout(20000)),
+    const hydrateBatch = async (listed: SimulatorQuestion[]) =>
+      (await completeQuestions(listed)).filter(
+        (q) =>
+          q.text &&
+          simulatorAnswers(q).includes(q.answer) &&
+          !needsMissingSupportText({
+            subject: q.subject,
+            text: q.text,
+            figures: q.figures,
+            source: q.sourceKind === "curated" ? "curated" : "official",
+          }),
       );
-      const texts = hydrateQuestionTexts(
-        listed.map((q) => ({
-          ...q,
-          id: q.originalId,
-          table: q.id.split(":")[0],
-          source: q.sourceKind === "curated" ? "curated" : "official",
-        })) as unknown as Question[],
-      );
-      const [batch, hydrated] = await Promise.all([currentKeys, texts]);
-      const byOriginal = new Map(hydrated.map((q) => [q.id, q]));
-      return batch
-        .map((q) => {
-          const full = byOriginal.get(q.originalId);
-          return full ? { ...q, text: full.text, explanation: full.explanation || q.explanation, ...((full.figures ?? q.figures) ? { figures: full.figures ?? q.figures } : {}) } : q;
-        })
-        .filter(
-          (q) =>
-            q.text &&
-            simulatorAnswers(q).includes(q.answer) &&
-            !needsMissingSupportText({
-              subject: q.subject,
-              text: q.text,
-              figures: q.figures,
-              source: q.sourceKind === "curated" ? "curated" : "official",
-            }),
-        );
-  
-    };
     let readyQuestions: SimulatorQuestion[];
     try {
       if (pcacBalanced) {
@@ -1053,6 +1060,7 @@ function ProfessionalSimulator() {
       historyLoading ||
       historyError ||
       !sessionsReady ||
+      draftCheck !== "idle" ||
       stage !== "setup" ||
       !user ||
       plannedLaunch.current === key
@@ -1084,6 +1092,7 @@ function ProfessionalSimulator() {
     historyLoading,
     historyError,
     sessionsReady,
+    draftCheck,
     stage,
     user,
     sessionPool,
@@ -1404,24 +1413,37 @@ function ProfessionalSimulator() {
     draftLoaded.current = key;
     setResumeDraft(null);
     setInvalidDraft(false);
+    setDraftCheck("idle");
+    let saved: unknown;
     try {
       const raw = localStorage.getItem(key);
       if (!raw) return;
-      const restored = restoreSimulatorDraft(
-        JSON.parse(raw),
-        user.id,
-        scope,
-        isEnemMode
-          ? enemSimulatorCatalog(catalog)
-          : catalog.filter((q) => !isEnemContest(q.contest)),
-        platformNow(),
-      );
-      setResumeDraft(restored);
-      setInvalidDraft(!restored);
+      saved = JSON.parse(raw);
     } catch {
       setInvalidDraft(true);
+      return;
     }
-  }, [loading, loadError, user?.id, scope, catalog, isEnemMode, sessionsReady]);
+    setDraftCheck("checking");
+    const current = () => draftLoaded.current === key;
+    void resumeSimulatorDraft(
+      saved,
+      user.id,
+      scope,
+      isEnemMode ? enemSimulatorCatalog(catalog) : catalog.filter((q) => !isEnemContest(q.contest)),
+      platformNow(),
+      completeQuestions,
+    ).then(
+      (restored) => {
+        if (!current()) return;
+        setResumeDraft(restored);
+        setInvalidDraft(!restored);
+        setDraftCheck("idle");
+      },
+      () => {
+        if (current()) setDraftCheck("failed");
+      },
+    );
+  }, [loading, loadError, user?.id, scope, catalog, isEnemMode, sessionsReady, draftCheck]);
   React.useEffect(() => {
     if (sessionConfig && (sessionConfig.owner !== user?.id || sessionConfig.scope !== scope)) {
       setStage("setup");
@@ -1540,7 +1562,7 @@ function ProfessionalSimulator() {
         isRepeated={isRepeated}
         historyLoading={historyLoading}
         count={sessionCount}
-        canStart={sessionPool.length > 0 && hasMockExamAccess && quota.allowed && !resumeDraft}
+        canStart={sessionPool.length > 0 && hasMockExamAccess && quota.allowed && !resumeDraft && draftCheck === "idle"}
         onStart={() => {
           setWarningAccepted(false);
           setStartWarningOpen(true);
@@ -1578,6 +1600,25 @@ function ProfessionalSimulator() {
               </button>
               <button type="button" className="lx-go" onClick={resumeSimulator} disabled={!hasMockExamAccess}>
                 <Play aria-hidden="true" /> Retomar simulado
+              </button>
+            </section>
+          ) : draftCheck === "checking" ? (
+            <p className="lx-alert" role="status">Abrindo o simulado que você deixou no meio…</p>
+          ) : draftCheck === "failed" ? (
+            <section className="sd-resume" aria-label="Simulado salvo">
+              <p>
+                <b>Não foi possível abrir o seu simulado agora.</b> Suas respostas continuam guardadas. O prazo
+                continua correndo.
+              </p>
+              <button
+                type="button"
+                className="lx-go"
+                onClick={() => {
+                  draftLoaded.current = "";
+                  setDraftCheck("idle");
+                }}
+              >
+                Tentar de novo
               </button>
             </section>
           ) : invalidDraft ? (
