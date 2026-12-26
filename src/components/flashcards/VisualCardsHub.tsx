@@ -3,7 +3,7 @@ import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { MaterialPrintButton } from "@/components/study/MaterialPrint";
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
-import { filterFormat, initialCatalogSelection, STAGES, visualCatalog, type CatalogFilter } from "@/lib/visualCatalog";
+import { crossTopicGroups, normalizeVisualQuery, filterFormat, initialCatalogSelection, STAGES, visualCatalog, type CatalogFilter } from "@/lib/visualCatalog";
 import { VisualPiece } from "@/components/flashcards/VisualPiece";
 import { VisualTools } from "@/components/flashcards/VisualTools";
 import {
@@ -115,7 +115,6 @@ function readSet(key: string): Set<string> {
     return new Set();
   }
 }
-const norm = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 const GROUPS = [
   { id: "basicos", label: "Conhecimentos básicos" },
@@ -128,15 +127,15 @@ const PIN_KEY = "norte:visual-tools";
 const NO_IDS: ReadonlySet<string> = new Set();
 const isWide = () => window.innerWidth >= 900;
 
-export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialPiece, onDeck }: {
-  modeSwitch: React.ReactNode; initialArea?: string | undefined; initialTopic?: string | undefined; initialPiece?: string | undefined; onDeck: () => void;
+export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialPiece, initialQuery, onDeck }: {
+  modeSwitch: React.ReactNode; initialArea?: string | undefined; initialTopic?: string | undefined; initialPiece?: string | undefined; initialQuery?: string | undefined; onDeck: () => void;
 }) {
   // Um link de aula pode abrir direto na disciplina, no assunto e na peça. Assunto ainda sem peça abre a disciplina.
   const startArea = initialArea && AREA[initialArea] ? initialArea : "all";
   const [area, setArea] = React.useState(startArea);
-  const [topic, setTopic] = React.useState(startArea !== "all" && initialTopic && [...VISUAL_CARDS, ...PACKAGE_CARDS].some((c) => c.area === startArea && c.topic === initialTopic) ? initialTopic : "all");
+  const [topic, setTopic] = React.useState(startArea !== "all" && !initialQuery && initialTopic && [...VISUAL_CARDS, ...PACKAGE_CARDS].some((c) => c.area === startArea && c.topic === initialTopic) ? initialTopic : "all");
   const [kind, setKind] = React.useState<CatalogFilter>("all");
-  const [query, setQuery] = React.useState("");
+  const [query, setQuery] = React.useState(initialQuery ?? "");
   const [fav, setFav] = React.useState<Set<string>>(() => new Set());
   const [navOpen, setNavOpen] = React.useState(false);
   const [pinned, setPinned] = React.useState(false);
@@ -213,9 +212,10 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
     return map;
   }, [cards]);
   const scope = React.useMemo(() => cards.filter((c) => area === "all" || c.area === area), [cards, area]);
-  const q = norm(query.trim());
+  const q = normalizeVisualQuery(query);
+  const groups = React.useMemo(() => area === "all" || q ? [] : crossTopicGroups(scope, topic), [area, scope, topic, q]);
   const matching = React.useMemo(() => !q ? scope : scope.filter((c) =>
-    norm(`${c.title} ${AREA[c.area]?.label ?? ""} ${c.sub ?? ""} ${KIND_SINGULAR[c.kind]} ${c.caption ?? ""} ${c.topic ? TOPIC_TITLE[c.topic] ?? "" : ""} ${c.body ? JSON.stringify(c.body) : ""}`).includes(q)
+    normalizeVisualQuery(`${c.title} ${AREA[c.area]?.label ?? ""} ${c.sub ?? ""} ${KIND_SINGULAR[c.kind]} ${c.caption ?? ""} ${c.topic ? TOPIC_TITLE[c.topic] ?? "" : ""} ${c.body ? JSON.stringify(c.body) : ""}`).includes(q)
   ), [scope, q]);
   const catalog = React.useMemo(() => visualCatalog(matching, ESTUDO_PCAC_INDEX[area] ?? [], topic, fav), [matching, area, topic, fav]);
   const inOrder = (list: VisualCard[]) => list.sort((a, b) => studyOrder(a) - studyOrder(b) || a.title.localeCompare(b.title, "pt-BR"));
@@ -245,6 +245,7 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
     setArea(next.area); setTopic(next.topic); setKind(next.kind); setQuery(next.query);
   };
   const pickTopic = (id: string) => { setTopic(id); setKind("all"); };
+  const search = (term: string) => { setQuery(term); setKind("all"); setTopic("all"); };
   const leaveNav = () => { if (!isWide()) { setNavOpen(false); navToggleRef.current?.focus(); } };
   const jumpToCard = (card: VisualCard) => {
     if (!shown.some((c) => c.id === card.id)) pickArea(card.area);
@@ -266,7 +267,7 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
         </button>
         <h1>Estudo visual</h1>
         {modeSwitch}
-        <label className="ev-search"><Search aria-hidden="true" /><input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setKind("all"); setTopic("all"); }} placeholder={current ? "Buscar nesta disciplina" : "Buscar assunto ou peça"} aria-label="Buscar no acervo visual" /></label>
+        <label className="ev-search"><Search aria-hidden="true" /><input type="search" value={query} onChange={(e) => search(e.target.value)} placeholder={current ? "Buscar nesta disciplina" : "Buscar assunto ou peça"} aria-label="Buscar no acervo visual" /></label>
         <button type="button" className="ev-btn ev-toolsbtn" onClick={() => setSheet(true)} aria-expanded={sheet}><Wrench aria-hidden="true" /> Ferramentas</button>
       </header>
       <div className="ev-body">
@@ -308,7 +309,13 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
                 {activeTopic ? `${activeTopic.title}, ` : topic === "__geral" ? "Visão geral, " : ""}{catalog.selected.length} {catalog.selected.length === 1 ? "peça" : "peças"}{seenCount > 0 && `, ${seenCount} ${seenCount === 1 ? "vista" : "vistas"}`}
               </p>
             </div>
-            {current && !navOpen && topics.length > 0 && (
+            {groups.map(([name, group]) => (
+              <button key={name} type="button" className="ev-btn ev-group" onClick={() => search(name)}>
+                <Layers aria-hidden="true" />{name} <small>{group.count}</small>
+              </button>
+            ))}
+            {q && <button type="button" className="ev-btn" onClick={() => search("")}><X aria-hidden="true" /> Limpar busca</button>}
+            {current && !q && !navOpen && topics.length > 0 && (
               <select className="ev-select" aria-label="Assunto" value={topic} onChange={(e) => pickTopic(e.target.value)}>
                 <option value="all">Todos os assuntos</option>
                 {topics.map((t) => <option key={t.id} value={t.id}>{t.title} ({t.count})</option>)}

@@ -1,4 +1,4 @@
-import { visualCatalog, filterFormat, initialCatalogSelection } from "../src/lib/visualCatalog.ts";
+import { crossTopicGroups, normalizeVisualQuery, visualCatalog, filterFormat, initialCatalogSelection } from "../src/lib/visualCatalog.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -240,4 +240,19 @@ test("Funções do se: cada peça abre o trecho certo e tem identificação úni
   const practice = FUNCOES_SE.find(c => c.kind === "ficha").body.flatMap(b => b.qa);
   assert.equal(new Set(practice.map(q => q.q)).size, 9);
   assert.ok(practice.every(q => q.a.length > 50));
+});
+
+test("Funções do se: o atalho reúne as duas aulas e a busca aceita aspas e acentos", () => {
+  const port = [...VISUAL_CARDS, ...PACKAGE_CARDS].filter(c => c.area === "port");
+  const ids = FUNCOES_SE.map(c => c.id);
+  assert.equal(ids.length, 8);
+  for (const topic of ["all", "port_sint", "port_conc"]) {
+    const group = crossTopicGroups(port, topic).find(([name]) => name === "Funções do se");
+    assert.equal(group?.[1].count, ids.length);
+  }
+  assert.equal(crossTopicGroups(port, "port_reg").length, 0);
+  for (const query of ["funcoes do se", "Funções do “se”", "FUNÇÕES DO 'SE'"]) {
+    const matches = port.filter(c => normalizeVisualQuery(c.sub ?? "").includes(normalizeVisualQuery(query)));
+    assert.deepEqual(matches.map(c => c.id), ids);
+  }
 });

@@ -68,7 +68,7 @@ function FlashcardsArea() {
       <StudyLab modeSwitch={sw} lab={s.lab} onLab={(lab) => void navigate({ search: { lab }, replace: true, resetScroll: false })} />
     </React.Suspense>
   );
-  return mode === "visual" ? <VisualCardsHub key={`${s.area}:${s.assunto}:${s.peca}`} modeSwitch={sw} onDeck={() => setMode("deck")} initialArea={s.area} initialTopic={s.assunto} initialPiece={s.peca} /> : <FlashcardsPage modeSwitch={sw} />;
+  return mode === "visual" ? <VisualCardsHub key={`${s.area}:${s.assunto}:${s.peca}:${s.busca}`} initialQuery={s.busca} modeSwitch={sw} onDeck={() => setMode("deck")} initialArea={s.area} initialTopic={s.assunto} initialPiece={s.peca} /> : <FlashcardsPage modeSwitch={sw} />;
 }
 
 export const Route = createFileRoute("/dashboard/flashcards")({
@@ -81,12 +81,14 @@ export const Route = createFileRoute("/dashboard/flashcards")({
     /** Estudo visual já aberto na área, no assunto ou em uma peça. */
     area?: string | undefined;
     assunto?: string | undefined;
+    busca?: string | undefined;
     peca?: string | undefined;
     /** Área do Laboratório de lógica e matemática. */
     lab?: string | undefined;
   } => ({
     lab: typeof s["lab"] === "string" && /^[a-z]{1,20}$/.test(s["lab"]) ? s["lab"] : undefined,
     area: typeof s["area"] === "string" ? s["area"] : undefined,
+    busca: typeof s["busca"] === "string" ? s["busca"].trim().slice(0, 120) || undefined : undefined,
     assunto: typeof s["assunto"] === "string" ? s["assunto"] : undefined,
     peca: typeof s["peca"] === "string" ? s["peca"] : undefined,
     planned: s["planned"] === "1" ? "1" : undefined,

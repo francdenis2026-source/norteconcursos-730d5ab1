@@ -50,6 +50,8 @@
 
     & .ev-main { display: flex !important; flex-direction: column !important; min-width: 0 !important; min-height: 0 !important; }
     & .ev-context { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: .5rem .75rem !important; padding: .625rem .875rem !important; }
+    & .ev-context .ev-group { color: var(--blue) !important; background: color-mix(in oklab, var(--blue) 9%, var(--card)) !important; border-color: color-mix(in oklab, var(--blue) 30%, var(--card)) !important; }
+    & .ev-group small { font-weight: 700 !important; color: inherit !important; }
     & .ev-where { flex: 1 1 11rem !important; min-width: 0 !important; }
     & .ev-where h2 { font-size: 1.0625rem !important; font-weight: 750 !important; line-height: 1.25 !important; color: var(--foreground) !important; }
     & .ev-where p { font-size: .8125rem !important; line-height: 1.35 !important; color: var(--mut) !important; }
@@ -128,8 +130,8 @@
       & .ev-bar { flex-wrap: wrap !important; gap: .5rem !important; }
       & .ev-bar h1 { flex: 1 1 100% !important; order: 0 !important; }
       & .ev-toolsbtn { display: inline-flex !important; order: 1 !important; }
-      & .ev-navbtn { order: 1 !important; }
-      & .ev-navbtn__label { display: inline !important; }
+      & .ev-navbtn { order: 1 !important; align-items: center !important; }
+      & .ev-navbtn__label { display: inline-flex !important; align-items: center !important; height: auto !important; min-height: 0 !important; transform: none !important; line-height: 1.2 !important; padding: 0 !important; margin: 0 !important; }
       & .vcx-mode { order: 2 !important; display: grid !important; grid-template-columns: 1fr 1fr !important; width: 100% !important; } & .vcx-mode button { height: 2.5rem !important; }
       & .ev-search { order: 3 !important; flex: 1 1 100% !important; height: 2.75rem !important; margin: 0 !important; }
       & .ev-search input { font-size: 1rem !important; }
@@ -140,10 +142,14 @@
       & .ev-nav__head strong { flex: 1 !important; font-size: .9375rem !important; font-weight: 750 !important; color: var(--foreground) !important; }
       & .ev-nav button { padding-block: .625rem !important; font-size: .9375rem !important; }
       & .ev-context { padding: .75rem !important; }
-      & .ev-where { flex-basis: 100% !important; }
+      & .ev-where { flex: 1 1 auto !important; }
+      & .ev-context .ev-btn { font-size: .8125rem !important; }
+      & .ev-context .ev-group { white-space: nowrap !important; }
+      & .ev-context .ev-btn:not(.ev-group) { padding-inline: .375rem !important; }
       & .ev-select { max-width: none !important; flex: 1 1 100% !important; height: 2.75rem !important; font-size: 1rem !important; }
       & .ev-chip { height: 2.75rem !important; }
-      & .ev-stages { width: 100% !important; } & .ev-stages button { flex: 1 0 auto !important; justify-content: center !important; height: 2.5rem !important; padding: .625rem .25rem !important; font-size: .8125rem !important; } & .ev-stages small { display: none !important; }
+      & .ev-stages { width: 100% !important; } & .ev-stages button { flex: 1 1 auto !important; justify-content: center !important; height: 2.5rem !important; padding: .625rem .25rem !important; font-size: .8125rem !important; } & .ev-stages small { display: none !important; }
+      @media (max-width: 365px) { & .ev-stages button { font-size: .75rem !important; padding-inline: .125rem !important; } }
       & .ev-gridspace { margin: 0 .75rem .75rem !important; }
       & .ev-fav { width: 2.5rem !important; height: 2.5rem !important; top: 0 !important; right: 0 !important; background: none !important; }
       & .ev-pager { padding: 0 .75rem .75rem !important; } & .ev-pager .ev-btn { height: 2.75rem !important; }

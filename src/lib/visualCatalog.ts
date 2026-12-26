@@ -1,5 +1,22 @@
 import { VISUAL_KINDS, type VisualCard, type VisualKind } from "@/data/visualCards";
 
+/** A busca deve aceitar o título copiado da peça e a mesma expressão sem aspas. */
+export const normalizeVisualQuery = (s: string) => s.normalize("NFD")
+  .replace(/[\u0300-\u036f“”‘’"']/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+
+/** Reúne subassuntos presentes em mais de uma aula sem alterar os vínculos das peças. */
+export function crossTopicGroups(cards: readonly VisualCard[], topic: string) {
+  const groups = new Map<string, { topics: Set<string>; count: number }>();
+  for (const card of cards) {
+    if (!card.sub || !card.topic) continue;
+    const group = groups.get(card.sub) ?? { topics: new Set<string>(), count: 0 };
+    group.topics.add(card.topic);
+    group.count++;
+    groups.set(card.sub, group);
+  }
+  return [...groups].filter(([, group]) => group.topics.size > 1 && (topic === "all" || group.topics.has(topic)));
+}
+
 /** Formatos agrupados pela etapa do estudo em que servem. */
 export const STAGES = [
   { id: "entender", label: "Entender", hint: "Resumos, mapas mentais e histórias", kinds: ["resumo", "interativo", "esquema", "historia"] },
