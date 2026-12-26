@@ -233,6 +233,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-historia-dadm-pati-fiscaliza",
+    kind: "historia",
+    title: "Pati fiscaliza a cidade: os atributos em uma história",
+    area: "dadm",
+    topic: "dadm_atos",
+    sub: "Atributos do ato administrativo",
+    image: "/media/visuais/dadm/pati-fiscaliza-cidade.webp",
+    alt: "História visual em quatro cenas com a fiscal Pati. Presunção: ela preenche um auto ao lado de um carro; o ato presume-se legítimo até prova em contrário. Autoexecutoriedade: ela acompanha o guincho; execução direta nas hipóteses legais ou urgentes. Tipicidade: ela confere a planta e o documento de uma obra; tipo de ato previsto em lei. Imperatividade: ela fixa um aviso em um estabelecimento; obriga o particular independentemente de concordância. Macete: Pati presume, executa, identifica o tipo e impõe. Nem todo ato tem todos os atributos.",
+    caption: "Feche os olhos e refaça o dia da Pati, na ordem: o carro, o guincho, a obra e o aviso na porta. Cada cena lembra um atributo.",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-mapa-dadm-orgaos-posicao",
     kind: "esquema",
     title: "Órgãos públicos: posição na estrutura",
