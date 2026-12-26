@@ -24,6 +24,7 @@
     & .ev-btn:hover:not(:disabled) { background: var(--soft) !important; }
     & .ev-btn:disabled { opacity: .4 !important; cursor: default !important; }
     & .ev-toolsbtn { display: none !important; }
+    & .ev-navbtn__label { display: none !important; }
     & .ev-search { display: flex !important; align-items: center !important; gap: .5rem !important; flex: 0 1 19rem !important; height: 2.25rem !important; margin: 0 0 0 auto !important; padding: 0 .75rem !important; border: 1px solid var(--line) !important; border-radius: .5rem !important; background: var(--card) !important; color: var(--mut) !important; }
     & .ev-search:focus-within { outline: 2px solid var(--ring, var(--blue)) !important; }
     & .ev-search input { flex: 1 !important; min-width: 0 !important; height: 100% !important; padding: 0 !important; border: 0 !important; outline: 0 !important; background: none !important; box-shadow: none !important; color: var(--foreground) !important; font-size: .9375rem !important; }
@@ -33,6 +34,7 @@
     &[data-pinned] .ev-body { padding-right: 15rem !important; }
 
     & .ev-nav { min-height: 0 !important; overflow-y: auto !important; padding: .5rem !important; border-right: 1px solid var(--line) !important; background: color-mix(in oklab, var(--background) 55%, var(--card)) !important; scrollbar-width: thin; }
+    & .ev-nav__head { display: none !important; }
     & .ev-nav [data-block] { --b: var(--blue); }
     & .ev-nav [data-block="juridicos"] { --b: var(--red); }
     & .ev-nav [data-block="especificos"] { --b: var(--green); }
@@ -124,14 +126,18 @@
     @media (max-width: 899px) {
       max-height: none !important;
       & .ev-bar { flex-wrap: wrap !important; gap: .5rem !important; }
-      & .ev-bar h1 { flex: 1 !important; }
+      & .ev-bar h1 { flex: 1 1 100% !important; order: 0 !important; }
       & .ev-toolsbtn { display: inline-flex !important; order: 1 !important; }
+      & .ev-navbtn { order: 1 !important; }
+      & .ev-navbtn__label { display: inline !important; }
       & .vcx-mode { order: 2 !important; display: grid !important; grid-template-columns: 1fr 1fr !important; width: 100% !important; } & .vcx-mode button { height: 2.5rem !important; }
       & .ev-search { order: 3 !important; flex: 1 1 100% !important; height: 2.75rem !important; margin: 0 !important; }
       & .ev-search input { font-size: 1rem !important; }
       & .ev-btn { min-width: 2.75rem !important; height: 2.75rem !important; }
       & .ev-body, &[data-nav] .ev-body, &[data-pinned] .ev-body { grid-template-columns: minmax(0, 1fr) !important; padding-right: 0 !important; overflow: visible !important; }
-      & .ev-nav { max-height: 60vh !important; border-right: 0 !important; border-bottom: 1px solid var(--line) !important; border-radius: .75rem .75rem 0 0 !important; }
+      & .ev-nav { position: fixed !important; z-index: 90 !important; inset: auto 0 0 !important; max-height: 82vh !important; border: 0 !important; border-radius: 1rem 1rem 0 0 !important; padding: 0 .75rem !important; padding-bottom: calc(.75rem + env(safe-area-inset-bottom)) !important; box-shadow: 0 -10px 24px rgb(0 0 0 / .25) !important; animation: ev-up .18s ease-out; }
+      & .ev-nav__head { display: flex !important; align-items: center !important; gap: .5rem !important; position: sticky !important; top: 0 !important; z-index: 1 !important; min-height: 2.75rem !important; margin: 0 -.75rem !important; padding: .625rem .75rem !important; border-bottom: 1px solid var(--line) !important; background: inherit !important; }
+      & .ev-nav__head strong { flex: 1 !important; font-size: .9375rem !important; font-weight: 750 !important; color: var(--foreground) !important; }
       & .ev-nav button { padding-block: .625rem !important; font-size: .9375rem !important; }
       & .ev-context { padding: .75rem !important; }
       & .ev-where { flex-basis: 100% !important; }

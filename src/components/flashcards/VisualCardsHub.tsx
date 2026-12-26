@@ -260,8 +260,9 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
   return (
     <section ref={rootRef} className="vcx ev" aria-label="Estudo visual" data-nav={navOpen || undefined} data-pinned={pinned || undefined} data-area={area}>
       <header className="ev-bar">
-        <button ref={navToggleRef} type="button" className="ev-btn" onClick={toggleNav} aria-expanded={navOpen} aria-controls="ev-nav" aria-label={navOpen ? "Recolher disciplinas" : "Mostrar disciplinas"} title={navOpen ? "Recolher disciplinas" : "Mostrar disciplinas"}>
+        <button ref={navToggleRef} type="button" className="ev-btn ev-navbtn" onClick={toggleNav} aria-expanded={navOpen} aria-controls="ev-nav" aria-label={navOpen ? "Recolher disciplinas" : "Mostrar disciplinas"} title={navOpen ? "Recolher disciplinas" : "Mostrar disciplinas"}>
           {navOpen ? <PanelLeftClose aria-hidden="true" /> : <PanelLeftOpen aria-hidden="true" />}
+          <span className="ev-navbtn__label">Disciplinas</span>
         </button>
         <h1>Estudo visual</h1>
         {modeSwitch}
@@ -270,6 +271,10 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
       </header>
       <div className="ev-body">
         <aside id="ev-nav" className="ev-nav" aria-label="Disciplinas e assuntos" hidden={!navOpen} onKeyDown={(event) => { if (event.key === "Escape") { toggleNav(); navToggleRef.current?.focus(); } }}>
+          <div className="ev-nav__head">
+            <strong>Disciplinas e assuntos</strong>
+            <button type="button" className="ev-close ev-nav__close" onClick={() => { toggleNav(); navToggleRef.current?.focus(); }} aria-label="Fechar lista de disciplinas"><X aria-hidden="true" /></button>
+          </div>
           <button type="button" className="ev-area" aria-current={area === "all" || undefined} onClick={() => { pickArea("all"); leaveNav(); }}><span>Todas as disciplinas</span><small>{cards.length}</small></button>
           {GROUPS.map((group) => {
             const subjects = VISUAL_AREAS.filter((a) => blockOf(a.id) === group.id && (counts.get(a.id) ?? 0) > 0);
@@ -281,7 +286,7 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
                   const on = area === a.id;
                   return (
                     <React.Fragment key={a.id}>
-                      <button type="button" className="ev-area" aria-current={(on && topic === "all") || undefined} aria-expanded={on} onClick={() => pickArea(a.id)}><span>{a.label}</span><small>{counts.get(a.id)}</small></button>
+                      <button type="button" className="ev-area" aria-current={(on && topic === "all") || undefined} aria-expanded={on} onClick={() => { pickArea(a.id); leaveNav(); }}><span>{a.label}</span><small>{counts.get(a.id)}</small></button>
                       {on && (topics.length > 0 || catalog.general > 0) && (
                         <ul className="ev-topics" aria-label={`Assuntos de ${a.label}`}>
                           {topics.map((t) => <li key={t.id}><button type="button" aria-pressed={topic === t.id} onClick={() => { pickTopic(topic === t.id ? "all" : t.id); leaveNav(); }}><span>{t.title}</span><small>{t.count}</small></button></li>)}
@@ -336,7 +341,7 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
             </footer>
           )}
         </section>
-        {sheet && <button type="button" className="ev-veil" aria-label="Fechar ferramentas" onClick={() => setSheet(false)} />}
+        {(sheet || navOpen) && <button type="button" className="ev-veil" aria-label="Fechar" onClick={() => { setSheet(false); if (navOpen) leaveNav(); }} />}
         <VisualTools area={area} topic={activeTopic?.id} topicTitle={activeTopic?.title} title={activeTopic?.title ?? current?.label ?? "Todas as disciplinas"} catalog={catalog} kind={kind} icons={KIND_ICON}
           pinned={pinned} sheet={sheet} onPin={togglePin} onCloseSheet={() => setSheet(false)} onKind={setKind} onDeck={onDeck} />
       </div>
