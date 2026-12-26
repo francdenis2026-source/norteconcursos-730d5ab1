@@ -74,9 +74,12 @@
     & button.lab-main:disabled, & .lab-actions button:disabled, & .lab-stepper button:disabled { opacity: .5 !important; }
     & .lab-actions { display: flex !important; flex-wrap: wrap !important; gap: .5rem !important; }
 
-    & .lab-two { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)) !important; gap: 1.25rem 1.75rem !important; align-items: start !important; }
+    & .lab-two { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)) !important; gap: 1.25rem 1.75rem !important; align-items: stretch !important; }
     & .lab-two > * { min-width: 0 !important; }
-    & .lab-two > div { display: grid !important; gap: .75rem !important; }
+    /* Cartão com borda nos dois lados: a coluna mais curta estica e preenche com fundo/borda
+       próprios, em vez de deixar vazio puro ao lado da tabela (mesmo padrão da barra lateral). */
+    & .lab-two > div:not(.lab-scroll) { display: grid !important; align-content: start !important; gap: .75rem !important; padding: .875rem 1rem !important; border: 1px solid var(--line) !important; border-radius: .625rem !important; background: var(--soft) !important; }
+    & .lab-two > table { align-self: start !important; }
     & .lab-note { max-width: none !important; padding: .625rem .875rem !important; border-radius: .5rem !important; background: var(--soft) !important; }
     & .lab-note[data-tone="ok"] { background: var(--vs) !important; }
     & .lab-note[data-tone="bad"] { background: var(--fs) !important; }
@@ -291,8 +294,49 @@
     html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-work {
       flex: 1 1 auto !important;
       min-height: 0 !important;
+      gap: .75rem !important;
+      padding: .75rem 1.125rem !important;
       overflow-y: auto !important;
       scrollbar-width: thin !important;
+    }
+    /* Faixas de cima/baixo mais enxutas: sobra mais altura de verdade pro exercício. */
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-title {
+      padding: .625rem 1.125rem !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-foot {
+      padding: .5rem 1.125rem !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-two {
+      gap: .75rem 1.25rem !important;
+    }
+    /* Circuito mais raso: interruptor e botão "Negar" lado a lado, não empilhados — sobra altura pro resto do exercício. */
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-circuit {
+      gap: .625rem !important;
+      padding: .625rem .875rem !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-circuit__in {
+      display: flex !important;
+      align-items: center !important;
+      gap: .5rem !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-circuit__out,
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-probe > div:last-child {
+      min-height: 3rem !important;
+      padding: .5rem .875rem !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-switch {
+      min-height: 2.5rem !important;
+      padding-block: .25rem !important;
+    }
+    /* Tabela mais compacta (mesmo texto, menos respiro por linha) quando a janela é única. */
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-table :is(th, td) {
+      padding-block: .125rem !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-table th {
+      padding-block: .375rem !important;
+    }
+    html:not(:fullscreen) body .lab:not(#_):not(#__):not(#___):not(#____) .lab-table caption {
+      padding-bottom: .25rem !important;
     }
   }
 

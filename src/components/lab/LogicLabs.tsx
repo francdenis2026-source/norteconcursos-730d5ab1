@@ -69,8 +69,9 @@ export function ConnectivesLab() {
           ))}</tbody>
         </table>
       </div>
-      <h4>Escreva as suas frases</h4>
-      <PhraseInputs words={words} onChange={setWords} />
+      <details className="lab-more"><summary>Escreva as suas frases</summary>
+        <PhraseInputs words={words} onChange={setWords} />
+      </details>
       <details className="lab-more"><summary>Ver todos os símbolos</summary>
         <div className="lab-scroll"><table className="lab-table" data-text>
           <thead><tr><th scope="col">Símbolo</th><th scope="col">Nome</th><th scope="col">Leitura</th><th scope="col">Regra</th></tr></thead>
@@ -259,6 +260,49 @@ function Opposite({ a, b }: { a: Node; b: Node }) {
     </table></div>
   );
 }
+/** O erro mais comum na condicional: confundir a negação (MANÉ) com fórmulas que dizem o mesmo (NEYMAR, contrapositiva). */
+const COND_MNEMONICS = [
+  { f: "p ∧ ~q", tag: "MANÉ", meaning: "MAntém a primeira, E NEga a segunda.", verdict: "negação" as const },
+  { f: "~p ∨ q", tag: "NEYMAR", meaning: "NEga a primeira OU MAntém a segunda.", verdict: "equivale" as const },
+  { f: "~q → ~p", tag: "contrapositiva", meaning: "Inverte a ordem e nega as duas.", verdict: "equivale" as const },
+];
+function CondMnemonics({ words }: { words: Record<string, Phrase> }) {
+  const src = parse("p → q");
+  return (
+    <details className="lab-more" open>
+      <summary>MANÉ, NEYMAR e contrapositiva: qual delas é mesmo a negação?</summary>
+      <Steps title="Em passos">
+        {[
+          <>Pense em <Formula>{show(src)}</Formula> como uma promessa: “{toWords(src, words)}.”</>,
+          <>Essa promessa só vira mentira (F) numa única situação: a primeira parte acontece e a segunda <strong>não</strong>. Nas outras três situações ela continua de pé (V).</>,
+          <>Negar é descrever exatamente essa situação que quebra a promessa — nada de inverter ordem nem trocar palavra por palavra.</>,
+          <>Tem gente que chama esse resultado de <strong>MANÉ</strong> (MAntém a primeira, E NEga a segunda). Já <strong>NEYMAR</strong> e a <strong>contrapositiva</strong> são outra coisa: formas de reescrever a <em>mesma</em> promessa, não de negá-la. Compare as três abaixo.</>,
+        ]}
+      </Steps>
+      {COND_MNEMONICS.map((m) => {
+        const f = parse(m.f), c = compare(src, f);
+        return (
+          <div key={m.f} className="lab-two">
+            <div>
+              <h4><Formula>{m.f}</Formula> — {m.tag}</h4>
+              <p>{m.meaning}</p>
+              <Note tone={m.verdict === "negação" ? "ok" : "bad"}>
+                {m.verdict === "negação"
+                  ? <>É a <strong>negação</strong>: em toda linha, o valor é o contrário do original. “{toWords(f, words)}.”</>
+                  : <>Diz <strong>o mesmo</strong> que o original, nunca o contrário — por isso NÃO é a negação. “{toWords(f, words)}.”</>}
+              </Note>
+            </div>
+            <div className="lab-scroll"><table className="lab-table" data-small>
+              <thead><tr>{["p", "q", "p → q", m.f].map((h) => <th key={h} scope="col"><Formula>{h}</Formula></th>)}</tr></thead>
+              <tbody>{c.rows.map((r, i) => <tr key={i} data-diff={r.a !== r.b || undefined}><td><VF v={!!r.env["p"]} /></td><td><VF v={!!r.env["q"]} /></td><td><VF v={r.a} on /></td><td><VF v={r.b} on /></td></tr>)}</tbody>
+            </table></div>
+          </div>
+        );
+      })}
+      <p>Resumo: só o MANÉ troca o valor em toda linha — é a negação de verdade. NEYMAR e a contrapositiva nunca trocam o valor; são a mesma promessa escrita de outro jeito. Para testar mais fórmulas e macetes, use a área “Fórmulas equivalentes”.</p>
+    </details>
+  );
+}
 function NegatePhrase() {
   const [op, setOp] = React.useState<Op>("if");
   const [words, setWords] = React.useState(WORDS[0]!);
@@ -268,6 +312,11 @@ function NegatePhrase() {
     <>
       <OpChoice op={op} onChange={setOp} />
       <PhraseInputs words={words} onChange={setWords} />
+      {op === "if" && (
+        <Note>
+          <strong>Pense numa promessa:</strong> “{toWords(src, words)}.” só vira mentira numa situação — a primeira parte acontece e a segunda não. Negar é descrever só essa situação, sem inverter nada.
+        </Note>
+      )}
       <div className="lab-flip" aria-live="polite">
         <div><span>Frase</span><p>{toWords(src, words)}.</p><Formula big>{show(src)}</Formula></div>
         <div data-neg><span>Negação</span><p>{toWords(out, words)}.</p><Formula big>{show(out)}</Formula></div>
@@ -277,6 +326,7 @@ function NegatePhrase() {
           <Note tone="bad"><strong>Erro comum:</strong> {ERRORS[op]}</Note></div>
         <Opposite a={src} b={out} />
       </div>
+      {op === "if" && <CondMnemonics words={words} />}
     </>
   );
 }
