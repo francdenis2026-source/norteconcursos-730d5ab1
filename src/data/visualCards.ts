@@ -233,6 +233,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-comparativo-dadm-desconcentracao-descentralizacao",
+    kind: "comparativo",
+    title: "Desconcentração × descentralização: CON e CEN",
+    area: "dadm",
+    topic: "dadm_org",
+    sub: "Desconcentração e descentralização",
+    image: "/media/visuais/dadm/desconcentracao-descentralizacao.webp",
+    alt: "Desconcentração e descentralização. Desconcentração, uma pessoa jurídica: a prefeitura se divide em secretaria, departamento e setor. Distribui competências entre órgãos da mesma pessoa jurídica; órgãos não têm personalidade jurídica própria; pode haver hierarquia entre órgãos. Exemplo: Município organiza a Secretaria de Saúde e seus setores. Macete: CON, continua na mesma pessoa jurídica. Descentralização: do Município para a autarquia há vinculação. A atividade é atribuída a outra pessoa jurídica; a entidade tem personalidade jurídica própria; na administração indireta há vinculação e controle finalístico, sem hierarquia entre as pessoas. Exemplo: Município cria autarquia por lei para gerir serviço público. Macete: CEN, centro separado de personalidade jurídica. Na prova: descentralização envolve pelo menos duas pessoas jurídicas e também pode ocorrer por delegação a particulares.",
+    caption: "Pergunte: surgiu ou entrou outra pessoa? Se não, é desconcentração (órgão). Se sim, é descentralização. A permissão de serviço também pode ser dada a pessoa física (Lei 8.987/1995, art. 2º, IV).",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-comparativo-dadm-vinculado-discricionario",
     kind: "comparativo",
     title: "Ato vinculado × discricionário, elemento por elemento",
