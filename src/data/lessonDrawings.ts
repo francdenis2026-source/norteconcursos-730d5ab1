@@ -41,8 +41,9 @@ export const DRAWINGS: Record<string, string> = {
   "claude-analise-relatorio-palacio": "Estrutura de um relatório",
 };
 export const isDrawing = (card: Pick<VisualCard, "id" | "image">) => !!card.image && card.id in DRAWINGS;
-/** Peças interativas têm destino na aula, mas não são imagens do painel Desenho. */
+/** Peças com destino na aula que não entram no painel Desenho: interativas ou com cena já mostrada por outro desenho. */
 const INTERACTIVE_SECTIONS: Record<string, string> = {
+  "nc-resumo-const-remedios-pista-exemplo": "Remédios constitucionais: o que cada um faz",
   "nc-comparativo-port-funcoes-se": "Funções do “se”",
   "nc-ficha-port-funcoes-se": "Funções do “se”",
   "nc-exemplo-port-se-concordancia": "Voz passiva: quem recebe a ação?",

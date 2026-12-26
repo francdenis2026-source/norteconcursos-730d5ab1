@@ -114,6 +114,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-resumo-const-remedios-pista-exemplo",
+    kind: "resumo",
+    title: "Remédios constitucionais: pista, exemplo e resposta",
+    area: "const",
+    topic: "const_dir",
+    sub: "Remédios constitucionais: o que cada um faz",
+    image: "/media/visuais/const/remedios-pista-exemplo.webp",
+    alt: "Plantão em Rio Branco: pista, exemplo e resposta para cada remédio do art. 5º. Liberdade de locomoção: João sofre ameaça de prisão ilegal; cabe habeas corpus. Dados pessoais: Ana quer corrigir seu nome em cadastro público; cabe habeas data. Direito líquido e certo: Bia tem prova documental de direito violado por autoridade; cabe mandado de segurança, se não couber habeas corpus ou habeas data. Falta de norma: sem norma regulamentadora, Rui não consegue exercer direito constitucional; cabe mandado de injunção. Patrimônio público: cidadã quer anular ato que danifica uma praça pública; cabe ação popular. Pergunte primeiro: o que está em risco?",
+    caption: "Cubra a linha da resposta e tente descobrir o remédio só pela pista e pelo exemplo.",
+    generatedWith: "gpt",
+  },
+  {
     // Sem assunto: o Poder Judiciário não está no programa de Constitucional do Investigador (Anexo III).
     id: "nc-mnemonico-const-quantos-ministros",
     kind: "mnemonico",
