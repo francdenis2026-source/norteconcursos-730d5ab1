@@ -103,6 +103,9 @@ import { ReportQuestionButton } from "@/components/dashboard/ReportQuestionButto
 
 import { questionTextLayout } from "@/lib/questionText";
 import { AnswerReview, ReviewDialog } from "@/components/dashboard/AnswerReview";
+import { useSessionHydration } from "@/hooks/useSessionHydration";
+import { snapshotUploader } from "@/lib/sessionSnapshotsAccount";
+import { openRow, recordLocalSave } from "@/lib/sessionSnapshots";
 import { TrainerExitDialog } from "@/components/dashboard/TrainerExitDialog";
 import { TrainerDesk, type OrderMode } from "@/components/dashboard/TrainerDesk";
 import { useEditalIncidence } from "@/hooks/useEditalIncidence";
@@ -484,10 +487,25 @@ function QuestionTrainerBody() {
     resumeFromPause();
   };
   const pendingRestore = React.useRef(false);
+  const [restoreTry, setRestoreTry] = React.useState(0);
+  // Traz da conta o treino mais recente antes de retomar (outro aparelho).
+  const sessionsReady = useSessionHydration(userId);
+  /** Treino encerrado ou concluído sai do navegador e da conta, para o aviso não oferecer de novo. */
+  const clearBookmark = () => {
+    if (!userId) return;
+    void snapshotUploader(userId).close("trainer", "trainer", Date.now());
+    try {
+      localStorage.removeItem(`trainer-bookmark:${userId}`);
+      sessionStorage.removeItem(`trainer-bookmark:${userId}`);
+    } catch {
+      /* Armazenamento bloqueado: a conta já registra o encerramento. */
+    }
+  };
   const restoredSelection = React.useRef<string | null>(null);
   // Persist session changes only. Timer redraws must not rewrite the full paper.
   React.useEffect(() => {
     if (!userId || !started) return;
+    if (questions.length > 0 && index >= questions.length) return clearBookmark();
     const value: TrainerBookmark = {
       version: 1,
       savedAt: Date.now(),
@@ -505,6 +523,14 @@ function QuestionTrainerBody() {
     } catch {
       /* Armazenamento indisponível: a prova segue, só não é retomada após recarregar. */
     }
+    // Espelho na conta: a assinatura vai sem o relógio, para só enviar quando algo mudou.
+    recordLocalSave(localStorage, "trainer", userId, "trainer", value.savedAt);
+    // O banco recusa registros enormes ("Todas" com milhares de questões): esse fica só neste aparelho.
+    if (questions.length > 1000) return;
+    snapshotUploader(userId).schedule(
+      openRow("trainer", "trainer", value, value.savedAt),
+      JSON.stringify({ ...value, savedAt: 0 }),
+    );
   }, [
     userId, started, routeKey, questions, index, selected, struck, results, startedAt,
     contest, board, career, year, appliedExam, subject, source, reviewed,
@@ -560,7 +586,7 @@ function QuestionTrainerBody() {
     paperMode,
   ]);
   React.useEffect(() => {
-    if (!pendingRestore.current || loading || error || lockedError || !userId) return;
+    if (!pendingRestore.current || loading || error || lockedError || !userId || !sessionsReady) return;
     pendingRestore.current = false;
     try {
       const storageKey = `trainer-bookmark:${userId}`;
@@ -603,12 +629,21 @@ function QuestionTrainerBody() {
       setLimit(f.limit);
       setOrderMode(f.orderMode === "exam" ? "exam" : "random");
       }).catch(() => {
-        toast.error("Não foi possível retomar o treino salvo. Tente novamente.");
+        toast.error("Não foi possível abrir o treino guardado. Suas respostas continuam salvas.", {
+          duration: 20000,
+          action: {
+            label: "Tentar de novo",
+            onClick: () => {
+              pendingRestore.current = true;
+              setRestoreTry((n) => n + 1);
+            },
+          },
+        });
       }).finally(() => setStarting(false));
     } catch {
       /* Corrupt or unavailable storage is never a prerequisite for training. */
     }
-  }, [loading, error, lockedError, userId, routeKey, catalog]);
+  }, [loading, error, lockedError, userId, routeKey, catalog, sessionsReady, restoreTry]);
   const lawNotice =
     law !== undefined ? (
       <p className="lx-alert">
@@ -777,6 +812,7 @@ function QuestionTrainerBody() {
   const [starting, setStarting] = React.useState(false);
   const startTraining = async () => {
     if (starting || aliasesLoading || effectiveLoading || lockedError || deferredFilters !== currentFilters) return;
+    pendingRestore.current = false; // Começou outro: o guardado não entra por cima.
     setStarting(true);
     try {
     responseIdRef.current = crypto.randomUUID();
@@ -813,7 +849,7 @@ function QuestionTrainerBody() {
   }, [started]);
   // Veio do cronograma com ?go=1: começa direto, com 10 questões do assunto, assim que houver questões.
   React.useEffect(() => {
-    if (!autoStart.current || loading || lockedError || error || aliasesLoading || started || pool.length === 0) return;
+    if (!autoStart.current || !sessionsReady || loading || lockedError || error || aliasesLoading || started || pool.length === 0) return;
     autoStart.current = false;
     responseIdRef.current = crypto.randomUUID();
     setLimit(normalizeTrainerQuestionQuantity(paperMode ? "all" : "10", pool.length));
@@ -833,7 +869,7 @@ function QuestionTrainerBody() {
     }).catch(() => {
       toast.error("Não foi possível carregar as questões do cronograma. Tente novamente.");
     }).finally(() => setStarting(false));
-  }, [loading, lockedError, error, aliasesLoading, started, pool, paperMode]);
+  }, [loading, lockedError, error, aliasesLoading, started, pool, paperMode, sessionsReady]);
   const selectAppliedExam = (value: string) => {
     setAppliedExam(value);
     if (value === "all") return;
@@ -1790,16 +1826,13 @@ function QuestionTrainerBody() {
           }
           setConfirmExit(false);
         }}
+        onKeep={() => {
+          setConfirmExit(false);
+          blocker.proceed?.();
+        }}
         onLeave={() => {
           setConfirmExit(false);
-          if (userId) {
-            try {
-              localStorage.removeItem(`trainer-bookmark:${userId}`);
-              sessionStorage.removeItem(`trainer-bookmark:${userId}`);
-            } catch {
-              /* ignora */
-            }
-          }
+          clearBookmark();
           if (blocker.status === "blocked") blocker.proceed?.();
           else setStarted(false);
         }}

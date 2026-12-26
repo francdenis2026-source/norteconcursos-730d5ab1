@@ -173,3 +173,13 @@ test("a missing table turns the uploader off instead of retrying forever", async
   await new Promise((r) => setImmediate(r));
   assert.equal(up.available, false);
 });
+
+// Uma reforma da tela já apagou este espelho sem ninguém notar: o treino deixou de ir para outro aparelho.
+test("the trainer mirrors its session to the account and closes it when the student ends it", async () => {
+  const { readFileSync } = await import("node:fs");
+  const page = readFileSync(new URL("../src/routes/dashboard/question-trainer.tsx", import.meta.url), "utf8");
+  assert.match(page, /useSessionHydration\(userId\)/);
+  assert.match(page, /schedule\(\s*openRow\("trainer", "trainer"/);
+  assert.match(page, /close\("trainer", "trainer"/);
+  assert.match(page, /onKeep=/);
+});

@@ -19,13 +19,16 @@ interface Props {
   /** Segundos desde o início do treino, sem as pausas. */
   seconds: number;
   onStay: () => void;
+  /** Sai desta tela e deixa o treino guardado para continuar depois. */
+  onKeep: () => void;
+  /** Encerra de vez: o treino não volta. */
   onLeave: () => void;
 }
 
 const LABEL = { ok: "certa", err: "errada", skipped: "pulada", open: "sem resposta" } as const;
 
 /** Confirmação de encerramento do treino, com o que já foi feito nele. */
-export function TrainerExitDialog({ open, leavingPage, results, total, seconds, onStay, onLeave }: Props) {
+export function TrainerExitDialog({ open, leavingPage, results, total, seconds, onStay, onKeep, onLeave }: Props) {
   const ok = results.filter((r) => r === "ok").length;
   const err = results.filter((r) => r === "err").length;
   const answered = ok + err;
@@ -35,7 +38,7 @@ export function TrainerExitDialog({ open, leavingPage, results, total, seconds, 
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onStay()}>
       <DialogContent className="farewell-dialog farewell-sheet trainer-exit">
         <header className="farewell-head">
-          <DialogTitle>Encerrar o treino?</DialogTitle>
+          <DialogTitle>{leavingPage ? "Sair do treino?" : "Encerrar o treino?"}</DialogTitle>
           <DialogDescription>
             {answered === 0
               ? "Você ainda não respondeu nenhuma questão deste treino."
@@ -86,16 +89,27 @@ export function TrainerExitDialog({ open, leavingPage, results, total, seconds, 
         <p>
           {answered > 0 && "Suas respostas ficam salvas no histórico. "}
           {leavingPage
-            ? "O cronômetro está pausado enquanto você decide."
+            ? "Se sair, o treino fica guardado nesta questão e o cronômetro para até você voltar."
             : "Este treino não poderá ser retomado depois."}
         </p>
-        <DialogFooter className="farewell-actions">
+        <DialogFooter className="farewell-actions" data-three={leavingPage || undefined}>
           <Button variant="ghost" onClick={onLeave} className="farewell-leave">
             Encerrar treino
           </Button>
-          <Button onClick={onStay} autoFocus className="farewell-stay">
-            Continuar treinando
-          </Button>
+          {leavingPage ? (
+            <>
+              <Button variant="outline" onClick={onStay}>
+                Continuar treinando
+              </Button>
+              <Button onClick={onKeep} autoFocus className="farewell-stay">
+                Sair e guardar
+              </Button>
+            </>
+          ) : (
+            <Button onClick={onStay} autoFocus className="farewell-stay">
+              Continuar treinando
+            </Button>
+          )}
         </DialogFooter>
       </DialogContent>
     </Dialog>

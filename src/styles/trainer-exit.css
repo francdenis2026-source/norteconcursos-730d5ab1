@@ -58,12 +58,14 @@
     & [data-k="ok"] dd { color: var(--te-ok) !important; }
     & [data-k="err"] dd { color: var(--te-err) !important; }
     & .farewell-actions { grid-template-columns: 1fr 1.2fr !important; }
+    & .farewell-actions[data-three] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    & .farewell-actions[data-three] .farewell-leave { order: 3; grid-column: 1 / -1; border: 0 !important; }
   }
   html.dark body .farewell-dialog.farewell-sheet.trainer-exit {
     & [data-k="ok"] dd { color: #6fd3a0 !important; }
     & [data-k="err"] dd { color: #f2929b !important; }
   }
   @media (max-width: 400px) {
-    html body .farewell-dialog.farewell-sheet.trainer-exit { & dl { grid-template-columns: 1fr 1fr !important; } & .farewell-actions { grid-template-columns: 1fr !important; } & .farewell-stay { grid-row: 1 !important; } }
+    html body .farewell-dialog.farewell-sheet.trainer-exit { & dl { grid-template-columns: 1fr 1fr !important; } & .farewell-actions, & .farewell-actions[data-three] { grid-template-columns: 1fr !important; } & .farewell-stay { grid-row: 1 !important; } }
   }
 }
