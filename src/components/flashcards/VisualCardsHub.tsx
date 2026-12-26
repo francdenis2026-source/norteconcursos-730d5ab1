@@ -4,6 +4,7 @@ import { MaterialPrintButton } from "@/components/study/MaterialPrint";
 import * as React from "react";
 import { Link } from "@tanstack/react-router";
 import { crossTopicGroups, normalizeVisualQuery, filterFormat, initialCatalogSelection, STAGES, visualCatalog, type CatalogFilter } from "@/lib/visualCatalog";
+import { subjectLook, VisualNav } from "@/components/flashcards/VisualNav";
 import { VisualPiece } from "@/components/flashcards/VisualPiece";
 import { VisualTools } from "@/components/flashcards/VisualTools";
 import {
@@ -206,11 +207,6 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
       window.visualViewport?.removeEventListener("resize", fit);
     };
   }, []);
-  const counts = React.useMemo(() => {
-    const map = new Map<string, number>();
-    for (const c of cards) map.set(c.area, (map.get(c.area) ?? 0) + 1);
-    return map;
-  }, [cards]);
   const scope = React.useMemo(() => cards.filter((c) => area === "all" || c.area === area), [cards, area]);
   const q = normalizeVisualQuery(query);
   const groups = React.useMemo(() => area === "all" || q ? [] : crossTopicGroups(scope, topic), [area, scope, topic, q]);
@@ -253,6 +249,7 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
   };
   const stage = STAGES.find((s) => s.id === kind);
   const format = kind !== "all" && !stage ? kind === "fav" ? "Favoritos" : KIND_SINGULAR[kind as VisualKind] : null;
+  const look = subjectLook(area);
   const filtered = area !== "all" || kind !== "all" || !!q;
   const piece = (c: VisualCard) => (
     <VisualPiece key={c.id} card={c} icon={KIND_ICON[c.kind]} kindLabel={KIND_SINGULAR[c.kind]} fav={fav.has(c.id)} seen={isSeen(c)}
@@ -276,35 +273,14 @@ export function VisualCardsHub({ modeSwitch, initialArea, initialTopic, initialP
             <strong>Disciplinas e assuntos</strong>
             <button type="button" className="ev-close ev-nav__close" onClick={() => { toggleNav(); navToggleRef.current?.focus(); }} aria-label="Fechar lista de disciplinas"><X aria-hidden="true" /></button>
           </div>
-          <button type="button" className="ev-area" aria-current={area === "all" || undefined} onClick={() => { pickArea("all"); leaveNav(); }}><span>Todas as disciplinas</span><small>{cards.length}</small></button>
-          {GROUPS.map((group) => {
-            const subjects = VISUAL_AREAS.filter((a) => blockOf(a.id) === group.id && (counts.get(a.id) ?? 0) > 0);
-            if (!subjects.length) return null;
-            return (
-              <div key={group.id} data-block={group.id}>
-                <h2>{group.label}</h2>
-                {subjects.map((a) => {
-                  const on = area === a.id;
-                  return (
-                    <React.Fragment key={a.id}>
-                      <button type="button" className="ev-area" aria-current={(on && topic === "all") || undefined} aria-expanded={on} onClick={() => { pickArea(a.id); leaveNav(); }}><span>{a.label}</span><small>{counts.get(a.id)}</small></button>
-                      {on && (topics.length > 0 || catalog.general > 0) && (
-                        <ul className="ev-topics" aria-label={`Assuntos de ${a.label}`}>
-                          {topics.map((t) => <li key={t.id}><button type="button" aria-pressed={topic === t.id} onClick={() => { pickTopic(topic === t.id ? "all" : t.id); leaveNav(); }}><span>{t.title}</span><small>{t.count}</small></button></li>)}
-                          {catalog.general > 0 && <li><button type="button" aria-pressed={topic === "__geral"} onClick={() => { pickTopic(topic === "__geral" ? "all" : "__geral"); leaveNav(); }}><span>Visão geral</span><small>{catalog.general}</small></button></li>}
-                        </ul>
-                      )}
-                    </React.Fragment>
-                  );
-                })}
-              </div>
-            );
-          })}
+          <VisualNav groups={GROUPS} blockOf={blockOf} cards={cards} area={area} topic={topic} isSeen={isSeen}
+            onArea={(id) => { pickArea(id); leaveNav(); }}
+            onTopic={(id, next) => { pickArea(id); setTopic(next); leaveNav(); }} />
         </aside>
         <section className="ev-main" aria-label="Peças do acervo">
           <div className="ev-context">
-            <div className="ev-where">
-              <h2>{current?.label ?? "Todas as disciplinas"}</h2>
+            <div className="ev-where" style={look?.style}>
+              <h2>{look && <i aria-hidden="true"><look.Icon /></i>}{current?.label ?? "Todas as disciplinas"}</h2>
               <p aria-live="polite">
                 {activeTopic ? `${activeTopic.title}, ` : topic === "__geral" ? "Visão geral, " : ""}{catalog.selected.length} {catalog.selected.length === 1 ? "peça" : "peças"}{seenCount > 0 && `, ${seenCount} ${seenCount === 1 ? "vista" : "vistas"}`}
               </p>
