@@ -2,6 +2,9 @@ import type { GlossaryEntry } from "@/lib/glossary";
 
 /** Verbetes revisados à mão (têm prioridade sobre os extraídos das explicações). Definições em linguagem simples. */
 export const CURATED_GLOSSARY: GlossaryEntry[] = [
+  // "Solidária" tem dois sentidos no Direito; cada um só é grifado no seu contexto.
+  { term: "sociedade solidária", meaning: "Sociedade em que as pessoas e o Estado se ajudam e cuidam de quem mais precisa. No art. 3º, I, da Constituição, é um objetivo da República, sem relação com dívida.", synonyms: ["livre, justa e solidária", "justa e solidária"], example: "A saúde pública, paga por todos e aberta a todos, ajuda a construir uma sociedade solidária.", area: "Direito" },
+  { term: "Solidária", meaning: "Em uma obrigação ou responsabilidade: cada devedor responde pela dívida inteira.", synonyms: ["obrigação alimentar é solidária", "obrigação solidária", "responsabilidade solidária"], example: "Se dois filhos devem alimentos ao pai idoso, ele pode cobrar o valor inteiro de um só.", area: "Direito" },
   // Direito penal e processual
   { term: "dolo", meaning: "Vontade de praticar o crime ou aceitação consciente do risco de produzi-lo.", synonyms: ["intenção"], example: "Quem desfere o golpe querendo ferir age com dolo.", area: "Direito" },
   { term: "culpa", meaning: "Falta de cuidado que causa um resultado ilícito que o agente não queria nem aceitou.", synonyms: ["negligência", "imprudência", "imperícia"], example: "O motorista que corre e atropela alguém, sem querer, age com culpa.", area: "Direito" },

@@ -56,3 +56,11 @@ test('mesmo verbete grifa uma vez por material com seen compartilhado',()=>{
 test('sinônimo genérico não grifa pelo uso comum da palavra',()=>{
  assert.equal(g.annotate('A intenção do autor e o capital da empresa foram citados.',{discipline:'Contabilidade Geral'}).some(p=>p.entry),false);
 });
+
+test("solidária: ajuda mútua no art. 3º da CF/88 e dívida inteira nas obrigações", () => {
+  const found = (text) => g.annotate(text, { discipline: "Direito Constitucional" }).flatMap((s) => (s.entry ? [s.entry.meaning] : []));
+  const twice = found("construir uma sociedade livre, justa e solidária. Construir sociedade livre, justa e solidária é objetivo.");
+  assert.ok(twice.some((m) => /se ajudam/.test(m)));
+  assert.ok(!twice.some((m) => /devedor/.test(m)));
+  assert.ok(found("A obrigação alimentar é solidária.").some((m) => /dívida inteira/.test(m)));
+});
