@@ -197,6 +197,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-resumo-const-pedra-exemplos",
+    kind: "resumo",
+    title: "PEDRA com exemplos: a Constituição de 1988",
+    area: "const",
+    topic: "const_pf",
+    sub: "Classificação da Constituição de 1988",
+    image: "/media/visuais/const/pedra-exemplos.webp",
+    alt: "Constituição de 1988, formal e macete PEDRA, com exemplos. Formal: normas inseridas no texto constitucional. Promulgada: elaborada por representantes eleitos; exemplo, Assembleia Constituinte. Escrita: organizada em texto escrito; exemplo, direitos no art. 5º. Dogmática: ideias fundamentais sistematizadas pelo constituinte; exemplo, separação dos Poderes. Rígida: alteração por procedimento mais difícil que o da lei comum; exemplo, emenda exige três quintos em dois turnos em cada Casa. Analítica: trata de muitos temas com detalhes; exemplo, saúde, educação e tributos.",
+    caption: "Cubra os nomes e descubra a classificação pelo exemplo. A Assembleia Nacional Constituinte trabalhou em 1987 e 1988; a Constituição foi promulgada em 5 de outubro de 1988.",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-mnemonico-const-formal-de-pedra",
     kind: "mnemonico",
     title: "FORMAL de PEDRA — Constituição Federal de 1988",

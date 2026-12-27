@@ -54,6 +54,7 @@ export const isDrawing = (card: Pick<VisualCard, "id" | "image">) => !!card.imag
 const INTERACTIVE_SECTIONS: Record<string, string> = {
   "nc-comparativo-dadm-pati-tres-atos": "Atributos (macete PATI)",
   "nc-historia-dadm-pati-fiscaliza": "Atributos (macete PATI)",
+  "nc-resumo-const-pedra-exemplos": "Classificação da Constituição de 1988",
   "nc-resumo-const-remedios-pista-exemplo": "Remédios constitucionais: o que cada um faz",
   "nc-comparativo-port-funcoes-se": "Funções do “se”",
   "nc-ficha-port-funcoes-se": "Funções do “se”",
