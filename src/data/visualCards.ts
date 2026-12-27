@@ -208,6 +208,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-mnemonico-const-liberdade-reuniao",
+    kind: "mnemonico",
+    title: "Liberdade de reunião: paz + sem armas + aviso",
+    area: "const",
+    topic: "const_dir",
+    sub: "Liberdade de reunião (art. 5º, XVI)",
+    image: "/media/visuais/const/liberdade-reuniao.webp",
+    alt: "Liberdade de reunião, CF, art. 5º, XVI, com vizinhos reunidos em uma praça. Condições: reunião pacífica, sem armas, em local aberto ao público. Aviso: dispensa autorização; a Constituição prevê prévio aviso à autoridade competente. Prioridade: não pode frustrar outra reunião anteriormente convocada para o mesmo local. STF, Tema 855: a divulgação que permita ao poder público proteger a reunião ou evitar conflito pode suprir o aviso. Macete: paz, sem armas e aviso.",
+    caption: "Pegadinha: aviso não é autorização. E, para o STF (Tema 855), a falta de aviso formal não torna a reunião ilegal: basta divulgação que chegue ao poder público.",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-mnemonico-const-clausulas-petreas",
     kind: "mnemonico",
     title: "FVSD — Cláusulas pétreas",

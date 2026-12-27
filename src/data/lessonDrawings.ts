@@ -69,6 +69,7 @@ const INTERACTIVE_SECTIONS: Record<string, string> = {
   "nc-resumo-const-pedra-exemplos": "Classificação da Constituição de 1988",
   "nc-mnemonico-const-sigilo-comunicacoes": "Casa e sigilo",
   "nc-mnemonico-const-assina-responde": "Liberdades e vida privada",
+  "nc-mnemonico-const-liberdade-reuniao": "Liberdades e vida privada",
   "nc-resumo-const-acao-popular-passos": "Remédios constitucionais: o que cada um faz",
   "nc-resumo-const-remedios-farmacia": "Remédios constitucionais: o que cada um faz",
   "nc-resumo-const-remedios-pista-exemplo": "Remédios constitucionais: o que cada um faz",
