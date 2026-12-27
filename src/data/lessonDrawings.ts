@@ -76,6 +76,7 @@ const INTERACTIVE_SECTIONS: Record<string, string> = {
   "nc-historia-penal-culpabilidade-1": "Culpabilidade",
   "nc-historia-penal-culpabilidade-2": "Culpabilidade",
   "nc-historia-penal-culpabilidade-3": "Culpabilidade",
+  "nc-historia-dadm-desfazimento-atos": "Anular x revogar",
   "nc-mnemonico-dadm-cenora": "Um por um, com exemplo",
   "nc-comparativo-dadm-pati-tres-atos": "Atributos (macete PATI)",
   "nc-historia-dadm-pati-fiscaliza": "Atributos (macete PATI)",
