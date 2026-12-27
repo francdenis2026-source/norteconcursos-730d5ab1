@@ -59,6 +59,7 @@ export const DRAWINGS: Record<string, string> = {
   "nc-comparativo-dadm-desconcentracao-descentralizacao": "desconcentração",
   "nc-mapa-dadm-desconcentracao-descentralizacao": "desconcentração",
   "nc-mapa-conectivos": "conectivos",
+  "nc-historia-penal-excludentes-ilicitude": "as excludentes (art. 23)",
   "nc-mapa-penal-imputabilidade": "Culpabilidade",
   "claude-analise-relatorio-palacio": "Estrutura de um relatório",
 };

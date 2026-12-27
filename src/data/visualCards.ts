@@ -612,6 +612,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-historia-penal-excludentes-ilicitude",
+    kind: "historia",
+    title: "Excludentes de ilicitude em quatro cenas",
+    area: "penal",
+    topic: "penal_crime",
+    sub: "Ilicitude: as excludentes",
+    image: "/media/visuais/penal/excludentes-ilicitude.webp",
+    alt: "Excludentes de ilicitude, Código Penal, arts. 23 a 25, em quatro cenas. N, estado de necessidade: uma pessoa danifica uma porta para retirar alguém de um incêndio; perigo atual, não provocado voluntariamente, inevitável por outro meio, sem ser razoável exigir o sacrifício do bem. D, legítima defesa: protege terceiro de agressão injusta, atual ou iminente, com meios necessários usados moderadamente. D, estrito dever legal: oficial de justiça cumpre ordem judicial válida. D, exercício regular de direito: atleta faz contato permitido pelas regras do esporte. Atenção, art. 23, parágrafo único: o agente responde pelo excesso doloso ou culposo.",
+    caption: "Pegadinha: o estado de necessidade exige perigo atual; a legítima defesa aceita agressão atual ou iminente. As quatro são as mesmas do macete LEEE da aula: aqui, uma N (necessidade) e três D (defesa, dever e direito).",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-mapa-dadm-orgaos-posicao",
     kind: "esquema",
     title: "Órgãos públicos: posição na estrutura",
