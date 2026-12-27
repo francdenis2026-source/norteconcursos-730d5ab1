@@ -63,6 +63,7 @@ export const DRAWINGS: Record<string, string> = {
 export const isDrawing = (card: Pick<VisualCard, "id" | "image">) => !!card.image && card.id in DRAWINGS;
 /** Peças com destino na aula que não entram no painel Desenho: interativas ou com cena já mostrada por outro desenho. */
 const INTERACTIVE_SECTIONS: Record<string, string> = {
+  "nc-resumo-dadm-seis-poderes": "Um por um, com exemplo",
   "nc-mnemonico-dadm-cenora": "Um por um, com exemplo",
   "nc-comparativo-dadm-pati-tres-atos": "Atributos (macete PATI)",
   "nc-historia-dadm-pati-fiscaliza": "Atributos (macete PATI)",

@@ -542,6 +542,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-resumo-dadm-seis-poderes",
+    kind: "resumo",
+    title: "Os seis poderes administrativos, um por um",
+    area: "dadm",
+    topic: "dadm_pod",
+    sub: "Poderes administrativos",
+    image: "/media/visuais/dadm/seis-poderes.webp",
+    alt: "Seis poderes administrativos, cada um com desenho e exemplo. 1, hierárquico, organiza: distribui e coordena funções, com fiscalização e revisão; chefia distribui tarefas à equipe. 2, disciplinar, apura e sanciona: sanções a pessoas sujeitas à disciplina administrativa; servidor é suspenso após processo com defesa. 3, regulamentar, detalha a lei: regulamentos para a fiel execução da lei; governador edita decreto regulamentar. 4, de polícia, fiscaliza e limita: condiciona direitos e atividades particulares em favor do interesse público; vigilância sanitária interdita local irregular. 5, vinculado, cumpre a lei: requisitos e solução definidos, sem escolha de mérito; licença quando os requisitos são cumpridos. 6, discricionário, escolhe nos limites: conveniência e oportunidade; autorização de uso de bem público.",
+    caption: "Pegadinha: multa a empresa contratada pela Administração é poder disciplinar, porque há vínculo. Multa a um particular qualquer é poder de polícia.",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-mapa-dadm-orgaos-posicao",
     kind: "esquema",
     title: "Órgãos públicos: posição na estrutura",
