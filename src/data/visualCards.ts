@@ -870,6 +870,17 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "claude-rl-conectivos-macete",
+    kind: "mnemonico",
+    title: "Cinco conectivos, cinco frases",
+    area: "rl",
+    topic: "rl_prop",
+    image: "/media/visuais/claude/claude-rl-conectivos-macete.svg",
+    alt: "E: só é verdadeira se as duas forem verdadeiras. OU: só é falsa se as duas forem falsas. Se… então: só é falsa em V, F. Se e somente se: verdadeira quando as duas são iguais. Ou… ou: verdadeira quando as duas são diferentes. Cada conectivo traz um exemplo de investigação e a tabela-verdade com a linha decisiva em destaque.",
+    caption: "Uma frase por conectivo. A linha destacada da tabela é a que decide a questão.",
+    generatedWith: "claude",
+  },
+  {
     id: "nc-mapa-dadm-orgaos-posicao",
     kind: "esquema",
     title: "Órgãos públicos: posição na estrutura",
