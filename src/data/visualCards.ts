@@ -1,3 +1,4 @@
+import { PORT_GPT_CARDS } from "./visualPortGpt";
 import { ARQUIVOLOGIA_CARDS } from "./visualArquivologia";
 import { FUNCOES_SE } from "./visualFuncoesSe";
 /**
@@ -64,6 +65,7 @@ export interface VisualCard {
 }
 
 export const VISUAL_CARDS: VisualCard[] = [
+  ...PORT_GPT_CARDS,
   ...FUNCOES_SE,
   {
     id: "nc-mnemonico-const-fundamentos-republica",
