@@ -160,6 +160,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-mnemonico-const-liberdade-associacao",
+    kind: "mnemonico",
+    title: "Liberdade de associação: criar livre, sair livre",
+    area: "const",
+    topic: "const_dir",
+    sub: "Liberdade de associação (art. 5º, XVII a XXI)",
+    image: "/media/visuais/const/liberdade-associacao.webp",
+    alt: "Liberdade de associação, CF, art. 5º, XVII a XXI. XVII: fins lícitos, vedada a de caráter paramilitar; exemplo, associação de moradores é permitida e milícia disfarçada é vedada. XVIII: criar associação independe de autorização; cooperativas, na forma da lei; o Estado não pode interferir no funcionamento. XIX: suspender atividades exige decisão judicial; dissolver compulsoriamente exige decisão judicial transitada em julgado. XX: ninguém é obrigado a associar-se ou a permanecer associado. XXI: representação judicial ou extrajudicial dos filiados exige autorização expressa. Macete: criar livre, sair livre, dissolver só com trânsito em julgado.",
+    caption: "Pegadinha: suspender pede só decisão judicial; dissolver à força pede trânsito em julgado. E o mandado de segurança coletivo não depende de autorização dos associados (Súmula 629 do STF).",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-mnemonico-const-clausulas-petreas",
     kind: "mnemonico",
     title: "FVSD — Cláusulas pétreas",

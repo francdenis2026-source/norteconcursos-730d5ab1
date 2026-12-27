@@ -44,6 +44,7 @@ export const DRAWINGS: Record<string, string> = {
   "nc-mnemonico-dadm-oito-macetes-1": "Macetes de concurseiro",
   "nc-mnemonico-dadm-ex-tunc-ex-nunc": "Anular x revogar",
   "nc-mnemonico-dadm-oito-macetes-2": "Resumo para revisão",
+  "nc-mnemonico-const-liberdade-associacao": "Liberdades e vida privada",
   "nc-mnemonico-const-acao-popular-papa": "Macetes de concurseiro",
   "nc-resumo-dadm-lia-tres-tipos": "Os três tipos",
   "nc-mnemonico-dadm-dihirepo": "Um por um, com exemplo",
