@@ -217,7 +217,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     sub: "Condições de elegibilidade (art. 14, §3º)",
     image: "/media/visuais/const/idade-minima-cargos.webp",
     alt: "Idade mínima para cargos eletivos, art. 14, § 3º, VI, da CF/88, no “telefone da elegibilidade” 35-30-21-18. 35 anos: Presidente e Vice-Presidente da República e Senador. 30 anos: Governador e Vice-Governador de Estado ou do Distrito Federal. 21 anos: Deputado Federal, Estadual ou Distrital, Prefeito, Vice-Prefeito e juiz de paz. 18 anos: Vereador. Na prova: idade na posse; para vereador, 18 anos até 15 de agosto do ano da eleição.",
-    caption: "Quando a idade é conferida (Lei 9.504/1997, art. 11, § 2º): no Executivo, na data da posse; para deputado e senador, na posse presumida, até 90 dias após a eleição da Mesa Diretora; para vereador, no prazo final do registro.",
+    caption: "Quando a idade é conferida (Lei 9.504/1997, art. 11, § 2º): no Executivo, na data da posse; para deputado e senador, na posse presumida, até 90 dias após a eleição da Mesa Diretora; para vereador, no prazo final do registro. Pegadinha: Ministro de Estado não é eleito, é nomeado, e precisa ter mais de 21 anos (CF, art. 87).",
     generatedWith: "gpt",
   },
   {
