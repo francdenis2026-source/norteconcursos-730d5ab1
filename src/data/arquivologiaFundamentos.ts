@@ -24,6 +24,11 @@ export const ARQ_FUNDAMENTOS_TEORIA = `
 
 <h4>Fundo de arquivo — entenda o conceito</h4>
 <p><b>Fundo</b> é o conjunto de documentos produzidos e acumulados por uma entidade, pessoa ou família no desempenho de suas atividades. O que une os documentos é a proveniência e o vínculo arquivístico. A guarda pode estar distribuída.</p>
+<p><b>Por que existe um fundo?</b> Uma instituição produz e recebe documentos enquanto trabalha. A delegacia registra ocorrências, recebe ofícios e elabora relatórios. Esses documentos nascem de tarefas reais e se relacionam entre si. O conjunto acumulado no exercício dessas atividades constitui seu fundo, considerada a identidade do produtor.</p>
+<p><b>Material</b> significa que há documentos efetivamente registrados. Um relatório em papel e outro nato-digital têm suportes diferentes. A existência material do conjunto não exige que todos estejam reunidos numa sala.</p>
+<p><b>Conceitual</b> significa que identificamos a unidade pela proveniência e pela organicidade. A origem é quem produziu ou acumulou os documentos; a organicidade é a relação que surge das atividades. Uma ocorrência, seus anexos e um relatório podem estar relacionados no mesmo processo.</p>
+<p><b>Virtual</b> indica a possibilidade de representar e recuperar logicamente o conjunto. Um sistema registra identificadores, produtor, série, localização e relações entre documentos. Assim, pode mostrar referências a documentos em depósitos ou sistemas diferentes. A representação virtual não transforma todo documento em digital.</p>
+<div class="exemplo"><b>Teste a regra.</b> A delegacia A e a secretaria B guardam documentos sobre o mesmo assunto no mesmo depósito. A coincidência do assunto ou do lugar não cria um fundo único. Verifique a proveniência de cada conjunto.</div>
 <table class="t"><thead><tr><th>Dimensão</th><th>Conceito</th><th>Exemplo</th></tr></thead><tbody>
 <tr><td>Material</td><td>Há documentos registrados em suportes físicos ou digitais.</td><td>Ofícios em papel e relatórios eletrônicos.</td></tr>
 <tr><td>Conceitual</td><td>A unidade decorre da origem e das relações entre documentos e atividades.</td><td>Pedido, parecer e decisão integram um processo.</td></tr>
