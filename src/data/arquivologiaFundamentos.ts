@@ -21,6 +21,24 @@ export const ARQ_FUNDAMENTOS_TEORIA = `
 <p><b>Fundo:</b> documentos de uma mesma proveniência. <b>Série:</b> subdivisão ligada à mesma função, atividade, tipo documental ou assunto, conforme o arranjo. <b>Item:</b> unidade documental descrita individualmente. Uma série não se resume a documentos com idêntica aparência.</p>
 <figure class="viz"><figcaption>Do conjunto ao documento: hierarquia ilustrativa (pode haver outros níveis)</figcaption><ul class="viz-flow"><li class="viz-box"><b>Fundo</b><span>Órgão A</span></li><li class="viz-box"><b>Série</b><span>Relatórios de fiscalização</span></li><li class="viz-box"><b>Item</b><span>Relatório nº 12</span></li></ul></figure>
 <p><b>Imparcialidade</b> no sentido arquivístico relaciona-se à produção como consequência da atividade, não garante neutralidade ou veracidade do autor. <b>Autenticidade</b> e <b>confiabilidade</b> são atributos distintos; um documento autêntico pode conter informações incorretas.</p>
+
+<h4>Fundo de arquivo — entenda o conceito</h4>
+<p><b>Fundo</b> é o conjunto de documentos produzidos e acumulados por uma entidade, pessoa ou família no desempenho de suas atividades. O que une os documentos é a proveniência e o vínculo arquivístico. A guarda pode estar distribuída.</p>
+<table class="t"><thead><tr><th>Dimensão</th><th>Conceito</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td>Material</td><td>Há documentos registrados em suportes físicos ou digitais.</td><td>Ofícios em papel e relatórios eletrônicos.</td></tr>
+<tr><td>Conceitual</td><td>A unidade decorre da origem e das relações entre documentos e atividades.</td><td>Pedido, parecer e decisão integram um processo.</td></tr>
+<tr><td>Virtual</td><td>O fundo pode ser representado logicamente por descrições e metadados mesmo com documentos dispersos.</td><td>Catálogo relaciona documentos físicos e digitais em locais distintos.</td></tr>
+</tbody></table>
+<div class="exemplo"><b>Questão CEBRASPE — CERTO.</b> A afirmação admite as três dimensões. Virtual não exige digitalização integral. A proveniência mantém a identidade do conjunto mesmo quando sua guarda está distribuída.</div>
+<p><b>Macete:</b> material = documentos; conceitual = vínculo; virtual = representação lógica. Não confunda fundo com coleção temática nem com prédio de arquivo.</p>
+<details class="t-quiz"><summary>Dois órgãos guardam documentos no mesmo servidor. É um único fundo?</summary><p>Não necessariamente. A origem e as atividades determinam os fundos; a infraestrutura compartilhada não os unifica.</p></details>
+<details class="t-quiz"><summary>Documentos de um fundo estão em papel e em sistema eletrônico. São dois fundos?</summary><p>Não apenas por isso. Suportes diferentes podem integrar o mesmo fundo quando a proveniência é a mesma.</p></details>
+<p><small>Referências conceituais: Arquivo Nacional, Dicionário Brasileiro de Terminologia Arquivística (2005); Heloísa Bellotto, Arquivos permanentes. A dimensão virtual é uma forma de representação lógica.</small></p>
+<h4>Caracteres externos — como identificar</h4>
+<p>Na descrição arquivística, gênero, suporte, formato e forma ajudam a descrever a apresentação do documento. Gênero é a configuração da informação (textual, iconográfica, sonora); suporte é o meio de registro (papel ou mídia); formato é a configuração física ou estrutura do arquivo (folha, livro, PDF); forma distingue original, cópia e minuta.</p>
+<div class="exemplo"><b>Exemplo.</b> Um ofício textual em papel, em folha e original. O código da série identifica a classificação, o destinatário indica a quem se dirige e a tramitação registra o percurso. Esses elementos não são os quatro caracteres externos desse esquema. A questão que os apresenta como caracteres externos está errada.</div>
+<details class="t-quiz"><summary>O destinatário informa o suporte?</summary><p>Não. Destinatário indica a quem se dirige o documento. Suporte é o meio de registro.</p></details>
+
 <h3>3. Classificação: natureza, espécie, gênero e suporte</h3>
 <h4>Questão CEBRASPE — requerimento de aposentadoria</h4>
 <p><b>Espécie</b> identifica a configuração documental, como requerimento, ofício ou portaria. <b>Tipo</b> especializa a espécie conforme a atividade representada. Em muitos exemplos didáticos, pode-se memorizar espécie + atividade.</p>

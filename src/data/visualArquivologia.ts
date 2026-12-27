@@ -6,6 +6,64 @@ import { ARQ_PRESERVACAO_COMPLEMENTOS } from "./arquivologiaPreservacao.ts";
 
 /** Conteúdo original PC-AC, alinhado aos seis blocos do edital. */
 export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
+  ...([
+  {
+    "id": "nc-arq-caracteres-externos-mapa-gpt",
+    "kind": "esquema",
+    "title": "Mapa mental: caracteres externos",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Conceitos fundamentais",
+    "image": "/media/visuais/arquivologia/nc-arq-caracteres-externos-mapa.webp",
+    "alt": "Gênero, suporte, formato e forma descrevem o documento.",
+    "caption": "Gênero, suporte, formato e forma descrevem o documento.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 1
+  },
+  {
+    "id": "nc-arq-caracteres-externos-postit-gpt",
+    "kind": "postit",
+    "title": "Post-it: caracteres externos",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Conceitos fundamentais",
+    "image": "/media/visuais/arquivologia/nc-arq-caracteres-externos-postit.webp",
+    "alt": "Gênero, suporte, formato e forma descrevem o documento.",
+    "caption": "Gênero, suporte, formato e forma descrevem o documento.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 2
+  },
+  {
+    "id": "nc-arq-fundo-mapa-gpt",
+    "kind": "esquema",
+    "title": "Mapa mental: fundo de arquivo",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Conceitos fundamentais",
+    "image": "/media/visuais/arquivologia/nc-arq-fundo-mapa.webp",
+    "alt": "Fundo reúne documentos de mesma proveniência. Material, conceitual e virtual.",
+    "caption": "Fundo reúne documentos de mesma proveniência. Material, conceitual e virtual.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 1
+  },
+  {
+    "id": "nc-arq-fundo-postit-gpt",
+    "kind": "postit",
+    "title": "Post-it: fundo de arquivo",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Conceitos fundamentais",
+    "image": "/media/visuais/arquivologia/nc-arq-fundo-postit.webp",
+    "alt": "Fundo reúne documentos de mesma proveniência. Material, conceitual e virtual.",
+    "caption": "Fundo reúne documentos de mesma proveniência. Material, conceitual e virtual.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 2
+  }
+] as VisualCard[]),
   ...[
   {
     "id": "nc-arq-especie-tipo-mapa-gpt",
