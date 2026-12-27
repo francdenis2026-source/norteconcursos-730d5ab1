@@ -196,6 +196,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-mnemonico-const-assina-responde",
+    kind: "mnemonico",
+    title: "Assina → responde: anonimato e direito de resposta",
+    area: "const",
+    topic: "const_dir",
+    sub: "Manifestação do pensamento e resposta (art. 5º, IV e V)",
+    image: "/media/visuais/const/manifestacao-direito-resposta.webp",
+    alt: "Manifestação do pensamento e direito de resposta, CF, art. 5º, IV e V. IV: livre manifestação do pensamento, vedado o anonimato. V: direito de resposta proporcional ao agravo; cabe indenização por dano material, moral ou à imagem. Exemplo: reportagem ofensiva, resposta proporcional e eventual indenização. Macete: assina, responde.",
+    caption: "Quem fala se identifica; quem é ofendido responde na mesma proporção. Pegadinha: a resposta não exclui a indenização, as duas podem vir juntas.",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-mnemonico-const-clausulas-petreas",
     kind: "mnemonico",
     title: "FVSD — Cláusulas pétreas",
