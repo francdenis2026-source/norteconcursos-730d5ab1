@@ -308,12 +308,12 @@ export const VISUAL_CARDS: VisualCard[] = [
     // Sem assunto: nacionalidade não está nomeada no programa de Investigador.
     id: "nc-mnemonico-const-brasileiro-nato",
     kind: "mnemonico",
-    title: "MP3.COM: cargos privativos de brasileiro nato",
+    title: "MP5.COM: cargos privativos de brasileiro nato",
     area: "const",
     sub: "Nacionalidade (art. 12, § 3º)",
-    image: "/media/visuais/const/cargos-brasileiro-nato.webp",
-    alt: "Cargos privativos de brasileiro nato, art. 12, § 3º, da Constituição Federal, macete MP3.COM. M: Ministro do STF. P3: Presidente e Vice-Presidente da República, Presidente da Câmara dos Deputados e Presidente do Senado Federal. C: carreira diplomática. O: oficial das Forças Armadas. M: Ministro de Estado da Defesa. P3 lembra as três presidências; inclua o vice.",
-    caption: "Conhecimento extra: o edital de Investigador da PC-AC não cita nacionalidade pelo nome. Pegadinha: deputado e senador podem ser naturalizados; só a presidência de cada Casa exige nato.",
+    image: "/media/visuais/const/brasileiro-nato-mp5.webp",
+    alt: "Cargos privativos de brasileiro nato, macete MP5.COM, com um tocador de música. M: Ministro do STF, reserva expressa. Cinco P: Presidente e Vice-Presidente da República; Presidente da Câmara dos Deputados; Presidente do Senado Federal; Presidente do TSE e Presidente do CNJ, que são ministros do STF. C: carreira diplomática. O: oficial das Forças Armadas. M: Ministro de Estado da Defesa, art. 12, § 3º. TSE e CNJ são presididos por ministros do STF, arts. 119 e 103-B.",
+    caption: "Conhecimento extra: o edital de Investigador da PC-AC não cita nacionalidade pelo nome. Pegadinha: TSE e CNJ não estão na lista do art. 12, § 3º; são natos por consequência. Deputado e senador podem ser naturalizados; só a presidência de cada Casa exige nato.",
     generatedWith: "gpt",
   },
   {
