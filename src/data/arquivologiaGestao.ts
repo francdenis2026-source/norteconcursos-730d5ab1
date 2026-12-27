@@ -51,6 +51,18 @@ export const ARQ_GESTAO_TEORIA = `
 </tbody></table>
 <div class="exemplo"><b>Questão FGV, PC-AM 2022, item 38.</b> A banca descreve retenção, eliminação e recolhimento de valor permanente. A resposta E é nível mínimo. D, máximo, exige os acréscimos dos níveis anteriores. “Excelente” não pertence à classificação. Macete: mínimo = destino; ampliado = centro; intermediário = rotina; máximo = integração.</div>
 <p><small>Referência: James B. Rhoads, The Role of Archives and Records Management in National Information Systems, estudo RAMP/Unesco, 1983.</small></p>
+<h4>Exemplo guiado — uma secretaria pública</h4>
+<p>Imagine uma secretaria que recebe processos de contratação. A pergunta da prova é qual é a abrangência do programa de gestão, observando o que ele já inclui.</p>
+<ul>
+<li><b>Mínimo:</b> a secretaria define por quanto tempo guardar os processos e os procedimentos para eliminar os documentos autorizados e recolher os de valor permanente. O foco está na retenção e na destinação.</li>
+<li><b>Mínimo ampliado:</b> mantém o programa anterior e dispõe de centro de arquivamento intermediário. Processos com consulta menos frequente podem ser transferidos para esse centro conforme os procedimentos aplicáveis.</li>
+<li><b>Intermediário:</b> incorpora os anteriores e organiza também formulários, correspondências, relatórios e sistemas de arquivo e recuperação. Exemplo. Padronizar o formulário de contratação e facilitar a busca dos processos.</li>
+<li><b>Máximo:</b> incorpora os anteriores e abrange a gestão de diretrizes administrativas, telecomunicações e recursos de automação. Exemplo. Integrar sistemas de informação e apoiar a produção de relatórios e diretrizes.</li>
+</ul>
+<div class="exemplo"><b>Como resolver.</b> Leia o enunciado e sublinhe as ações. Retenção + eliminação + recolhimento indicam o mínimo. Se aparecer centro intermediário, procure o mínimo ampliado. Se houver também formulários e correspondência, pense no intermediário. Gestão de diretrizes e automação amplia até o máximo. Um computador isolado não basta para identificar o nível máximo.</div>
+<details class="t-quiz"><summary>Um órgão mantém centros intermediários além das rotinas de retenção e destinação. Qual o menor nível descrito?</summary><p>Mínimo ampliado. O centro é a pista adicional.</p></details>
+<details class="t-quiz"><summary>Por que nível intermediário não é a mesma coisa que arquivo intermediário?</summary><p>O nível indica a abrangência do programa. A idade intermediária indica uma fase do ciclo de vida documental, quando o uso é menos frequente e se aguarda a destinação.</p></details>
+<details class="t-quiz"><summary>Por que a alternativa D da questão FGV está errada?</summary><p>O enunciado descreve apenas o patamar mínimo. O máximo inclui atividades adicionais, como gestão de diretrizes e automação. A palavra “excelente” não integra os quatro níveis.</p></details>
 <h3>3.4 Métodos de arquivamento</h3>
 <table class="t"><thead><tr><th>Método</th><th>Chave de recuperação</th><th>Exemplo</th></tr></thead><tbody>
 <tr><td>Alfabético</td><td>Nome em ordem alfabética.</td><td>Almeida; Barros; Souza.</td></tr>
