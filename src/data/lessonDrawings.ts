@@ -68,6 +68,9 @@ export const isDrawing = (card: Pick<VisualCard, "id" | "image">) => !!card.imag
 const INTERACTIVE_SECTIONS: Record<string, string> = {
   "nc-resumo-dadm-seis-poderes": "Um por um, com exemplo",
   "nc-mnemonico-dadm-medu-fase-passeio": "as quatro entidades",
+  "nc-historia-penal-culpabilidade-1": "Culpabilidade",
+  "nc-historia-penal-culpabilidade-2": "Culpabilidade",
+  "nc-historia-penal-culpabilidade-3": "Culpabilidade",
   "nc-mnemonico-dadm-cenora": "Um por um, com exemplo",
   "nc-comparativo-dadm-pati-tres-atos": "Atributos (macete PATI)",
   "nc-historia-dadm-pati-fiscaliza": "Atributos (macete PATI)",
