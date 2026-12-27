@@ -33,6 +33,8 @@ import {
   MoreHorizontal,
   Maximize2,
   Minimize2,
+  ChevronDown,
+  SlidersHorizontal,
   ZoomIn,
   ZoomOut,
   Scan,
@@ -351,6 +353,9 @@ function visualPieceText(card: VisualCard): string {
     .join("\n");
 }
 
+/* Celular em pé ou deitado: barra de uma linha, que some ao rolar. Igual ao CSS do leitor. */
+const COMPACT_READER = "(max-width: 720px), (max-height: 500px) and (pointer: coarse)";
+
 type ImageView = { zoom: number; pan: { x: number; y: number } };
 type StagePoint = { x: number; y: number };
 
@@ -406,7 +411,10 @@ function Viewer({
   const [downloading, setDownloading] = React.useState(false);
   const [downloadError, setDownloadError] = React.useState(false);
   const dialogRef = React.useRef<HTMLDialogElement>(null);
-  const closeRef = React.useRef<HTMLButtonElement>(null);
+  const titleRef = React.useRef<HTMLHeadingElement>(null);
+  const [toolsOpen, setToolsOpen] = React.useState(false);
+  const [barHidden, setBarHidden] = React.useState(false);
+  const lastScroll = React.useRef(0);
   const shellRef = React.useRef<HTMLDivElement>(null);
   const textStageRef = React.useRef<HTMLDivElement>(null);
   const imageStageRef = React.useRef<HTMLDivElement>(null);
@@ -433,7 +441,7 @@ function Viewer({
     const dialog = dialogRef.current;
     const previous = document.activeElement;
     if (dialog && !dialog.open) dialog.showModal();
-    closeRef.current?.focus();
+    titleRef.current?.focus();
     const shell = shellRef.current;
     const syncFullscreen = () => {
       const active = document.fullscreenElement === shell;
@@ -452,6 +460,8 @@ function Viewer({
     setFlipped(false);
     setDownloadError(false);
     setMore(false);
+    setBarHidden(false);
+    lastScroll.current = 0;
     resetView();
     textStageRef.current?.scrollTo({ top: 0, left: 0 });
   }, [card.id]);
@@ -497,6 +507,7 @@ function Viewer({
   // o leitor já ocupa a janela toda e basta esconder o resto.
   const enterImmersive = () => {
     setMore(false);
+    setToolsOpen(false);
     resetView();
     setImmersive(true);
     const shell = shellRef.current;
@@ -504,10 +515,21 @@ function Viewer({
   };
   const exitImmersive = () => {
     setImmersive(false);
+    setBarHidden(false);
     resetView();
     if (document.fullscreenElement === shellRef.current) void document.exitFullscreen().catch(() => undefined);
   };
-  React.useEffect(() => { (immersive ? exitImmersiveRef.current : closeRef.current)?.focus(); }, [immersive]);
+  React.useEffect(() => { (immersive ? exitImmersiveRef.current : titleRef.current)?.focus({ preventScroll: true }); }, [immersive]);
+  // Rolar para baixo recolhe a barra; subir um pouco traz de volta.
+  const handleReadingScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const top = e.currentTarget.scrollTop;
+    const delta = top - lastScroll.current;
+    if (top > 48 && Math.abs(delta) < 8) return;
+    lastScroll.current = top;
+    const hide = top > 48 && delta > 0;
+    setBarHidden(hide);
+    if (hide && window.matchMedia(COMPACT_READER).matches) { setToolsOpen(false); setMore(false); }
+  };
   const movePointer = (e: React.PointerEvent<HTMLDivElement>) => {
     const last = pointers.current.get(e.pointerId);
     if (!last) return;
@@ -563,12 +585,12 @@ function Viewer({
         else if (e.key === "0") { if (card.body) setFont(100); else resetView(); }
       }}
     >
-      <div ref={shellRef} className="vcx-viewer__box vc9-box vcr-shell" data-block={blockOf(card.area)} data-kind={card.kind} data-wheel-zoom={!card.body || undefined} data-immersive={(immersive && !card.body) || undefined}
+      <div ref={shellRef} className="vcx-viewer__box vc9-box vcr-shell" data-block={blockOf(card.area)} data-kind={card.kind} data-wheel-zoom={!card.body || undefined} data-immersive={immersive || undefined} data-text={!!card.body || undefined} data-bar-hidden={barHidden || undefined} data-tools-open={toolsOpen || undefined}
         style={{ "--c": a?.color ?? "var(--g)", "--vcr-font": font / 100 } as React.CSSProperties}>
-        <header className="vcr-head">
+        <header className="vcr-head" onFocus={() => setBarHidden(false)}>
           <div className="vcr-heading">
             <div className="vcr-kicker"><Icon aria-hidden="true" /> {KIND_SINGULAR[card.kind]} <span>· {a?.label}</span></div>
-            <h2 id="vcr-title">{card.title}</h2>
+            <h2 id="vcr-title" ref={titleRef} tabIndex={-1}>{card.title}</h2>
           </div>
           <nav className="vcr-nav" aria-label="Navegação entre materiais">
             <button type="button" className="vcx-icon" disabled={position === 0} onClick={() => go(-1)} aria-label="Material anterior" title="Anterior (←)"><ChevronLeft /></button>
@@ -579,13 +601,15 @@ function Viewer({
             <button type="button" className="vcx-icon" disabled={position + 1 === total} onClick={() => go(1)} aria-label="Próximo material" title="Próximo (→)"><ChevronRight /></button>
           </nav>
           <div className="vcr-actions">
-            {card.topic && <Link className="vcx-icon" to="/dashboard/painel-investigador" search={lesson} onClick={onClose} aria-label={`Estudar o assunto: ${lessonLabel}`} title={`Estudar o assunto: ${lessonLabel}`}><BookOpen /></Link>}
-            <button type="button" className="vcx-icon" aria-pressed={fav.has(card.id)} aria-label="Favoritar" title="Favoritar" onClick={() => onFav(card.id)}><Star /></button>
-            {card.body && <button type="button" className="vcx-icon" aria-pressed={fullscreen} aria-label={fullscreen ? "Sair da tela cheia" : "Tela cheia"} title={fullscreen ? "Sair da tela cheia" : "Tela cheia real"} onClick={() => void toggleFullscreen()}>{fullscreen ? <Minimize2 /> : <Maximize2 />}</button>}
+            {card.topic && <Link className="vcx-icon vcr-wide" to="/dashboard/painel-investigador" search={lesson} onClick={onClose} aria-label={`Estudar o assunto: ${lessonLabel}`} title={`Estudar o assunto: ${lessonLabel}`}><BookOpen /></Link>}
+            <button type="button" className="vcx-icon vcr-wide" aria-pressed={fav.has(card.id)} aria-label="Favoritar" title="Favoritar" onClick={() => onFav(card.id)}><Star /></button>
+            <button type="button" className="vcx-icon vcr-toolstoggle" aria-pressed={toolsOpen} aria-expanded={toolsOpen} aria-label={card.body ? "Texto, áudio e impressão" : "Zoom"} onClick={() => { setToolsOpen(!toolsOpen); setFocusMode(false); setMore(false); }}><SlidersHorizontal /></button>
+            <button type="button" className="vcx-icon vcr-fullicon" aria-pressed={fullscreen} aria-label={fullscreen ? "Sair da tela cheia" : "Tela cheia"} title={fullscreen ? "Sair da tela cheia" : "Tela cheia real"} onClick={() => { if (!card.body || window.matchMedia(COMPACT_READER).matches) enterImmersive(); else void toggleFullscreen(); }}>{fullscreen ? <Minimize2 /> : <Maximize2 />}</button>
             <div className="vcr-more">
-              <button type="button" className="vcx-icon" aria-label="Mais opções" aria-expanded={more} title="Mais opções" onClick={() => setMore(!more)}><MoreHorizontal /></button>
+              <button type="button" className="vcx-icon" aria-label="Mais opções" aria-expanded={more} title="Mais opções" onClick={() => { setMore(!more); setToolsOpen(false); }}><MoreHorizontal /></button>
               {more && <div className="vcr-menu" role="group" aria-label="Opções do material">
-                <button type="button" onClick={() => { setFocusMode(!focusMode); setMore(false); setFullscreenNotice(false); }}><Scan /> {focusMode ? "Mostrar ferramentas" : "Modo foco"}</button>
+                <button type="button" className="vcr-narrow" aria-pressed={fav.has(card.id)} onClick={() => { onFav(card.id); setMore(false); }}><Star /> {fav.has(card.id) ? "Tirar dos favoritos" : "Favoritar"}</button>
+                <button type="button" className="vcr-wide" onClick={() => { setFocusMode(!focusMode); setMore(false); setFullscreenNotice(false); }}><Scan /> {focusMode ? "Mostrar ferramentas" : "Modo foco"}</button>
                 {pack.length > 1 && <button type="button" onClick={() => { setScope(inPack ? "all" : "pack"); setMore(false); }}><Layers /> {inPack ? "Navegar pelo acervo" : "Navegar pelo pacote"}</button>}
                 {card.image && <button type="button" disabled={downloading} onClick={download}><Download /> {downloading ? "Baixando…" : "Baixar assinada"}</button>}
                 {card.back && <button type="button" onClick={() => { setFlipped(!flipped); setMore(false); }}><RotateCw /> Virar cartão</button>}
@@ -596,7 +620,7 @@ function Viewer({
                 {onRemove && <button type="button" className="vcr-danger" onClick={() => onRemove(card)}><Trash2 /> Excluir definitivamente</button>}
               </div>}
             </div>
-            <button ref={closeRef} type="button" className="vcx-icon vcr-close" aria-label="Fechar leitor e voltar ao Estudo Visual" title="Voltar ao Estudo Visual (Esc)" onClick={onClose}><X /></button>
+            <button type="button" className="vcx-icon vcr-close" aria-label="Fechar leitor e voltar ao Estudo Visual" title="Voltar ao Estudo Visual (Esc)" onClick={onClose}><X /></button>
           </div>
         </header>
         <div className="vcr-tools" hidden={focusMode}>
@@ -621,8 +645,10 @@ function Viewer({
         </div>
         {fullscreenNotice && <div className="vcr-error" role="status">Tela cheia indisponível neste navegador. Modo foco ativo. <button type="button" onClick={() => setFullscreenNotice(false)}>Dispensar</button></div>}
         {downloadError && <div className="vcr-error" role="status">Não foi possível baixar; tente novamente.</div>}
+        {card.body && immersive && <button ref={exitImmersiveRef} type="button" className="vcr-float vcr-float--bar" aria-label="Mostrar a barra" onClick={exitImmersive}><ChevronDown /></button>}
         {card.body ? (
-          <div ref={textStageRef} className="vcx-stage vcx-stage--text vc9-stage vcr-document" data-kind={card.kind} tabIndex={0}>
+          <div ref={textStageRef} className="vcx-stage vcx-stage--text vc9-stage vcr-document" data-kind={card.kind} tabIndex={0} onScroll={handleReadingScroll}>
+            <div className="vcr-doctitle no-print" aria-hidden="true"><span><Icon /> {KIND_SINGULAR[card.kind]} · {a?.label}</span><strong>{card.title}</strong></div>
             <TextPiece key={card.id} card={card} />
             {showCaption && <p className="vcr-caption">{card.caption}</p>}
             <div className="vcr-signature"><MaterialSignature claude={card.generatedWith === "claude"} gpt={card.generatedWith === "gpt"} /></div>
