@@ -28,6 +28,19 @@ export const ARQ_GESTAO_TEORIA = `
 <p>O plano ou código de classificação vincula os documentos ao contexto das funções e atividades da instituição. A ordenação estabelece sequência dentro dos conjuntos (nome, número, data ou outro critério). O arquivamento coloca ou mantém os documentos no local definido, preservando relações e permitindo recuperação. São operações distintas que se complementam.</p>
 <table class="t"><thead><tr><th>Operação</th><th>Pergunta</th><th>Resultado</th></tr></thead><tbody><tr><td>Classificação</td><td>A qual atividade pertence?</td><td>Classe/código no instrumento.</td></tr><tr><td>Ordenação</td><td>Em qual sequência?</td><td>Ordem determinada.</td></tr><tr><td>Arquivamento</td><td>Onde e como ficará acessível?</td><td>Guarda organizada.</td></tr><tr><td>Descrição</td><td>Como identificar e localizar?</td><td>Informações e instrumentos de pesquisa.</td></tr></tbody></table>
 <p>Exemplo: três requerimentos sobre a mesma atividade podem compartilhar uma classe, ser ordenados pelo ano e identificador e guardados em local conhecido. Ordenar por sobrenome não substitui a classificação funcional. Original é o documento produzido em sua forma documental final e efetiva; cópia é reprodução e minuta é versão preparatória. O conceito de original não se reduz ao primeiro papel impresso: documentos nato-digitais também podem ser originais.</p>
+<h4>Critérios de classificação: setor, atividade e assunto</h4>
+<p>O critério mostra como as classes do plano são organizadas. Um mesmo documento pode ser analisado sob critérios diferentes. Identifique qual deles o enunciado descreve.</p>
+<table class="t"><thead><tr><th>Critério</th><th>Pergunta</th><th>Exemplo didático</th></tr></thead><tbody>
+<tr><td>Estrutural ou organizacional</td><td>Qual unidade da estrutura organiza o conjunto?</td><td>Recursos Humanos, Financeiro, Jurídico. Mudanças no organograma podem exigir revisão do plano.</td></tr>
+<tr><td>Funcional</td><td>Qual função ou atividade gerou o documento?</td><td>Gestão de pessoas → concessão de férias. A atividade pode continuar mesmo se mudar de setor.</td></tr>
+<tr><td>Por assunto</td><td>Qual tema está registrado?</td><td>Férias, contratos, orçamento. O tema pode reunir documentos de atividades distintas.</td></tr>
+</tbody></table>
+<div class="exemplo"><b>Mesmo documento, três olhares.</b> Um pedido de férias tramitou no RH. Pelo critério estrutural, o agrupamento considera a unidade RH. Pelo funcional, a atividade de concessão de férias. Pelo assunto, o tema férias. No plano funcional, a ligação com a atividade é central.</div>
+<p><b>Macete:</b> setor = estrutural; fazer = funcional; tema = assunto. A classificação funcional costuma ser mais estável diante de mudanças no organograma. A abordagem por assunto pode perder o contexto de produção quando usada isoladamente.</p>
+<details class="t-quiz"><summary>CEBRASPE: “A classificação estrutural realiza-se a partir das funções e atividades desenvolvidas pela organização.”</summary><p><b>Errado.</b> Funções e atividades caracterizam o critério funcional. O estrutural acompanha as unidades da organização.</p></details>
+<details class="t-quiz"><summary>Se o setor muda de nome, mas a atividade de pagar servidores continua, qual critério tende a permanecer estável?</summary><p>O funcional. A função e a atividade podem permanecer apesar da mudança no organograma.</p></details>
+<p><small>Referência técnica: Arquivo Nacional, Orientações para o estudo de funções. Exemplos didáticos autorais.</small></p>
+
 <h3>3.4 Métodos de arquivamento</h3>
 <table class="t"><thead><tr><th>Método</th><th>Chave de recuperação</th><th>Exemplo</th></tr></thead><tbody>
 <tr><td>Alfabético</td><td>Nome em ordem alfabética.</td><td>Almeida; Barros; Souza.</td></tr>

@@ -6,6 +6,36 @@ import { ARQ_PRESERVACAO_COMPLEMENTOS } from "./arquivologiaPreservacao.ts";
 
 /** Conteúdo original PC-AC, alinhado aos seis blocos do edital. */
 export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
+  ...[
+  {
+    "id": "nc-arq-classificacao-mapa-gpt",
+    "kind": "esquema",
+    "title": "Mapa mental: classificação estrutural, funcional e por assunto",
+    "area": "arquivologia",
+    "topic": "arq_gest",
+    "sub": "3.3 — Classificação documental",
+    "image": "/media/visuais/arquivologia/nc-arq-classificacao-mapa.webp",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "alt": "Três critérios de classificação: estrutural identifica unidades, funcional identifica funções e atividades, por assunto identifica temas.",
+    "caption": "Setor → estrutural; fazer → funcional; tema → assunto.",
+    "order": 1
+  },
+  {
+    "id": "nc-arq-classificacao-postit-gpt",
+    "kind": "postit",
+    "title": "Post-it: setor, atividade ou assunto?",
+    "area": "arquivologia",
+    "topic": "arq_gest",
+    "sub": "3.3 — Classificação documental",
+    "image": "/media/visuais/arquivologia/nc-arq-classificacao-postit.webp",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "alt": "Estrutural: setor produtor, como RH. Funcional: atividade, como concessão de férias. Por assunto: tema, como férias.",
+    "caption": "Pegadinha CEBRASPE: funções e atividades indicam classificação funcional.",
+    "order": 2
+  }
+] as VisualCard[],
   {
     "id": "nc-arq-pcac-conc-mapa",
     "kind": "esquema",
