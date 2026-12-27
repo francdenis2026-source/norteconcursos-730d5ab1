@@ -245,6 +245,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-comparativo-dadm-pati-tres-atos",
+    kind: "comparativo",
+    title: "Licença, multa e interdição: quais atributos cada ato tem?",
+    area: "dadm",
+    topic: "dadm_atos",
+    sub: "Atributos do ato administrativo",
+    image: "/media/visuais/dadm/pati-tres-atos.webp",
+    alt: "Por que nem todo ato tem todos os atributos? Licença para construir: tem presunção de legitimidade e tipicidade; não tem autoexecutoriedade, por não haver execução material, nem imperatividade, porque não obriga a construir. Multa de trânsito: tem presunção, tipicidade e imperatividade, porque impõe pagamento; não tem autoexecutoriedade, pois não há cobrança forçada direta. Interdição sanitária: tem presunção, tipicidade, imperatividade, porque impõe fechamento, e autoexecutoriedade, se houver base legal ou urgência. Cada atributo depende da natureza do ato e das condições legais.",
+    caption: "Compare as linhas: a presunção aparece nos três, porque existe em todo ato administrativo. O que mais muda é a autoexecutoriedade e a imperatividade.",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-mapa-dadm-orgaos-posicao",
     kind: "esquema",
     title: "Órgãos públicos: posição na estrutura",
