@@ -426,6 +426,11 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
             <div className="tpn-feedback" data-ok={past.isCorrect} role="status">
               <strong>{past.isCorrect ? "Resposta correta" : `Você marcou ${past.selected} · gabarito ${q.answer}`}</strong>
               {q.explanation?.trim() ? <p>{q.explanation}</p> : null}
+              {!past.isCorrect && q.id === "4ecede0b-cd74-47a2-934a-bdaa4ad3d443" ? (
+                <details className="mt-3"><summary className="cursor-pointer font-semibold">Revisão visual dos quatro níveis</summary>
+                  <img src="/media/visuais/arquivologia/nc-arq-niveis-gestao-rhoads.webp" alt="Comparação ilustrada dos quatro níveis de gestão documental" className="mt-2 max-h-[32rem] w-full object-contain" />
+                </details>
+              ) : null}
               {!past.isCorrect ? (
                 <ul className="tpn-alts" aria-label="Análise das alternativas">
                   {view.options.map((o) => (

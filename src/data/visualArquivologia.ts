@@ -6,6 +6,7 @@ import { ARQ_PRESERVACAO_COMPLEMENTOS } from "./arquivologiaPreservacao.ts";
 
 /** Conteúdo original PC-AC, alinhado aos seis blocos do edital. */
 export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
+  {"id":"nc-arq-niveis-rhoads-gpt","kind":"resumo","title":"Quatro níveis de gestão documental — Rhoads / Unesco","area":"arquivologia","topic":"arq_gest","sub":"3 — Gestão de documentos","image":"/media/visuais/arquivologia/nc-arq-niveis-gestao-rhoads.webp","signedImage":true,"generatedWith":"gpt","alt":"Nível mínimo: retenção, eliminação e recolhimento. Mínimo ampliado: acrescenta centros intermediários. Intermediário: acrescenta formulários, correspondência e sistemas de arquivo. Máximo: acrescenta diretrizes, telecomunicações e automação.","caption":"FGV: a expressão “ao menos” com retenção, eliminação e recolhimento indica o nível mínimo.","order":3},
   ...[
   {
     "id": "nc-arq-classificacao-mapa-gpt",

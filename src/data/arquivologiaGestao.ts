@@ -41,6 +41,16 @@ export const ARQ_GESTAO_TEORIA = `
 <details class="t-quiz"><summary>Se o setor muda de nome, mas a atividade de pagar servidores continua, qual critério tende a permanecer estável?</summary><p>O funcional. A função e a atividade podem permanecer apesar da mudança no organograma.</p></details>
 <p><small>Referência técnica: Arquivo Nacional, Orientações para o estudo de funções. Exemplos didáticos autorais.</small></p>
 
+<h4>Níveis de aplicação de um programa de gestão documental</h4>
+<p>Na síntese de James B. Rhoads para o RAMP/Unesco, os níveis são cumulativos. Eles indicam a abrangência do programa e não correspondem às três idades dos arquivos.</p>
+<table class="t"><thead><tr><th>Nível</th><th>O que acrescenta</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td>Mínimo</td><td>Retenção, eliminação e procedimentos de recolhimento dos documentos permanentes.</td><td>Definir prazos e destino dos processos.</td></tr>
+<tr><td>Mínimo ampliado</td><td>Centros de arquivamento intermediário.</td><td>Manter processos pouco consultados em centro intermediário.</td></tr>
+<tr><td>Intermediário</td><td>Formulários, correspondência, sistemas de arquivo e documentos essenciais.</td><td>Padronizar formulários e controlar correspondência.</td></tr>
+<tr><td>Máximo</td><td>Gestão de diretrizes, telecomunicações e recursos de automação.</td><td>Integrar sistemas de informação e gestão administrativa.</td></tr>
+</tbody></table>
+<div class="exemplo"><b>Questão FGV, PC-AM 2022, item 38.</b> A banca descreve retenção, eliminação e recolhimento de valor permanente. A resposta E é nível mínimo. D, máximo, exige os acréscimos dos níveis anteriores. “Excelente” não pertence à classificação. Macete: mínimo = destino; ampliado = centro; intermediário = rotina; máximo = integração.</div>
+<p><small>Referência: James B. Rhoads, The Role of Archives and Records Management in National Information Systems, estudo RAMP/Unesco, 1983.</small></p>
 <h3>3.4 Métodos de arquivamento</h3>
 <table class="t"><thead><tr><th>Método</th><th>Chave de recuperação</th><th>Exemplo</th></tr></thead><tbody>
 <tr><td>Alfabético</td><td>Nome em ordem alfabética.</td><td>Almeida; Barros; Souza.</td></tr>
