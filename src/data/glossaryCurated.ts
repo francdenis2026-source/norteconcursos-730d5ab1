@@ -9,7 +9,7 @@ export const CURATED_GLOSSARY: GlossaryEntry[] = [
   // Direito penal e processual
   { term: "dolo", meaning: "Vontade de praticar o crime ou aceitação consciente do risco de produzi-lo.", synonyms: ["intenção"], example: "Quem desfere o golpe querendo ferir age com dolo.", area: "Direito" },
   { term: "culpa", meaning: "Falta de cuidado que causa um resultado ilícito que o agente não queria nem aceitou.", synonyms: ["negligência", "imprudência", "imperícia"], example: "O motorista que corre e atropela alguém, sem querer, age com culpa.", area: "Direito" },
-  { term: "tipicidade", meaning: "Correspondência entre o fato praticado e a descrição de crime feita na lei.", example: "Furtar uma bicicleta se encaixa no tipo do furto.", area: "Direito" },
+  { term: "tipicidade", meaning: "No Direito Penal, é o encaixe do fato na descrição de crime feita na lei. No Direito Administrativo, é o atributo pelo qual o ato deve corresponder a um tipo definido em lei.", example: "Penal: furtar uma bicicleta se encaixa no tipo do furto. Administrativo: a licença para construir é um tipo de ato previsto em lei.", area: "Direito" },
   { term: "ilicitude", meaning: "Contrariedade do fato à ordem jurídica, quando não há causa que a exclua.", synonyms: ["antijuridicidade"], area: "Direito" },
   { term: "culpabilidade", meaning: "Juízo de reprovação sobre o autor: imputabilidade, consciência da ilicitude e exigibilidade de conduta diversa.", area: "Direito" },
   { term: "imputabilidade", meaning: "Capacidade de entender o caráter ilícito do fato e de se comportar conforme esse entendimento.", example: "O menor de dezoito anos é inimputável penalmente.", area: "Direito" },
