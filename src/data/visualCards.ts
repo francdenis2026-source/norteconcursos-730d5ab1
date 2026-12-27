@@ -358,7 +358,7 @@ export const VISUAL_CARDS: VisualCard[] = [
     sub: "Atributos do ato administrativo",
     image: "/media/visuais/dadm/atributos-pati-certidao.webp",
     alt: "Atributos dos atos administrativos, PATI. P, presunção de legitimidade e veracidade: presume-se válido e verdadeiro até prova em contrário; exemplo, auto de infração. A, autoexecutoriedade: execução direta quando houver previsão legal ou urgência; exemplo, interdição sanitária cabível. T, tipicidade: o ato corresponde à figura prevista em lei; exemplo, licença. I, imperatividade: impõe obrigação sem consentimento; exemplo, ordem de interdição. Nem todo ato reúne todos os atributos: a certidão tem presunção, mas em regra não tem imperatividade nem autoexecutoriedade.",
-    caption: "Pegadinha: a presunção é relativa, admite prova em contrário. E a multa obriga, mas a cobrança forçada depende do Judiciário: ela não é autoexecutória.",
+    caption: "Pegadinha: a presunção é relativa, admite prova em contrário. E a multa obriga, mas a cobrança forçada depende do Judiciário: ela não é autoexecutória. Alguns autores usam PATIC, com o C de coercibilidade, mais comum como atributo do poder de polícia.",
     generatedWith: "gpt",
   },
   {
