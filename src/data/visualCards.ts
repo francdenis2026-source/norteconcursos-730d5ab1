@@ -172,6 +172,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-mnemonico-const-sigilo-comunicacoes",
+    kind: "mnemonico",
+    title: "Sigilo das comunicações: conteúdo não é registro",
+    area: "const",
+    topic: "const_dir",
+    sub: "Sigilo das comunicações (art. 5º, XII)",
+    image: "/media/visuais/const/sigilo-comunicacoes.webp",
+    alt: "História visual sobre o sigilo das comunicações, CF, art. 5º, XII. O sigilo abrange correspondência, comunicações telegráficas, comunicações de dados e comunicações telefônicas. Interceptação telefônica, que é ouvir o conteúdo: somente por ordem judicial fundamentada, para fins de investigação criminal ou instrução processual penal, conforme a Lei 9.296/1996. A CPI pode determinar, em decisão fundamentada, o acesso a registros telefônicos, como data, número de origem e de destino e duração da chamada, mas não pode autorizar interceptação. Macete: conteúdo é diferente de registro.",
+    caption: "Pergunte: é a conversa ou a lista de chamadas? Conversa (conteúdo) só o juiz autoriza. Lista de chamadas (registro) a CPI também pode pedir, em decisão fundamentada.",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-mnemonico-const-clausulas-petreas",
     kind: "mnemonico",
     title: "FVSD — Cláusulas pétreas",
