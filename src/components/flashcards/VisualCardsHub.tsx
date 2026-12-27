@@ -351,6 +351,25 @@ function visualPieceText(card: VisualCard): string {
     .join("\n");
 }
 
+type ImageView = { zoom: number; pan: { x: number; y: number } };
+type StagePoint = { x: number; y: number };
+
+/* Amplia em torno de um ponto (medido a partir do centro) e segura a imagem dentro da área. */
+function zoomAround(previous: ImageView, bounds: DOMRect, point: StagePoint, factor: number, shift: StagePoint = { x: 0, y: 0 }): ImageView {
+  const next = Math.min(4, Math.max(1, previous.zoom * factor));
+  if (next === 1) return { zoom: 1, pan: { x: 0, y: 0 } };
+  const ratio = next / previous.zoom;
+  const maxX = bounds.width * (next - 1) / 2;
+  const maxY = bounds.height * (next - 1) / 2;
+  return {
+    zoom: next,
+    pan: {
+      x: Math.max(-maxX, Math.min(maxX, point.x - (point.x - previous.pan.x) * ratio + shift.x)),
+      y: Math.max(-maxY, Math.min(maxY, point.y - (point.y - previous.pan.y) * ratio + shift.y)),
+    },
+  };
+}
+
 function Viewer({
   cards, allCards, onJump, index, onIndex, onClose, fav, onFav, onRemove,
 }: {
@@ -382,7 +401,7 @@ function Viewer({
   const [scope, setScope] = React.useState<"pack" | "all">("pack");
   const [more, setMore] = React.useState(false);
   const [font, setFont] = React.useState(100);
-  const [imageView, setImageView] = React.useState({ zoom: 1, pan: { x: 0, y: 0 } });
+  const [imageView, setImageView] = React.useState<ImageView>({ zoom: 1, pan: { x: 0, y: 0 } });
   const { zoom, pan } = imageView;
   const [downloading, setDownloading] = React.useState(false);
   const [downloadError, setDownloadError] = React.useState(false);
@@ -391,7 +410,10 @@ function Viewer({
   const shellRef = React.useRef<HTMLDivElement>(null);
   const textStageRef = React.useRef<HTMLDivElement>(null);
   const imageStageRef = React.useRef<HTMLDivElement>(null);
-  const drag = React.useRef<{ x: number; y: number } | null>(null);
+  // Dedos (ou mouse) sobre a imagem: um arrasta, dois fazem a pinça.
+  const pointers = React.useRef(new Map<number, StagePoint>());
+  const exitImmersiveRef = React.useRef<HTMLButtonElement>(null);
+  const [immersive, setImmersive] = React.useState(false);
   const moved = React.useRef(false);
   const a = AREA[card.area];
   const Icon = KIND_ICON[card.kind];
@@ -413,7 +435,11 @@ function Viewer({
     if (dialog && !dialog.open) dialog.showModal();
     closeRef.current?.focus();
     const shell = shellRef.current;
-    const syncFullscreen = () => setFullscreen(document.fullscreenElement === shell);
+    const syncFullscreen = () => {
+      const active = document.fullscreenElement === shell;
+      setFullscreen(active);
+      if (!active) setImmersive(false);
+    };
     document.addEventListener("fullscreenchange", syncFullscreen);
     return () => {
       document.removeEventListener("fullscreenchange", syncFullscreen);
@@ -447,21 +473,7 @@ function Viewer({
       const y = Math.max(-bounds.height / 2, Math.min(bounds.height / 2, event.clientY - bounds.top - bounds.height / 2));
       const units = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? bounds.height : 1;
       const delta = Math.max(-180, Math.min(180, event.deltaY * units));
-      setImageView((previous) => {
-        const next = Math.min(4, Math.max(1, previous.zoom * Math.exp(-delta * 0.0025)));
-        if (next === 1) return { zoom: 1, pan: { x: 0, y: 0 } };
-        if (next === previous.zoom) return previous;
-        const ratio = next / previous.zoom;
-        const maxX = bounds.width * (next - 1) / 2;
-        const maxY = bounds.height * (next - 1) / 2;
-        return {
-          zoom: next,
-          pan: {
-            x: Math.max(-maxX, Math.min(maxX, x - (x - previous.pan.x) * ratio)),
-            y: Math.max(-maxY, Math.min(maxY, y - (y - previous.pan.y) * ratio)),
-          },
-        };
-      });
+      setImageView((previous) => zoomAround(previous, bounds, { x, y }, Math.exp(-delta * 0.0025)));
     };
     shell.addEventListener("wheel", handleWheel, { capture: true, passive: false });
     return () => shell.removeEventListener("wheel", handleWheel, true);
@@ -481,6 +493,42 @@ function Viewer({
       setFocusMode(true);
     }
   };
+  // Só a imagem na tela. Onde o navegador não libera a tela cheia (iPhone),
+  // o leitor já ocupa a janela toda e basta esconder o resto.
+  const enterImmersive = () => {
+    setMore(false);
+    resetView();
+    setImmersive(true);
+    const shell = shellRef.current;
+    if (shell?.requestFullscreen && document.fullscreenEnabled && !document.fullscreenElement) void shell.requestFullscreen().catch(() => undefined);
+  };
+  const exitImmersive = () => {
+    setImmersive(false);
+    resetView();
+    if (document.fullscreenElement === shellRef.current) void document.exitFullscreen().catch(() => undefined);
+  };
+  React.useEffect(() => { (immersive ? exitImmersiveRef.current : closeRef.current)?.focus(); }, [immersive]);
+  const movePointer = (e: React.PointerEvent<HTMLDivElement>) => {
+    const last = pointers.current.get(e.pointerId);
+    if (!last) return;
+    const now = { x: e.clientX, y: e.clientY };
+    const other = [...pointers.current].find(([id]) => id !== e.pointerId)?.[1];
+    pointers.current.set(e.pointerId, now);
+    const bounds = e.currentTarget.getBoundingClientRect();
+    if (other) {
+      moved.current = true;
+      const before = Math.hypot(last.x - other.x, last.y - other.y);
+      const after = Math.hypot(now.x - other.x, now.y - other.y);
+      const middle = { x: (last.x + other.x) / 2 - bounds.left - bounds.width / 2, y: (last.y + other.y) / 2 - bounds.top - bounds.height / 2 };
+      const shift = { x: (now.x - last.x) / 2, y: (now.y - last.y) / 2 };
+      setImageView((previous) => zoomAround(previous, bounds, middle, after / Math.max(1, before), shift));
+    } else if (zoom > 1) {
+      moved.current = true;
+      const shift = { x: now.x - last.x, y: now.y - last.y };
+      setImageView((previous) => zoomAround(previous, bounds, { x: 0, y: 0 }, 1, shift));
+    }
+  };
+  const releasePointer = (e: React.PointerEvent<HTMLDivElement>) => { pointers.current.delete(e.pointerId); };
   const zoomBy = (delta: number) => setImageView((previous) => {
     const next = Math.min(4, Math.max(1, previous.zoom + delta));
     return { zoom: next, pan: next === 1 ? { x: 0, y: 0 } : previous.pan };
@@ -505,7 +553,7 @@ function Viewer({
 
   return (
     <dialog ref={dialogRef} className="vcx-viewer vc-reader" aria-labelledby="vcr-title"
-      onCancel={(e) => { e.preventDefault(); if (document.fullscreenElement === shellRef.current) void toggleFullscreen(); else if (more) setMore(false); else onClose(); }}
+      onCancel={(e) => { e.preventDefault(); if (immersive) exitImmersive(); else if (document.fullscreenElement === shellRef.current) void toggleFullscreen(); else if (more) setMore(false); else onClose(); }}
       onClick={(e) => { if (!(e.target as HTMLElement).closest(".vcr-more")) setMore(false); }}
       onKeyDown={(e) => {
         if ((e.target as HTMLElement).closest("input,select,textarea,[contenteditable]") || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -515,7 +563,7 @@ function Viewer({
         else if (e.key === "0") { if (card.body) setFont(100); else resetView(); }
       }}
     >
-      <div ref={shellRef} className="vcx-viewer__box vc9-box vcr-shell" data-block={blockOf(card.area)} data-kind={card.kind} data-wheel-zoom={!card.body || undefined}
+      <div ref={shellRef} className="vcx-viewer__box vc9-box vcr-shell" data-block={blockOf(card.area)} data-kind={card.kind} data-wheel-zoom={!card.body || undefined} data-immersive={(immersive && !card.body) || undefined}
         style={{ "--c": a?.color ?? "var(--g)", "--vcr-font": font / 100 } as React.CSSProperties}>
         <header className="vcr-head">
           <div className="vcr-heading">
@@ -533,7 +581,7 @@ function Viewer({
           <div className="vcr-actions">
             {card.topic && <Link className="vcx-icon" to="/dashboard/painel-investigador" search={lesson} onClick={onClose} aria-label={`Estudar o assunto: ${lessonLabel}`} title={`Estudar o assunto: ${lessonLabel}`}><BookOpen /></Link>}
             <button type="button" className="vcx-icon" aria-pressed={fav.has(card.id)} aria-label="Favoritar" title="Favoritar" onClick={() => onFav(card.id)}><Star /></button>
-            <button type="button" className="vcx-icon" aria-pressed={fullscreen} aria-label={fullscreen ? "Sair da tela cheia" : "Tela cheia"} title={fullscreen ? "Sair da tela cheia" : "Tela cheia real"} onClick={() => void toggleFullscreen()}>{fullscreen ? <Minimize2 /> : <Maximize2 />}</button>
+            {card.body && <button type="button" className="vcx-icon" aria-pressed={fullscreen} aria-label={fullscreen ? "Sair da tela cheia" : "Tela cheia"} title={fullscreen ? "Sair da tela cheia" : "Tela cheia real"} onClick={() => void toggleFullscreen()}>{fullscreen ? <Minimize2 /> : <Maximize2 />}</button>}
             <div className="vcr-more">
               <button type="button" className="vcx-icon" aria-label="Mais opções" aria-expanded={more} title="Mais opções" onClick={() => setMore(!more)}><MoreHorizontal /></button>
               {more && <div className="vcr-menu" role="group" aria-label="Opções do material">
@@ -562,6 +610,7 @@ function Viewer({
               <button type="button" className="vcr-scale" onClick={resetView} title="Restaurar zoom · Role para cima para ampliar e para baixo para reduzir">{Math.round(zoom * 100)}%</button>
               <button type="button" className="vcx-icon" disabled={zoom >= 4} onClick={() => zoomBy(0.5)} aria-label="Aumentar zoom"><ZoomIn /></button>
               <button type="button" className="vcx-icon" onClick={resetView} aria-label="Ajustar à janela"><Scan /></button>
+              <button type="button" className="vcx-btn vcr-full" onClick={enterImmersive}><Maximize2 /> Tela cheia</button>
               {card.back && <button type="button" className="vcx-btn" onClick={() => setFlipped(!flipped)}><RotateCw /> {flipped ? "Frente" : "Verso"}</button>}
             </>}
           </div>
@@ -582,14 +631,15 @@ function Viewer({
           <div className="vcr-imagewrap">
             <div ref={imageStageRef} className={"vcx-stage vcr-image" + (zoom > 1 ? " is-zoomed" : "")}
               onPointerDown={(e) => {
-                moved.current = false;
-                if (zoom === 1 || e.button !== 0) return;
-                drag.current = { x: e.clientX - pan.x, y: e.clientY - pan.y };
-                e.currentTarget.setPointerCapture(e.pointerId);
+                if (e.button !== 0) return;
+                if (pointers.current.size === 0) moved.current = false;
+                if (e.pointerType === "mouse") {
+                  if (zoom === 1) return;
+                  e.currentTarget.setPointerCapture(e.pointerId);
+                }
+                if (pointers.current.size < 2) pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
               }}
-              onPointerMove={(e) => { if (drag.current) { moved.current = true; const nextPan = { x: e.clientX - drag.current.x, y: e.clientY - drag.current.y }; setImageView((previous) => ({ ...previous, pan: nextPan })); } }}
-              onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}
-              onLostPointerCapture={() => { drag.current = null; }}>
+              onPointerMove={movePointer} onPointerUp={releasePointer} onPointerCancel={releasePointer} onLostPointerCapture={releasePointer}>
               <div className="vcx-stage__pan" style={{ transform: "translate(" + pan.x + "px, " + pan.y + "px) scale(" + zoom + ")" }}>
                 <button type="button" className="vcx-stage__card" onClick={() => { if (!moved.current && zoom === 1 && card.back) setFlipped(!flipped); }}
                   onDoubleClick={() => { if (!card.back) { if (zoom > 1) resetView(); else setImageView({ zoom: 2, pan: { x: 0, y: 0 } }); } }}
@@ -598,6 +648,14 @@ function Viewer({
                 </button>
               </div>
             </div>
+            {immersive && <>
+              <button ref={exitImmersiveRef} type="button" className="vcr-float vcr-float--exit" aria-label="Sair da tela cheia" onClick={exitImmersive}><X /></button>
+              {zoom === 1 && total > 1 && <div className="vcr-float vcr-float--nav">
+                <button type="button" disabled={position === 0} onClick={() => go(-1)} aria-label="Imagem anterior"><ChevronLeft /></button>
+                <span>{position + 1} / {total}</span>
+                <button type="button" disabled={position + 1 === total} onClick={() => go(1)} aria-label="Próxima imagem"><ChevronRight /></button>
+              </div>}
+            </>}
             {(showCaption || !signed) && <div className="vcr-imagecaption">
               {showCaption && <p className="vcr-caption">{card.caption}</p>}
               {!signed && <MaterialSignature claude={card.generatedWith === "claude"} gpt={card.generatedWith === "gpt"} />}

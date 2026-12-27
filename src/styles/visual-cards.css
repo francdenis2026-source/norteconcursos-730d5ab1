@@ -1007,3 +1007,15 @@ html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____
 }
 
 .vc9-network__node svg { width: 1.35rem; height: 1.35rem; color: var(--vcr-accent, var(--foreground)); flex: none; }
+
+/* Pinça na imagem e tela cheia só com a imagem. */
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .vc-reader .vcr-image{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .vc-reader .vcr-shell[data-immersive] :is(.vcr-head,.vcr-tools,.vcr-error,.vcr-imagecaption){display:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .vc-reader .vcr-shell[data-immersive] .vcr-imagewrap{position:relative;padding:0!important;background:#0b1015}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .vc-reader .vcr-float{position:absolute;z-index:6;display:flex;align-items:center;justify-content:center;border:1px solid rgb(255 255 255 / .28)!important;border-radius:999px!important;background:rgb(11 16 21 / .72)!important;color:#fff!important;box-shadow:none!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .vc-reader .vcr-float svg{width:22px;height:22px;color:#fff!important;stroke:#fff!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .vc-reader .vcr-float--exit{top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));width:44px;height:44px;padding:0!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .vc-reader .vcr-float--nav{bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:14px;font-variant-numeric:tabular-nums}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .vc-reader .vcr-float--nav button{width:44px;height:44px;display:grid;place-items:center;padding:0!important;border:0!important;background:none!important;color:#fff!important}
+html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .vc-reader .vcr-float--nav button:disabled{opacity:.35}
+@media (orientation:landscape){html body .app-shell[data-area]:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#______):not(#_______) .vc-reader .vcr-float--nav{left:auto;right:max(10px,env(safe-area-inset-right));transform:none}}
