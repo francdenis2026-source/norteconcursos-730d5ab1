@@ -64,6 +64,17 @@ export const ARQ_GESTAO_TEORIA = `
 <details class="t-quiz"><summary>Por que nível intermediário não é a mesma coisa que arquivo intermediário?</summary><p>O nível indica a abrangência do programa. A idade intermediária indica uma fase do ciclo de vida documental, quando o uso é menos frequente e se aguarda a destinação.</p></details>
 <details class="t-quiz"><summary>Por que a alternativa D da questão FGV está errada?</summary><p>O enunciado descreve apenas o patamar mínimo. O máximo inclui atividades adicionais, como gestão de diretrizes e automação. A palavra “excelente” não integra os quatro níveis.</p></details>
 <h3>3.4 Métodos de arquivamento</h3>
+<h4>Método geográfico — estado ou cidade primeiro?</h4>
+<p>O método geográfico organiza documentos pela procedência ou local. É um método direto de recuperação. A ordem depende do elemento principal escolhido.</p>
+<table class="t"><thead><tr><th>Critério</th><th>Regra</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td>Estado → cidade → servidor</td><td>Estados em ordem alfabética. Em cada estado, capital primeiro; demais cidades em ordem alfabética. Na mesma cidade, ordene os servidores pelo sobrenome.</td><td>Bahia → Salvador → Feira de Santana → Tanhaçu.</td></tr>
+<tr><td>Cidade → estado → servidor</td><td>Cidades em ordem alfabética, sem prioridade para capitais. O estado distingue cidades homônimas.</td><td>Feira de Santana → Salvador → Tanhaçu.</td></tr>
+</tbody></table>
+<div class="exemplo"><b>PC-BA 2026, AOCP.</b> O enunciado escolhe estado como elemento principal. Salvador é a capital da Bahia e ocupa a primeira posição. Feira de Santana e Tanhaçu vêm depois, em ordem alfabética. A alternativa B é a correta. Na E, Salvador aparece por último.</div>
+<p><b>Macete:</b> Estado primeiro, capital na frente. Cidade primeiro, alfabeto sem privilégio à capital.</p>
+<details class="t-quiz"><summary>Se o critério fosse cidade → estado → servidor, qual seria a primeira cidade?</summary><p>Feira de Santana, pois F vem antes de S e T. A capital não tem prioridade nesse critério.</p></details>
+<p><small>Referência: Gestão de Documentos e Arquivística, Rede e-Tec/RNP, aula sobre método geográfico. Exemplo didático baseado na questão.</small></p>
+
 <table class="t"><thead><tr><th>Método</th><th>Chave de recuperação</th><th>Exemplo</th></tr></thead><tbody>
 <tr><td>Alfabético</td><td>Nome em ordem alfabética.</td><td>Almeida; Barros; Souza.</td></tr>
 <tr><td>Geográfico</td><td>Localidade, conforme regra adotada.</td><td>Cruzeiro do Sul; Feijó; Rio Branco.</td></tr>

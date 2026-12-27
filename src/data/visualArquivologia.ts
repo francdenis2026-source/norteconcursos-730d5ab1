@@ -6,6 +6,36 @@ import { ARQ_PRESERVACAO_COMPLEMENTOS } from "./arquivologiaPreservacao.ts";
 
 /** Conteúdo original PC-AC, alinhado aos seis blocos do edital. */
 export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
+  ...[
+  {
+    "id": "nc-arq-geografico-mapa-gpt",
+    "kind": "esquema",
+    "title": "Mapa mental: método geográfico",
+    "area": "arquivologia",
+    "topic": "arq_gest",
+    "sub": "3.4 — Métodos de arquivamento",
+    "image": "/media/visuais/arquivologia/nc-arq-metodo-geografico-mapa.webp",
+    "alt": "Estado primeiro: capital antes das demais cidades alfabetizadas. Cidade primeiro: ordem alfabética sem prioridade para capitais. Servidores da mesma cidade: sobrenome.",
+    "caption": "Bahia — Salvador, Feira de Santana, Tanhaçu.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 1
+  },
+  {
+    "id": "nc-arq-geografico-postit-gpt",
+    "kind": "postit",
+    "title": "Post-it: capital ou ordem alfabética?",
+    "area": "arquivologia",
+    "topic": "arq_gest",
+    "sub": "3.4 — Métodos de arquivamento",
+    "image": "/media/visuais/arquivologia/nc-arq-metodo-geografico-postit.webp",
+    "alt": "Estado primeiro: capital na frente. Cidade primeiro: cidades alfabetadas sem destaque à capital.",
+    "caption": "Macete: estado manda na capital; cidade manda no alfabeto.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 2
+  }
+] as VisualCard[],
   {"id":"nc-arq-niveis-rhoads-gpt","kind":"resumo","title":"Quatro níveis de gestão documental — Rhoads / Unesco","area":"arquivologia","topic":"arq_gest","sub":"3 — Gestão de documentos","image":"/media/visuais/arquivologia/nc-arq-niveis-gestao-rhoads.webp","signedImage":true,"generatedWith":"gpt","alt":"Nível mínimo: retenção, eliminação e recolhimento. Mínimo ampliado: acrescenta centros intermediários. Intermediário: acrescenta formulários, correspondência e sistemas de arquivo. Máximo: acrescenta diretrizes, telecomunicações e automação.","caption":"FGV: a expressão “ao menos” com retenção, eliminação e recolhimento indica o nível mínimo.","order":3},
   ...[
   {
