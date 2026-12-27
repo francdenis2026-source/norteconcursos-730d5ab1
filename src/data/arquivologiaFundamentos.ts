@@ -23,6 +23,15 @@ export const ARQ_FUNDAMENTOS_TEORIA = `
 <p><b>Imparcialidade</b> no sentido arquivístico relaciona-se à produção como consequência da atividade, não garante neutralidade ou veracidade do autor. <b>Autenticidade</b> e <b>confiabilidade</b> são atributos distintos; um documento autêntico pode conter informações incorretas.</p>
 
 <h4>Fundo de arquivo — entenda o conceito</h4>
+<div class="exemplo"><b>Entenda do zero.</b> Uma delegacia registra ocorrências, recebe ofícios e elabora relatórios. Ao longo do trabalho, esses registros se acumulam. O conjunto vinculado à proveniência desse produtor é o fundo. Cada ofício é um documento; o fundo reúne os documentos do produtor em seu contexto.</div>
+<table class="t"><thead><tr><th>Conceito</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td>Documento</td><td>Um ofício individual.</td></tr>
+<tr><td>Fundo</td><td>O conjunto documental da delegacia, conforme sua proveniência.</td></tr>
+<tr><td>Coleção</td><td>Fotografias selecionadas intencionalmente por tema.</td></tr>
+<tr><td>Arquivo</td><td>Pode designar conjunto documental, serviço ou instituição, conforme o contexto.</td></tr></tbody></table>
+<p><b>Teste rápido.</b> A delegacia guarda documentos em papel na sala, documentos antigos no depósito e documentos digitais no sistema. A diferença de suporte ou local, por si só, não cria fundos distintos. Verifique o produtor e o vínculo arquivístico.</p>
+<p><b>Post-it.</b> Fundo = documentos + proveniência + atividades. Pergunte quem produziu ou acumulou e em qual contexto.</p>
+
 <p><b>Fundo</b> é o conjunto de documentos produzidos e acumulados por uma entidade, pessoa ou família no desempenho de suas atividades. O que une os documentos é a proveniência e o vínculo arquivístico. A guarda pode estar distribuída.</p>
 <p><b>Por que existe um fundo?</b> Uma instituição produz e recebe documentos enquanto trabalha. A delegacia registra ocorrências, recebe ofícios e elabora relatórios. Esses documentos nascem de tarefas reais e se relacionam entre si. O conjunto acumulado no exercício dessas atividades constitui seu fundo, considerada a identidade do produtor.</p>
 <p><b>Material</b> significa que há documentos efetivamente registrados. Um relatório em papel e outro nato-digital têm suportes diferentes. A existência material do conjunto não exige que todos estejam reunidos numa sala.</p>
