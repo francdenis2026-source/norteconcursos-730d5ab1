@@ -59,6 +59,8 @@ export const DRAWINGS: Record<string, string> = {
   "nc-comparativo-dadm-desconcentracao-descentralizacao": "desconcentração",
   "nc-mapa-dadm-desconcentracao-descentralizacao": "desconcentração",
   "claude-rl-conectivos-macete": "Aprofundando: tabela-verdade",
+  "nc-comparativo-ti-osi-tcpip": "OSI × TCP/IP lado a lado",
+  "nc-mnemonico-ti-portas-protocolos": "Portas: quem atende em cada número",
   "nc-mapa-conectivos": "conectivos",
   "nc-historia-penal-excludentes-ilicitude": "as excludentes (art. 23)",
   "nc-historia-penal-teoria-do-crime": "teoria do crime passo a passo",
