@@ -275,9 +275,9 @@ export const VISUAL_CARDS: VisualCard[] = [
     area: "dadm",
     topic: "dadm_atos",
     sub: "Atributos do ato administrativo",
-    image: "/media/visuais/dadm/atos-atributos-pati.webp",
-    alt: "Atributos dos atos administrativos, PATI. Presunção de legitimidade e veracidade: o ato presume-se legítimo e os fatos declarados, verdadeiros, até prova em contrário; exemplo, multa de trânsito lavrada pelo agente. Autoexecutoriedade: execução direta pela Administração, quando autorizada por lei ou em situação urgente; exemplo, remoção de veículo que obstrui a via, nos termos legais. Tipicidade: o ato deve corresponder a um tipo previsto em lei; exemplo, licença para construir prevista na legislação. Imperatividade: pode impor obrigações independentemente da concordância do particular; exemplo, ordem sanitária de interdição de estabelecimento. Na prova: nem todo ato possui todos os atributos; a presunção é relativa; multa não é cobrança forçada direta.",
-    caption: "A Administração aplica a multa sozinha, mas, se a pessoa não pagar, a cobrança forçada depende da Justiça: falta autoexecutoriedade.",
+    image: "/media/visuais/dadm/atributos-pati-certidao.webp",
+    alt: "Atributos dos atos administrativos, PATI. P, presunção de legitimidade e veracidade: presume-se válido e verdadeiro até prova em contrário; exemplo, auto de infração. A, autoexecutoriedade: execução direta quando houver previsão legal ou urgência; exemplo, interdição sanitária cabível. T, tipicidade: o ato corresponde à figura prevista em lei; exemplo, licença. I, imperatividade: impõe obrigação sem consentimento; exemplo, ordem de interdição. Nem todo ato reúne todos os atributos: a certidão tem presunção, mas em regra não tem imperatividade nem autoexecutoriedade.",
+    caption: "Pegadinha: a presunção é relativa, admite prova em contrário. E a multa obriga, mas a cobrança forçada depende do Judiciário: ela não é autoexecutória.",
     generatedWith: "gpt",
   },
   {
