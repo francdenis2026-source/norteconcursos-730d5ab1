@@ -60,6 +60,7 @@ export const DRAWINGS: Record<string, string> = {
   "nc-mapa-dadm-desconcentracao-descentralizacao": "desconcentração",
   "nc-mapa-conectivos": "conectivos",
   "nc-historia-penal-excludentes-ilicitude": "as excludentes (art. 23)",
+  "nc-historia-penal-teoria-do-crime": "teoria do crime passo a passo",
   "nc-mapa-penal-imputabilidade": "Culpabilidade",
   "claude-analise-relatorio-palacio": "Estrutura de um relatório",
 };
@@ -68,6 +69,7 @@ export const isDrawing = (card: Pick<VisualCard, "id" | "image">) => !!card.imag
 const INTERACTIVE_SECTIONS: Record<string, string> = {
   "nc-resumo-dadm-seis-poderes": "Um por um, com exemplo",
   "nc-mnemonico-dadm-medu-fase-passeio": "as quatro entidades",
+  "nc-historia-penal-exclusao-tipicidade": "teoria do crime passo a passo",
   "nc-historia-penal-culpabilidade-1": "Culpabilidade",
   "nc-historia-penal-culpabilidade-2": "Culpabilidade",
   "nc-historia-penal-culpabilidade-3": "Culpabilidade",
