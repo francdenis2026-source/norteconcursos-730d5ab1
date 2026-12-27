@@ -22,6 +22,19 @@ export const ARQ_FUNDAMENTOS_TEORIA = `
 <figure class="viz"><figcaption>Do conjunto ao documento: hierarquia ilustrativa (pode haver outros níveis)</figcaption><ul class="viz-flow"><li class="viz-box"><b>Fundo</b><span>Órgão A</span></li><li class="viz-box"><b>Série</b><span>Relatórios de fiscalização</span></li><li class="viz-box"><b>Item</b><span>Relatório nº 12</span></li></ul></figure>
 <p><b>Imparcialidade</b> no sentido arquivístico relaciona-se à produção como consequência da atividade, não garante neutralidade ou veracidade do autor. <b>Autenticidade</b> e <b>confiabilidade</b> são atributos distintos; um documento autêntico pode conter informações incorretas.</p>
 <h3>3. Classificação: natureza, espécie, gênero e suporte</h3>
+<h4>Questão CEBRASPE — requerimento de aposentadoria</h4>
+<p><b>Espécie</b> identifica a configuração documental, como requerimento, ofício ou portaria. <b>Tipo</b> especializa a espécie conforme a atividade representada. Em muitos exemplos didáticos, pode-se memorizar espécie + atividade.</p>
+<table class="t"><thead><tr><th>Espécie</th><th>Atividade</th><th>Tipo documental</th></tr></thead><tbody>
+<tr><td>Requerimento</td><td>Aposentadoria</td><td>Requerimento de aposentadoria</td></tr>
+<tr><td>Requerimento</td><td>Férias</td><td>Requerimento de férias</td></tr>
+<tr><td>Portaria</td><td>Nomeação</td><td>Portaria de nomeação</td></tr>
+<tr><td>Auto</td><td>Apreensão</td><td>Auto de apreensão</td></tr>
+</tbody></table>
+<div class="exemplo"><b>Por que a questão está errada?</b> O enunciado chama o requerimento de aposentadoria de espécie. Requerimento é a espécie. Ao indicar aposentadoria, identifica-se a atividade e, portanto, o tipo documental.</div>
+<p><b>Macete:</b> espécie = forma; tipo = espécie contextualizada pela atividade. Um PDF indica formato eletrônico, não espécie.</p>
+<details class="t-quiz"><summary>Ofício de solicitação é espécie ou tipo?</summary><p>Ofício é a espécie. Ofício de solicitação identifica o tipo pela atividade.</p></details>
+<p><small>Referência: Arquivo Nacional, Dicionário Brasileiro de Terminologia Arquivística, 2005.</small></p>
+
 <p>Um mesmo documento pode receber várias classificações, cada uma respondendo a uma pergunta diferente. <b>Tipo documental</b> é uma especialização da espécie; associar espécie à atividade é um macete útil, não uma definição universal.</p>
 <table class="t"><thead><tr><th>Critério</th><th>Pergunta</th><th>Relatório de fiscalização criado em PDF</th></tr></thead><tbody><tr><td>Gênero</td><td>Como se apresenta o conteúdo?</td><td>Textual</td></tr><tr><td>Espécie</td><td>Qual a forma documental?</td><td>Relatório</td></tr><tr><td>Tipo documental</td><td>Qual a especialização da espécie?</td><td>Relatório de fiscalização</td></tr><tr><td>Suporte</td><td>Em que meio há registro?</td><td>Meio eletrônico, mídia de armazenamento</td></tr><tr><td>Formato digital</td><td>Qual a estrutura do arquivo eletrônico?</td><td>PDF</td></tr><tr><td>Natureza do assunto</td><td>Qual o tratamento de acesso aplicável?</td><td>Depende do conteúdo e da norma, não do PDF.</td></tr></tbody></table>
 <p><b>Tipologia na rotina policial:</b> alvará é espécie; <b>alvará de soltura</b> é tipo documental. Auto é espécie; <b>auto de apreensão</b> é tipo. A pista é o complemento que revela a atividade.</p>

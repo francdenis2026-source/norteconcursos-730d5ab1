@@ -426,6 +426,11 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
             <div className="tpn-feedback" data-ok={past.isCorrect} role="status">
               <strong>{past.isCorrect ? "Resposta correta" : `Você marcou ${past.selected} · gabarito ${q.answer}`}</strong>
               {q.explanation?.trim() ? <p>{q.explanation}</p> : null}
+              {!past.isCorrect && q.id === "13b46478-454c-4eae-97e6-502b3cddd306" ? (
+                <details className="mt-3"><summary className="cursor-pointer font-semibold">Revisão visual — espécie e tipo</summary>
+                  <img src="/media/visuais/arquivologia/nc-arq-especie-tipo-postit.webp" alt="Post-it: requerimento é espécie; requerimento de aposentadoria é tipo" className="mt-2 max-h-[32rem] w-full object-contain" />
+                </details>
+              ) : null}
               {!past.isCorrect && q.id === "67746af8-4c13-4369-83cc-a47a155b8517" ? (
                 <details className="mt-3"><summary className="cursor-pointer font-semibold">Revisão visual do método geográfico</summary>
                   <img src="/media/visuais/arquivologia/nc-arq-metodo-geografico-postit.webp" alt="Post-it sobre capital e ordem alfabética no método geográfico" className="mt-2 max-h-[32rem] w-full object-contain" />

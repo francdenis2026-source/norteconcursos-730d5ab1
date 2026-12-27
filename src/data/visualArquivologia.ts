@@ -8,6 +8,36 @@ import { ARQ_PRESERVACAO_COMPLEMENTOS } from "./arquivologiaPreservacao.ts";
 export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
   ...[
   {
+    "id": "nc-arq-especie-tipo-mapa-gpt",
+    "kind": "esquema",
+    "title": "Mapa mental: espécie e tipo documental",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Conceitos fundamentais",
+    "image": "/media/visuais/arquivologia/nc-arq-especie-tipo-mapa.webp",
+    "alt": "Espécie: requerimento, ofício e portaria. Tipo: requerimento de aposentadoria, ofício de solicitação e portaria de nomeação.",
+    "caption": "Espécie é a configuração; tipo relaciona a espécie à atividade.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 1
+  },
+  {
+    "id": "nc-arq-especie-tipo-postit-gpt",
+    "kind": "postit",
+    "title": "Post-it: espécie × tipo documental",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Conceitos fundamentais",
+    "image": "/media/visuais/arquivologia/nc-arq-especie-tipo-postit.webp",
+    "alt": "Requerimento é espécie; requerimento de aposentadoria é tipo documental.",
+    "caption": "Pegadinha CEBRASPE: requerimento de aposentadoria é tipo documental.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 2
+  }
+] as VisualCard[],
+  ...[
+  {
     "id": "nc-arq-geografico-mapa-gpt",
     "kind": "esquema",
     "title": "Mapa mental: método geográfico",
