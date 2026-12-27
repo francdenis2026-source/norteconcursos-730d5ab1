@@ -41,6 +41,8 @@ export const DRAWINGS: Record<string, string> = {
   "nc-comparativo-dadm-vinculado-discricionario": "Classificações que caem",
   "nc-mnemonico-dadm-limpe-exemplos": "Aprofundando os princípios",
   "nc-mnemonico-adm-ppa-ldo-loa": "Planejamento na administração pública",
+  "nc-mnemonico-dadm-oito-macetes-1": "Macetes de concurseiro",
+  "nc-mnemonico-dadm-oito-macetes-2": "Anular x revogar",
   "nc-resumo-dadm-lia-tres-tipos": "Os três tipos",
   "nc-mnemonico-dadm-dihirepo": "Um por um, com exemplo",
   "nc-mnemonico-dadm-pao-doce": "Espécies mais cobradas",
@@ -58,6 +60,7 @@ export const DRAWINGS: Record<string, string> = {
 export const isDrawing = (card: Pick<VisualCard, "id" | "image">) => !!card.image && card.id in DRAWINGS;
 /** Peças com destino na aula que não entram no painel Desenho: interativas ou com cena já mostrada por outro desenho. */
 const INTERACTIVE_SECTIONS: Record<string, string> = {
+  "nc-mnemonico-dadm-cenora": "Um por um, com exemplo",
   "nc-comparativo-dadm-pati-tres-atos": "Atributos (macete PATI)",
   "nc-historia-dadm-pati-fiscaliza": "Atributos (macete PATI)",
   "nc-resumo-const-pedra-exemplos": "Classificação da Constituição de 1988",
