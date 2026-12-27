@@ -437,6 +437,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-mnemonico-dadm-ex-tunc-ex-nunc",
+    kind: "mnemonico",
+    title: "Ex tunc × ex nunc: testa para trás, nuca para frente",
+    area: "dadm",
+    topic: "dadm_atos",
+    sub: "Anulação e revogação",
+    image: "/media/visuais/dadm/ex-tunc-ex-nunc.webp",
+    alt: "Ex tunc e ex nunc, com o gesto da cabeça. Ex tunc: T de testa, T de trás; um toque na testa leva a cabeça para trás. Efeito retroativo, desde a origem do ato; exemplo, anulação de ato administrativo ilegal, em regra. Ex nunc: N de nuca, N de nova etapa; um toque na nuca leva a cabeça para frente. Efeitos para frente, a partir da decisão; exemplo, revogação de ato administrativo válido por conveniência, em regra. Os efeitos podem variar conforme a lei e a decisão.",
+    caption: "Faça o gesto: toque na testa e a cabeça vai para trás (ex tunc, anulação); toque na nuca e ela vai para frente (ex nunc, revogação). Pegadinha: o Judiciário anula, mas não revoga ato da Administração.",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-mapa-dadm-orgaos-posicao",
     kind: "esquema",
     title: "Órgãos públicos: posição na estrutura",
