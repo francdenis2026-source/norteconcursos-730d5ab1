@@ -47,6 +47,7 @@ export const DRAWINGS: Record<string, string> = {
   "nc-mnemonico-const-liberdade-associacao": "Liberdades e vida privada",
   "nc-resumo-const-racismo": "Garantias penais e processuais",
   "nc-mnemonico-const-acao-popular-papa": "Macetes de concurseiro",
+  "nc-resumo-dadm-fase": "as quatro entidades",
   "nc-resumo-dadm-lia-tres-tipos": "Os três tipos",
   "nc-mnemonico-dadm-dihirepo": "Um por um, com exemplo",
   "nc-mnemonico-dadm-pao-doce": "Espécies mais cobradas",
@@ -65,6 +66,7 @@ export const isDrawing = (card: Pick<VisualCard, "id" | "image">) => !!card.imag
 /** Peças com destino na aula que não entram no painel Desenho: interativas ou com cena já mostrada por outro desenho. */
 const INTERACTIVE_SECTIONS: Record<string, string> = {
   "nc-resumo-dadm-seis-poderes": "Um por um, com exemplo",
+  "nc-mnemonico-dadm-medu-fase-passeio": "as quatro entidades",
   "nc-mnemonico-dadm-cenora": "Um por um, com exemplo",
   "nc-comparativo-dadm-pati-tres-atos": "Atributos (macete PATI)",
   "nc-historia-dadm-pati-fiscaliza": "Atributos (macete PATI)",
