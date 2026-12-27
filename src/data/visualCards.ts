@@ -184,6 +184,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-resumo-const-remedios-farmacia",
+    kind: "resumo",
+    title: "Farmácia dos Direitos: remédios, custos e quem pode pedir",
+    area: "const",
+    topic: "const_dir",
+    sub: "Remédios constitucionais",
+    image: "/media/visuais/const/remedios-farmacia-direitos.webp",
+    alt: "Remédios constitucionais na Farmácia dos Direitos, CF, art. 5º, LXVIII a LXXIII e LXXVII. Ação popular: cidadão eleitor questiona ato lesivo, como venda ilegal de praça; isenta de custas e de sucumbência, salvo má-fé comprovada. Habeas corpus: liberdade de locomoção; gratuito. Habeas data: acesso ou retificação de dados pessoais em banco público, após pedido negado; gratuito. Mandado de segurança: direito líquido e certo violado por autoridade; exige prova pré-constituída e não cabe quando couber habeas corpus ou habeas data. Mandado de segurança coletivo: partido político com representação no Congresso Nacional, sindicato, entidade de classe ou associação constituída e em funcionamento há pelo menos um ano. Mandado de injunção: falta de norma regulamentadora impede o exercício de direito constitucional. Mandado de segurança e mandado de injunção podem ter custas, ressalvada a gratuidade da justiça.",
+    caption: "Pegadinhas: a exigência de um ano vale só para a associação, não para partido, sindicato ou entidade de classe. E gratuitos, pela Constituição, são HC e HD; o mandado de segurança pode ter custas.",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-mnemonico-const-clausulas-petreas",
     kind: "mnemonico",
     title: "FVSD — Cláusulas pétreas",
