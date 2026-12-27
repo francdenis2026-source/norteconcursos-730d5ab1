@@ -39,6 +39,7 @@ export const DRAWINGS: Record<string, string> = {
   "nc-mnemonico-dadm-comfifomob": "Os 5 elementos explicados",
   "nc-mnemonico-dadm-pati": "Atributos (macete PATI)",
   "nc-comparativo-dadm-vinculado-discricionario": "Classificações que caem",
+  "nc-mnemonico-dadm-limpe-cenas": "Aprofundando os princípios",
   "nc-mapa-dadm-extincao-atos": "Aprofundando os atos",
   "nc-mapa-dadm-orgaos-posicao": "Aprofundando a organização administrativa",
   "nc-mapa-dadm-orgaos-estrutura-atuacao": "Aprofundando a organização administrativa",

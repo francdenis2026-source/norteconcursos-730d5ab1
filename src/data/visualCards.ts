@@ -257,6 +257,18 @@ export const VISUAL_CARDS: VisualCard[] = [
     generatedWith: "gpt",
   },
   {
+    id: "nc-mnemonico-dadm-limpe-cenas",
+    kind: "mnemonico",
+    title: "LIMPE em cenas: um exemplo para cada princípio",
+    area: "dadm",
+    topic: "dadm_princ",
+    sub: "Princípios expressos do art. 37",
+    image: "/media/visuais/dadm/limpe-cenas.webp",
+    alt: "LIMPE, princípios da Administração Pública, art. 37 da Constituição Federal, com uma cena para cada um. Legalidade, ação conforme a lei: servidora consulta a lei antes de liberar o alvará. Impessoalidade, sem favoritismo: atendimento por senha e fila. Moralidade, honestidade e boa-fé: servidora recusa presente de empresa contratada. Publicidade, transparência, respeitado o sigilo legal: contrato público exposto em mural. Eficiência, bons resultados com uso adequado dos recursos: atendimento rápido e organizado. Macete: LIMPE a gestão pública. Atenção: publicidade admite sigilo previsto em lei.",
+    caption: "Cubra os nomes e descubra o princípio pela cena: a lei e o alvará, a fila com senha, o presente recusado, o contrato no mural e o atendimento rápido.",
+    generatedWith: "gpt",
+  },
+  {
     id: "nc-mapa-dadm-orgaos-posicao",
     kind: "esquema",
     title: "Órgãos públicos: posição na estrutura",
