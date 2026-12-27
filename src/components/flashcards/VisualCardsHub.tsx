@@ -530,6 +530,12 @@ function Viewer({
     setBarHidden(hide);
     if (hide && window.matchMedia(COMPACT_READER).matches) { setToolsOpen(false); setMore(false); }
   };
+  // Virar o celular muda o tamanho da área: a imagem volta a caber inteira.
+  React.useEffect(() => {
+    const landscape = window.matchMedia("(orientation: landscape)");
+    landscape.addEventListener("change", resetView);
+    return () => landscape.removeEventListener("change", resetView);
+  }, []);
   const movePointer = (e: React.PointerEvent<HTMLDivElement>) => {
     const last = pointers.current.get(e.pointerId);
     if (!last) return;
