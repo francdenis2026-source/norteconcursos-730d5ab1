@@ -6,6 +6,10 @@ import { ARQ_PRESERVACAO_COMPLEMENTOS } from "./arquivologiaPreservacao.ts";
 
 /** Conteúdo original PC-AC, alinhado aos seis blocos do edital. */
 export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
+  { id: "nc-arq-sigad-ilustrado", kind: "resumo", title: "Pôster ilustrado: SIGAD", area: "arquivologia", topic: "arq_dig", order: 0, generatedWith: "gpt", image: "/media/visuais/arquivologia/nc-arq-sigad-ilustrado.webp", alt: "Captura, classificação, tramitação, avaliação e destinação ilustradas.", caption: "Gestão informatizada de documentos digitais e convencionais." },
+  { id: "nc-arq-sigad-mapa", kind: "esquema", title: "Mapa visual: operações do SIGAD", area: "arquivologia", topic: "arq_dig", order: 0, generatedWith: "gpt", image: "/media/visuais/arquivologia/nc-arq-sigad-mapa.svg", alt: "Operações do SIGAD com exemplos." },
+  { id: "nc-arq-sigad-postit", kind: "postit", title: "Post-it: SIGAD e suas funções", area: "arquivologia", topic: "arq_dig", order: 0, generatedWith: "gpt", image: "/media/visuais/arquivologia/nc-arq-sigad-postit.svg", alt: "Justificativa da alternativa E e erros das demais." },
+
   ...([
   {
     "id": "nc-arq-funcoes-rousseau-mapa-gpt",
