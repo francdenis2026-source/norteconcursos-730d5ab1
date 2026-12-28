@@ -17,7 +17,7 @@ const LessonMedia = lazy(() => import("@/components/dashboard/LessonMedia").then
 
 const PcAcLegalReader = lazy(() => import("@/components/library/PcAcLegalReader").then((m) => ({ default: m.PcAcLegalReader })));
 
-export type DeskTopic = { id: string; text: string; tier: string; tierLabel: string; weight: number; questions: number; history: number; hasTheory: boolean; /** Partes da aula e quantas o aluno já leu. */ parts: number; read: number; done: number | null; right: number | null };
+export type DeskTopic = { id: string; text: string; tier: string; tierLabel: string; weight: number; questions: number; history: number; hasTheory: boolean; /** Questões do assunto por subtema declarado na questão. */ subtopics?: { name: string; total: number; done: number; right: number }[]; /** Partes da aula e quantas o aluno já leu. */ parts: number; read: number; done: number | null; right: number | null };
 export type DeskDiscipline = {
   id: string; name: string; subject: string; icon: LucideIcon; material: string | undefined;
   exam: number; topicsCount: number; history: number; authored: number; topics: DeskTopic[];
@@ -297,6 +297,23 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
                       );
                     })}
                   </ul>
+                </section>
+              )}
+              {topic.subtopics && topic.subtopics.length > 0 && (
+                <section className="dk-links dk-subs" aria-label="Questões por subtema">
+                  <h3>Questões por subtema</h3>
+                  <ul>
+                    {topic.subtopics.map((s) => (
+                      <li key={s.name} data-study={s.done >= s.total ? "done" : s.done ? "doing" : "new"}>
+                        <span>
+                          <b>{s.name.replace(/^Arquivologia:\s*/i, "")}</b>
+                          <small>{num(s.total)} {s.total === 1 ? "questão" : "questões"} · {s.done ? `${num(s.done)} respondidas, ${pct(s.right, s.done)}% de acerto` : "nenhuma respondida"}</small>
+                        </span>
+                        <Meter value={s.done} max={s.total} />
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="iv-note">O treino ainda mistura os subtemas. Esta lista mostra quantas questões há em cada um e quanto você já acertou.</p>
                 </section>
               )}
               <div className="dk-cols" data-single={own ? undefined : ""}>

@@ -93,6 +93,20 @@ function totals(pool: Question[]) {
   return { idecan, outras, autorais };
 }
 
+/** Questões do assunto agrupadas pelo subtema que a própria questão declara (ex.: "protocolo", "temporalidade"). */
+function subtopicsOf(items: Question[], answer: (q: Question) => boolean | undefined) {
+  const map = new Map<string, { name: string; total: number; done: number; right: number }>();
+  for (const q of items) {
+    const name = q.testedTopic || q.subtopic || "Sem subtema";
+    const s = map.get(name) ?? { name, total: 0, done: 0, right: 0 };
+    s.total++;
+    const a = answer(q);
+    if (a !== undefined) { s.done++; if (a) s.right++; }
+    map.set(name, s);
+  }
+  return [...map.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "pt-BR"));
+}
+
 function StudyPool({ items, origin, subject, row, userId, desk }: {
   items: Question[]; origin: Origin; subject: string; row: Sub; userId: string; desk: TopicDesk;
 }) {
@@ -366,6 +380,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       "board_exam_questions:" + m.representative_id,
     ]),
   ), [mapping.data]);
+  const answerOf = (q: Question) => representativeProgress?.get(representativeByQuestion.get(questionIdentity(q)) ?? questionIdentity(q));
   const representativeProgress = useMemo(() => {
     if (!mine.data) return undefined;
     const result = new Map<string, boolean>();
@@ -474,7 +489,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       return {
         id: d.id, name: d.name, subject: TREINO[d.lid] ?? d.name, icon: DISC_ICON[d.lid] ?? BookOpen, material: MATERIAL[d.lid],
         exam: d.qs, topicsCount: d.count, history: d.idecan + d.outras, authored: d.autorais,
-        topics: subs.map((r) => ({ id: r.id, text: r.text, tier: r.tier, tierLabel: tierName(r), weight: Math.round((100 * r.score) / max), questions: r.items.length, history: r.idecan + r.outras, hasTheory: !!r.lesson?.teoria, ...lessonRead(d.id, r.lesson), ...answered(r.items) })),
+        topics: subs.map((r) => ({ id: r.id, text: r.text, tier: r.tier, tierLabel: tierName(r), weight: Math.round((100 * r.score) / max), questions: r.items.length, history: r.idecan + r.outras, hasTheory: !!r.lesson?.teoria, ...lessonRead(d.id, r.lesson), ...answered(r.items), subtopics: subtopicsOf(r.items, answerOf) })),
         ...answered(subs.flatMap((r) => r.items)),
       };
     }),
