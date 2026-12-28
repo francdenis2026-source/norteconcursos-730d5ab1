@@ -1,3 +1,4 @@
+import { stripQuestionEditorialHeader } from "./questionEditorialHeader";
 import type { ExamPaperScope } from "./examPaperScope";
 import type { DidacticProvenance } from "./didacticQuestion";
 import { extractQuestionIllustrations, type QuestionIllustration } from "@/lib/questionMedia";
@@ -426,7 +427,7 @@ export type ParsedQuestion = {
 // question_text guarda tudo num campo só: "Texto-base:\n…\n\n<enunciado>\n(A) …\n(B) …" (ou
 // "Comando:\n…\n\nItem: …" nos itens Certo/Errado). Separamos texto de apoio, enunciado e alternativas.
 export function parseQuestion(raw: string): ParsedQuestion {
-  const { text, illustrations } = extractQuestionIllustrations(raw);
+  const { text, illustrations } = extractQuestionIllustrations(stripQuestionEditorialHeader(raw));
   const parsed = parseQuestionContent(text);
   return illustrations.length ? { ...parsed, illustrations } : parsed;
 }
