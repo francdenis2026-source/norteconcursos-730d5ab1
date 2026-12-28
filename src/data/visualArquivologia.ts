@@ -6,10 +6,13 @@ import { ARQ_PRESERVACAO_COMPLEMENTOS } from "./arquivologiaPreservacao.ts";
 
 /** Conteúdo original PC-AC, alinhado aos seis blocos do edital. */
 export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
+  { id: "claude-arquivologia-sigad-requisitos", kind: "comparativo", title: "Requisitos do SIGAD: tem que, desejável, pode", area: "arquivologia", topic: "arq_dig", order: 0, generatedWith: "claude", image: "/media/visuais/claude/claude-arquivologia-sigad-requisitos.svg", alt: "Três graus de exigência do e-ARQ Brasil e a divisão entre requisitos funcionais e não funcionais.", caption: "Tem que: obrigatório. Desejável: exceção justificada. Pode: opcional." },
+  { id: "claude-arquivologia-atividade-meio-fim", kind: "comparativo", title: "Atividade-meio e atividade-fim", area: "arquivologia", topic: "arq_gest", order: 0, generatedWith: "claude", image: "/media/visuais/claude/claude-arquivologia-atividade-meio-fim.svg", alt: "Numa delegacia, investigar é atividade-fim; pagar, dar férias e comprar são atividades-meio.", caption: "Fim é a razão do órgão. Meio é o apoio." },
+  { id: "claude-arquivologia-tecnicas-papel", kind: "comparativo", title: "Encapsulação, velatura, laminação e planificação", area: "arquivologia", topic: "arq_pres", order: 0, generatedWith: "claude", image: "/media/visuais/claude/claude-arquivologia-tecnicas-papel.svg", alt: "Quatro técnicas de proteção e reforço do papel, com desenho e a pista de cada uma.", caption: "Descubra o que foi feito com a folha." },
   { id: "claude-arquivologia-sigad-letras", kind: "mnemonico", title: "SIGAD, letra por letra", area: "arquivologia", topic: "arq_dig", order: 0, generatedWith: "claude", image: "/media/visuais/claude/claude-arquivologia-sigad-letras.svg", alt: "Sistema, Informatizado, Gestão, Arquivística, Documentos: o que cada letra diz, com um desenho para cada uma.", caption: "A sigla tem um S só: SIGAD. No edital, item 5.3." },
   { id: "claude-arquivologia-sigad-quem-e-quem", kind: "comparativo", title: "Quem é quem: SIGAD, GED, e-ARQ e RDC-Arq", area: "arquivologia", topic: "arq_dig", order: 0, generatedWith: "claude", image: "/media/visuais/claude/claude-arquivologia-sigad-quem-e-quem.svg", alt: "e-ARQ Brasil é a planta com os requisitos; SIGAD é o arquivo funcionando; GED é o armário digital; RDC-Arq é o cofre.", caption: "Requisitos: e-ARQ. Prazo e destinação: SIGAD. Longo prazo: RDC-Arq." },
   { id: "claude-arquivologia-sigad-pasta", kind: "comparativo", title: "Pasta de PDFs não é SIGAD", area: "arquivologia", topic: "arq_dig", order: 0, generatedWith: "claude", image: "/media/visuais/claude/claude-arquivologia-sigad-pasta.svg", alt: "Cinco perguntas que a pasta compartilhada não responde sozinha e o SIGAD responde: atividade, tramitação, trilha, prazo e parte em papel.", caption: "O SIGAD não substitui a tabela de temporalidade: ele a aplica." },
-  { id: "nc-arq-sigad-ilustrado", kind: "resumo", title: "Pôster ilustrado: SIGAD", area: "arquivologia", topic: "arq_dig", order: 0, generatedWith: "gpt", image: "/media/visuais/arquivologia/nc-arq-sigad-ilustrado.webp", alt: "Captura, classificação, tramitação, avaliação e destinação ilustradas.", caption: "Gestão informatizada de documentos digitais e convencionais." },
+  { id: "nc-arq-sigad-ilustrado", kind: "resumo", title: "Pôster ilustrado: SIGAD", area: "arquivologia", topic: "arq_dig", order: 0, generatedWith: "gpt", image: "/media/visuais/arquivologia/nc-arq-sigad-ilustrado.webp", alt: "Captura, classificação, tramitação, avaliação e destinação ilustradas.", caption: "Questão autoral: o que faz um SIGAD? Letra E, gestão arquivística informatizada, em papel e digital." },
   { id: "nc-arq-sigad-mapa", kind: "esquema", title: "Mapa visual: operações do SIGAD", area: "arquivologia", topic: "arq_dig", order: 0, generatedWith: "gpt", image: "/media/visuais/arquivologia/nc-arq-sigad-mapa.svg", alt: "Operações do SIGAD com exemplos." },
   { id: "nc-arq-sigad-postit", kind: "postit", title: "Post-it: SIGAD e suas funções", area: "arquivologia", topic: "arq_dig", order: 0, generatedWith: "gpt", image: "/media/visuais/arquivologia/nc-arq-sigad-postit.svg", alt: "Justificativa da alternativa E e erros das demais." },
 
@@ -103,20 +106,6 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "order": 2
   }
 ] as VisualCard[]),
-  {
-  "id": "nc-arq-caracteristicas-questao-postit-gpt",
-  "kind": "postit",
-  "title": "Post-it: identificar características arquivísticas",
-  "area": "arquivologia",
-  "topic": "arq_conc",
-  "sub": "Conceitos fundamentais",
-  "image": "/media/visuais/arquivologia/nc-arq-caracteristicas-questao-postit.webp",
-  "alt": "Resposta E: organicidade, unicidade, naturalidade, autenticidade e imparcialidade.",
-  "caption": "Identifique os cinco atributos e descarte características de outros tipos de acervo.",
-  "signedImage": true,
-  "generatedWith": "gpt",
-  "order": 3
-},
   ...([
   {
     "id": "nc-arq-caracteristicas-ilustrado-mapa-gpt",

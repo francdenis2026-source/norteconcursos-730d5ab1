@@ -51,6 +51,24 @@ export const ARQ_DIGITAIS_TEORIA = `
 <p><b>e-ARQ Brasil</b> é o modelo de requisitos que um SIGAD deve cumprir. A versão 2 foi aprovada pela Resolução CONARQ 50/2022. É um padrão a seguir, não um programa para instalar.</p>
 <p><b>RDC-Arq</b> é o repositório arquivístico digital confiável. O SIGAD pode trabalhar em conjunto com ele para armazenar os documentos de guarda longa e os de guarda permanente.</p>
 <ul class="t-trap"><li>“Comprar o sistema resolve a gestão documental.” Errado: o sucesso do SIGAD depende de um <b>programa de gestão arquivística</b> implantado antes.</li><li>“O SIGAD substitui a tabela de temporalidade.” Errado: ele aplica a tabela.</li><li>“SIGAD e GED são a mesma coisa.” Errado: o GED nem sempre incorpora o ciclo de vida dos documentos.</li><li>“O SIGAD só alcança documento digital.” Errado: alcança também os não digitais e os híbridos.</li></ul>
+<h4>Requisitos do SIGAD: obrigatório, desejável ou facultativo</h4>
+<p>O e-ARQ Brasil lista o que um SIGAD precisa ter. Cada requisito traz o seu grau de exigência, e o verbo entrega a resposta.</p>
+<figure class="arq-study-figure is-poster"><img src="/media/visuais/claude/claude-arquivologia-sigad-requisitos.svg" alt="Pôster dos requisitos do SIGAD: tem que, é altamente desejável e pode; e a diferença entre funcional e não funcional" loading="lazy"><figcaption>Requisitos do SIGAD · Gerado com Claude · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_dig&amp;peca=claude-arquivologia-sigad-requisitos">Ampliar no Estudo Visual</a></figcaption></figure>
+<table class="t"><thead><tr><th>Grau</th><th>Como o e-ARQ escreve</th><th>Exemplo do e-ARQ</th></tr></thead><tbody>
+<tr><td><b>Obrigatório (O)</b></td><td>“O SIGAD <b>tem que</b>…”</td><td>Restringir as funções de destinação a usuários autorizados</td></tr>
+<tr><td><b>Altamente desejável (AD)</b></td><td>“É <b>altamente desejável</b> que…”</td><td>Verificar vírus ou pragas antes da captura</td></tr>
+<tr><td><b>Facultativo (F)</b></td><td>“O SIGAD <b>pode</b>…”</td><td>Definir os metadados a serem impressos</td></tr>
+</tbody></table>
+<p><b>Funcional ou não funcional?</b> O <b>funcional</b> é uma função que o sistema realiza para o usuário. O <b>não funcional</b> não é uma função direta, mas importa para o sistema funcionar bem.</p>
+<table class="t"><thead><tr><th>Funcionais</th><th>Não funcionais</th></tr></thead><tbody>
+<tr><td>Organização dos documentos, captura, avaliação, recuperação, elaboração, tramitação, <b>segurança</b> e <b>preservação</b></td><td><b>Armazenamento</b>, funções administrativas, conformidade com a lei, usabilidade, interoperabilidade, disponibilidade, desempenho e escalabilidade</td></tr>
+</tbody></table>
+<div class="exemplo"><b>Como caiu (CEBRASPE, PC-PE 2024): armazenamento.</b> A questão pedia o grupo de requisitos não funcionais. Avaliação, captura, segurança e preservação são grupos funcionais.</div>
+<div class="exemplo"><b>Como caiu (CEBRASPE, PC-DF 2025): ERRADO.</b> O item dizia que restringir a destinação a usuários autorizados é “altamente desejável, ainda que não obrigatório”. É obrigatório: o SIGAD tem que restringir.</div>
+<div class="exemplo"><b>Como caiu (CEBRASPE, PC-DF 2025): CERTO.</b> Verificar vírus ou pragas antes da captura é requisito de segurança, na parte de <b>autoproteção</b>: a capacidade de o sistema se defender de erros, falhas ou ataques.</div>
+<p><b>Macete:</b> tem que = obrigatório; desejável = quase obrigatório, com exceção justificada; pode = opcional.</p>
+<details class="t-quiz"><summary>Usabilidade é requisito funcional?</summary><p>Não. É não funcional: diz se o sistema é fácil de usar, sem ser uma função sobre o documento.</p></details>
+<p><small>Fonte: <a href="https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/EARQV205MAI2022.pdf">e-ARQ Brasil, versão 2</a>, introdução da Parte II e requisitos 3.1.7, 4.3.10 e 7.11.1, conferidos em 28/12/2026.</small></p>
 <h4>Como cai: a questão do setor que adquiriu um SIGAD</h4>
 <p><b>Gabarito cadastrado E.</b> O sistema aplica os procedimentos da gestão arquivística. A tabela continua necessária (A); documentos em papel também podem ser controlados por metadados e localização (B); segurança e acesso são requisitos (C); armazenamento isolado não garante gestão da tramitação e dos prazos (D).</p>
 <details class="t-quiz"><summary>Ver o post-it da questão e o mapa das operações</summary>

@@ -146,7 +146,7 @@ test("Arquivologia: a prática entra na parte certa e cobre o que as questões c
   const novas = alignArquivologia({ subjects: [{ id: "arquivologia", topics }] }).subjects[0].topics;
   assert.equal(novas.length, 7);
   for (const aula of novas) for (const { parte, html } of ARQ_PRATICA[aula.id]) {
-    const trecho = aula.teoria.split("<h3>").find((t) => t.startsWith(parte));
+    const trecho = aula.teoria.split(/<h[34]>/).find((t) => t.startsWith(parte));
     assert.ok(trecho?.endsWith(html), `${aula.id}: ${parte}`);
   }
   const texto = novas.map((a) => a.teoria).join(" ");

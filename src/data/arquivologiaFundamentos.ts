@@ -15,20 +15,9 @@ export const ARQ_FUNDAMENTOS_TEORIA = `
 <p><b>Finalidades:</b> apoiar a administração, garantir memória, acesso, direitos e prestação de contas; servir de prova e informação. Arquivo também pode designar a instituição ou serviço responsável pelos documentos, o espaço ou móvel de guarda. O contexto determina o sentido.</p>
 <table class="t"><thead><tr><th>Acervo</th><th>Forma de constituição típica</th><th>Exemplo</th></tr></thead><tbody><tr><td>Arquivo</td><td>Produção e recebimento no curso de atividades</td><td>Processos de uma instituição</td></tr><tr><td>Biblioteca</td><td>Seleção de obras para acesso e leitura</td><td>Livros de consulta</td></tr><tr><td>Museu</td><td>Acervo selecionado para preservação, estudo e comunicação</td><td>Objetos históricos e exposição</td></tr><tr><td>Coleção</td><td>Reunião intencional por tema ou interesse</td><td>Fotografias reunidas por colecionador</td></tr></tbody></table>
 <p>É a <b>forma de acumulação e o contexto</b>, não o tipo físico do item, que distingue os acervos. Um jornal reunido por um colecionador integra uma coleção; o mesmo jornal recebido e mantido como parte de um processo pode integrar o arquivo.</p>
-<h4>Características dos documentos de arquivo — revisão ilustrada</h4>
-
-<div class="exemplo"><b>Questão comentada — conjunto de características arquivísticas</b>
-<p>O enunciado fala de documentos produzidos e acumulados durante as atividades de uma pessoa ou instituição. A pista central é o vínculo com a atividade e com o conjunto documental. A alternativa E reúne organicidade, unicidade, naturalidade, autenticidade e imparcialidade.</p></div>
-<table class="t"><thead><tr><th>Alternativa</th><th>Como analisar</th></tr></thead><tbody>
-<tr><td>A</td><td>Classificação e indexação são procedimentos de organização e recuperação. Autoria e citação podem ocorrer em diversos documentos. A lista não reúne os atributos arquivísticos pedidos.</td></tr>
-<tr><td>B</td><td>Periodicidade, atualidade e noticiabilidade remetem à produção jornalística. Documentos de arquivo não precisam ter circulação pública ampla.</td></tr>
-<tr><td>C</td><td>Materialidade e valor estético podem caracterizar objetos de museu. Esses aspectos não definem o conjunto de atributos arquivísticos.</td></tr>
-<tr><td>D</td><td>Edição, publicação e ISBN relacionam-se à identificação e circulação de publicações. Documentos de arquivo não dependem de ISBN.</td></tr>
-<tr><td>E</td><td>Organicidade liga documentos; unicidade indica posição singular; naturalidade explica a acumulação; autenticidade envolve identidade e integridade; imparcialidade refere-se ao registro da atividade.</td></tr>
-</tbody></table>
-<p><b>Teste de compreensão.</b> Um despacho autêntico contém um erro de data. Ele deixa de ser autêntico? Não necessariamente. Identidade e integridade são verificadas por evidências. A exatidão do conteúdo é uma questão distinta.</p>
-
-<p>Um documento de arquivo é produzido ou recebido no curso de uma atividade e mantido como registro ou referência. Seu contexto explica por que ele existe. O mapa e os post-its do Estudo Visual ajudam a distinguir as características abaixo.</p>
+<h4>Características dos documentos de arquivo</h4>
+<p>Um documento de arquivo nasce de uma atividade e fica guardado como registro dela. Dessa origem saem cinco características.</p>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-caracteristicas-ilustrado-mapa.webp" alt="Mapa das cinco características: organicidade, unicidade, naturalidade, imparcialidade e autenticidade" loading="lazy"><figcaption>As cinco características · Gerado com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_conc&amp;peca=nc-arq-caracteristicas-ilustrado-mapa-gpt">Ampliar no Estudo Visual</a></figcaption></figure>
 <table class="t"><thead><tr><th>Característica</th><th>Como entender</th><th>Exemplo e cuidado</th></tr></thead><tbody>
 <tr><td>Organicidade</td><td>Relações entre documentos decorrentes das atividades.</td><td>Pedido e decisão no mesmo processo. Mesmo assunto, sozinho, não prova vínculo.</td></tr>
 <tr><td>Unicidade</td><td>Posição singular de cada documento no seu contexto.</td><td>Vias em processos distintos podem ter relações diferentes. Cópias podem existir.</td></tr>
@@ -36,113 +25,106 @@ export const ARQ_FUNDAMENTOS_TEORIA = `
 <tr><td>Imparcialidade</td><td>Produção como registro de uma atividade.</td><td>Um despacho registra uma decisão. O conteúdo ainda pode conter erros.</td></tr>
 <tr><td>Autenticidade</td><td>Identidade e integridade sustentadas por evidências.</td><td>Metadados e controles ajudam a verificar um despacho eletrônico. Autenticidade não garante veracidade.</td></tr>
 </tbody></table>
-<p><b>Macete de revisão</b> — relaciona, ocupa, acumula, registra, identifica. Associe cada verbo à característica, depois confira o contexto da questão. A terminologia e a organização dos atributos variam entre autores.</p>
-<details class="t-quiz"><summary>Unicidade significa ausência de cópias?</summary><p>Não. A posição e as relações de cada exemplar no conjunto podem ser distintas.</p></details>
-<details class="t-quiz"><summary>Um documento autêntico pode conter erro?</summary><p>Sim. Autenticidade diz respeito à identidade e integridade. A veracidade do conteúdo exige verificação própria.</p></details>
+<p><b>Macete:</b> relaciona, ocupa, acumula, registra, identifica. Um verbo para cada linha da tabela. A lista pode variar um pouco entre autores.</p>
+<details class="t-quiz"><summary>Unicidade significa ausência de cópias?</summary><p>Não. Cópias podem existir. Cada exemplar ocupa uma posição própria no seu conjunto.</p></details>
+<details class="t-quiz"><summary>Um documento autêntico pode conter erro?</summary><p>Sim. Autenticidade trata de identidade e integridade. Um despacho autêntico pode trazer uma data errada.</p></details>
+<details class="t-quiz"><summary>Como caiu (PC-BA 2026): por que a resposta é o grupo organicidade, unicidade, naturalidade, autenticidade e imparcialidade?</summary><table class="t"><thead><tr><th>Alternativa</th><th>Como analisar</th></tr></thead><tbody>
+<tr><td>A</td><td>Classificação e indexação são procedimentos de organização e recuperação. Autoria e citação podem ocorrer em diversos documentos. A lista não reúne os atributos arquivísticos pedidos.</td></tr>
+<tr><td>B</td><td>Periodicidade, atualidade e noticiabilidade remetem à produção jornalística. Documentos de arquivo não precisam ter circulação pública ampla.</td></tr>
+<tr><td>C</td><td>Materialidade e valor estético podem caracterizar objetos de museu. Esses aspectos não definem o conjunto de atributos arquivísticos.</td></tr>
+<tr><td>D</td><td>Edição, publicação e ISBN relacionam-se à identificação e circulação de publicações. Documentos de arquivo não dependem de ISBN.</td></tr>
+<tr><td>E</td><td>Organicidade liga documentos; unicidade indica posição singular; naturalidade explica a acumulação; autenticidade envolve identidade e integridade; imparcialidade refere-se ao registro da atividade.</td></tr>
+</tbody></table></details>
 <p><small>Fontes: <a href="https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/EARQV205MAI2022.pdf">e-ARQ Brasil</a>; <a href="https://www.gov.br/arquivonacional/pt-br/servicos/publicacoes/Guiadegestaodedocumentos.pdf">Guia de gestão de documentos do Arquivo Nacional</a>.</small></p>
 
 <h3>2. Princípios e atributos arquivísticos</h3>
-
-<h4>Reversibilidade — entenda a questão</h4>
-<p><b>Reversibilidade</b> é a possibilidade de desfazer uma intervenção arquivística quando necessário e viável. Pense em uma alteração cujo histórico permite recuperar a organização anterior.</p>
-<div class="exemplo"><b>Exemplo passo a passo.</b> Um arquivista precisa alterar a classificação de documentos. Antes da mudança, registra os códigos e vínculos anteriores. Se a mudança se mostrar inadequada, o registro ajuda a restaurar a situação anterior. Essa possibilidade ilustra a reversibilidade.</div>
-<table class="t"><thead><tr><th>Conceito</th><th>Pergunta-chave</th></tr></thead><tbody>
-<tr><td>Reversibilidade</td><td>É possível desfazer a intervenção?</td></tr>
-<tr><td>Ordem original</td><td>A organização dada pelo produtor foi preservada?</td></tr>
-</tbody></table>
-<p><b>Questão — ERRADO.</b> O enunciado afirma que a reversibilidade mantém os documentos como foram acumulados pelo produtor. Essa descrição corresponde ao respeito à ordem original. Reversibilidade trata da possibilidade de reverter um tratamento.</p>
-<details class="t-quiz"><summary>Restaurar uma classificação anterior com base no histórico exemplifica qual conceito?</summary><p>Reversibilidade. O histórico permite desfazer a alteração, se viável.</p></details>
-<p><small>Referência para ordem original: <a href="https://www.gov.br/arquivonacional/pt-br/servicos/gestao-de-documentos/orientacao-tecnica-1/publicacoes-tecnicas-de-referencia/copy_of_gestao_de_documentos.pdf">Arquivo Nacional, Gestão de Documentos</a>. A reversibilidade depende do tipo de intervenção e de suas condições técnicas.</small></p>
-
-
-<h4>Ordem original — compreenda o princípio</h4>
-
-<div class="exemplo"><b>Comece pelo conceito.</b> Ordem original é a organização que o produtor deu aos documentos ao trabalhar. Ela mostra quais documentos pertencem a cada atividade ou processo e como se relacionam. A organização pode estar em pastas físicas ou em registros de um sistema.</div>
-<p><b>O que a questão pede?</b> Julgue a frase como definição de preservar a ordem original. Pergunte se toda disposição física de um momento anterior representa a organização estabelecida pelo produtor. A resposta é não.</p>
-<table class="t"><thead><tr><th>Imagine</th><th>O que significa</th></tr></thead><tbody>
-<tr><td>Processo 12 reúne pedido, parecer e decisão.</td><td>O parecer responde ao pedido e a decisão considera o parecer. A organização revela a atividade.</td></tr>
-<tr><td>Após uma mudança, caixas ficam empilhadas ao acaso.</td><td>A pilha tem uma posição física anterior, mas isso não demonstra a organização do produtor.</td></tr>
-<tr><td>O arquivista mantém os documentos no processo identificado.</td><td>Preserva as relações documentais quando a organização está comprovada pelos registros.</td></tr>
-</tbody></table>
-<p><b>Por que E?</b> A frase usa a disposição material anterior como definição suficiente. O critério é a organização arquivística dada pelo produtor. A posição física pode coincidir com ela, desde que existam evidências.</p>
-<p><b>Teste rápido.</b> Se um sistema digital mantém os vínculos entre as peças de um processo, pode preservar a ordem original? Sim, quando conserva a organização e as relações estabelecidas pelo produtor.</p>
-
-<p>O respeito à ordem original procura conservar a organização estabelecida pelo produtor durante suas atividades e as relações entre os documentos. Essa organização ajuda a entender como o trabalho ocorreu.</p>
-<div class="exemplo"><b>Exemplo de processo administrativo.</b> Uma unidade reúne pedido, parecer e decisão no mesmo processo. O parecer responde ao pedido e a decisão considera o parecer. Manter o processo permite compreender essa sequência. Separar todos os pareceres em uma pasta geral pode romper essas relações.</div>
-<table class="t"><thead><tr><th>Preservar</th><th>O que observar</th></tr></thead><tbody>
-<tr><td>Organização do produtor</td><td>Classificação, sequência e relações estabelecidas no uso dos documentos.</td></tr>
-<tr><td>Posição física anterior</td><td>Pode resultar de mudança de sala ou arrumação ocasional. Sozinha, não comprova a ordem original.</td></tr>
-<tr><td>Ordem perdida</td><td>Investigue registros, instrumentos de classificação e outros indícios antes de reconstruir o arranjo.</td></tr>
-</tbody></table>
-<p><b>Questão CEBRASPE — ERRADO.</b> A expressão “ordem material em que se encontravam em momento anterior” reduz o princípio à posição física. O critério é a organização dada pelo produtor e o vínculo entre os documentos. A disposição física pode refletir essa organização, desde que haja evidências.</p>
-<details class="t-quiz"><summary>Se caixas foram empilhadas ao acaso, devo preservar essa pilha?</summary><p>Não por ser uma posição anterior. Verifique a organização arquivística estabelecida pelo produtor.</p></details>
-<p><small>Referência: Arquivo Nacional, Gestão de Documentos; CONARQ, Criação e desenvolvimento de arquivos públicos municipais.</small></p>
-
+<p>Primeiro a visão geral. Os princípios mais cobrados são explicados um a um nas próximas partes.</p>
 <table class="t"><thead><tr><th>Conceito</th><th>Regra</th><th>Teste prático</th></tr></thead><tbody><tr><td><b>Proveniência</b></td><td>Respeitar a origem; não misturar fundos de produtores distintos.</td><td>Dois órgãos tratam do mesmo assunto: mantenha os contextos de cada fundo.</td></tr><tr><td><b>Ordem original</b></td><td>Preservar o arranjo estabelecido pelo produtor, quando identificável.</td><td>Não desmonte processos para ordenar folhas pela aparência.</td></tr><tr><td><b>Organicidade</b></td><td>Relações naturais entre documentos, decorrentes das atividades.</td><td>Solicitação, parecer e decisão fazem sentido em conjunto.</td></tr><tr><td><b>Unicidade</b></td><td>O documento ocupa posição singular no seu contexto.</td><td>Uma via enviada e outra recebida podem integrar fundos distintos.</td></tr><tr><td><b>Indivisibilidade</b></td><td>Preservar a integridade do fundo e suas relações; evitar dispersão indevida.</td><td>Não retirar peças para formar coleção temática.</td></tr><tr><td><b>Cumulatividade / naturalidade</b></td><td>O arquivo cresce ao longo das atividades, não por seleção artificial.</td><td>Registros acumulam-se conforme processos são executados.</td></tr></tbody></table>
-<p><b>Proveniência × pertinência:</b> pela pertinência (ou princípio temático), os documentos seriam reclassificados por assunto, sem levar em conta a origem. É o oposto da proveniência, que é a base da Arquivologia. Se o enunciado reúne papéis de vários órgãos “porque tratam do mesmo tema”, ele descreve a pertinência.</p>
-<p><b>Fundo:</b> documentos de uma mesma proveniência. <b>Série:</b> subdivisão ligada à mesma função, atividade, tipo documental ou assunto, conforme o arranjo. <b>Item:</b> unidade documental descrita individualmente. Uma série não se resume a documentos com idêntica aparência.</p>
-<figure class="viz"><figcaption>Do conjunto ao documento: hierarquia ilustrativa (pode haver outros níveis)</figcaption><ul class="viz-flow"><li class="viz-box"><b>Fundo</b><span>Órgão A</span></li><li class="viz-box"><b>Série</b><span>Relatórios de fiscalização</span></li><li class="viz-box"><b>Item</b><span>Relatório nº 12</span></li></ul></figure>
-<p><b>Imparcialidade</b> no sentido arquivístico relaciona-se à produção como consequência da atividade, não garante neutralidade ou veracidade do autor. <b>Autenticidade</b> e <b>confiabilidade</b> são atributos distintos; um documento autêntico pode conter informações incorretas.</p>
+<p><b>Imparcialidade</b>, na Arquivologia, quer dizer que o documento foi produzido como consequência da atividade. Ela não garante que o autor seja neutro. <b>Autenticidade</b> e <b>confiabilidade</b> também são coisas distintas.</p>
 
-<h4>Fundo de arquivo — entenda o conceito</h4>
-<div class="exemplo"><b>Entenda do zero.</b> Uma delegacia registra ocorrências, recebe ofícios e elabora relatórios. Ao longo do trabalho, esses registros se acumulam. O conjunto vinculado à proveniência desse produtor é o fundo. Cada ofício é um documento; o fundo reúne os documentos do produtor em seu contexto.</div>
-<table class="t"><thead><tr><th>Conceito</th><th>Exemplo</th></tr></thead><tbody>
-<tr><td>Documento</td><td>Um ofício individual.</td></tr>
-<tr><td>Fundo</td><td>O conjunto documental da delegacia, conforme sua proveniência.</td></tr>
-<tr><td>Coleção</td><td>Fotografias selecionadas intencionalmente por tema.</td></tr>
-<tr><td>Arquivo</td><td>Pode designar conjunto documental, serviço ou instituição, conforme o contexto.</td></tr></tbody></table>
-<p><b>Teste rápido.</b> A delegacia guarda documentos em papel na sala, documentos antigos no depósito e documentos digitais no sistema. A diferença de suporte ou local, por si só, não cria fundos distintos. Verifique o produtor e o vínculo arquivístico.</p>
-<p><b>Post-it.</b> Fundo = documentos + proveniência + atividades. Pergunte quem produziu ou acumulou e em qual contexto.</p>
+<h4>Proveniência: o princípio central</h4>
+<p>O arquivo produzido por uma entidade, pessoa ou família não deve ser misturado aos arquivos de outros produtores. Esse princípio também se chama <b>respeito aos fundos</b>.</p>
+<div class="exemplo"><b>Exemplo.</b> A Delegacia A e a Secretaria B guardam papéis sobre a mesma operação. Mesmo que o assunto seja igual, cada conjunto continua separado, porque os produtores são diferentes.</div>
+<table class="t"><thead><tr><th>Critério</th><th>Pergunta</th><th>O que faz</th></tr></thead><tbody>
+<tr><td><b>Proveniência</b></td><td>Quem produziu ou acumulou?</td><td>Mantém juntos os documentos do mesmo produtor. É a base da Arquivologia.</td></tr>
+<tr><td><b>Pertinência</b> (temático)</td><td>Sobre qual assunto?</td><td>Reúne por tema e deixa a origem de lado.</td></tr>
+</tbody></table>
+<p><b>Pista de prova:</b> se o enunciado junta papéis de vários órgãos “porque tratam do mesmo tema”, ele descreve a pertinência.</p>
+<details class="t-quiz"><summary>Um arquivo recebe a doação de um gabinete e mantém os documentos agrupados pelo produtor. Qual princípio aplicou?</summary><p>Proveniência. A origem definiu o agrupamento.</p></details>
+<details class="t-quiz"><summary>Respeito aos fundos e proveniência são princípios diferentes?</summary><p>Não. O Dicionário de Terminologia Arquivística trata os dois nomes como o mesmo princípio.</p></details>
 
-<p><b>Fundo</b> é o conjunto de documentos produzidos e acumulados por uma entidade, pessoa ou família no desempenho de suas atividades. O que une os documentos é a proveniência e o vínculo arquivístico. A guarda pode estar distribuída.</p>
-<p><b>Por que existe um fundo?</b> Uma instituição produz e recebe documentos enquanto trabalha. A delegacia registra ocorrências, recebe ofícios e elabora relatórios. Esses documentos nascem de tarefas reais e se relacionam entre si. O conjunto acumulado no exercício dessas atividades constitui seu fundo, considerada a identidade do produtor.</p>
-<p><b>Material</b> significa que há documentos efetivamente registrados. Um relatório em papel e outro nato-digital têm suportes diferentes. A existência material do conjunto não exige que todos estejam reunidos numa sala.</p>
-<p><b>Conceitual</b> significa que identificamos a unidade pela proveniência e pela organicidade. A origem é quem produziu ou acumulou os documentos; a organicidade é a relação que surge das atividades. Uma ocorrência, seus anexos e um relatório podem estar relacionados no mesmo processo.</p>
-<p><b>Virtual</b> indica a possibilidade de representar e recuperar logicamente o conjunto. Um sistema registra identificadores, produtor, série, localização e relações entre documentos. Assim, pode mostrar referências a documentos em depósitos ou sistemas diferentes. A representação virtual não transforma todo documento em digital.</p>
-<div class="exemplo"><b>Teste a regra.</b> A delegacia A e a secretaria B guardam documentos sobre o mesmo assunto no mesmo depósito. A coincidência do assunto ou do lugar não cria um fundo único. Verifique a proveniência de cada conjunto.</div>
+<h4>Ordem original: a organização que o produtor deu</h4>
+<p>A proveniência separa os arquivos de produtores diferentes. A <b>ordem original</b> cuida do que está dentro de cada arquivo: conserva o arranjo dado por quem o produziu.</p>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-ordem-original-mapa.webp" alt="Mapa da ordem original: organização do produtor, vínculos, exemplo do processo e cuidado com a posição física" loading="lazy"><figcaption>Ordem original em um olhar · Gerado com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_conc&amp;peca=nc-arq-ordem-original-mapa-gpt">Ampliar no Estudo Visual</a></figcaption></figure>
+<div class="exemplo"><b>Exemplo.</b> O processo 12 reúne pedido, parecer e decisão. O parecer responde ao pedido, e a decisão considera o parecer. Tirar todos os pareceres para uma pasta geral quebraria essa ligação.</div>
+<table class="t"><thead><tr><th>Situação</th><th>É ordem original?</th></tr></thead><tbody>
+<tr><td>Processo mantido como o setor o montou</td><td>Sim. Mostra como a atividade aconteceu.</td></tr>
+<tr><td>Caixas empilhadas ao acaso depois de uma mudança</td><td>Não. É só uma posição física anterior.</td></tr>
+<tr><td>Ordem perdida</td><td>Procure registros e indícios antes de reconstruir o arranjo.</td></tr>
+</tbody></table>
+<div class="exemplo"><b>Como caiu (CEBRASPE, PC-DF 2025): ERRADO.</b> O item dizia que preservar a ordem original é manter a “ordem material” de um momento anterior. O critério é a organização dada pelo produtor. A posição física, sozinha, não prova essa organização.</div>
+<details class="t-quiz"><summary>Um sistema digital que mantém ligadas as peças do processo pode preservar a ordem original?</summary><p>Sim, quando conserva a organização e as relações estabelecidas pelo produtor.</p></details>
+
+<h4>Fundo de arquivo: o conjunto de um mesmo produtor</h4>
+<p><b>Fundo</b> é o conjunto de documentos de uma mesma proveniência. Uma delegacia registra ocorrências, recebe ofícios e faz relatórios: tudo isso, reunido pelo mesmo produtor, forma o fundo da delegacia.</p>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-fundo-mapa.webp" alt="Mapa do fundo de arquivo: dimensões material, conceitual e virtual, com exemplo de uma delegacia" loading="lazy"><figcaption>Fundo de arquivo · Gerado com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_conc&amp;peca=nc-arq-fundo-mapa-gpt">Ampliar no Estudo Visual</a></figcaption></figure>
 <table class="t"><thead><tr><th>Dimensão</th><th>Conceito</th><th>Exemplo</th></tr></thead><tbody>
 <tr><td>Material</td><td>Há documentos registrados em suportes físicos ou digitais.</td><td>Ofícios em papel e relatórios eletrônicos.</td></tr>
 <tr><td>Conceitual</td><td>A unidade decorre da origem e das relações entre documentos e atividades.</td><td>Pedido, parecer e decisão integram um processo.</td></tr>
 <tr><td>Virtual</td><td>O fundo pode ser representado logicamente por descrições e metadados mesmo com documentos dispersos.</td><td>Catálogo relaciona documentos físicos e digitais em locais distintos.</td></tr>
 </tbody></table>
-<div class="exemplo"><b>Questão CEBRASPE — CERTO.</b> A afirmação admite as três dimensões. Virtual não exige digitalização integral. A proveniência mantém a identidade do conjunto mesmo quando sua guarda está distribuída.</div>
-<p><b>Macete:</b> material = documentos; conceitual = vínculo; virtual = representação lógica. Não confunda fundo com coleção temática nem com prédio de arquivo.</p>
-<details class="t-quiz"><summary>Dois órgãos guardam documentos no mesmo servidor. É um único fundo?</summary><p>Não necessariamente. A origem e as atividades determinam os fundos; a infraestrutura compartilhada não os unifica.</p></details>
-<details class="t-quiz"><summary>Documentos de um fundo estão em papel e em sistema eletrônico. São dois fundos?</summary><p>Não apenas por isso. Suportes diferentes podem integrar o mesmo fundo quando a proveniência é a mesma.</p></details>
-<p><small>Referências conceituais: Arquivo Nacional, Dicionário Brasileiro de Terminologia Arquivística (2005); Heloísa Bellotto, Arquivos permanentes. A dimensão virtual é uma forma de representação lógica.</small></p>
-<h4>Caracteres externos — como identificar</h4>
-<p>Na descrição arquivística, gênero, suporte, formato e forma ajudam a descrever a apresentação do documento. Gênero é a configuração da informação (textual, iconográfica, sonora); suporte é o meio de registro (papel ou mídia); formato é a configuração física ou estrutura do arquivo (folha, livro, PDF); forma distingue original, cópia e minuta.</p>
-<div class="exemplo"><b>Exemplo.</b> Um ofício textual em papel, em folha e original. O código da série identifica a classificação, o destinatário indica a quem se dirige e a tramitação registra o percurso. Esses elementos não são os quatro caracteres externos desse esquema. A questão que os apresenta como caracteres externos está errada.</div>
-<details class="t-quiz"><summary>O destinatário informa o suporte?</summary><p>Não. Destinatário indica a quem se dirige o documento. Suporte é o meio de registro.</p></details>
+<div class="exemplo"><b>Como caiu (CEBRASPE, PC-DF 2025): CERTO.</b> “O fundo de arquivo é uma entidade material, mas também conceitual e virtual.” Virtual aqui é a representação lógica do conjunto. Não significa que tudo foi digitalizado.</div>
+<p>Dentro do fundo há divisões. <b>Série</b> reúne documentos ligados à mesma função, atividade, tipo ou assunto. <b>Item</b> é a unidade documental descrita individualmente.</p>
+<figure class="viz"><figcaption>Do conjunto ao documento: hierarquia ilustrativa (pode haver outros níveis)</figcaption><ul class="viz-flow"><li class="viz-box"><b>Fundo</b><span>Órgão A</span></li><li class="viz-box"><b>Série</b><span>Relatórios de fiscalização</span></li><li class="viz-box"><b>Item</b><span>Relatório nº 12</span></li></ul></figure>
+<details class="t-quiz"><summary>Dois órgãos guardam documentos no mesmo servidor. É um único fundo?</summary><p>Não por isso. Quem define o fundo é a proveniência.</p></details>
+<details class="t-quiz"><summary>Parte dos documentos está em papel e parte em sistema. São dois fundos?</summary><p>Não por isso. Suportes diferentes podem integrar o mesmo fundo quando o produtor é o mesmo.</p></details>
 
-<h3>3. Classificação: natureza, espécie, gênero e suporte</h3>
-<h4>Espécie e tipo documental — questão PF / CEBRASPE 2009</h4>
-<p><b>Espécie documental</b> é a configuração assumida pelo documento conforme a disposição das informações. Ofício, memorando, carta e telegrama são exemplos usuais de espécies de comunicação. <b>Tipo documental</b> é a configuração da espécie segundo a atividade que a gerou. O contexto é indispensável para identificar o tipo.</p>
-<table class="t"><thead><tr><th>Espécie</th><th>Atividade</th><th>Tipo</th></tr></thead><tbody>
-<tr><td>Ofício</td><td>Solicitar informações</td><td>Ofício de solicitação de informações</td></tr>
-<tr><td>Memorando</td><td>Comunicar uma designação</td><td>Memorando de designação</td></tr>
-<tr><td>Requerimento</td><td>Solicitar aposentadoria</td><td>Requerimento de aposentadoria</td></tr>
+<h4>Fundo aberto e fundo fechado</h4>
+<p>A diferença está no produtor: ele continua funcionando ou não?</p>
+<table class="t"><thead><tr><th>Fundo</th><th>Situação do produtor</th><th>Recebe novos documentos?</th><th>Exemplo fictício</th></tr></thead><tbody>
+<tr><td><b>Aberto</b></td><td>Continua em atividade</td><td>Pode receber</td><td>Fundo de uma delegacia em funcionamento</td></tr>
+<tr><td><b>Fechado</b></td><td>Encerrou as atividades</td><td>Não recebe acréscimos</td><td>Fundo de uma secretaria extinta</td></tr>
 </tbody></table>
-<div class="exemplo"><b>Por que E (errado)?</b> O item enumera formas de comunicação sem identificar as atividades que as originaram. Um ofício pode solicitar informações ou comunicar uma decisão. E-mail identifica sobretudo um meio ou forma de comunicação eletrônica; seu tipo depende da atividade e do contexto. A banca não fornece essa especialização.</div>
-<p><b>Macete:</b> pergunte qual é a forma e qual atividade a gerou. Se houver só a forma, geralmente falta informação para identificar o tipo. O mesmo documento pode circular por e-mail sem mudar de tipo.</p>
-<details class="t-quiz"><summary>“Ofício” e “ofício de cobrança” são equivalentes?</summary><p>Ofício indica a espécie. Ofício de cobrança relaciona a espécie à atividade de cobrar e exemplifica o tipo documental.</p></details>
-<h4>Questão CEBRASPE — requerimento de aposentadoria</h4>
-<p><b>Espécie</b> identifica a configuração documental, como requerimento, ofício ou portaria. <b>Tipo</b> especializa a espécie conforme a atividade representada. Em muitos exemplos didáticos, pode-se memorizar espécie + atividade.</p>
+<div class="exemplo"><b>Como caiu (CEBRASPE, PF 2009): ERRADO.</b> O item dizia que o tamanho e a complexidade do acervo definem se o fundo é aberto ou fechado. O que define é a atividade do produtor.</div>
+<p><b>Macete:</b> produtor aberto, fundo aberto. Produtor fechou, fundo fechou.</p>
+<details class="t-quiz"><summary>Um órgão pequeno, com poucas caixas, continua funcionando. O fundo é fechado?</summary><p>Não. É aberto, porque o produtor segue em atividade. O tamanho não importa.</p></details>
+
+<h4>Reversibilidade: poder voltar atrás</h4>
+<p>Pelo <b>princípio da reversibilidade</b>, todo procedimento ou tratamento feito em arquivos pode ser revertido, se necessário.</p>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-reversibilidade-mapa.webp" alt="Mapa da reversibilidade: conceito, exemplo da reclassificação e diferença para a ordem original" loading="lazy"><figcaption>Reversibilidade e ordem original · Gerado com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_conc&amp;peca=nc-arq-reversibilidade-mapa-gpt">Ampliar no Estudo Visual</a></figcaption></figure>
+<div class="exemplo"><b>Exemplo.</b> Antes de mudar a classificação, o arquivista registra os códigos antigos. Se a mudança der errado, ele consegue voltar.</div>
+<div class="exemplo"><b>Como caiu (CEBRASPE, PF 2018): ERRADO.</b> O item dizia que a reversibilidade mantém os documentos como o produtor os acumulou. Isso é ordem original.</div>
+<details class="t-quiz"><summary>Restaurar uma classificação anterior com base no histórico exemplifica qual conceito?</summary><p>Reversibilidade. O histórico permite desfazer a alteração.</p></details>
+<p><small>Fonte das definições desta seção: Arquivo Nacional, <a href="https://www.gov.br/conarq/pt-br/centrais-de-conteudo/publicacoes/dicionrio_de_terminologia_arquivistica.pdf">Dicionário Brasileiro de Terminologia Arquivística</a> (2005), verbetes conferidos em 28/12/2026. Exemplos autorais.</small></p>
+
+<h4>Os princípios juntos, em um caso</h4>
+<h3>3. Classificação: natureza, espécie, gênero e suporte</h3>
+<p>O mesmo documento recebe várias classificações. Cada uma responde a uma pergunta diferente.</p>
+<table class="t"><thead><tr><th>Critério</th><th>Pergunta</th><th>Relatório de fiscalização criado em PDF</th></tr></thead><tbody><tr><td>Gênero</td><td>Como se apresenta o conteúdo?</td><td>Textual</td></tr><tr><td>Espécie</td><td>Qual a forma documental?</td><td>Relatório</td></tr><tr><td>Tipo documental</td><td>Qual a especialização da espécie?</td><td>Relatório de fiscalização</td></tr><tr><td>Suporte</td><td>Em que meio há registro?</td><td>Meio eletrônico, mídia de armazenamento</td></tr><tr><td>Formato digital</td><td>Qual a estrutura do arquivo eletrônico?</td><td>PDF</td></tr><tr><td>Natureza do assunto</td><td>Qual o tratamento de acesso aplicável?</td><td>Depende do conteúdo e da norma, não do PDF.</td></tr></tbody></table>
+<p>Exemplos de gêneros: textual (ata), iconográfico (fotografia), cartográfico (mapa), sonoro (áudio), filmográfico/audiovisual (vídeo). A terminologia pode agrupar subgêneros; observe o critério do enunciado. Papel e mídia eletrônica são suportes; PDF não é espécie documental nem torna o conteúdo sigiloso.</p>
+
+<h4>Espécie e tipo documental</h4>
+<p><b>Espécie</b> é a forma do documento: ofício, requerimento, portaria. <b>Tipo</b> é a espécie ligada à atividade que a gerou.</p>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-especie-tipo-mapa.webp" alt="Mapa que separa espécie, como requerimento, de tipo, como requerimento de aposentadoria" loading="lazy"><figcaption>Espécie e tipo · Gerado com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_conc&amp;peca=nc-arq-especie-tipo-mapa-gpt">Ampliar no Estudo Visual</a></figcaption></figure>
 <table class="t"><thead><tr><th>Espécie</th><th>Atividade</th><th>Tipo documental</th></tr></thead><tbody>
 <tr><td>Requerimento</td><td>Aposentadoria</td><td>Requerimento de aposentadoria</td></tr>
-<tr><td>Requerimento</td><td>Férias</td><td>Requerimento de férias</td></tr>
+<tr><td>Ofício</td><td>Solicitar informações</td><td>Ofício de solicitação de informações</td></tr>
 <tr><td>Portaria</td><td>Nomeação</td><td>Portaria de nomeação</td></tr>
 <tr><td>Auto</td><td>Apreensão</td><td>Auto de apreensão</td></tr>
+<tr><td>Alvará</td><td>Soltura</td><td>Alvará de soltura</td></tr>
 </tbody></table>
-<div class="exemplo"><b>Por que a questão está errada?</b> O enunciado chama o requerimento de aposentadoria de espécie. Requerimento é a espécie. Ao indicar aposentadoria, identifica-se a atividade e, portanto, o tipo documental.</div>
-<p><b>Macete:</b> espécie = forma; tipo = espécie contextualizada pela atividade. Um PDF indica formato eletrônico, não espécie.</p>
-<details class="t-quiz"><summary>Ofício de solicitação é espécie ou tipo?</summary><p>Ofício é a espécie. Ofício de solicitação identifica o tipo pela atividade.</p></details>
-<p><small>Referência: Arquivo Nacional, Dicionário Brasileiro de Terminologia Arquivística, 2005.</small></p>
+<p><b>Macete:</b> tipo = espécie + atividade. Se o enunciado só deu a forma, você só tem a espécie.</p>
+<div class="exemplo"><b>Como caiu (CEBRASPE, PC-DF 2025): ERRADO.</b> “Requerimento de aposentadoria é uma espécie documental.” A espécie é requerimento. Com a atividade, virou tipo.</div>
+<div class="exemplo"><b>Como caiu (CEBRASPE, PF 2009): ERRADO.</b> “Ofícios, memorandos, cartas, telegramas e e-mails são tipologias documentais.” O item só lista formas, sem dizer a atividade de cada uma.</div>
+<details class="t-quiz"><summary>Ofício de cobrança é espécie ou tipo?</summary><p>Tipo. Ofício é a espécie, e cobrança é a atividade.</p></details>
 
-<p>Um mesmo documento pode receber várias classificações, cada uma respondendo a uma pergunta diferente. <b>Tipo documental</b> é uma especialização da espécie; associar espécie à atividade é um macete útil, não uma definição universal.</p>
-<table class="t"><thead><tr><th>Critério</th><th>Pergunta</th><th>Relatório de fiscalização criado em PDF</th></tr></thead><tbody><tr><td>Gênero</td><td>Como se apresenta o conteúdo?</td><td>Textual</td></tr><tr><td>Espécie</td><td>Qual a forma documental?</td><td>Relatório</td></tr><tr><td>Tipo documental</td><td>Qual a especialização da espécie?</td><td>Relatório de fiscalização</td></tr><tr><td>Suporte</td><td>Em que meio há registro?</td><td>Meio eletrônico, mídia de armazenamento</td></tr><tr><td>Formato digital</td><td>Qual a estrutura do arquivo eletrônico?</td><td>PDF</td></tr><tr><td>Natureza do assunto</td><td>Qual o tratamento de acesso aplicável?</td><td>Depende do conteúdo e da norma, não do PDF.</td></tr></tbody></table>
-<p><b>Tipologia na rotina policial:</b> alvará é espécie; <b>alvará de soltura</b> é tipo documental. Auto é espécie; <b>auto de apreensão</b> é tipo. A pista é o complemento que revela a atividade.</p>
-<p>Exemplos de gêneros: textual (ata), iconográfico (fotografia), cartográfico (mapa), sonoro (áudio), filmográfico/audiovisual (vídeo). A terminologia pode agrupar subgêneros; observe o critério do enunciado. Papel e mídia eletrônica são suportes; PDF não é espécie documental nem torna o conteúdo sigiloso.</p>
+<h4>Caracteres externos do documento</h4>
+<p>São os dados da apresentação do documento, aquilo que se percebe olhando para ele: <b>gênero, suporte, formato e forma</b>.</p>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-caracteres-externos-mapa.webp" alt="Mapa dos caracteres externos: gênero, suporte, formato e forma, com exemplos" loading="lazy"><figcaption>Caracteres externos · Gerado com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_conc&amp;peca=nc-arq-caracteres-externos-mapa-gpt">Ampliar no Estudo Visual</a></figcaption></figure>
+<p><b>Macete GSFF:</b> gênero (textual, sonoro), suporte (papel, mídia), formato (folha, livro), forma (original, cópia, minuta).</p>
+<div class="exemplo"><b>Como caiu (CEBRASPE, PF 2018): ERRADO.</b> O item chamou de caracteres externos o código da série, o destinatário e a tramitação. Esses dados falam da classificação, de quem recebe e do percurso.</div>
+<details class="t-quiz"><summary>O destinatário informa o suporte?</summary><p>Não. Destinatário é a quem o documento se dirige. Suporte é o meio de registro.</p></details>
+<h4>Natureza do assunto: ostensivo ou sigiloso</h4>
 <h3>4. Funções arquivísticas e base normativa</h3>
 
 <h4>As sete funções de Rousseau e Couture</h4>
@@ -164,7 +146,7 @@ export const ARQ_FUNDAMENTOS_TEORIA = `
 <details class="t-quiz"><summary>Um inventário que informa datas, conteúdo e localização é qual função?</summary><p>Descrição arquivística. O inventário representa o acervo e orienta sua recuperação.</p></details>
 <p><small>Referências: <a href="https://www.apers.rs.gov.br/projeto-descricao-arquivistica">Arquivo Público do RS — descrição arquivística</a>; <a href="https://repositorio.unesp.br/server/api/core/bitstreams/5cf54191-b643-443e-a3f8-25cb8202a6fc/content">UNESP — discussão da abordagem integrada</a>.</small></p>
 
-<p>Na tradição didática, as funções incluem produção, aquisição, classificação, avaliação, descrição, preservação e difusão. Classificar organiza; avaliar determina valores, prazos e destinação; descrever oferece identificação e recuperação; preservar protege; difundir amplia o acesso permitido. Não confunda essas funções com as fases do ciclo documental.</p>
+<p>Não confunda as sete funções com as fases do ciclo documental. A base legal que vale saber:</p>
 <table class="t"><thead><tr><th>Referência</th><th>O que estudar</th></tr></thead><tbody><tr><td>Lei 8.159/1991, arts. 1º a 3º</td><td>Proteção, definição de arquivo e gestão documental.</td></tr><tr><td>Lei 8.159/1991, art. 26</td><td>CONARQ define a política nacional de arquivos.</td></tr><tr><td>Decreto 4.073/2002, arts. 10 a 12</td><td>SINAR implementa a política nacional; CONARQ é seu órgão central; Arquivo Nacional integra o sistema.</td></tr></tbody></table>
 <h3>5. Aplicação guiada e pegadinhas</h3>
 <div class="exemplo"><b>Caso fictício:</b> dois órgãos guardam documentos sobre a mesma fiscalização no mesmo prédio. Uma fotografia foi recebida pelo órgão A como anexo do relatório, enquanto o órgão B mantém outra via de um ofício relacionado.</div>
