@@ -14,17 +14,10 @@
 .tpn-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .tpn-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: .78rem; color: var(--muted-foreground); }
 .tpn-legend li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; background: var(--muted-foreground); }
-.tpn-legend [data-k="ok"]::before { background: #16a34a; }
-.tpn-legend [data-k="erro"]::before { background: #dc2626; }
-.tpn-legend [data-k="skip"]::before { background: #d97706; }
 .tpn-auto { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: .78rem; color: var(--muted-foreground); cursor: pointer; }
 .tpn-chips { display: flex; flex-wrap: wrap; gap: 4px; }
 html body .tpn-chip { width: 30px; height: 30px; padding: 0; border-radius: 8px; border: 1px solid var(--border); background: var(--background); color: var(--muted-foreground); font-size: .72rem; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: transform .15s ease, border-color .15s ease; }
 html body .tpn-chip:hover { border-color: var(--tp); }
-html body .tpn-chip[data-s="ok"] { background: color-mix(in srgb, #16a34a 20%, var(--background)); border-color: #16a34a; color: var(--foreground); }
-html body .tpn-chip[data-s="erro"] { background: color-mix(in srgb, #dc2626 18%, var(--background)); border-color: #dc2626; color: var(--foreground); }
-html body .tpn-chip[data-s="skip"] { background: color-mix(in srgb, #d97706 16%, var(--background)); border-color: #d97706; color: var(--foreground); }
-html body .tpn-chip[data-now="true"] { outline: 2px solid var(--tp); outline-offset: 1px; transform: translateY(-1px); }
 .tpn-q { display: grid; gap: 10px; min-width: 0; position: relative; }
 .tpn-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; font-size: .75rem; color: var(--muted-foreground); }
 .tpn-base { padding: 10px 12px; border-radius: 10px; border-inline-start: 3px solid #3b6fd6; background: color-mix(in srgb, #3b6fd6 8%, var(--background)); font-size: .92rem; line-height: 1.55; white-space: pre-line; overflow-wrap: break-word; text-align: left; text-wrap: pretty; hyphens: none; }

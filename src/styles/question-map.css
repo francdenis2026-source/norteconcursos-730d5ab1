@@ -1,0 +1,58 @@
+/* Mapa de questões: azul = certa, âmbar = errada, violeta tracejado = pulada, claro = questão aberta. */
+.tpn { --ok: #1d5fd1; --erro: #a85d00; --skip: #7c3aed; }
+html.dark .tpn { --ok: #6ea8fe; --erro: #f5b14c; --skip: #b9a3ff; }
+
+.tpn-legend [data-k="ok"]::before { background: var(--ok); }
+.tpn-legend [data-k="erro"]::before { background: var(--erro); }
+.tpn-legend [data-k="skip"]::before { background: none; border: 1.5px dashed var(--skip); }
+
+html body .tpn .tpn-chips .tpn-chip { display: grid; place-items: center; text-align: center; line-height: 1; border: 1px solid transparent; background: color-mix(in srgb, var(--foreground) 7%, transparent); color: var(--muted-foreground); }
+html body .tpn .tpn-chips .tpn-chip:hover { border-color: var(--foreground); color: var(--foreground); }
+html body .tpn .tpn-chips .tpn-chip:focus-visible { outline: 2px solid var(--foreground); outline-offset: 1px; }
+html body .tpn .tpn-chips .tpn-chip[data-s="ok"] { background: color-mix(in srgb, var(--ok) 24%, var(--card)); color: var(--foreground); }
+html body .tpn .tpn-chips .tpn-chip[data-s="erro"] { background: color-mix(in srgb, var(--erro) 26%, var(--card)); border-color: var(--erro); color: var(--foreground); }
+html body .tpn .tpn-chips .tpn-chip[data-s="skip"] { background: none; border: 1.5px dashed var(--skip); color: var(--foreground); }
+html body .tpn .tpn-chips .tpn-chip[data-now="true"] { background: var(--foreground); border-color: var(--foreground); color: var(--background); font-weight: 800; }
+
+/* Treino da aula: as 50 questões cabem na lateral, sem rolar. O mapa vem antes da legenda e dos controles. */
+html body .ir-train .tpn-side { gap: .5rem; scrollbar-width: thin; }
+html body .ir-train :is(.tpn-head, .tpn-tools, .tpn-map, .tpn-bar) { flex: none; }
+html body .ir-train .tpn-map { order: 1; border: 0; padding: 0; }
+html body .ir-train .tpn-tools { order: 2; gap: .375rem; }
+html body .ir-train .qcrowd { order: 3; }
+html body .ir-train .tpn-head { gap: .375rem; justify-content: stretch; }
+html body .ir-train .tpn-head h3 { font-size: .9375rem; line-height: 1.3; }
+html body .ir-train .tpn-stats { width: 100%; justify-self: stretch; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+html body .ir-train .tpn-stats div { display: flex; align-items: baseline; justify-content: space-between; gap: .375rem; padding: .25rem .5rem; border-radius: 6px; }
+html body .ir-train .tpn-stats dt { font-size: .75rem; }
+html body .ir-train .tpn-legend { gap: .125rem .5rem; }
+html body .ir-train .tpn-auto { margin: 0; justify-self: start; }
+html body .ir-train .tpn-map summary { padding-block: .125rem; font-size: .8125rem; }
+html body .ir-train .tpn-map .tpn-chips { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; padding-top: .375rem; }
+html body .ir-train .tpn-map .tpn-chips .tpn-chip { width: 100%; min-width: 0; min-height: 0; height: clamp(1.5rem, 3.7dvh, 2.125rem); border-radius: 6px; font-size: .75rem; }
+html body .ir-train .qcrowd { gap: .375rem; padding: .5rem .625rem; }
+html body .ir-train .qcrowd dl { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: .5rem; }
+html body .ir-train .qcrowd dl div { display: grid; justify-content: start; gap: 0; }
+html body .ir-train .qcrowd dt { font-size: .75rem; gap: .25rem; }
+html body .ir-train .qcrowd dt svg { width: 12px; height: 12px; }
+html body .ir-train .qcrowd dd small { min-width: 0; }
+
+@media (min-width: 761px) {
+  html body .ir-train > .tpn { grid-template-columns: 17.5rem minmax(0, 1fr); }
+  html body .ir-train .tpn-side .tpn-auto { min-height: 1.5rem !important; padding-block: 0 !important; }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  html body .ir-train > .tpn { grid-template-columns: 14.5rem minmax(0, 1fr); }
+  html body .ir-train .tpn-stats div { display: grid; }
+  html body .ir-train .tpn-map .tpn-chips { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+/* Tela baixa: some o que já está dito em outro lugar do painel. */
+@media (min-width: 761px) and (max-height: 720px) {
+  html body .ir-train .tpn-side { gap: .375rem; padding-block: .5rem; }
+  html body .ir-train :is(.tpn-head h3, .qcrowd p) { display: none; }
+}
+@media (max-width: 760px) {
+  html body .ir-train .tpn-head { grid-template-columns: minmax(0, 1fr); }
+  html body .ir-train .tpn-map .tpn-chips { gap: 4px; }
+  html body .ir-train .tpn-map .tpn-chips .tpn-chip { height: 2.5rem; font-size: .8125rem; }
+}

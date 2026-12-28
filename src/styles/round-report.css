@@ -1,6 +1,6 @@
 /* Alunos nesta questão (rodapé do painel lateral) e fim de rodada. */
-.qcrowd, .rr { --ok: #15803d; --erro: #c62828; --skip: #b45309; --time: var(--primary); }
-html.dark :is(.qcrowd, .rr) { --ok: #4ade80; --erro: #f87171; --skip: #fbbf24; }
+/* --ok, --erro e --skip vêm de question-map.css, para o painel inteiro usar as mesmas cores. */
+.qcrowd, .rr { --time: var(--primary); }
 :is(.qcrowd, .rr) [data-k="ok"] { --t: var(--ok); }
 :is(.qcrowd, .rr) [data-k="erro"] { --t: var(--erro); }
 :is(.qcrowd, .rr) [data-k="skip"] { --t: var(--skip); }

@@ -31,6 +31,7 @@ import { planNextRound } from "@/lib/nextRound";
 import { setStudyPaused } from "@/lib/studyClock";
 import type { PanelResumeInfo } from "@/lib/sessionResume";
 import "@/styles/topic-panel.css";
+import "@/styles/question-map.css";
 import "@/styles/training-pause.css";
 
 const EMPTY_QUESTIONS: Question[] = [];
@@ -378,7 +379,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
         <button type="button" className="tpn-ghost" data-renew={canRenew || undefined} onClick={newPanel} disabled={!canRenew} title="Liberada 10 segundos depois que você responde ou pula todas as questões desta rodada"><RefreshCw aria-hidden="true" /> {renewText}</button>
       </div>
 
-      {desk?.compact ? <details className="tpn-map"><summary>Mapa de questões · {index + 1}/{list.length}</summary>{chips}</details> : chips}
+      {desk?.compact ? <details className="tpn-map" open><summary>Mapa de questões · {index + 1}/{list.length}</summary>{chips}</details> : chips}
       {!showReport && <QuestionCrowd questionId={q.id} source={q.source} answered={!!past} />}
 
       </div>
