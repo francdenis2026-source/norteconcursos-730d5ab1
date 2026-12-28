@@ -176,6 +176,19 @@ export const ARQ_GESTAO_TEORIA = `
 <p>O art. 3º da Lei 8.159/1991 situa o arquivamento da gestão nas fases corrente e intermediária, visando à eliminação ou ao recolhimento para guarda permanente. A eliminação de documentos públicos exige autorização e procedimentos aplicáveis.</p>
 <p><b>Comparação com as três idades:</b> corrente, intermediária e permanente descrevem a situação de uso e guarda. Na classificação didática das fases da gestão, distinguem-se produção, utilização e destinação. O item 118 da prova de Escrivão da PF de 2025 empregou a expressão “fases da gestão” para as três idades e recebeu E no gabarito. A terminologia varia entre autores, por isso observe o contexto e a definição adotada.</p>
 <p><small>Fonte legal: <a href="https://www.planalto.gov.br/ccivil_03/leis/l8159.htm">Lei 8.159/1991, art. 3º</a>. Arte gerada com GPT para Norte Concursos.</small></p>
+
+<h3>Método numérico dígito-terminal de pares</h3>
+<p>É uma forma de ordenar documentos identificados por números. Em uma representação com seis algarismos, separe o número em três pares e compare os grupos da direita para a esquerda. A chave primária é o último par, a secundária é o par central e a terciária é o primeiro par. A ordem dos algarismos dentro de cada par permanece igual.</p>
+<table class="t"><thead><tr><th>Documento</th><th>Primária</th><th>Secundária</th><th>Terciária</th></tr></thead><tbody>
+<tr><td>83-19-42</td><td>42</td><td>19</td><td>83</td></tr>
+<tr><td>12-20-42</td><td>42</td><td>20</td><td>12</td></tr>
+<tr><td>07-19-42</td><td>42</td><td>19</td><td>07</td></tr></tbody></table>
+<p><b>Como ordenar:</b> compare primeiro a chave primária. Se houver empate, compare a secundária. Se ambas forem iguais, compare a terciária. Em ordem crescente, os exemplos ficam 07-19-42, 83-19-42 e 12-20-42. Um documento 60-01-43 vem depois dos três porque 43 é maior que 42.</p>
+<p><b>Zeros à esquerda:</b> para representar 41.054 com seis algarismos, escreva 04-10-54. A primária é 54, a secundária é 10 e a terciária é 04. Os zeros completam a representação dos grupos.</p>
+<p><b>Aplicação:</b> um arquivo com grande volume de pastas numeradas pode agrupá-las pelo par final. A disposição física depende do sistema adotado. O método facilita a distribuição das pastas e pode reduzir erros de arquivamento. A leitura exige treinamento e a localização pelo nome pode depender de índice remissivo.</p>
+<details class="t-quiz"><summary>Exercício resolvido — entre 25-08-31 e 04-09-31, qual pasta vem primeiro na ordem crescente?</summary><p><b>25-08-31.</b> As primárias empatam em 31. A secundária 08 vem antes de 09. A chave terciária só decide se as duas anteriores empatarem.</p></details>
+<figure><img src="/media/visuais/arquivologia/gpt-digito-terminal-pares-20261228.svg" alt="Exemplo ilustrado de chaves 42, 19 e 83 e ordenação de pastas" loading="lazy"/><figcaption>Arte gerada com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_gest&amp;peca=gpt-arq-digito-terminal-pares-20261228">Abrir no Estudo Visual</a></figcaption></figure>
+<p><small>Referência didática · <a href="https://proedu.rnp.br/bitstream/handle/123456789/670/2a_disciplina_-_Gestao_de_Documentos_e_Arquivistica.pdf?isAllowed=y&amp;sequence=1#page=56">Rede e-Tec Brasil, Gestão de Documentos e Arquivística, aula 14, seção 14.2</a>. Edital PC-AC 2026, Arquivologia 3.4.</small></p>
 `;
 
 const base = { area: "arquivologia", topic: "arq_gest", generatedWith: "gpt" } as const;

@@ -372,6 +372,7 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "generatedWith": "gpt"
   },
   ...ARQ_GESTAO_COMPLEMENTOS,
+  {"id":"gpt-arq-digito-terminal-pares-20261228","kind":"comparativo","title":"Dígito-terminal de pares — chaves e ordenação","area":"arquivologia","topic":"arq_gest","sub":"3.4 Métodos de arquivamento","image":"/media/visuais/arquivologia/gpt-digito-terminal-pares-20261228.svg","generatedWith":"gpt","alt":"Leitura de 83-19-42: primária 42, secundária 19, terciária 83. Exemplos de desempate.","caption":"Compare os pares da direita para a esquerda, preservando os algarismos de cada par.","order":92},
   {
     "id": "nc-arq-pcac-pres-caderno",
     "kind": "caderno",
