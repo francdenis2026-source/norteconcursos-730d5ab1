@@ -1,3 +1,4 @@
+import * as sharedQuestionFormat from "../src/lib/questionFormat.ts";
 import * as sharedSubjects from "../src/lib/subjects.ts";
 import * as sharedTaxonomy from "../src/lib/filterTaxonomy.ts";
 import test from 'node:test';
@@ -53,7 +54,7 @@ test('Legal highlights preserve source characters, classify full expressions and
  assert.equal(legalTextParts('indolores').some(p=>p.kind),false);
  assert.ok(legalTextParts('reiteradamente ou não').some(p=>p.text==='reiteradamente ou não'&&p.kind==='exception'));
  const highlights=load('src/lib/legalHighlights.ts');
- const sourceUrls=load('src/lib/studySourceUrl.ts',{'./questionFormat':load('src/lib/questionFormat.ts')});
+ const sourceUrls=load('src/lib/studySourceUrl.ts',{'./questionFormat':sharedQuestionFormat});
  const markdown=load('src/components/library/Markdown.tsx',{'@/components/questions/StrikeButton':strikeStub,'./GlossaryText':glossaryStub,'@/lib/studySourceUrl':sourceUrls,'@/components/library/StudyPriorityBadges':{StudyPriorityBadges:()=>null}});
  const refText={LegalRefText:({text})=>React.createElement(React.Fragment,null,text)};
  const reading=load('src/components/library/LegalStudyReading.tsx',{'@/lib/legalHighlights':highlights,'./Markdown':markdown,'./LegalRefText':refText,'./GlossaryText':glossaryStub,'@/lib/legalRefs':load('src/lib/legalRefs.ts')});
