@@ -414,7 +414,6 @@ html body:has(.pnl[data-view="lesson"] .ir-reader) .floating-schedule:not([data-
 /* Mobile/tablet preserve the app's own nav, with a bounded reading viewport. */
 @media (max-width: 1000px) {
   html.pnl-lock body .pnl[data-view="lesson"] { position: static; inset: auto; padding: 0; min-height: 0; height: var(--ir-available, calc(100dvh - 8rem)); background: var(--background); }
-  html.pnl-lock body:has(.floating-schedule[data-docked="true"]) .pnl[data-view="lesson"] { height: calc(var(--ir-available, calc(100dvh - 8rem)) - 34px); }
   .ir-command { padding: .375rem; gap: .375rem; }
   .ir-identity { flex-basis: 100%; }
   .ir-actions { flex: 1 1 100%; justify-content: start; }

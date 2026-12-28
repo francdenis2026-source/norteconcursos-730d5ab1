@@ -167,8 +167,13 @@ function TopicStudy({ entry, row, tierLabel, stats, disc, subject, origin, userI
       const viewport = window.visualViewport;
       const bottom = (viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight);
       const navVisible = nav && nav.getClientRects().length && getComputedStyle(nav).display !== "none";
-      const limit = navVisible ? Math.min(bottom, nav.getBoundingClientRect().top) : bottom;
-      panel.style.setProperty("--ir-available", `${Math.max(180, Math.floor(limit - panel.getBoundingClientRect().top))}px`);
+      // A faixa "volta em…" (agendamento fixado) também ocupa a base: a leitura precisa parar acima dela.
+      const docked = document.querySelector<HTMLElement>('.floating-schedule[data-docked="true"]');
+      const dockedTop = docked?.getClientRects().length ? docked.getBoundingClientRect().top : Infinity;
+      const limit = Math.min(bottom, navVisible ? nav.getBoundingClientRect().top : Infinity, dockedTop);
+      const next = `${Math.max(180, Math.floor(limit - panel.getBoundingClientRect().top))}px`;
+      // Só grava quando a altura muda de fato: regravar a cada evento mexia no tamanho do painel à toa.
+      if (panel.style.getPropertyValue("--ir-available") !== next) panel.style.setProperty("--ir-available", next);
     };
     dashboard?.scrollTo({ top: 0 });
     resize();
@@ -176,7 +181,6 @@ function TopicStudy({ entry, row, tierLabel, stats, disc, subject, origin, userI
     const late = [400, 1200, 2400].map(ms => window.setTimeout(resize, ms));
     const observer = new ResizeObserver(resize);
     if (nav) observer.observe(nav);
-    if (topbar) observer.observe(topbar);
     window.addEventListener("resize", resize);
     window.visualViewport?.addEventListener("resize", resize);
     return () => {
