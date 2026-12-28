@@ -41,6 +41,38 @@ const AUTO_DELAY_MS = 1100;
 const REST_SECONDS = 10;
 type Option = { letter: Answer; text: string };
 
+type Grid = { intro: string[]; head: string[]; rows: string[][] };
+
+/** Lê a tabela transcrita com "|". Só vale se todas as linhas tiverem as mesmas colunas; senão, fica a imagem ou o texto. */
+function supportTable(base: string): Grid | null {
+  const lines = base.split("\n").map((line) => line.trim()).filter(Boolean);
+  const first = lines.findIndex((line) => line.includes(" | "));
+  const cells = lines.slice(first).map((line) => line.split(" | ").map((cell) => cell.trim()));
+  const [head, ...rows] = cells;
+  if (first < 0 || !head || !rows.length || rows.some((row) => row.length !== head.length)) return null;
+  return { intro: lines.slice(0, first), head, rows };
+}
+
+function SupportTable({ intro, head, rows }: Grid) {
+  return (
+    <div className="tpn-grid">
+      {intro.length > 0 && <p>{intro.map((line) => <span key={line}>{line}</span>)}</p>}
+      <table>
+        <thead><tr>{head.map((cell) => <th key={cell} scope="col">{cell}</th>)}</tr></thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row[0]}>
+              {row.map((cell, i) => i === 0
+                ? <th key={head[i]} scope="row">{cell}</th>
+                : <td key={head[i]} data-label={head[i]}>{cell.split("; ").map((part) => <span key={part}>{part}</span>)}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function optionsOf(q: Question): { stem: string; base: string; options: Option[] } {
   const parsed = parseQuestion(q.text);
   if (parsed.options.length) return { stem: parsed.stem, base: parsed.base, options: parsed.options };
@@ -339,6 +371,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   }
   // Tabela transcrita com "|": abre só quando o aluno pede, e a imagem da prova, quando existe, vale no lugar da transcrição.
   const table = view.base.split("\n").filter((line) => line.split(" | ").length > 2).length > 1;
+  const grid = table ? supportTable(view.base) : null;
   const figures = Array.from(images, ([url, description]) => (
     <a key={url} href={url} target="_blank" rel="noopener noreferrer">
       <img src={url} alt={table ? tidyText(view.base) : description} style={{ maxWidth: "100%", height: "auto" }} />
@@ -443,7 +476,8 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
           {table ? (
             <details className="tpn-table" key={id}>
               <summary>Ver a tabela da questão</summary>
-              {figures.length ? figures : <div className="tpn-base">{tidyText(view.base)}</div>}
+              {grid ? <SupportTable {...grid} /> : figures.length ? figures : <div className="tpn-base">{tidyText(view.base)}</div>}
+              {grid && Array.from(images.keys(), (url) => <a key={url} className="tpn-original" href={url} target="_blank" rel="noopener noreferrer">Ver a imagem original da prova</a>)}
             </details>
           ) : figures}
           <div className="tpn-opts" role="group" aria-label="Alternativas">
