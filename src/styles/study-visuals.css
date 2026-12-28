@@ -36,6 +36,7 @@ html body li > details.info > div p:last-child { margin: 0 !important; }
 @media print { li > details.info { display: none !important; } }
 
 .arq-study-figure { max-width: 52rem; margin: 1.25rem auto; }
+.arq-study-figure.is-poster { max-width: 36rem; }
 .arq-study-figure img { display: block; width: 100%; height: auto; border-radius: .75rem; border: 1px solid var(--border, #cbd5e1); }
 .arq-study-figure figcaption { font-size: .85rem; margin-top: .5rem; }
 .arq-study-figure a { text-decoration: underline; }
