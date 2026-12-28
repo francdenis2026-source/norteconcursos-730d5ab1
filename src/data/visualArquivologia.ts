@@ -6,6 +6,20 @@ import { ARQ_PRESERVACAO_COMPLEMENTOS } from "./arquivologiaPreservacao.ts";
 
 /** Conteúdo original PC-AC, alinhado aos seis blocos do edital. */
 export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
+  {
+  "id": "nc-arq-caracteristicas-questao-postit-gpt",
+  "kind": "postit",
+  "title": "Post-it: identificar características arquivísticas",
+  "area": "arquivologia",
+  "topic": "arq_conc",
+  "sub": "Conceitos fundamentais",
+  "image": "/media/visuais/arquivologia/nc-arq-caracteristicas-questao-postit.webp",
+  "alt": "Resposta E: organicidade, unicidade, naturalidade, autenticidade e imparcialidade.",
+  "caption": "Identifique os cinco atributos e descarte características de outros tipos de acervo.",
+  "signedImage": true,
+  "generatedWith": "gpt",
+  "order": 3
+},
   ...([
   {
     "id": "nc-arq-caracteristicas-ilustrado-mapa-gpt",

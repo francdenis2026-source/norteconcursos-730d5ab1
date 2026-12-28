@@ -16,6 +16,18 @@ export const ARQ_FUNDAMENTOS_TEORIA = `
 <table class="t"><thead><tr><th>Acervo</th><th>Forma de constituição típica</th><th>Exemplo</th></tr></thead><tbody><tr><td>Arquivo</td><td>Produção e recebimento no curso de atividades</td><td>Processos de uma instituição</td></tr><tr><td>Biblioteca</td><td>Seleção de obras para acesso e leitura</td><td>Livros de consulta</td></tr><tr><td>Museu</td><td>Acervo selecionado para preservação, estudo e comunicação</td><td>Objetos históricos e exposição</td></tr><tr><td>Coleção</td><td>Reunião intencional por tema ou interesse</td><td>Fotografias reunidas por colecionador</td></tr></tbody></table>
 <p>É a <b>forma de acumulação e o contexto</b>, não o tipo físico do item, que distingue os acervos. Um jornal reunido por um colecionador integra uma coleção; o mesmo jornal recebido e mantido como parte de um processo pode integrar o arquivo.</p>
 <h4>Características dos documentos de arquivo — revisão ilustrada</h4>
+
+<div class="exemplo"><b>Questão comentada — conjunto de características arquivísticas</b>
+<p>O enunciado fala de documentos produzidos e acumulados durante as atividades de uma pessoa ou instituição. A pista central é o vínculo com a atividade e com o conjunto documental. A alternativa E reúne organicidade, unicidade, naturalidade, autenticidade e imparcialidade.</p></div>
+<table class="t"><thead><tr><th>Alternativa</th><th>Como analisar</th></tr></thead><tbody>
+<tr><td>A</td><td>Classificação e indexação são procedimentos de organização e recuperação. Autoria e citação podem ocorrer em diversos documentos. A lista não reúne os atributos arquivísticos pedidos.</td></tr>
+<tr><td>B</td><td>Periodicidade, atualidade e noticiabilidade remetem à produção jornalística. Documentos de arquivo não precisam ter circulação pública ampla.</td></tr>
+<tr><td>C</td><td>Materialidade e valor estético podem caracterizar objetos de museu. Esses aspectos não definem o conjunto de atributos arquivísticos.</td></tr>
+<tr><td>D</td><td>Edição, publicação e ISBN relacionam-se à identificação e circulação de publicações. Documentos de arquivo não dependem de ISBN.</td></tr>
+<tr><td>E</td><td>Organicidade liga documentos; unicidade indica posição singular; naturalidade explica a acumulação; autenticidade envolve identidade e integridade; imparcialidade refere-se ao registro da atividade.</td></tr>
+</tbody></table>
+<p><b>Teste de compreensão.</b> Um despacho autêntico contém um erro de data. Ele deixa de ser autêntico? Não necessariamente. Identidade e integridade são verificadas por evidências. A exatidão do conteúdo é uma questão distinta.</p>
+
 <p>Um documento de arquivo é produzido ou recebido no curso de uma atividade e mantido como registro ou referência. Seu contexto explica por que ele existe. O mapa e os post-its do Estudo Visual ajudam a distinguir as características abaixo.</p>
 <table class="t"><thead><tr><th>Característica</th><th>Como entender</th><th>Exemplo e cuidado</th></tr></thead><tbody>
 <tr><td>Organicidade</td><td>Relações entre documentos decorrentes das atividades.</td><td>Pedido e decisão no mesmo processo. Mesmo assunto, sozinho, não prova vínculo.</td></tr>
