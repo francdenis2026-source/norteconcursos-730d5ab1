@@ -8,6 +8,36 @@ import { ARQ_PRESERVACAO_COMPLEMENTOS } from "./arquivologiaPreservacao.ts";
 export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
   ...([
   {
+    "id": "nc-arq-funcoes-rousseau-mapa-gpt",
+    "kind": "esquema",
+    "title": "Mapa mental: funções arquivísticas",
+    "image": "/media/visuais/arquivologia/nc-arq-funcoes-rousseau-mapa.webp",
+    "alt": "Produção, aquisição, classificação, avaliação, conservação, descrição e difusão.",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Funções arquivísticas",
+    "caption": "Produção, aquisição, classificação, avaliação, conservação, descrição e difusão.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 1
+  },
+  {
+    "id": "nc-arq-descricao-permanente-postit-gpt",
+    "kind": "postit",
+    "title": "Post-it: descrição nos arquivos permanentes",
+    "image": "/media/visuais/arquivologia/nc-arq-descricao-permanente-postit.webp",
+    "alt": "Descrição identifica e contextualiza documentos e facilita a pesquisa. Gabarito D.",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Funções arquivísticas",
+    "caption": "Descrição identifica e contextualiza documentos e facilita a pesquisa. Gabarito D.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 2
+  }
+] as VisualCard[]),
+  ...([
+  {
     "id": "nc-arq-reversibilidade-mapa-gpt",
     "kind": "esquema",
     "title": "Mapa mental: reversibilidade",

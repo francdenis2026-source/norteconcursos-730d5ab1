@@ -426,6 +426,15 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
             <div className="tpn-feedback" data-ok={past.isCorrect} role="status">
               <strong>{past.isCorrect ? "Resposta correta" : `Você marcou ${past.selected} · gabarito ${q.answer}`}</strong>
               {q.explanation?.trim() ? <p>{q.explanation}</p> : null}
+              {q.id === "ab2b155f-ee47-46d1-830d-271be7b7d47e" ? (
+                <section className="mt-3" aria-label="Comentário didático">
+                  <h4 className="font-semibold">Comentário didático — D, descrição</h4>
+                  <p><b>O que pede?</b> Identificar a função típica dos arquivos permanentes.</p>
+                  <p><b>Como funciona?</b> A descrição identifica e contextualiza o acervo. Guias e inventários ajudam o pesquisador a localizar e compreender os documentos.</p>
+                  <p><b>Por que as outras não?</b> Avaliação define prazos e destino. Criação e produção tratam da elaboração. Classificação organiza por funções e atividades. A descrição pode ocorrer em outras fases.</p>
+                  <details><summary className="cursor-pointer">Ver post-it ilustrado</summary><img src="/media/visuais/arquivologia/nc-arq-descricao-permanente-postit.webp" alt="Post-it sobre descrição arquivística" className="mt-2 max-h-[32rem] w-full object-contain" /></details>
+                </section>
+              ) : null}
               {q.id === "8bd6bf68-a0f2-4b9b-8570-16a9818531cb" ? (
                 <section className="mt-3" aria-label="Comentário didático">
                   <h4 className="font-semibold">Comentário didático — gabarito E</h4>

@@ -134,6 +134,24 @@ export const ARQ_FUNDAMENTOS_TEORIA = `
 <p><b>Tipologia na rotina policial:</b> alvará é espécie; <b>alvará de soltura</b> é tipo documental. Auto é espécie; <b>auto de apreensão</b> é tipo. A pista é o complemento que revela a atividade.</p>
 <p>Exemplos de gêneros: textual (ata), iconográfico (fotografia), cartográfico (mapa), sonoro (áudio), filmográfico/audiovisual (vídeo). A terminologia pode agrupar subgêneros; observe o critério do enunciado. Papel e mídia eletrônica são suportes; PDF não é espécie documental nem torna o conteúdo sigiloso.</p>
 <h3>4. Funções arquivísticas e base normativa</h3>
+
+<h4>As sete funções de Rousseau e Couture</h4>
+<p>As funções são grupos de atividades técnicas que ajudam a produzir, organizar, preservar e disponibilizar documentos. Imagine a documentação de uma delegacia ao longo de sua existência. Cada função responde a uma necessidade diferente.</p>
+<table class="t"><thead><tr><th>Função</th><th>O que faz</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td>Produção / criação</td><td>Orienta a criação e o controle de documentos necessários.</td><td>Padronizar o formulário de ocorrência.</td></tr>
+<tr><td>Aquisição</td><td>Trata do ingresso de documentos sob responsabilidade do arquivo.</td><td>Receber acervo recolhido ou doado conforme critérios.</td></tr>
+<tr><td>Classificação</td><td>Organiza documentos segundo funções e atividades.</td><td>Vincular processos à classe correspondente.</td></tr>
+<tr><td>Avaliação</td><td>Identifica valores, prazos e destinação.</td><td>Definir guarda e eliminação ou preservação permanente.</td></tr>
+<tr><td>Conservação / preservação</td><td>Protege os documentos e suas condições de uso.</td><td>Controlar umidade e preservar arquivos digitais.</td></tr>
+<tr><td>Descrição</td><td>Representa o contexto, conteúdo e estrutura para identificar e localizar.</td><td>Elaborar guia ou inventário do acervo.</td></tr>
+<tr><td>Difusão</td><td>Promove a divulgação e o acesso autorizado.</td><td>Organizar exposição sobre a história institucional.</td></tr>
+</tbody></table>
+<div class="exemplo"><b>Por que a resposta é D?</b> Um pesquisador procura processos antigos de uma delegacia. Um inventário descreve o conjunto, suas datas, contexto e referências de localização. Elaborar essa representação é descrição. Ela é típica dos arquivos permanentes pela recuperação do acervo de guarda permanente. Pode ser feita também em outras fases.</div>
+<p><b>Elimine as alternativas.</b> A avaliação define prazos e destinação. B e E tratam de criação e produção. C classifica segundo funções e atividades. D descreve para identificar, contextualizar e localizar.</p>
+<p><b>Atenção à abordagem.</b> Rousseau e Couture tratam as funções de modo integrado ao ciclo documental. A expressão “típica” indica destaque, não exclusividade. A descrição pode começar antes da guarda permanente.</p>
+<details class="t-quiz"><summary>Um inventário que informa datas, conteúdo e localização é qual função?</summary><p>Descrição arquivística. O inventário representa o acervo e orienta sua recuperação.</p></details>
+<p><small>Referências: <a href="https://www.apers.rs.gov.br/projeto-descricao-arquivistica">Arquivo Público do RS — descrição arquivística</a>; <a href="https://repositorio.unesp.br/server/api/core/bitstreams/5cf54191-b643-443e-a3f8-25cb8202a6fc/content">UNESP — discussão da abordagem integrada</a>.</small></p>
+
 <p>Na tradição didática, as funções incluem produção, aquisição, classificação, avaliação, descrição, preservação e difusão. Classificar organiza; avaliar determina valores, prazos e destinação; descrever oferece identificação e recuperação; preservar protege; difundir amplia o acesso permitido. Não confunda essas funções com as fases do ciclo documental.</p>
 <table class="t"><thead><tr><th>Referência</th><th>O que estudar</th></tr></thead><tbody><tr><td>Lei 8.159/1991, arts. 1º a 3º</td><td>Proteção, definição de arquivo e gestão documental.</td></tr><tr><td>Lei 8.159/1991, art. 26</td><td>CONARQ define a política nacional de arquivos.</td></tr><tr><td>Decreto 4.073/2002, arts. 10 a 12</td><td>SINAR implementa a política nacional; CONARQ é seu órgão central; Arquivo Nacional integra o sistema.</td></tr></tbody></table>
 <h3>5. Aplicação guiada e pegadinhas</h3>
