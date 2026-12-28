@@ -18,6 +18,7 @@ import {
   type Answer,
   type Question,
   isEligibleQuestion,
+  isPlaceholderExplanation,
   normalizeDifficulty,
   parseBasis,
   parseQuestion,
@@ -758,6 +759,23 @@ export async function hydrateQuestionTexts(questions: Question[]): Promise<Quest
       }
     }
   });
+  // A mesma questão pode ter o comentário na cópia de board_exam_questions (mesmo id) e só a nota
+  // interna de importação aqui: nesse caso, vale o comentário.
+  const noted = [...patched].filter(([key, patch]) => key.startsWith("official_exam_questions:") && isPlaceholderExplanation(patch.explanation ?? ""));
+  if (noted.length) {
+    const ids = noted.map(([key]) => key.slice(key.indexOf(":") + 1));
+    const comments = new Map<string, string>();
+    const batches = Array.from({ length: Math.ceil(ids.length / 200) }, (_, i) => ids.slice(i * 200, (i + 1) * 200));
+    await eachLimited(batches, 6, async (batch) => {
+      const { data } = await supabase.from("board_exam_questions").select("id,explanation").in("id", batch)
+        .not("explanation", "is", null).abortSignal(AbortSignal.timeout(10000));
+      for (const row of data ?? []) if (row.explanation?.trim()) comments.set(row.id, row.explanation);
+    });
+    for (const [key, patch] of noted) {
+      const comment = comments.get(key.slice(key.indexOf(":") + 1));
+      if (comment) patch.explanation = comment;
+    }
+  }
   if (!patched.size) return questions;
   return questions.map((q) => {
     const patch = q.table ? patched.get(`${q.table}:${q.id}`) : undefined;

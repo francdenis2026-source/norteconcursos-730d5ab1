@@ -69,7 +69,6 @@ import {
   questionAnswerLabel,
   questionAnswers,
   DIFFICULTY_LABEL,
-  isPlaceholderExplanation,
   parseQuestion,
   shuffled,
   splitExplanation,
@@ -1763,7 +1762,7 @@ function QuestionTrainerBody() {
             <BookOpenCheck aria-hidden="true" />
             <span>{answered ? "Estudar" : "Teoria"}</span>
           </button>
-          {answered && !isPlaceholderExplanation(explanation.main) && (
+          {answered && (
             <button
               type="button"
               className="qf-tool"

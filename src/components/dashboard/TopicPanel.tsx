@@ -18,7 +18,7 @@ import { isStoredQuestionFigureUrl, extractQuestionIllustrations } from "@/lib/q
 import { questionIdentity } from "@/lib/questionIdentity";
 import { questionTopic } from "@/lib/filterTaxonomy";
 import { originOf } from "@/lib/investigatorCatalog";
-import { parseQuestion, type Answer, type Question } from "@/lib/questionFormat";
+import { isPlaceholderExplanation, parseQuestion, type Answer, type Question } from "@/lib/questionFormat";
 import { insertTrainerAnswer, type TrainerAnswerRow } from "@/lib/trainerAnswerQueue";
 import { recordQuestionSkip } from "@/lib/questionSkips";
 import { StrikeButton, StrikeSummary } from "@/components/questions/StrikeButton";
@@ -501,7 +501,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
           {past ? (
             <div className="tpn-feedback" data-ok={past.isCorrect} role="status">
               <strong>{past.isCorrect ? "Resposta correta" : `Você marcou ${past.selected} · gabarito ${q.answer}`}</strong>
-              {q.explanation?.trim() ? <p>{q.explanation}</p> : null}
+              {q.explanation?.trim() ? <p>{isPlaceholderExplanation(q.explanation) ? "O comentário desta questão está em elaboração. O gabarito é o definitivo da banca." : q.explanation}</p> : null}
               {q.id === "ab2b155f-ee47-46d1-830d-271be7b7d47e" ? (
                 <section className="mt-3" aria-label="Comentário didático">
                   <h4 className="font-semibold">Comentário didático — D, descrição</h4>
