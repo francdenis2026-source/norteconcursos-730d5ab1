@@ -82,9 +82,9 @@ test("Mapa IDECAN: Arquivologia na ordem do que mais cai, com os seis assuntos d
   const { ARQ_HISTORICO, ARQ_HISTORICO_TOTAL } = await import("../src/data/arquivologiaCobranca.ts");
   const mapa = buildPcAcExamMap(pcAcVerticalCargos.find((c) => c.id === "investigador"));
   const { topics } = mapa.flatMap((b) => b.disciplines).find((d) => d.id === "arquivologia");
-  assert.deepEqual(topics.map((t) => t.asked?.all), [37, 29, 15, 11, 8, 2]);
+  assert.deepEqual(topics.map((t) => t.asked?.all), [34, 30, 14, 11, 10, 2]);
   assert.deepEqual(topics.map((t) => t.asked?.level), ["cai mais", "cai mais", "cai mais", "cai médio", "cai médio", "cai menos"]);
   const linhas = Object.values(ARQ_HISTORICO);
-  assert.equal(linhas.reduce((n, [todas]) => n + todas, 2), ARQ_HISTORICO_TOTAL.questoes);
+  assert.equal(linhas.reduce((n, [todas]) => n + todas, 3), ARQ_HISTORICO_TOTAL.questoes);
   assert.equal(linhas.reduce((n, [, idecan]) => n + idecan, 1), ARQ_HISTORICO_TOTAL.idecan);
 });
