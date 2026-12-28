@@ -237,9 +237,10 @@ export function PracticeSession({ questions, userId, materialId, authoredKey, ma
         { letter: "E" as const, text: "Errado" },
       ];
   const labelFor = (answer: Answer) => (hasOptions ? `Alternativa ${answer}` : answer === "C" ? "Certo" : "Errado");
-  const picked = answers[index];
-  const isCorrect = picked === q.answer;
   const past = pastOf(q);
+  // Questão já respondida antes: mostra a resposta anterior e não deixa responder de novo.
+  const picked = answers[index] ?? past?.selected;
+  const isCorrect = picked === q.answer;
   return (
     <div className="min-w-0 space-y-4 border-t pt-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
@@ -251,7 +252,7 @@ export function PracticeSession({ questions, userId, materialId, authoredKey, ma
       <p role="timer" className="text-sm tabular-nums text-muted-foreground">Tempo: {answerClock.seconds}s{!picked && answerClock.remaining > 0 ? ` · Leia por mais ${answerClock.remaining}s` : ""}</p>
       {past && (
         <p className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground" role="note">
-          <AnsweredTag past={past} /> Você já respondeu esta questão. Pode refazer para treinar, mas só a primeira tentativa conta no desempenho e no ranking.
+          <AnsweredTag past={past} /> Você já respondeu esta questão. Não responda de novo: veja a sua resposta e a explicação abaixo.
         </p>
       )}
       <DidacticSourceNotice provenance={q.didacticProvenance} />
