@@ -79,6 +79,23 @@ export const ARQ_GESTAO_TEORIA = `
 <p><b>Outro exemplo.</b> Um termo de responsabilidade por rádio pode integrar a série de controle de materiais, conforme o plano institucional. O plano da instituição define o enquadramento concreto. Não há prazo de guarda universal para todo termo.</p>
 <details class="t-quiz"><summary>Um termo de entrega de computador para uso do servidor indica qual atividade?</summary><p>Controle de bens materiais. Verifique o plano aplicável para identificar a série e os prazos.</p></details>
 <p><small>Exemplo comparativo oficial <a href="https://www.sad.ms.gov.br/wp-content/uploads/2017/11/ResSadSejuspDgpc01.pdf#page=8">Plano da Polícia Civil de MS</a>, que inclui cautela de viaturas em gestão e controle de recursos materiais. O plano de MS serve como exemplo e não estabelece o código da Bahia.</small></p>
+<h4>Taxonomias institucionais e efeitos da classificação</h4>
+<p>Taxonomia institucional é um sistema de categorias usado para organizar informações e orientar seu tratamento. Uma categoria pode influenciar a unidade responsável, o prazo, a visibilidade e a forma de acompanhamento. A dimensão analítica pergunta quais consequências essas escolhas produzem e quais prioridades tornam visíveis.</p>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-taxonomias-ilustrado.webp" alt="Pôster ilustrado sobre categorias e tratamento" loading="lazy"><figcaption>Pôster ilustrado sobre categorias e tratamento · Arte gerada com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_gest&amp;peca=nc-arq-taxonomias-ilustrado">Abrir no Estudo Visual</a></figcaption></figure>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-taxonomias-mapa.svg" alt="Mapa da manifestação à categoria e ao tratamento" loading="lazy"><figcaption>Mapa da manifestação à categoria e ao tratamento · Arte gerada com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_gest&amp;peca=nc-arq-taxonomias-mapa">Abrir no Estudo Visual</a></figcaption></figure>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-taxonomias-postit.svg" alt="Post-it da questão 45" loading="lazy"><figcaption>Post-it da questão 45 · Arte gerada com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_gest&amp;peca=nc-arq-taxonomias-postit">Abrir no Estudo Visual</a></figcaption></figure>
+<div class="exemplo"><b>Exemplo hipotético.</b> Uma pessoa relata possível irregularidade. Se a demanda é registrada como denúncia, pode seguir à unidade competente e receber acesso restrito para proteção. Se for registrada como sugestão, pode seguir outro fluxo. A categorização afeta a atenção institucional e deve ser revista quando inadequada. Os prazos do pôster são ilustrativos, sem valor normativo.</div>
+<p><b>Questão 45 — gabarito cadastrado B.</b> A situação mostra que as categorias influenciam o tratamento e a visibilidade das demandas. A análise identifica relações de poder e prioridades nas escolhas classificatórias. Isso não pressupõe intenção indevida de cada agente.</p>
+<table class="t"><thead><tr><th>Alternativa</th><th>Por que se aplica ou falha</th></tr></thead><tbody>
+<tr><td>A</td><td>Eficiência pode importar, mas o enunciado destaca efeitos sobre visibilidade e tratamento.</td></tr>
+<tr><td>B</td><td>Relaciona categorias, fluxos, prioridades e relações de poder. É a leitura analítica mais diretamente sustentada.</td></tr>
+<tr><td>C</td><td>A categorização não garante neutralização de vieses.</td></tr>
+<tr><td>D</td><td>O diálogo com a sociologia pode existir, mas não explica o efeito concreto descrito.</td></tr>
+<tr><td>E</td><td>Normas podem orientar a classificação, mas o enunciado não demonstra origem em padronização federal.</td></tr>
+</tbody></table>
+<p><b>Macete:</b> categoria → encaminhamento → visibilidade → prioridades. Verifique quais efeitos estão descritos antes de escolher a alternativa.</p>
+<details class="t-quiz"><summary>Uma classificação que restringe acesso é necessariamente abusiva?</summary><p>Não. A restrição pode proteger informações conforme a norma aplicável. O ponto analítico é compreender seus efeitos e justificativas.</p></details>
+<p><small>Referência conceitual <a href="https://mitpress.mit.edu/9780262522953/sorting-things-out/">Bowker e Star, Sorting Things Out, MIT Press</a>. O exemplo é didático.</small></p>
 <h4>Níveis de aplicação de um programa de gestão documental</h4>
 <p>Na síntese de James B. Rhoads para o RAMP/Unesco, os níveis são cumulativos. Eles indicam a abrangência do programa e não correspondem às três idades dos arquivos.</p>
 <table class="t"><thead><tr><th>Nível</th><th>O que acrescenta</th><th>Exemplo</th></tr></thead><tbody>
@@ -142,6 +159,10 @@ export const ARQ_GESTAO_TEORIA = `
 
 const base = { area: "arquivologia", topic: "arq_gest", generatedWith: "gpt" } as const;
 export const ARQ_GESTAO_COMPLEMENTOS: VisualCard[] = [
+  { ...base, id: "nc-arq-taxonomias-ilustrado", kind: "resumo", title: "Pôster: taxonomias institucionais", order: 0, image: "/media/visuais/arquivologia/nc-arq-taxonomias-ilustrado.webp", alt: "Manifestação, categorias e efeitos sobre fluxo e visibilidade.", caption: "Questão 45 · Gabarito cadastrado B. Prazos ilustrativos." },
+  { ...base, id: "nc-arq-taxonomias-mapa", kind: "esquema", title: "Mapa: taxonomias e tratamento institucional", order: 0, image: "/media/visuais/arquivologia/nc-arq-taxonomias-mapa.svg", alt: "Relação entre categorias, fluxos, acesso e prioridades." },
+  { ...base, id: "nc-arq-taxonomias-postit", kind: "postit", title: "Post-it: taxonomias e relações de poder", order: 0, image: "/media/visuais/arquivologia/nc-arq-taxonomias-postit.svg", alt: "Comparação das alternativas da questão 45." },
+
   { ...base, id: "nc-arq-metodos-classificacao-ilustrado", kind: "resumo", title: "Resumo ilustrado: métodos de classificação", order: 0, image: "/media/visuais/arquivologia/nc-arq-metodos-classificacao-ilustrado.webp", alt: "Pasta de férias, setores e calendário de concessão ilustram assunto, estrutura e função.", caption: "Questão 42 · F–V–V · Gabarito cadastrado A · Arte gerada com GPT." },
   { ...base, id: "nc-arq-cautela-serie-ilustrado", kind: "resumo", title: "Resumo ilustrado: cautela de equipamento", order: 0, image: "/media/visuais/arquivologia/nc-arq-cautela-serie-ilustrado.webp", alt: "Colete, termo e inventário ilustram gestão de recursos materiais.", caption: "Questão 43 · Gabarito cadastrado C · Arte gerada com GPT." },
   { ...base, id: "nc-arq-cautela-serie-mapa", kind: "esquema", title: "Mapa: termo de responsabilidade e série documental", order: 0, image: "/media/visuais/arquivologia/nc-arq-cautela-serie-mapa.svg", alt: "Da atividade de entrega do bem à série de gestão de recursos materiais.", caption: "Atividade → documento → série." },
