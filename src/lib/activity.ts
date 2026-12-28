@@ -53,6 +53,9 @@ function subscribePlayers() {
   if (typeof document === "undefined") return;
   document.querySelectorAll<HTMLIFrameElement>("iframe").forEach((frame) => {
     if (!/youtube(-nocookie)?\.com/.test(frame.src)) return;
+    // Player criado pela API do YouTube (tem widgetid): ela já pede os avisos com o número dele.
+    // Pedir de novo com outro número desvia as respostas, e a aula perde o botão de pausar.
+    if (/[?&]widgetid=/.test(frame.src)) return;
     try {
       frame.contentWindow?.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), new URL(frame.src).origin);
     } catch {

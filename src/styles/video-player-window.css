@@ -59,3 +59,13 @@ html:root body .vp .vp2:is(:fullscreen, [data-display="expanded"]) > .vp2__bar {
   .vp .vp2__buttons { justify-content: center; }
   .vp .vp2__btn { height: 2.75rem; min-width: 2.75rem; }
 }
+/* Tela cheia no celular: duas linhas baixas de botões, sem sobra, para cobrir menos o vídeo. */
+@media (max-width: 1100px) {
+  html:root body .vp .vp2[data-display]:is(:fullscreen, [data-display="expanded"]):not([data-native]) .vp2__buttons { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: .35rem !important; }
+  html:root body .vp .vp2[data-display]:is(:fullscreen, [data-display="expanded"]):not([data-native]) .vp2__group { display: grid !important; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: .35rem !important; }
+  html:root body .vp .vp2[data-display]:is(:fullscreen, [data-display="expanded"]):not([data-native]) .vp2__btn { width: 100% !important; min-width: 0 !important; height: 2.75rem !important; min-height: 0 !important; padding: 0 .3rem !important; }
+  html:root body .vp .vp2[data-display]:is(:fullscreen, [data-display="expanded"]):not([data-native]) .vp2__btn:is(.vp2__btn--violet) { display: none !important; }
+}
+@media (max-width: 1100px) and (orientation: landscape) {
+  html:root body .vp .vp2[data-display]:is(:fullscreen, [data-display="expanded"]):not([data-native]) .vp2__buttons { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}

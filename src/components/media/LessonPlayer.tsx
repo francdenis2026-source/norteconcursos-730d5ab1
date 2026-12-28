@@ -125,7 +125,8 @@ export function LessonPlayer({
   const expanded = display !== "normal";
   /** Tela cheia: os controles somem após 3 s de reprodução sem interação, deixando só o vídeo. */
   const [quiet, setQuiet] = useState(false);
-  const wakingTap = useRef(false);
+  const quietRef = useRef(false);
+  const touchTap = useRef<"show" | "hide" | null>(null);
   const [thumbFailed, setThumbFailed] = useState(false);
   const [note, setNote] = useState("");
   const playlist = isPlaylistId(source.id);
@@ -169,27 +170,29 @@ export function LessonPlayer({
     };
   }, []);
   useEffect(() => setThumbFailed(false), [source.id]);
+  // Carregando um trecho também é "rodando": o botão continua sendo o de pausar.
+  const running = ready && (status === "playing" || status === "loading");
+  const hideControls = (hidden: boolean) => { quietRef.current = hidden; setQuiet(hidden); };
   useEffect(() => {
     const element = shell.current;
-    setQuiet(false);
-    if (!element || !expanded || native || status !== "playing") return;
+    hideControls(false);
+    touchTap.current = null;
+    if (!element || !expanded || native || !ready) return;
     let timer = 0;
-    let hidden = false;
     const arm = () => {
       window.clearTimeout(timer);
+      if (!running) return;
       timer = window.setTimeout(() => {
         // Com o mouse parado sobre a barra, ou arrastando a posição, os controles continuam à mostra.
         if (seeking.current || (window.matchMedia("(hover: hover)").matches && element.querySelector(".vp2__bar:hover"))) return arm();
-        hidden = true;
-        setQuiet(true);
+        hideControls(true);
       }, 3000);
     };
     const wake = (event: Event) => {
-      // No toque, o primeiro toque só revela os controles; não pausa a aula.
-      if (event.type === "pointerdown") wakingTap.current = hidden && (event as PointerEvent).pointerType === "touch";
+      // No toque, a tela só mostra ou esconde os controles; quem pausa é o botão.
+      if (event.type === "pointerdown") touchTap.current = (event as PointerEvent).pointerType !== "touch" ? null : quietRef.current ? "show" : "hide";
       else if (event.type === "pointermove" && (event as PointerEvent).pointerType === "touch") return;
-      hidden = false;
-      setQuiet(false);
+      hideControls(false);
       arm();
     };
     const events = ["pointermove", "pointerdown", "focusin"] as const;
@@ -201,7 +204,7 @@ export function LessonPlayer({
       for (const name of events) element.removeEventListener(name, wake);
       document.removeEventListener("keydown", wake);
     };
-  }, [expanded, native, status]);
+  }, [expanded, native, ready, running]);
 
   useEffect(() => {
     if (!started || native || source.embeddable === false || !mount.current) {
@@ -465,7 +468,6 @@ export function LessonPlayer({
   const showPoster = (!native && (!started || blocked)) || unavailable;
   const progress = duration > 0 ? Math.min(100, (position / duration) * 100) : 0;
   const poster = !playlist && !thumbFailed ? `https://i.ytimg.com/vi/${encodeURIComponent(source.id)}/hqdefault.jpg` : "";
-  const playing = status === "playing";
 
   return (
     <div className="vp2" ref={shell} data-status={status} data-native={native || undefined} data-display={display} data-quiet={quiet || undefined}
@@ -489,7 +491,12 @@ export function LessonPlayer({
             referrerPolicy="strict-origin-when-cross-origin"
           />
         )}
-        {!native && started && !blocked && ready && <button type="button" className="vp2__tap" tabIndex={-1} aria-label={playing ? "Pausar aula" : "Reproduzir aula"} onClick={() => { if (wakingTap.current) wakingTap.current = false; else toggle(); }} />}
+        {!native && started && !blocked && ready && <button type="button" className="vp2__tap" tabIndex={-1} aria-label={running ? "Pausar aula" : "Reproduzir aula"} onClick={() => {
+          const tap = touchTap.current;
+          touchTap.current = null;
+          if (!expanded || !tap) toggle();
+          else if (tap === "hide") hideControls(true);
+        }} />}
         {showPoster && (
           <div className="vp2__poster">
             {poster && <img src={poster} alt="" onError={() => setThumbFailed(true)} />}
@@ -559,12 +566,12 @@ export function LessonPlayer({
             <button
               type="button"
               className="vp2__btn vp2__btn--play"
-              aria-label={playing ? "Pausar aula" : "Reproduzir aula"}
-              title={playing ? "Pausar (K)" : "Reproduzir (K)"}
+              aria-label={running ? "Pausar aula" : "Reproduzir aula"}
+              title={running ? "Pausar (K)" : "Reproduzir (K)"}
               disabled={unavailable || (started && !ready && status !== "error")}
               onClick={toggle}
             >
-              {playing ? <Pause size={22} fill="currentColor" aria-hidden="true" /> : <Play size={22} fill="currentColor" aria-hidden="true" />}
+              {running ? <Pause size={22} fill="currentColor" aria-hidden="true" /> : <Play size={22} fill="currentColor" aria-hidden="true" />}
             </button>
             <button type="button" className="vp2__btn vp2__btn--indigo" aria-label="Avançar 10 segundos" title="Avançar 10 s (L)" disabled={!ready} onClick={() => seekBy(10)}>
               <b>10</b> <RotateCw size={18} aria-hidden="true" />

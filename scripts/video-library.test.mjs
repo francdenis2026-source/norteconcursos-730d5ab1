@@ -100,3 +100,11 @@ test("every topic is reachable from a single menu on desktop", () => {
   assert.match(workspace, /<Select value=\{topicFilter\} onValueChange=\{chooseTopic\}>/);
   assert.doesNotMatch(workspace, /vl__topics/);
 });
+
+test("o contador de estudo não desvia os avisos do player do YouTube", () => {
+  const ler = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8");
+  assert.match(ler("src/lib/activity.ts"), /widgetid=\/\.test\(frame\.src\)\) return;[\s\S]*event: "listening"/);
+  const player = ler("src/components/media/LessonPlayer.tsx");
+  assert.match(player, /running \? <Pause/);
+  assert.match(player, /tap === "hide"\) hideControls\(true\)/);
+});
