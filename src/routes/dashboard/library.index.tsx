@@ -12,6 +12,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { disciplineTheme, themeStyle } from "@/lib/disciplineTheme";
 import { createFileRoute, Link, redirect } from "@tanstack/react-router";
 import { panelOnlyLink } from "@/lib/panelOnly";
+import { ESTUDO_PCAC_INDEX } from "@/data/estudoPcAcIndex";
 import {
   ArrowRight,
   BookMarked,
@@ -103,6 +104,12 @@ export const Route = createFileRoute("/dashboard/library/")({
   }),
   head: () => ({ meta: [{ title: "Biblioteca | Norte Concurso" }] }),
 });
+
+/** Arquivologia não tem material próprio aqui: aparece na lista e abre as aulas do Painel do Investigador. */
+const PANEL_SUBJECT = "Arquivologia";
+const PANEL_LESSONS = ESTUDO_PCAC_INDEX["arquivologia"] ?? [];
+const plain = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const PANEL_TEXT = plain([PANEL_SUBJECT, ...PANEL_LESSONS.map((l) => l.title)].join(" "));
 
 function LibraryIndex() {
   const { user, isLoading: authLoading } = useAuthStatus();
@@ -304,18 +311,20 @@ function LibraryIndex() {
     // Matérias que só têm roteiro de aulas também aparecem, desde que nada esteja filtrado.
     const known = new Set(list.map((shelf) => shelf.name));
     const untouched = !query.trim() && topic === "all" && contest === "all";
-    return untouched
-      ? [...list, ...unifiedSubjects.filter((s) => !known.has(s.name)).map((s) => ({ name: s.name, laws: [], materials: [] }))]
-          .sort((a, b) => (lawsOnly ? 0 : a.name.localeCompare(b.name, "pt-BR")))
-      : list;
-  }, [visible, courses.data, unifiedSubjects, query, topic, contest, lawsOnly]);
+    const inPanel = !lawsOnly && area === "all" && law === "all" && topic === "all" && contest === "all" && PANEL_TEXT.includes(plain(query))
+      ? [{ name: PANEL_SUBJECT, laws: [], materials: [] }] : [];
+    if (!untouched) return [...inPanel, ...list];
+    return [...list, ...inPanel, ...unifiedSubjects.filter((s) => !known.has(s.name)).map((s) => ({ name: s.name, laws: [], materials: [] }))]
+          .sort((a, b) => (lawsOnly ? 0 : a.name.localeCompare(b.name, "pt-BR")));
+  }, [visible, courses.data, unifiedSubjects, query, topic, contest, law, area, lawsOnly]);
   const lessons = useMemo(
     () =>
-      new Map(
-        unifiedSubjects.flatMap(({ name, course }) =>
-          course ? [[name, { count: course.lessons.length, titles: course.lessons.map((l) => l.title) }] as const] : [],
+      new Map<string, { count: number; titles: string[]; panel?: { d: string; ids: string[] } }>([
+        [PANEL_SUBJECT, { count: PANEL_LESSONS.length, titles: PANEL_LESSONS.map((l) => l.title), panel: { d: "arquivologia", ids: PANEL_LESSONS.map((l) => l.id) } }],
+        ...unifiedSubjects.flatMap(({ name, course }) =>
+          course ? [[name, { count: course.lessons.length, titles: course.lessons.map((l) => l.title) }] as [string, { count: number; titles: string[] }]] : [],
         ),
-      ),
+      ]),
     [unifiedSubjects],
   );
   const subjectItems = items.filter((item) => !focused || libraryDiscipline(item) === discipline);

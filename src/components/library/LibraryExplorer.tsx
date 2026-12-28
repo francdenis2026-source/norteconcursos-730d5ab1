@@ -2,7 +2,7 @@ import { RailHead, useRail } from "@/components/library/RailHead";
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
-  ArrowLeft, ArrowRight, BookOpenText, Brain, Building2, Calculator, Car, Check, ChevronDown, ChevronRight, ExternalLink, FileText,
+  Archive, ArrowLeft, ArrowRight, BookOpenText, Brain, Building2, Calculator, Car, Check, ChevronDown, ChevronRight, ExternalLink, FileText,
   Fingerprint, Gavel, GraduationCap, HandHeart, Hand, Landmark, Layers, ListChecks, LockKeyhole, MapPin, Monitor, Route as RouteIcon,
   RotateCcw, Scale, Search, SearchX, ShieldAlert, ShieldCheck, SlidersHorizontal, TrafficCone, Users, X, type LucideIcon,
 } from "lucide-react";
@@ -23,7 +23,7 @@ const ICONS: [RegExp, LucideIcon][] = [
   [/uso da força/i, Hand], [/pensões|previd/i, HandHeart], [/penal/i, Gavel], [/polícia federal/i, ShieldCheck],
   [/dados pessoais|LGPD|digital/i, LockKeyhole], [/criminal[ií]stica|forense|legal/i, Fingerprint], [/constitucional/i, Landmark],
   [/administra/i, Building2], [/inform[aá]tica|tecnologia/i, Monitor], [/l[oó]gico|matem/i, Brain], [/cont[aá]b|estat/i, Calculator],
-  [/acre|geografia/i, MapPin], [/portugu/i, BookOpenText],
+  [/arquivologia/i, Archive], [/acre|geografia/i, MapPin], [/portugu/i, BookOpenText],
 ];
 const iconFor = (name: string) => ICONS.find(([re]) => re.test(name))?.[1] ?? Layers;
 /** Nomes curtos na lista de matérias; o título completo aparece ao abrir. */
@@ -42,7 +42,8 @@ const plural = (n: number, one: string, many: string) => `${n.toLocaleString("pt
 /** A letra inicial maiúscula dos capítulos vem do texto oficial, todo em maiúsculas. */
 const chapterName = (title: string) => (title === title.toUpperCase() ? title.charAt(0) + title.slice(1).toLowerCase() : title);
 
-type Lessons = { count: number; titles: string[] };
+/** `panel`: as aulas ficam no Painel do Investigador, fonte única da matéria; cada título abre a sua. */
+type Lessons = { count: number; titles: string[]; panel?: { d: string; ids: string[] } };
 export type LibraryExplorerProps = {
   collection: "laws" | "subjects";
   onCollection: (value: "laws" | "subjects") => void;
@@ -220,7 +221,7 @@ export function LibraryExplorer(p: LibraryExplorerProps) {
                     </button>
                     {open && (
                       <ul>
-                        {s.rows.map((r) => row(r.name, shortName(r.name), r.laws.length + r.materials.length, iconFor(r.name)))}
+                        {s.rows.map((r) => row(r.name, shortName(r.name), r.laws.length + r.materials.length || (p.lessons?.get(r.name)?.count ?? 0), iconFor(r.name)))}
                         {s.id === "leis" && guides > 0 && row("#contran", "Resoluções do CONTRAN", guides, TrafficCone)}
                       </ul>
                     )}
@@ -299,14 +300,18 @@ export function LibraryExplorer(p: LibraryExplorerProps) {
                         <>
                           <h3>Roteiro de aulas</h3>
                           <ol className="lx-index">
-                            {lesson.titles.map((title) => (
-                              <li key={title}><button type="button" onClick={() => p.onSubject(shelf.name)}><span>{title.replace(/^\d+\s*[·.-]\s*/, "")}</span><ChevronRight aria-hidden="true" /></button></li>
+                            {lesson.titles.map((title, i) => (
+                              <li key={title}>{lesson.panel
+                                ? <Link to="/dashboard/painel-investigador" search={{ d: lesson.panel.d, a: lesson.panel.ids[i] } as never}><span>{title}</span><ChevronRight aria-hidden="true" /></Link>
+                                : <button type="button" onClick={() => p.onSubject(shelf.name)}><span>{title.replace(/^\d+\s*[·.-]\s*/, "")}</span><ChevronRight aria-hidden="true" /></button>}</li>
                             ))}
                           </ol>
                         </>
                       )}
                       <div className="lx-acts">
-                        <button type="button" onClick={() => p.onSubject(shelf.name)}><GraduationCap aria-hidden="true" /> {lesson ? "Abrir o roteiro" : "Ver a matéria completa"}</button>
+                        {lesson?.panel
+                          ? <Link to="/dashboard/painel-investigador" search={{ d: lesson.panel.d } as never} className="lx-go"><GraduationCap aria-hidden="true" /> Abrir a disciplina</Link>
+                          : <button type="button" onClick={() => p.onSubject(shelf.name)}><GraduationCap aria-hidden="true" /> {lesson ? "Abrir o roteiro" : "Ver a matéria completa"}</button>}
                         <Link to="/dashboard/errors"><RotateCcw aria-hidden="true" /> Rever meus erros</Link>
                       </div>
                     </section>
