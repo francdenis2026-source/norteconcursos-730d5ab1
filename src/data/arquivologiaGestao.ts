@@ -37,6 +37,7 @@ export const ARQ_GESTAO_TEORIA = `
 <details class="t-quiz"><summary>Uma lista 001, 002, 003 prova que há classes e subclasses?</summary><p>Não. A numeração pode ser apenas sequencial. É preciso identificar a relação de subordinação entre níveis.</p></details>
 <p><small>Fonte técnica: <a href="https://www.gov.br/arquivonacional/pt-br/servicos/gestao-de-documentos/orientacao-tecnica-1/codigo-de-classificacao-e-tabela-de-temporalidade-e-destinacao-de-documentos-de-arquivo/procedimentos_preliminares_elaboracao_ccd_ttdd_atividades_fim_an.pdf#page=4">Arquivo Nacional, procedimentos para elaboração do código de classificação</a>.</small></p>
 <h4>Critérios de classificação: setor, atividade e assunto</h4>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-metodos-classificacao-ilustrado.webp" alt="Ilustração de assunto, estrutura e função com exemplo de férias" loading="lazy"><figcaption>Resumo ilustrado · Arte gerada com GPT</figcaption></figure>
 <figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-metodos-classificacao-mapa.svg" alt="Mapa dos métodos de classificação" loading="lazy"><figcaption>Mapa dos métodos de classificação · Arte gerada com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_gest&amp;peca=nc-arq-metodos-classificacao-mapa">Abrir no Estudo Visual</a></figcaption></figure>
 <figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-metodos-classificacao-postit.svg" alt="Post-it da questão F–V–V" loading="lazy"><figcaption>Post-it da questão F–V–V · Arte gerada com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_gest&amp;peca=nc-arq-metodos-classificacao-postit">Abrir no Estudo Visual</a></figcaption></figure>
 <p><b>Como pensar na prova.</b> Classificar é situar um documento em um plano para recuperar seu contexto. O critério pode privilegiar o tema, a unidade produtora ou a função que gerou o documento. A distinção importa quando a organização muda.</p>
@@ -62,6 +63,22 @@ export const ARQ_GESTAO_TEORIA = `
 <details class="t-quiz"><summary>Se o setor muda de nome, mas a atividade de pagar servidores continua, qual critério tende a permanecer estável?</summary><p>O funcional. A função e a atividade podem permanecer apesar da mudança no organograma.</p></details>
 <p><small>Referência técnica: Arquivo Nacional, Orientações para o estudo de funções. Exemplos didáticos autorais.</small></p>
 
+<h4>Série documental: termo de responsabilidade por bem</h4>
+<p>Uma série reúne documentos produzidos de modo recorrente no exercício de uma atividade. Para identificar a série, descubra qual atividade gerou o documento. O nome do formulário e o local em que ele circula podem ser insuficientes.</p>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-cautela-serie-ilustrado.webp" alt="Colete, termo de responsabilidade e inventário ilustram a gestão de materiais" loading="lazy"><figcaption>Cautela de equipamento · Arte gerada com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_gest&amp;peca=nc-arq-cautela-serie-mapa">Abrir mapa no Estudo Visual</a></figcaption></figure>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-cautela-serie-mapa.svg" alt="Mapa da atividade de entrega do bem à série de gestão de recursos materiais" loading="lazy"><figcaption>Mapa de identificação da série</figcaption></figure>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-cautela-serie-postit.svg" alt="Post-it comparando as cinco alternativas da questão" loading="lazy"><figcaption>Post-it da questão 43 · Arte gerada com GPT</figcaption></figure>
+<div class="exemplo"><b>Questão 43 — resposta cadastrada C.</b> O servidor recebe um bem da instituição e assume o compromisso de conservá-lo e devolvê-lo. O termo permite controlar a entrega e a responsabilidade pelo recurso material. A custódia citada na alternativa E se refere a pessoas no contexto de carceragem. A palavra “guarda” também pode significar conservação de um bem.</div>
+<table class="t"><thead><tr><th>Alternativa</th><th>Como distinguir</th></tr></thead><tbody>
+<tr><td>A · Gestão operacional</td><td>Apoia a operação policial, mas o termo registra o controle do bem.</td></tr>
+<tr><td>B · Procedimentos jurídicos</td><td>O enunciado não descreve um procedimento jurídico.</td></tr>
+<tr><td>C · Recursos materiais</td><td>Controla a entrega, identificação e devolução do equipamento.</td></tr>
+<tr><td>D · Disciplina</td><td>Não há apuração de infração funcional descrita.</td></tr>
+<tr><td>E · Custódia e carceragem</td><td>A guarda recai sobre o equipamento, não sobre uma pessoa custodiada.</td></tr>
+</tbody></table>
+<p><b>Outro exemplo.</b> Um termo de responsabilidade por rádio pode integrar a série de controle de materiais, conforme o plano institucional. O plano da instituição define o enquadramento concreto. Não há prazo de guarda universal para todo termo.</p>
+<details class="t-quiz"><summary>Um termo de entrega de computador para uso do servidor indica qual atividade?</summary><p>Controle de bens materiais. Verifique o plano aplicável para identificar a série e os prazos.</p></details>
+<p><small>Exemplo comparativo oficial <a href="https://www.sad.ms.gov.br/wp-content/uploads/2017/11/ResSadSejuspDgpc01.pdf#page=8">Plano da Polícia Civil de MS</a>, que inclui cautela de viaturas em gestão e controle de recursos materiais. O plano de MS serve como exemplo e não estabelece o código da Bahia.</small></p>
 <h4>Níveis de aplicação de um programa de gestão documental</h4>
 <p>Na síntese de James B. Rhoads para o RAMP/Unesco, os níveis são cumulativos. Eles indicam a abrangência do programa e não correspondem às três idades dos arquivos.</p>
 <table class="t"><thead><tr><th>Nível</th><th>O que acrescenta</th><th>Exemplo</th></tr></thead><tbody>
@@ -125,6 +142,11 @@ export const ARQ_GESTAO_TEORIA = `
 
 const base = { area: "arquivologia", topic: "arq_gest", generatedWith: "gpt" } as const;
 export const ARQ_GESTAO_COMPLEMENTOS: VisualCard[] = [
+  { ...base, id: "nc-arq-metodos-classificacao-ilustrado", kind: "resumo", title: "Resumo ilustrado: métodos de classificação", order: 0, image: "/media/visuais/arquivologia/nc-arq-metodos-classificacao-ilustrado.webp", alt: "Pasta de férias, setores e calendário de concessão ilustram assunto, estrutura e função.", caption: "Questão 42 · F–V–V · Gabarito cadastrado A · Arte gerada com GPT." },
+  { ...base, id: "nc-arq-cautela-serie-ilustrado", kind: "resumo", title: "Resumo ilustrado: cautela de equipamento", order: 0, image: "/media/visuais/arquivologia/nc-arq-cautela-serie-ilustrado.webp", alt: "Colete, termo e inventário ilustram gestão de recursos materiais.", caption: "Questão 43 · Gabarito cadastrado C · Arte gerada com GPT." },
+  { ...base, id: "nc-arq-cautela-serie-mapa", kind: "esquema", title: "Mapa: termo de responsabilidade e série documental", order: 0, image: "/media/visuais/arquivologia/nc-arq-cautela-serie-mapa.svg", alt: "Da atividade de entrega do bem à série de gestão de recursos materiais.", caption: "Atividade → documento → série." },
+  { ...base, id: "nc-arq-cautela-serie-postit", kind: "postit", title: "Post-it: cautela de equipamento", order: 0, image: "/media/visuais/arquivologia/nc-arq-cautela-serie-postit.svg", alt: "Comparação das alternativas C e E e demais opções.", caption: "Questão 43 · Cadastrada C. Guarda de bem difere de carceragem." },
+
   { ...base, id: "nc-arq-metodos-classificacao-mapa", kind: "esquema", title: "Mapa mental: métodos de classificação", order: 0, image: "/media/visuais/arquivologia/nc-arq-metodos-classificacao-mapa.svg", alt: "Comparação visual dos critérios por assunto, estrutura e função.", caption: "Tema, unidade e atividade geradora." },
   { ...base, id: "nc-arq-metodos-classificacao-postit", kind: "postit", title: "Post-it: métodos de classificação, F–V–V", order: 0, image: "/media/visuais/arquivologia/nc-arq-metodos-classificacao-postit.svg", alt: "Justificativa dos três itens e resposta A.", caption: "Questão 42: F–V–V, gabarito cadastrado A." },
 
