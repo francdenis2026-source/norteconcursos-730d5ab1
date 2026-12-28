@@ -305,15 +305,17 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
                   <ul>
                     {topic.subtopics.map((s) => (
                       <li key={s.name} data-study={s.done >= s.total ? "done" : s.done ? "doing" : "new"}>
-                        <span>
-                          <b>{s.name.replace(/^Arquivologia:\s*/i, "")}</b>
-                          <small>{num(s.total)} {s.total === 1 ? "questão" : "questões"} · {s.done ? `${num(s.done)} respondidas, ${pct(s.right, s.done)}% de acerto` : "nenhuma respondida"}</small>
-                        </span>
-                        <Meter value={s.done} max={s.total} />
+                        <Link to="/dashboard/painel-investigador" search={{ d: disc.id, a: topic.id, v: "treino", sub: s.name } as never}>
+                          <span>
+                            <b>{s.name.replace(/^Arquivologia:\s*/i, "")}</b>
+                            <small>{num(s.total)} {s.total === 1 ? "questão" : "questões"} · {s.done ? `${num(s.done)} respondidas, ${pct(s.right, s.done)}% de acerto` : "nenhuma respondida"}</small>
+                          </span>
+                          <Meter value={s.done} max={s.total} />
+                        </Link>
                       </li>
                     ))}
                   </ul>
-                  <p className="iv-note">O treino ainda mistura os subtemas. Esta lista mostra quantas questões há em cada um e quanto você já acertou.</p>
+                  <p className="iv-note">Toque em um subtema para treinar só as questões dele.</p>
                 </section>
               )}
               <div className="dk-cols" data-single={own ? undefined : ""}>

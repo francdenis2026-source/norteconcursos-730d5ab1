@@ -93,11 +93,13 @@ function totals(pool: Question[]) {
   return { idecan, outras, autorais };
 }
 
-/** Questões do assunto agrupadas pelo subtema que a própria questão declara (ex.: "protocolo", "temporalidade"). */
+/** Subtema declarado pela questão (ex.: "Arquivologia: protocolo e controle da tramitação"). */
+const subtopicName = (q: Question) => q.testedTopic || q.subtopic || "Sem subtema";
+/** Questões do assunto agrupadas pelo subtema que a própria questão declara. */
 function subtopicsOf(items: Question[], answer: (q: Question) => boolean | undefined) {
   const map = new Map<string, { name: string; total: number; done: number; right: number }>();
   for (const q of items) {
-    const name = q.testedTopic || q.subtopic || "Sem subtema";
+    const name = subtopicName(q);
     const s = map.get(name) ?? { name, total: 0, done: 0, right: 0 };
     s.total++;
     const a = answer(q);
@@ -135,11 +137,12 @@ function StudyPool({ items, origin, subject, row, userId, desk }: {
 }
 
 /** Passo 3: duas telas. A teoria, em partes, e o painel de treino, que guarda a questão aberta durante a consulta. */
-function TopicStudy({ entry, row, tierLabel, stats, disc, subject, origin, userId, syncing, training, part }: {
+function TopicStudy({ entry, row, tierLabel, stats, disc, subject, origin, userId, syncing, training, part, subtopic }: {
   entry: DeskDiscipline; row: Sub; tierLabel: string; stats: { done: number | null; right: number | null }; disc: { id: string; key: string; lid: string };
-  subject: string; origin: Origin; userId: string; syncing: boolean; training: boolean; part: number;
+  subject: string; origin: Origin; userId: string; syncing: boolean; training: boolean; part: number; subtopic?: string | undefined;
 }) {
   const navigate = useNavigate();
+  const pool = useMemo(() => (subtopic ? row.items.filter((q) => subtopicName(q) === subtopic) : row.items), [row.items, subtopic]);
   const parts = useMemo(() => (row.lesson?.teoria ? splitTheory(lessonHtml(row.lesson)) : []), [row.lesson]);
   const [asked, setAsked] = useState<number | null>(null);
   const workspace = useRef<HTMLElement>(null);
@@ -208,13 +211,13 @@ function TopicStudy({ entry, row, tierLabel, stats, disc, subject, origin, userI
             <Link className="ir-control ir-icon" to="/dashboard/painel-investigador" search={{ d: disc.id } as never} aria-label="Voltar aos assuntos" title="Voltar aos assuntos"><ArrowLeft aria-hidden="true" /></Link>
             <div><small>{subject}</small><h1>{row.text}</h1></div>
           </div>
-          <span className="ir-training-count">{num(row.items.length)} questões · {origins[origin]}</span>
+          <span className="ir-training-count">{subtopic ? <>{num(pool.length)} questões do subtema <b>{subtopic.replace(/^Arquivologia:\s*/i, "")}</b></> : <>{num(row.items.length)} questões</>} · {origins[origin]}</span>
           {parts.length > 0 && <button type="button" className="ir-control" onClick={leave}><BookOpen aria-hidden="true" /> Voltar à aula</button>}
           <PanelTools />
         </header>
         <section className="ir-train" aria-label="Questões do assunto">
           {syncing && !row.items.length ? <TopicPanelLoading title={row.text} text="Preparando as questões…" />
-            : <StudyPool key={origin + ":" + row.id} items={row.items} origin={origin} subject={subject} row={row} userId={userId}
+            : <StudyPool key={origin + ":" + row.id + ":" + (subtopic ?? "")} items={pool} origin={origin} subject={subject} row={row} userId={userId}
                 desk={{ title: row.text, paused: false, back: { to: "/dashboard/painel-investigador", search: { ...search, v: "treino" }, origin }, elsewhere: entry.topics.filter((t) => t.id !== row.id && t.done !== null && t.questions > t.done).map((t) => ({ id: t.id, text: t.text, open: t.questions - t.done! })),
                   onTopic: (id) => void navigate({ to: "/dashboard/painel-investigador", search: (id ? { d: disc.id, a: id, v: "treino" } : {}) as never }),
                   compact: true, onExit: parts.length ? leave : () => void navigate({ to: "/dashboard/painel-investigador", search: { d: disc.id } as never }), ...(parts.length ? { onTheory: consult } : {}) }} />}
@@ -319,7 +322,7 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   return { subs, ...totals(pool) };
 }
 
-export function InvestigadorPanel({ userId, disciplineId, topicId, training = false, part = 0, pieceId }: { userId: string; disciplineId: string | undefined; topicId?: string | undefined; training?: boolean; part?: number; pieceId?: string | undefined }) {
+export function InvestigadorPanel({ userId, disciplineId, topicId, training = false, part = 0, pieceId, subtopic }: { userId: string; disciplineId: string | undefined; topicId?: string | undefined; training?: boolean; part?: number; pieceId?: string | undefined; subtopic?: string | undefined }) {
   const trainer = useQuestionCatalog(userId, true);
   const cargo = pcAcVerticalCargos.find((c) => c.id === "investigador");
   const [origin, setOrigin] = useState<Origin>(() => {
@@ -523,7 +526,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       <div className="pnl" data-view={row ? "lesson" : "steps"}>
         {!row && <Bar crumb={disc.name} />}
         {row ? <TopicStudy key={userId + ":" + disc.id + ":" + row.id} entry={entry} row={row} tierLabel={tierName(row)} stats={entry.topics[at] ?? { done: null, right: null }}
-          disc={{ id: disc.id, key: disc.block.key, lid: disc.lid }} subject={TREINO[disc.lid] ?? disc.name} origin={origin} userId={userId} syncing={syncing} training={training} part={linkedPart >= 0 ? linkedPart : part} />
+          disc={{ id: disc.id, key: disc.block.key, lid: disc.lid }} subject={TREINO[disc.lid] ?? disc.name} origin={origin} userId={userId} syncing={syncing} training={training} part={linkedPart >= 0 ? linkedPart : part} subtopic={subtopic} />
           : <DisciplineContents key={disc.id} disc={entry} block={block} originFilter={filter} syncing={syncing} outline={outline} userId={userId} seen={seen} />}
       </div>
     );
