@@ -44,6 +44,17 @@ export const ARQ_FUNDAMENTOS_TEORIA = `
 <h3>2. Princípios e atributos arquivísticos</h3>
 
 <h4>Ordem original — compreenda o princípio</h4>
+
+<div class="exemplo"><b>Comece pelo conceito.</b> Ordem original é a organização que o produtor deu aos documentos ao trabalhar. Ela mostra quais documentos pertencem a cada atividade ou processo e como se relacionam. A organização pode estar em pastas físicas ou em registros de um sistema.</div>
+<p><b>O que a questão pede?</b> Julgue a frase como definição de preservar a ordem original. Pergunte se toda disposição física de um momento anterior representa a organização estabelecida pelo produtor. A resposta é não.</p>
+<table class="t"><thead><tr><th>Imagine</th><th>O que significa</th></tr></thead><tbody>
+<tr><td>Processo 12 reúne pedido, parecer e decisão.</td><td>O parecer responde ao pedido e a decisão considera o parecer. A organização revela a atividade.</td></tr>
+<tr><td>Após uma mudança, caixas ficam empilhadas ao acaso.</td><td>A pilha tem uma posição física anterior, mas isso não demonstra a organização do produtor.</td></tr>
+<tr><td>O arquivista mantém os documentos no processo identificado.</td><td>Preserva as relações documentais quando a organização está comprovada pelos registros.</td></tr>
+</tbody></table>
+<p><b>Por que E?</b> A frase usa a disposição material anterior como definição suficiente. O critério é a organização arquivística dada pelo produtor. A posição física pode coincidir com ela, desde que existam evidências.</p>
+<p><b>Teste rápido.</b> Se um sistema digital mantém os vínculos entre as peças de um processo, pode preservar a ordem original? Sim, quando conserva a organização e as relações estabelecidas pelo produtor.</p>
+
 <p>O respeito à ordem original procura conservar a organização estabelecida pelo produtor durante suas atividades e as relações entre os documentos. Essa organização ajuda a entender como o trabalho ocorreu.</p>
 <div class="exemplo"><b>Exemplo de processo administrativo.</b> Uma unidade reúne pedido, parecer e decisão no mesmo processo. O parecer responde ao pedido e a decisão considera o parecer. Manter o processo permite compreender essa sequência. Separar todos os pareceres em uma pasta geral pode romper essas relações.</div>
 <table class="t"><thead><tr><th>Preservar</th><th>O que observar</th></tr></thead><tbody>

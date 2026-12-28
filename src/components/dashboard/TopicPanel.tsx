@@ -426,6 +426,15 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
             <div className="tpn-feedback" data-ok={past.isCorrect} role="status">
               <strong>{past.isCorrect ? "Resposta correta" : `Você marcou ${past.selected} · gabarito ${q.answer}`}</strong>
               {q.explanation?.trim() ? <p>{q.explanation}</p> : null}
+              {q.id === "8a3ea525-c3e8-41ab-873e-6cfee5e3687d" ? (
+                <details className="mt-3"><summary className="cursor-pointer font-semibold">Entenda a questão passo a passo</summary>
+                  <p><b>1. O que pede?</b> Julgar se preservar a ordem original significa manter qualquer disposição física anterior.</p>
+                  <p><b>2. Pense no processo 12.</b> Pedido, parecer e decisão estão relacionados. A organização do produtor permite entender como a decisão foi tomada.</p>
+                  <p><b>3. Compare.</b> Caixas empilhadas ao acaso também tiveram uma posição anterior. Essa posição não prova a organização original.</p>
+                  <p><b>4. Conclusão.</b> Errado. Preserve a organização estabelecida pelo produtor e seus vínculos. A disposição física pode refletir essa organização quando houver evidências.</p>
+                  <img src="/media/visuais/arquivologia/nc-arq-ordem-original-postit.webp" alt="Post-it sobre ordem original" className="mt-2 max-h-[32rem] w-full object-contain" />
+                </details>
+              ) : null}
               {!past.isCorrect && q.id === "8a3ea525-c3e8-41ab-873e-6cfee5e3687d" ? (
                 <details className="mt-3"><summary className="cursor-pointer font-semibold">Revisão visual — ordem original</summary>
                   <img src="/media/visuais/arquivologia/nc-arq-ordem-original-postit.webp" alt="Post-it sobre ordem original e vínculos documentais" className="mt-2 max-h-[32rem] w-full object-contain" />
