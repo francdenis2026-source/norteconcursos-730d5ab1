@@ -6,7 +6,7 @@ import { RoundReport, type OpenTopic } from "@/components/dashboard/RoundReport"
 // registro em question_training_responses e pulos em question_skips.
 import { tidyText } from "@/lib/tidyText";
 import * as React from "react";
-import { ArrowLeft, BookOpen, Check, ChevronLeft, ChevronRight, Loader2, Play, RefreshCw, SkipForward, Square, X } from "lucide-react";
+import { ArrowLeft, BookOpen, Check, ChevronLeft, ChevronRight, Loader2, PanelLeftClose, PanelLeftOpen, Play, RefreshCw, SkipForward, Square, X } from "lucide-react";
 import { toast } from "sonner";
 import { useQuery } from "@tanstack/react-query";
 import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
@@ -133,6 +133,9 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   const [index, setIndex] = React.useState(0);
   const { strikes, setStrikes, toggle: toggleStrike } = useStrikes();
   const [auto, setAuto] = React.useState(() => { try { return localStorage.getItem("topic-panel-auto") !== "off"; } catch { return true; } });
+  /** Painel lateral recolhido: a escolha fica guardada no aparelho. */
+  const [slim, setSlim] = React.useState(() => { try { return localStorage.getItem("topic-panel-side") === "slim"; } catch { return false; } });
+  const toggleSlim = () => setSlim((was) => { try { localStorage.setItem("topic-panel-side", was ? "open" : "slim"); } catch { /* armazenamento indisponível */ } return !was; });
   const [theoryOpen, setTheoryOpen] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
   const [saveError, setSaveError] = React.useState<string | null>(null);
@@ -334,6 +337,13 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   for (const url of q.figures ?? []) {
     if (isStoredQuestionFigureUrl(url) && !images.has(url)) images.set(url, "Figura da questão");
   }
+  // Tabela transcrita com "|": abre só quando o aluno pede, e a imagem da prova, quando existe, vale no lugar da transcrição.
+  const table = view.base.split("\n").filter((line) => line.split(" | ").length > 2).length > 1;
+  const figures = Array.from(images, ([url, description]) => (
+    <a key={url} href={url} target="_blank" rel="noopener noreferrer">
+      <img src={url} alt={table ? tidyText(view.base) : description} style={{ maxWidth: "100%", height: "auto" }} />
+    </a>
+  ));
   const fromTopic = list.filter((x) => topicIds.has(questionIdentity(x))).length;
   const pct = answeredN ? Math.round((correctN / answeredN) * 100) : 0;
   const stateOf = (x: Question) => {
@@ -370,9 +380,15 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   );
 
   return (
-    <section className="tpn" data-desk={desk ? "" : undefined} data-paused={paused || undefined} data-compact={desk?.compact ? "" : undefined} aria-label={`Painel de questões: ${topicLabel}`}>
+    <section className="tpn" data-desk={desk ? "" : undefined} data-paused={paused || undefined} data-compact={desk?.compact ? "" : undefined} data-slim={(desk?.compact && slim) || undefined} aria-label={`Painel de questões: ${topicLabel}`}>
       <div className="tpn-side" inert={!!desk?.paused}>
       {desk && !desk.compact && <div className="tpn-title">{desk.onExit && <button type="button" onClick={paused ? leaveNow : askExit} aria-label="Voltar para a tela anterior" title="Voltar"><ArrowLeft aria-hidden="true" /></button>}<h1>{desk.title}</h1></div>}
+      {desk?.compact && (
+        <button type="button" className="tpn-fold" onClick={toggleSlim} aria-expanded={!slim} aria-label={slim ? "Mostrar o painel de questões" : "Recolher o painel de questões"} title={slim ? "Mostrar o painel" : "Recolher o painel"}>
+          {slim ? <PanelLeftOpen aria-hidden="true" /> : <PanelLeftClose aria-hidden="true" />}
+          {slim && <span aria-hidden="true"><b>{index + 1}</b><i />{list.length}</span>}
+        </button>
+      )}
       <header className="tpn-head">
         <div>
           <p className="tpn-kicker">Painel de questões · {subject}</p>
@@ -422,13 +438,14 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
             <TrainingClock seconds={clock.seconds} total={total.seconds} wait={clock.remaining} answered={!!past} finished={false} onPause={pause} onExit={desk?.onExit ? askExit : undefined} />
           </div>
           <div className="tpn-body" key={desk ? id : undefined}>
-          {view.base ? <div className="tpn-base">{tidyText(view.base)}</div> : null}
+          {view.base && !table ? <div className="tpn-base">{tidyText(view.base)}</div> : null}
           <p className="tpn-stem">{tidyText(view.stem)}</p>
-          {Array.from(images, ([url, description]) => (
-            <a key={url} href={url} target="_blank" rel="noopener noreferrer">
-              <img src={url} alt={description} style={{ maxWidth: "100%", height: "auto" }} />
-            </a>
-          ))}
+          {table ? (
+            <details className="tpn-table" key={id}>
+              <summary>Ver a tabela da questão</summary>
+              {figures.length ? figures : <div className="tpn-base">{tidyText(view.base)}</div>}
+            </details>
+          ) : figures}
           <div className="tpn-opts" role="group" aria-label="Alternativas">
             {view.options.map((o) => {
               const state = !past ? "" : o.letter === q.answer ? "ok" : o.letter === past.selected ? "erro" : "";

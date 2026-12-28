@@ -20,6 +20,15 @@ html body .tpn-chip { width: 30px; height: 30px; padding: 0; border-radius: 8px;
 html body .tpn-chip:hover { border-color: var(--tp); }
 .tpn-q { display: grid; gap: 10px; min-width: 0; position: relative; }
 .tpn-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 10px; font-size: .75rem; color: var(--muted-foreground); }
+.tpn-table { margin-bottom: .75rem; }
+.tpn-table summary { width: fit-content; min-height: 2.5rem; display: flex; align-items: center; gap: .5rem; padding: 0 .75rem; border: 1px solid var(--border); border-radius: 8px; font-size: .875rem; font-weight: 600; color: var(--foreground); cursor: pointer; list-style: none; }
+.tpn-table summary::-webkit-details-marker { display: none; }
+.tpn-table summary::before { content: ""; width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.tpn-table[open] summary::before { transform: rotate(45deg); }
+.tpn-table[open] summary { margin-bottom: .5rem; }
+.tpn-table summary:hover { background: color-mix(in srgb, var(--foreground) 6%, transparent); }
+.tpn-table summary:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
+.tpn-table img { display: block; border-radius: 8px; background: #fff; }
 .tpn-base { padding: 10px 12px; border-radius: 10px; border-inline-start: 3px solid #3b6fd6; background: color-mix(in srgb, #3b6fd6 8%, var(--background)); font-size: .92rem; line-height: 1.55; white-space: pre-line; overflow-wrap: break-word; text-align: left; text-wrap: pretty; hyphens: none; }
 .tpn-stem { margin: 0; max-width: none; font-size: .98rem; line-height: 1.6; color: var(--foreground); white-space: pre-line; overflow-wrap: break-word; text-align: left; text-wrap: pretty; hyphens: none; }
 .tpn-opts { display: grid; gap: 8px; }

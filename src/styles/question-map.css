@@ -33,7 +33,7 @@ html body .ir-train .tpn-legend { gap: .125rem .5rem; }
 html body .ir-train .tpn-auto { margin: 0; justify-self: start; }
 html body .ir-train .tpn-map summary { padding-block: .125rem; font-size: .8125rem; }
 html body .ir-train .tpn-map .tpn-chips { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; padding-top: .375rem; }
-html body .ir-train .tpn-map .tpn-chips .tpn-chip { width: 100%; min-width: 0; min-height: 0; height: clamp(1.5rem, 3.7dvh, 2.125rem); border-radius: 6px; font-size: .75rem; }
+html body .ir-train .tpn-map .tpn-chips .tpn-chip { width: 100%; min-width: 0; min-height: 0; height: clamp(1.5rem, 3.5dvh, 2.125rem); border-radius: 6px; font-size: .75rem; }
 html body .ir-train .qcrowd { gap: .375rem; padding: .5rem .625rem; }
 html body .ir-train .qcrowd dl { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: .5rem; }
 html body .ir-train .qcrowd dl div { display: grid; justify-content: start; gap: 0; }
@@ -59,4 +59,26 @@ html body .ir-train .qcrowd dd small { min-width: 0; }
   html body .ir-train .tpn-head { grid-template-columns: minmax(0, 1fr); }
   html body .ir-train .tpn-map .tpn-chips { gap: 4px; }
   html body .ir-train .tpn-map .tpn-chips .tpn-chip { height: 2.5rem; font-size: .8125rem; }
+}
+
+/* Painel recolhido: sobra uma faixa fina com o botão de abrir e a posição na rodada. */
+.tpn-fold { display: none; }
+@media (min-width: 761px) {
+  html body .ir-train .tpn-side { position: relative; }
+  html body .ir-train .tpn-fold { position: absolute; top: .5rem; right: .5rem; z-index: 1; width: 2rem; height: 2rem; min-height: 0; padding: 0; display: grid; place-items: center; border: 0; border-radius: 8px; background: transparent; color: var(--foreground); cursor: pointer; }
+  html body .ir-train .tpn-fold:hover { background: color-mix(in srgb, var(--foreground) 10%, transparent); }
+  html body .ir-train .tpn-fold:focus-visible { outline: 2px solid var(--foreground); outline-offset: 1px; }
+  html body .ir-train .tpn-fold svg { width: 18px; height: 18px; }
+  html body .ir-train .tpn-head h3 { min-height: 1.5rem; padding-right: 2.25rem; }
+  html body .ir-train > .tpn[data-slim] { grid-template-columns: 3rem minmax(0, 1fr); }
+  html body .ir-train > .tpn[data-slim] .tpn-side { padding: .5rem 0; align-items: center; overflow: hidden; }
+  html body .ir-train > .tpn[data-slim] .tpn-side > :not(.tpn-fold) { display: none; }
+  html body .ir-train > .tpn[data-slim] .tpn-fold { position: static; width: 2.5rem; height: auto; padding: .5rem 0; gap: .75rem; }
+  .tpn-fold span { display: grid; justify-items: center; gap: .25rem; font-size: .75rem; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
+  .tpn-fold span b { font-size: .9375rem; color: var(--foreground); }
+  .tpn-fold span i { width: 1rem; height: 1px; background: currentColor; }
+}
+/* Tela baixa: o título some, então os números do topo dão lugar ao botão. */
+@media (min-width: 761px) and (max-height: 720px) {
+  html body .ir-train > .tpn:not([data-slim]) .tpn-stats { width: calc(100% - 2.25rem); }
 }
