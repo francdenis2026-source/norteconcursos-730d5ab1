@@ -19,7 +19,7 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "caption": "Produção, aquisição, classificação, avaliação, conservação, descrição e difusão.",
     "signedImage": true,
     "generatedWith": "gpt",
-    "order": 1
+    "order": 0
   },
   {
     "id": "nc-arq-descricao-permanente-postit-gpt",
@@ -28,12 +28,12 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "image": "/media/visuais/arquivologia/nc-arq-descricao-permanente-postit.webp",
     "alt": "Descrição identifica e contextualiza documentos e facilita a pesquisa. Gabarito D.",
     "area": "arquivologia",
-    "topic": "arq_conc",
+    "topic": "arq_desc",
     "sub": "Funções arquivísticas",
     "caption": "Descrição identifica e contextualiza documentos e facilita a pesquisa. Gabarito D.",
     "signedImage": true,
     "generatedWith": "gpt",
-    "order": 2
+    "order": 0
   }
 ] as VisualCard[]),
   ...([

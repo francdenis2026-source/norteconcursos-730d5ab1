@@ -136,6 +136,8 @@ export const ARQ_FUNDAMENTOS_TEORIA = `
 <h3>4. Funções arquivísticas e base normativa</h3>
 
 <h4>As sete funções de Rousseau e Couture</h4>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-funcoes-rousseau-mapa.webp" alt="Mapa das sete funções arquivísticas com exemplos" loading="lazy"><figcaption>Mapa mental das funções · Arte gerada com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_conc&amp;peca=nc-arq-funcoes-rousseau-mapa-gpt">Abrir no Estudo Visual</a></figcaption></figure>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-descricao-permanente-postit.webp" alt="Post-it sobre descrição arquivística e gabarito D" loading="lazy"><figcaption>Post-it sobre descrição · Arte gerada com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_desc&amp;peca=nc-arq-descricao-permanente-postit-gpt">Abrir no Estudo Visual</a></figcaption></figure>
 <p>As funções são grupos de atividades técnicas que ajudam a produzir, organizar, preservar e disponibilizar documentos. Imagine a documentação de uma delegacia ao longo de sua existência. Cada função responde a uma necessidade diferente.</p>
 <table class="t"><thead><tr><th>Função</th><th>O que faz</th><th>Exemplo</th></tr></thead><tbody>
 <tr><td>Produção / criação</td><td>Orienta a criação e o controle de documentos necessários.</td><td>Padronizar o formulário de ocorrência.</td></tr>

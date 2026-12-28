@@ -5,6 +5,7 @@
 export const ARQ_DESCRICAO_TEORIA = `
 <p><b>Objetivo:</b> saber que instrumento usar para achar um documento e reconhecer a NOBRADE. É apoio ao item 6.2 do edital (recuperação da informação). Classificação, avaliação e temporalidade estão na aula <b>Gestão documental</b>; o SIGAD, em <b>Documentos digitais</b>.</p>
 <h3>1. Arranjo e descrição: organizar e representar</h3>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/nc-arq-descricao-permanente-postit.webp" alt="Post-it sobre descrição arquivística e gabarito D" loading="lazy"><figcaption>Post-it sobre descrição · Arte gerada com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_desc&amp;peca=nc-arq-descricao-permanente-postit-gpt">Abrir no Estudo Visual</a></figcaption></figure>
 <p><b>Arranjo</b> é a sequência de operações intelectuais e físicas que organiza os documentos de um arquivo ou coleção, conforme um plano ou quadro. <b>Descrição</b> é o conjunto de procedimentos que usa elementos formais e de conteúdo para elaborar instrumentos de pesquisa.</p>
 <table class="t"><thead><tr><th>Termo</th><th>O que faz</th><th>Onde é mais usado</th></tr></thead><tbody>
 <tr><td>Classificação</td><td>Liga o documento à função que o gerou</td><td>Corrente</td></tr>
