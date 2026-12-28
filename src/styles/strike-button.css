@@ -3,7 +3,7 @@
   html body .alt-row:is(.alt-row, #_#_#_#_#_#_#_) {
     display: flex !important; align-items: stretch !important; gap: .375rem !important; min-width: 0;
     & > :first-child { flex: 1 1 auto !important; min-width: 0 !important; }
-    /* Descartada: recolhe para uma linha apagada, sem fundo, e devolve o espaço às que restam. */
+    /* Descartada: texto riscado, recolhido em uma linha apagada, e devolve o espaço às que restam. */
     & > [data-struck] {
       min-height: 2.25rem !important; padding-block: .25rem !important; align-items: center !important; opacity: 1 !important; cursor: pointer;
       border-color: transparent !important; border-style: solid !important; background: color-mix(in srgb, var(--foreground) 4%, transparent) !important; box-shadow: none !important; color: var(--muted-foreground) !important;
@@ -15,7 +15,7 @@
     }
     & > [data-struck] > span:not(:first-child) {
       display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden !important; min-width: 0; white-space: normal !important;
-      opacity: 1 !important; text-decoration: none !important; font-weight: 400 !important; font-size: .875rem !important; line-height: 1.5 !important; color: var(--muted-foreground) !important;
+      opacity: 1 !important; text-decoration: line-through 2px color-mix(in srgb, var(--foreground) 75%, transparent) !important; text-decoration-skip-ink: none !important; font-weight: 400 !important; font-size: .875rem !important; line-height: 1.5 !important; color: var(--muted-foreground) !important;
     }
     & > [data-struck] > span:not(:first-child) * { color: inherit !important; font-weight: inherit !important; }
   }

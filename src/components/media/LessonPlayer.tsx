@@ -106,6 +106,12 @@ export function LessonPlayer({
   const [retry, setRetry] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
   const [ready, setReady] = useState(false);
+  /** A aula já começou de fato? Até lá o toque vai direto ao vídeo: no iPhone só ele pode dar a partida. */
+  const [played, setPlayed] = useState(false);
+  /** 0: endereço sem cookies. 1: segunda tentativa, pelo endereço comum do YouTube. */
+  const [attempt, setAttempt] = useState({ id: source.id, n: 0 });
+  const second = attempt.id === source.id && attempt.n > 0;
+  const [help, setHelp] = useState<"" | "tap" | "slow">("");
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(0);
   const seeking = useRef(false);
@@ -175,7 +181,7 @@ export function LessonPlayer({
   }, []);
   useEffect(() => setThumbFailed(false), [source.id]);
   // Carregando um trecho também é "rodando": o botão continua sendo o de pausar.
-  const running = ready && (status === "playing" || status === "loading");
+  const running = ready && played && (status === "playing" || status === "loading");
   const hideControls = (hidden: boolean) => { quietRef.current = hidden; setQuiet(hidden); };
   useEffect(() => {
     const element = shell.current;
@@ -223,6 +229,8 @@ export function LessonPlayer({
     let failed = false;
     let instance: LessonYoutubePlayer | null = null;
     setReady(false);
+    setPlayed(false);
+    setHelp("");
     setStatus("loading");
     setPosition(0);
     setDuration(0);
@@ -240,12 +248,12 @@ export function LessonPlayer({
         instance = null;
         player.current = null;
       }
-    }, 18000);
+    }, 30000);
     void loadYoutubePlayer()
       .then((api) => {
         if (cancelled || failed) return;
         instance = new api.Player(node, {
-          host: "https://www.youtube-nocookie.com",
+          host: second ? "https://www.youtube.com" : "https://www.youtube-nocookie.com",
           ...(playlist ? {} : { videoId: source.id }),
           playerVars: {
             autoplay: 1,
@@ -272,14 +280,17 @@ export function LessonPlayer({
                 .setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
               target.getIframe().setAttribute("allowfullscreen", "");
               setReady(true);
-              setStatus("paused");
               setRates(target.getAvailablePlaybackRates() || [1]);
               target.playVideo();
               applyCaptions(target, captionsRef.current);
             },
             onStateChange: ({ data, target }) => {
               if (cancelled || failed) return;
-              if (data === 1) applyCaptions(target, captionsRef.current);
+              if (data === 1) {
+                applyCaptions(target, captionsRef.current);
+                setPlayed(true);
+                setHelp("");
+              }
               setStatus(
                 data === 1 ? "playing" : data === 0 ? "ended" : data === 3 ? "loading" : "paused",
               );
@@ -288,9 +299,12 @@ export function LessonPlayer({
               setDuration(target.getDuration() || 0);
             },
             onError: () => {
-              if (!cancelled) {
+              if (cancelled) return;
+              // O YouTube às vezes recusa a primeira abertura; o outro endereço costuma aceitar.
+              if (!second) setAttempt({ id: source.id, n: 1 });
+              else {
                 failed = true;
-                player.current?.pauseVideo();
+                player.current?.pauseVideo?.();
                 clearTimeout(timeout);
                 setStatus("error");
                 setReady(false);
@@ -315,7 +329,34 @@ export function LessonPlayer({
       instance?.destroy();
       player.current = null;
     };
-  }, [started, native, source.id, source.title, source.embeddable, playlist, retry]);
+  }, [started, native, source.id, source.title, source.embeddable, playlist, retry, second]);
+
+  // Partida: confere a cada segundo se a aula começou. Parada esperando toque (iPhone) mostra o
+  // aviso; carregando sem fim tenta uma vez o outro endereço do YouTube e depois oferece saídas.
+  const broken = status === "error";
+  useEffect(() => {
+    if (!started || native || played || broken || source.embeddable === false) return;
+    let waiting = 0;
+    let stuck = 0;
+    const timer = window.setInterval(() => {
+      const state = player.current?.getPlayerState?.();
+      if (state === -1 || state === 5 || state === 2) {
+        stuck = 0;
+        if (++waiting < 3) return;
+        setStatus("paused");
+        setHelp("tap");
+        return;
+      }
+      waiting = 0;
+      stuck += 1;
+      if (ready) setStatus("loading");
+      setHelp((current) => (current === "tap" ? "" : current));
+      if (stuck < (ready ? 8 : 12)) return;
+      if (second) setHelp("slow");
+      else setAttempt({ id: source.id, n: 1 });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [started, native, played, ready, second, broken, source.id, source.embeddable, retry]);
 
   useEffect(() => {
     if (!ready || status !== "playing") return;
@@ -364,6 +405,7 @@ export function LessonPlayer({
   };
   const toggle = () => {
     if (!ready) start();
+    else if (!played) player.current?.playVideo(); // ainda não começou: o play nunca pode virar pausa
     else {
       // Pergunta o estado real ao player: durante o carregamento ("buffering") a aula já está
       // rodando, e um clique deve pausar — não mandar "reproduzir" de novo.
@@ -477,7 +519,7 @@ export function LessonPlayer({
   const poster = !playlist && !thumbFailed ? `https://i.ytimg.com/vi/${encodeURIComponent(source.id)}/hqdefault.jpg` : "";
 
   return (
-    <div className="vp2" ref={shell} data-status={status} data-native={native || undefined} data-display={display} data-quiet={quiet || undefined}
+    <div className="vp2" ref={shell} data-status={status} data-native={native || undefined} data-display={display} data-quiet={quiet || undefined} data-played={played || undefined}
       role={display === "expanded" ? "dialog" : undefined} aria-modal={display === "expanded" ? true : undefined} aria-label={display === "expanded" ? "Videoaula em tela ampliada" : undefined}>
       {expanded && (
         <div className="vp2__full-head">
@@ -492,13 +534,13 @@ export function LessonPlayer({
             key={source.id}
             className="vp2__native"
             title={source.title}
-            src={`https://www.youtube-nocookie.com/embed/${playlist ? `videoseries?list=${encodeURIComponent(source.id)}&` : `${encodeURIComponent(source.id)}?`}enablejsapi=1&controls=1&playsinline=1&rel=0&cc_load_policy=0&autoplay=1`}
+            src={`https://www.youtube.com/embed/${playlist ? `videoseries?list=${encodeURIComponent(source.id)}&` : `${encodeURIComponent(source.id)}?`}enablejsapi=1&controls=1&playsinline=1&rel=0&cc_load_policy=0&autoplay=1`}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
             allowFullScreen
             referrerPolicy="strict-origin-when-cross-origin"
           />
         )}
-        {!native && started && !blocked && ready && <button type="button" className="vp2__tap" tabIndex={-1} aria-label={running ? "Pausar aula" : "Reproduzir aula"} onClick={() => {
+        {!native && started && !blocked && ready && played && <button type="button" className="vp2__tap" tabIndex={-1} aria-label={running ? "Pausar aula" : "Reproduzir aula"} onClick={() => {
           const tap = touchTap.current;
           touchTap.current = null;
           if (!expanded || !tap) toggle();
@@ -543,6 +585,13 @@ export function LessonPlayer({
         )}
         {started && !ready && !blocked && !native && <div className="vp2__loading" role="status">Carregando aula…</div>}
       </div>
+      {help && started && !played && !blocked && !native && (
+        <div className="vp2__help" aria-live="polite">
+          <span>{help === "tap" ? "Toque no vídeo para começar." : "O YouTube está demorando para responder."}</span>
+          {help === "slow" && <button type="button" onClick={() => { setAttempt({ id: source.id, n: 0 }); setRetry((v) => v + 1); }}>Tentar de novo</button>}
+          <button type="button" onClick={() => setNative(true)}>Abrir no player do YouTube</button>
+        </div>
+      )}
 
       <div className="vp2__bar">
         <div className="vp2__timeline" style={{ "--p": `${progress}%` } as React.CSSProperties}>

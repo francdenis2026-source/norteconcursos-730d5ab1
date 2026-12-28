@@ -44,8 +44,12 @@
 .vp2__stage { position: relative; width: min(100%, calc((100dvh - 15rem) * 1.7778)); min-width: 0; margin-inline: auto; aspect-ratio: 16 / 9; overflow: hidden; border-radius: .9rem; background: #060a0c; box-shadow: 0 1.2rem 2.5rem -1.4rem rgb(0 0 0 / 70%); }
 .vp2:fullscreen .vp2__stage { flex: 1 1 0; width: 100%; min-height: 0; aspect-ratio: auto; margin: 0; border-radius: 0; box-shadow: none; }
 .vp2__embed, .vp2__embed iframe, .vp2__native { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vp2__help { display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem .6rem; padding: .5rem .75rem; background: #0b1218eb; color: #fff; font-size: .85rem; font-weight: 700; text-align: center; }
+html body .vp2__help button:not(#_) { min-height: 2.5rem; padding: 0 .9rem; border: 1px solid #e0b458 !important; border-radius: .6rem; background: transparent !important; color: #f4d58d !important; font: inherit; cursor: pointer; }
+html body .vp2__help span:not(#_) { color: #fff !important; }
 .vp2__tap { position: absolute; inset: 0; z-index: 2; border: 0; background: transparent; cursor: pointer; }
-.vp2__embed iframe { pointer-events: none; }
+/* Até começar, o toque precisa chegar ao YouTube: o iPhone só aceita a partida assim. */
+.vp2[data-played] .vp2__embed iframe { pointer-events: none; }
 .vp2__poster { position: absolute; inset: 0; z-index: 3; display: grid; place-items: end start; overflow: hidden; background: linear-gradient(135deg, #0f171c, #253a46); }
 .vp2__poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
 .vp2__poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(6 10 12 / 94%) 0%, rgb(6 10 12 / 55%) 45%, rgb(6 10 12 / 25%) 100%); }
