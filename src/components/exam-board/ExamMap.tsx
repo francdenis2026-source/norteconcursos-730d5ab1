@@ -6,6 +6,7 @@ import { VideoWatchDialog, type WatchableVideo } from "@/components/media/VideoW
 import { DisciplineRail, ExamTabs } from "@/components/exam-board/ExamParts";
 import { useRail } from "@/components/library/RailHead";
 import { pcAcVerticalCargos, type PcAcVerticalCargoId } from "@/data/pcAcreVerticalizado";
+import { ARQ_HISTORICO_TOTAL } from "@/data/arquivologiaCobranca";
 import { IDECAN_CRUZAMENTO } from "@/data/idecanCruzamento2026";
 import { supabase } from "@/integrations/supabase/client";
 import { buildTheoryIndex, findTheory, theoryTarget, type TheorySyllabus } from "@/lib/cronogramaTeoria";
@@ -132,6 +133,7 @@ export function ExamMap({ initialCargo = "investigador" }: { initialCargo?: PcAc
 
   const hot = active?.topics.filter((t) => t.hot) ?? [];
   const topics = onlyHot && hot.length ? hot : (active?.topics ?? []);
+  const measured = !!active?.topics.some((t) => t.asked);
   const days = examDaysLeft(PCAC_EXAM_DATE);
 
   return (
@@ -244,7 +246,7 @@ export function ExamMap({ initialCargo = "investigador" }: { initialCargo?: PcAc
               </header>
               <div className="eb-sub">
                 <h3>
-                  {plural(topics.length, "assunto", "assuntos")} {onlyHot && hot.length ? "prioritários" : "no edital"}
+                  {plural(topics.length, "assunto", "assuntos")} {onlyHot && hot.length ? (measured ? "que caem mais" : "prioritários") : measured ? "no edital, do que mais cai ao que menos cai" : "no edital"}
                 </h3>
                 {hot.length > 0 && hot.length < active.topics.length && (
                   <div className="sd-seg" role="group" aria-label="Quais assuntos mostrar">
@@ -252,7 +254,7 @@ export function ExamMap({ initialCargo = "investigador" }: { initialCargo?: PcAc
                       Todos
                     </button>
                     <button type="button" aria-pressed={onlyHot} onClick={() => setOnlyHot(true)}>
-                      Prioritários
+                      {measured ? "Cai mais" : "Prioritários"}
                     </button>
                   </div>
                 )}
@@ -262,12 +264,18 @@ export function ExamMap({ initialCargo = "investigador" }: { initialCargo?: PcAc
                   <li key={`${t.title}-${i}`}>
                     <span>
                       <b>{t.title}</b>
-                      {t.hot && !onlyHot && <mark>prioritário</mark>}
+                      {t.asked ? <mark data-level={t.asked.level}>{t.asked.level}</mark> : t.hot && !onlyHot && <mark>prioritário</mark>}
+                      {t.asked && <small>{plural(t.asked.all, "questão", "questões")}, {t.asked.idecan} da IDECAN</small>}
                     </span>
                     {actions(t)}
                   </li>
                 ))}
               </ul>
+              {measured && (
+                <p className="eb-asked">
+                  Contagem de {ARQ_HISTORICO_TOTAL.questoes} questões reais de {ARQ_HISTORICO_TOTAL.provas} provas de 2009 a 2026, {ARQ_HISTORICO_TOTAL.idecan} delas da IDECAN, sem provas para arquivista. Mostra o que já caiu; não garante a próxima prova.
+                </p>
+              )}
             </article>
             {!side.mini && (
               <aside className="eb-side" aria-label="Por onde começar">

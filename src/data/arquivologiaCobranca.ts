@@ -63,3 +63,11 @@ export function arqMotivo(id: ArqTopic): string {
   return `Já caiu em prova: ${pontos.join("; ")}.`;
 }
 export const isArqTopic = (id: string): id is ArqTopic => (ids as string[]).includes(id);
+
+/** Questões reais por assunto do edital em 12 provas de 2009 a 2026: [todas as bancas, só IDECAN].
+ * Conferido em 28/12/2026 no banco de questões e nos cadernos de ARQ_PROVAS. Ficam de fora as provas para
+ * arquivista e as questões autorais. O total inclui 2 de descrição, que o edital não cita pelo nome. */
+export const ARQ_HISTORICO: Record<Exclude<ArqTopic, "arq_desc">, [todas: number, idecan: number]> = {
+  arq_gest: [37, 4], arq_conc: [29, 7], arq_ciclo: [15, 2], arq_pres: [11, 3], arq_dig: [8, 1], arq_info: [2, 1],
+};
+export const ARQ_HISTORICO_TOTAL = { questoes: 104, provas: 12, idecan: 19 } as const;

@@ -112,8 +112,11 @@ function HistoryWindow({ board, rows, loading, failed, onRetry, select }: {
     [view, edital],
   );
   const active = subjects.find((s) => s.subject === picked) ?? focused(subjects);
+  // A amostra da banca pode ser grande e a da disciplina, não: o aviso vale para o que está na tela.
+  const activeItems = active ? view.exams.reduce((n, e) => n + (e.subjects.get(active.subject) ?? 0), 0) : 0;
   const exam = view.exams.find((e) => e.key === contest) ?? null;
   const term = search.trim().toLocaleLowerCase("pt-BR");
+  const thin = !term && !!active && (activeItems < 20 || active.exams < 2);
 
   // Com busca, a lista mostra o assunto em qualquer disciplina; sem ela, só na disciplina aberta.
   const topics = React.useMemo(() => {
@@ -312,10 +315,16 @@ function HistoryWindow({ board, rows, loading, failed, onRetry, select }: {
                     </p>
                   )}
                   <h3>Como ler estes números</h3>
-                  <p>{SAMPLE[confidence(view.rows.length, view.exams.length)]}</p>
-                  {!term && active.trend && <p>{TREND[active.trend]}</p>}
+                  {thin ? (
+                    <p>
+                      Amostra pequena nesta disciplina: {count(activeItems, "questão", "questões")} em {count(active.exams, "prova", "provas")}. Use só como referência e siga o edital.
+                    </p>
+                  ) : (
+                    <p>{SAMPLE[confidence(view.rows.length, view.exams.length)]}</p>
+                  )}
+                  {!term && !thin && active.trend && <p>{TREND[active.trend]}</p>}
                   <p>
-                    São {count(view.rows.length, "questão oficial", "questões oficiais")}, sem repetir a mesma questão entre cargos. O histórico mostra o que já caiu; não prevê a próxima prova.
+                    No total da banca, são {count(view.rows.length, "questão oficial", "questões oficiais")}, sem repetir a mesma questão entre cargos. O histórico mostra o que já caiu; não prevê a próxima prova.
                   </p>
                 </aside>
               )}

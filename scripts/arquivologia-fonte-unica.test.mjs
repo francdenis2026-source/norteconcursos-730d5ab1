@@ -75,3 +75,16 @@ test("Arquivologia: cada aula tem peças visuais, e os temas de vídeo existem n
   const usados = new Set(Object.values(AULA_VIDEOS.arquivologia).flat().map(([, tema]) => tema));
   for (const tema of temas) if (tema !== "*") assert.ok(usados.has(tema), `sem aula: ${tema}`);
 });
+
+test("Mapa IDECAN: Arquivologia na ordem do que mais cai, com os seis assuntos do edital", async () => {
+  const { buildPcAcExamMap } = await import("../src/lib/pcAcExamMap.ts");
+  const { pcAcVerticalCargos } = await import("../src/data/pcAcreVerticalizado.ts");
+  const { ARQ_HISTORICO, ARQ_HISTORICO_TOTAL } = await import("../src/data/arquivologiaCobranca.ts");
+  const mapa = buildPcAcExamMap(pcAcVerticalCargos.find((c) => c.id === "investigador"));
+  const { topics } = mapa.flatMap((b) => b.disciplines).find((d) => d.id === "arquivologia");
+  assert.deepEqual(topics.map((t) => t.asked?.all), [37, 29, 15, 11, 8, 2]);
+  assert.deepEqual(topics.map((t) => t.asked?.level), ["cai mais", "cai mais", "cai mais", "cai médio", "cai médio", "cai menos"]);
+  const linhas = Object.values(ARQ_HISTORICO);
+  assert.equal(linhas.reduce((n, [todas]) => n + todas, 2), ARQ_HISTORICO_TOTAL.questoes);
+  assert.equal(linhas.reduce((n, [, idecan]) => n + idecan, 1), ARQ_HISTORICO_TOTAL.idecan);
+});
