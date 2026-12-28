@@ -66,7 +66,7 @@ function compile(path,resolve=require){
  vm.runInNewContext(ts.transpileModule(readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText,{module,exports:module.exports,require:resolve,URL});
  return module.exports;
 }
-const format=compile('src/lib/questionFormat.ts');
+const format=compile('src/lib/questionFormat.ts', name => name === './questionEditorialHeader' ? require('../src/lib/questionEditorialHeader.ts') : require(name));
 const sources=compile('src/lib/studySourceUrl.ts',()=>format);
 const React = require('react');
 const markdown=compile('src/components/library/Markdown.tsx',name=>name==='@/components/questions/StrikeButton'?strikeStub:name==='./GlossaryText'?glossaryStub:name==='@/lib/studySourceUrl'?sources:name==='@tanstack/react-router'?{Link:({to,children,...props})=>React.createElement('a',{...props,href:to},children)}:name==='@/components/library/StudyPriorityBadges'?{StudyPriorityBadges:()=>null}:name.endsWith('.css')?{}:require(name));
