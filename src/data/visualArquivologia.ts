@@ -457,4 +457,6 @@ export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
     "order": 5,
     "generatedWith": "gpt"
   }
+  {"id":"gpt-arq-gestao-documentos-ilustrado-20261228","kind":"resumo","title":"Gestão de documentos — operações e exemplos","area":"arquivologia","topic":"arq_gest","sub":"Gestão de documentos","image":"/media/visuais/arquivologia/gpt-gestao-documentos-20261228.webp","generatedWith":"gpt","alt":"Produção, tramitação, uso, avaliação e arquivamento ilustrados com o exemplo de requerimento de férias.","caption":"Art. 3º da Lei 8.159/1991. As operações podem ocorrer de forma integrada.","order":90},
+  {"id":"gpt-arq-tres-idades-gestao-20261228","kind":"comparativo","title":"Três idades e gestão de documentos","area":"arquivologia","topic":"arq_gest","sub":"Gestão de documentos e três idades","image":"/media/visuais/arquivologia/gpt-tres-idades-gestao-20261228.webp","generatedWith":"gpt","alt":"Comparação entre arquivo corrente, intermediário e permanente e operações da gestão documental.","caption":"As idades descrevem uso e guarda; a gestão reúne procedimentos.","order":91},
 ];
