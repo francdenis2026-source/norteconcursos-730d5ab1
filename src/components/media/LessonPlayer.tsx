@@ -16,6 +16,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
+import { useBackLayer } from "@/lib/backLayer";
 import { isPlaylistId } from "@/lib/arsenal";
 import { loadYoutubePlayer, type LessonYoutubePlayer } from "@/lib/youtubePlayer";
 import { platformNow } from "@/lib/platformClock";
@@ -80,6 +81,7 @@ export function LessonPlayer({
   onPrevious,
   onNext,
   onEnded,
+  onStart,
   autoStart = false,
   onCast,
 }: {
@@ -87,6 +89,8 @@ export function LessonPlayer({
   onPrevious?: (() => void) | undefined;
   onNext?: (() => void) | undefined;
   onEnded?: (() => void) | undefined;
+  /** O aluno tocou em assistir (não vale para o começo automático). */
+  onStart?: (() => void) | undefined;
   /** Começa sozinho: use quando o aluno já tocou no vídeo para abri-lo. */
   autoStart?: boolean;
   /** Chamado antes de abrir o controle da TV, que fica fora da janela. */
@@ -356,6 +360,7 @@ export function LessonPlayer({
   const start = () => {
     if (status === "error") setRetry((v) => v + 1);
     setStarted(true);
+    onStart?.();
   };
   const toggle = () => {
     if (!ready) start();
@@ -415,6 +420,8 @@ export function LessonPlayer({
       switchingDisplay.current = false;
     }
   };
+  // No iPhone a tela cheia é da própria página: o Voltar do aparelho reduz o vídeo em vez de sair da aula.
+  useBackLayer(display === "expanded", () => void full());
   const onKeyDown = (event: KeyboardEvent) => {
     if (display !== "normal" && event.key === "Escape") {
       event.preventDefault();
@@ -523,8 +530,13 @@ export function LessonPlayer({
                 <p role="alert" className="vp2__alert">
                   {unavailable
                     ? "O canal não permite reproduzir esta aula fora do YouTube."
-                    : "Confira sua conexão ou abra a aula no YouTube."}
+                    : "Confira sua conexão, abra no YouTube ou siga para a próxima aula."}
                 </p>
+              )}
+              {blocked && onNext && (
+                <button type="button" className="vp2__link" onClick={onNext}>
+                  Ir para a próxima aula
+                </button>
               )}
             </div>
           </div>

@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Check, CheckCircle2, ChevronLeft, ChevronRight, ExternalLink, GripVertical, Maximize, Minimize, PlayCircle, Volume2, Zap } from "lucide-react";
+import { useBackLayer } from "@/lib/backLayer";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { DICAS_RAPIDAS, tipLength, tipUrl, type QuickTip } from "@/data/dicasRapidas";
 import { useWatchedVideos } from "@/lib/watchedVideos";
@@ -17,6 +18,7 @@ type WindowProps<T extends QuickTip> = {
 
 /** Janela flutuante da dica: arrasta pelo título e deixa a página utilizável. O player do TikTok só carrega aqui. */
 export function QuickTipDialog<T extends QuickTip>({ tip: open, list, onSelect, children }: WindowProps<T>) {
+  useBackLayer(!!open, () => onSelect(null));
   const { watched, toggleWatched, markWatched } = useWatchedVideos();
   const frame = useRef<HTMLIFrameElement>(null);
   const quiet = useRef(false);

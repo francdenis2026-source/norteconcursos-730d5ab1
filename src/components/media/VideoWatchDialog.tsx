@@ -1,6 +1,7 @@
 import * as React from "react";
 import { ArrowLeft, Check, CheckCircle2, ChevronDown, ListVideo, PlayCircle } from "lucide-react";
 import { VIDEO_NOTES } from "@/data/pcAcVideoLessonGaps";
+import { useBackLayer } from "@/lib/backLayer";
 import { isPlaylistId } from "@/lib/arsenal";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { canonicalSubject, topicIdentity } from "@/lib/subjects";
@@ -37,6 +38,7 @@ export function VideoWatchDialog({
   backLabel?: string;
 }) {
   const { catalog } = useMediaCatalog();
+  useBackLayer(!!video, onClose);
   const [current, setCurrent] = React.useState<WatchableVideo | null>(video);
   const [openTopic, setOpenTopic] = React.useState<string>("");
   React.useEffect(() => setCurrent(video), [video]);

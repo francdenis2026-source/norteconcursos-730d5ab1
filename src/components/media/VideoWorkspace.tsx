@@ -23,6 +23,7 @@ import { ScrollSteps } from "./ScrollSteps";
 import { useMediaCatalog } from "@/lib/mediaStore";
 import { canonicalSubject } from "@/lib/subjects";
 import { subjectStyle } from "@/lib/subjectStyle";
+import { useBackLayer } from "@/lib/backLayer";
 import { isPlaylistId } from "@/lib/arsenal";
 import { findPcAcStudyResource, pcAcStudyResourceUrl } from "@/lib/pcAcStudyResources";
 import { pcAcDisciplineLink } from "@/lib/pcAcreVerticalLinks";
@@ -104,6 +105,15 @@ export function VideoWorkspace({
   const [search, setSearch] = useState("");
   const [picked, setPicked] = useState("");
   const { watched, toggleWatched } = useWatchedVideos();
+  // Com uma aula aberta, Voltar para o vídeo e devolve a lista de aulas; só o Voltar seguinte sai da biblioteca.
+  const [watching, setWatching] = useState(false);
+  const [visit, setVisit] = useState(0);
+  useBackLayer(watching, () => {
+    setWatching(false);
+    setVisit((value) => value + 1);
+    if (mobile) setMobilePane("queue");
+    else setQueueOpen(true);
+  });
 
   const countOf = (subject: string) =>
     mode === "playlists"
@@ -215,7 +225,10 @@ export function VideoWorkspace({
     if (at.top < box.top || at.bottom > box.bottom) list.scrollTop += at.top - box.top - 48;
   }, [mobile, currentKey, topicFilter]);
   const groups = [...new Set(visible.map((entry) => entry.topic || "Conteúdos"))];
-  const select = (entry: LessonSource) => setPicked(`${entry.topic}:${entry.id}`);
+  const select = (entry: LessonSource) => {
+    setPicked(`${entry.topic}:${entry.id}`);
+    setWatching(true);
+  };
   const selectFromQueue = (entry: LessonSource) => {
     select(entry);
     if (mobile) {
@@ -317,7 +330,9 @@ export function VideoWorkspace({
           {current && selected ? (
             <>
               <LessonPlayer
+                key={visit}
                 source={current}
+                onStart={() => setWatching(true)}
                 onPrevious={index > 0 ? () => select(visible[index - 1]!) : undefined}
                 onNext={index < visible.length - 1 ? () => select(visible[index + 1]!) : undefined}
                 onEnded={() => {

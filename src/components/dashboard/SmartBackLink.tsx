@@ -1,11 +1,13 @@
 import * as React from "react";
 import { Link, useRouter } from "@tanstack/react-router";
+import { closeTopLayer } from "@/lib/backLayer";
 import { currentHistoryIndex, stepsBack } from "@/lib/navHistory";
 
 /** Volta para a tela anterior de verdade (histórico); sem tela anterior na plataforma, usa o destino indicado. */
 export function useSmartBack(): () => boolean {
   const router = useRouter();
   return React.useCallback(() => {
+    if (closeTopLayer()) return true;
     const steps = stepsBack(currentHistoryIndex());
     if (!steps) return false;
     router.history.go(-steps);

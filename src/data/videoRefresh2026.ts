@@ -29,13 +29,27 @@ export const VIDEO_REFRESH_2026: Record<string, Record<string, TopicVideo[]>> = 
     ],
   },
   "Contabilidade": {
+    "Contas e plano de contas": [
+      { id: "vT9tLOl1U78", title: "Contas contábeis, parte 1 (Prof. Gilmar Possati)", channel: "Contabilizando" },
+      { id: "UmuRQSz4NDM", title: "Classificação de contas: todas as contas do balanço", channel: "Contabilidade Facilitada" },
+    ],
     "*": [
       { id: "PZC0yNP8zZ4", title: "PRESENCIAL EM CASA - EDITAL ABERTO PC SC - CONTABILIDADE ADAM FELIPE", channel: "AlfaCon" },
       { id: "BMI_VEPB-Dw", title: "Contabilidade PC-PE 2026: Edital, Prova e Conceitos Fundamentais | Prof. Gabriel Roldão", channel: "AlfaCon" },
     ],
   },
   "Arquivologia": {
+    "Conceitos fundamentais: natureza, finalidade e funções dos arquivos": [
+      { id: "0aZhWhBpFpc", title: "Aulão de Arquivologia para concursos", channel: "Carranza Cursos" },
+    ],
+    "Princípios arquivísticos": [
+      { id: "q0Jb4ceTOKk", title: "PC-AC 2026: princípios da Arquivologia, questões comentadas da IDECAN", channel: "Concurso na Mira - Carreiras Policiais" },
+    ],
     "*": [
+      { id: "8L0DuDpQvIk", title: "PC-AC 2026: questões de Arquivologia da IDECAN, parte 1", channel: "Concurso na Mira - Carreiras Policiais" },
+      { id: "6ygKn8toSL4", title: "PC-AC 2026: questões de Arquivologia da IDECAN, parte 2", channel: "Concurso na Mira - Carreiras Policiais" },
+      { id: "1oeQiQ2Lrag", title: "PC-AC 2026: mais questões de Arquivologia da IDECAN", channel: "Concurso na Mira - Carreiras Policiais" },
+      { id: "B5boEvIImEQ", title: "PC-AC 2026: gabaritando Arquivologia, banca IDECAN", channel: "Concurso na Mira - Carreiras Policiais" },
       { id: "IcTkNm2p3LM", title: "Arquivologia | PF e PRF Administrativo - Classificação dos Documentos - Gênero", channel: "Professora Katia Quadros" },
     ],
   },

@@ -51,8 +51,8 @@ test("catálogo estático não tem matéria+assunto+youtube_id duplicado", () =>
     mediaEntryKey(e.subject, e.topic, e.youtubeId),
   );
   assert.equal(new Set(entryKeys).size, entryKeys.length);
-  assert.equal(STATIC_MEDIA_VIDEO_IDS.size, 878);
-  assert.equal(STATIC_MEDIA_ENTRIES.length, 911);
+  assert.equal(STATIC_MEDIA_VIDEO_IDS.size, 875);
+  assert.equal(STATIC_MEDIA_ENTRIES.length, 906);
 });
 
 test("banco parcial: união deduplicada, banco vence em título/canal, nada some", () => {
@@ -188,8 +188,8 @@ test("podcast só do banco aparece sem derrubar os vídeos estáticos", () => {
 
 test("curadoria PC-AC de dezembro aparece antes das aulas anteriores", () => {
   const entries = STATIC_MEDIA_ENTRIES.filter((e) => e.source === "PCAC_VIDEO_REFRESH_DEC20");
-  assert.equal(entries.length, 9);
-  assert.equal(new Set(entries.map((e) => e.youtubeId)).size, 9);
+  assert.equal(entries.length, 8);
+  assert.equal(new Set(entries.map((e) => e.youtubeId)).size, 8);
   const latest = STATIC_CATALOG.topicVideos["Língua Portuguesa"]["Concordância verbal e nominal"];
   assert.equal(latest[0].id, "_K1up6Hsgvk");
   const allRows = [...STATIC_MEDIA_ENTRIES].reverse().map((e) => row({

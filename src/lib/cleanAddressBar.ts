@@ -1,4 +1,5 @@
 import type { AnyRouter } from "@tanstack/react-router";
+import { onLayerPop } from "@/lib/backLayer";
 import { currentHistoryIndex, recordVisit } from "@/lib/navHistory";
 
 /**
@@ -68,6 +69,7 @@ export function prepareCleanAddressBar() {
   if (typeof window === "undefined" || prepared) return;
   prepared = true;
   restoreFullUrl();
+  window.addEventListener("popstate", onLayerPop);
   window.addEventListener("popstate", restoreFullUrl);
 }
 

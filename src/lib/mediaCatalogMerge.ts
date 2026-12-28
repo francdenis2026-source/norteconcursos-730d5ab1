@@ -28,6 +28,7 @@ import { PCAC_EDITAL_VIDEOS } from "@/data/pcAcEditalVideos";
 import { PCAC_VIDEO_REFRESH } from "@/data/pcAcVideoRefresh";
 import { ENEM_VIDEOS } from "@/data/enemVideos";
 import { VIDEO_REFRESH_2026 } from "@/data/videoRefresh2026";
+import { VIDEOS_FORA_DO_AR } from "@/data/videosForaDoAr";
 import { PCAC_VIDEO_REFRESH_DEC20 } from "@/data/pcAcVideoRefreshDec20";
 import { PCAC_VIDEO_LESSON_GAPS } from "@/data/pcAcVideoLessonGaps";
 
@@ -112,6 +113,7 @@ export function staticMediaEntries(): StaticMediaEntry[] {
   const seen = new Set<string>();
   const entries: StaticMediaEntry[] = [];
   const push = (entry: StaticMediaEntry) => {
+    if (VIDEOS_FORA_DO_AR.has(entry.youtubeId)) return;
     const key = mediaEntryKey(entry.subject, entry.topic, entry.youtubeId);
     if (seen.has(key)) return;
     seen.add(key);
@@ -235,7 +237,7 @@ const isPlaylistId = (id: string) => id.startsWith("PL") && id.length > 12;
  * topo do arquivo. Linhas inativas são ignoradas. Nunca duplica matéria+assunto+youtube_id.
  */
 export function buildCatalog(videos: VideoRow[], podcasts: PodcastRow[]): MediaCatalog {
-  const activeVideos = videos.filter((v) => v.active !== false);
+  const activeVideos = videos.filter((v) => v.active !== false && !VIDEOS_FORA_DO_AR.has(v.youtube_id));
   const activePodcasts = podcasts.filter((p) => p.active !== false);
   if (!activeVideos.length && !activePodcasts.length) return STATIC_CATALOG;
 
