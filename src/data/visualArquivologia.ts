@@ -8,6 +8,36 @@ import { ARQ_PRESERVACAO_COMPLEMENTOS } from "./arquivologiaPreservacao.ts";
 export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
   ...([
   {
+    "id": "nc-arq-caracteristicas-ilustrado-mapa-gpt",
+    "kind": "esquema",
+    "title": "Mapa mental: características dos documentos de arquivo",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Conceitos fundamentais",
+    "image": "/media/visuais/arquivologia/nc-arq-caracteristicas-ilustrado-mapa.webp",
+    "alt": "Organicidade: relações documentais. Unicidade: posição singular. Naturalidade: acumulação. Imparcialidade: registro da atividade. Autenticidade: identidade e integridade.",
+    "caption": "Revise os cinco conceitos com exemplos e pegadinhas.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 1
+  },
+  {
+    "id": "nc-arq-caracteristicas-ilustrado-postit-gpt",
+    "kind": "postit",
+    "title": "Post-its: características dos documentos de arquivo",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Conceitos fundamentais",
+    "image": "/media/visuais/arquivologia/nc-arq-caracteristicas-ilustrado-postit.webp",
+    "alt": "Organicidade: relações documentais. Unicidade: posição singular. Naturalidade: acumulação. Imparcialidade: registro da atividade. Autenticidade: identidade e integridade.",
+    "caption": "Revise os cinco conceitos com exemplos e pegadinhas.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 2
+  }
+] as VisualCard[]),
+  ...([
+  {
     "id": "nc-arq-caracteres-externos-mapa-gpt",
     "kind": "esquema",
     "title": "Mapa mental: caracteres externos",
