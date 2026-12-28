@@ -246,6 +246,7 @@ html:not(.dark) .qf {
 .qf .qf-page{box-sizing:border-box;min-width:0;align-content:start}
 .qf .qf-stem,.qf .qf-answers{min-width:0;width:100%;align-content:start}
 .qf .qf-stem__text,.qf .qf-base__text,.qf .qf-opt__text{max-width:none;min-width:0;line-height:1.6;overflow-wrap:break-word;word-break:normal;text-align:left!important;text-wrap:wrap;hyphens:manual}
+.qf .qf-stem__text{text-align:justify!important;text-align-last:left;hyphens:auto!important}
 .qf .qf-stem__text{margin:0!important}
 .qf .qf-base__text{box-sizing:border-box;width:100%}
 .qf .qf-opt{align-items:start}

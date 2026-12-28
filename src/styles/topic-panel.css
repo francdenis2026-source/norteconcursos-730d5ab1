@@ -51,8 +51,8 @@ html body .tpn-grid :is(thead, tbody) th { font-family: inherit !important; font
   .tpn-grid :is(th, td) + :is(th, td) { border-left: 0; }
   .tpn-grid td::before { content: attr(data-label); display: block; font-size: .8125rem; color: var(--muted-foreground); }
 }
-.tpn-base { padding: 10px 12px; border-radius: 10px; border-inline-start: 3px solid #3b6fd6; background: color-mix(in srgb, #3b6fd6 8%, var(--background)); font-size: .92rem; line-height: 1.55; white-space: pre-line; overflow-wrap: break-word; text-align: left; text-wrap: pretty; hyphens: none; }
-.tpn-stem { margin: 0; max-width: none; font-size: .98rem; line-height: 1.6; color: var(--foreground); white-space: pre-line; overflow-wrap: break-word; text-align: left; text-wrap: pretty; hyphens: none; }
+.tpn-base { padding: 10px 12px; border-radius: 10px; border-inline-start: 3px solid #3b6fd6; background: color-mix(in srgb, #3b6fd6 8%, var(--background)); font-size: .92rem; line-height: 1.55; white-space: pre-line; overflow-wrap: break-word; text-align: justify; text-align-last: left; hyphens: auto; text-wrap: pretty; hyphens: none; }
+.tpn-stem { margin: 0; max-width: none; font-size: .98rem; line-height: 1.6; color: var(--foreground); white-space: pre-line; overflow-wrap: break-word; text-align: justify; text-align-last: left; text-wrap: pretty; hyphens: auto; }
 .tpn-opts { display: grid; gap: 8px; }
 html body .tpn-opt { position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: start; width: 100%; min-height: 44px; padding: 10px 12px; text-align: start; border-radius: 10px; border: 1px solid var(--border); background: var(--background); color: var(--foreground); cursor: pointer; font-size: .92rem; line-height: 1.45; transition: border-color .15s ease, background .2s ease; }
 html body .tpn-opt b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--tp) 16%, transparent); font-size: .85rem; }
