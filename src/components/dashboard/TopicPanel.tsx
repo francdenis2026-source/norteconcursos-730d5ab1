@@ -426,6 +426,14 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
             <div className="tpn-feedback" data-ok={past.isCorrect} role="status">
               <strong>{past.isCorrect ? "Resposta correta" : `Você marcou ${past.selected} · gabarito ${q.answer}`}</strong>
               {q.explanation?.trim() ? <p>{q.explanation}</p> : null}
+              {q.id === "8bd6bf68-a0f2-4b9b-8570-16a9818531cb" ? (
+                <details className="mt-3"><summary className="cursor-pointer font-semibold">Entenda por que a resposta é E</summary>
+                  <p><b>O que pede?</b> Julgar se reversibilidade significa manter a organização dada pelo produtor.</p>
+                  <p><b>Conceito.</b> Reversibilidade é poder desfazer um tratamento quando viável. Exemplo: registrar os códigos antes de reclassificar e recuperar os anteriores se necessário.</p>
+                  <p><b>Erro.</b> Manter a organização do produtor corresponde à ordem original. O enunciado trocou os conceitos.</p>
+                  <img src="/media/visuais/arquivologia/nc-arq-reversibilidade-postit.webp" alt="Post-it sobre reversibilidade" className="mt-2 max-h-[32rem] w-full object-contain" />
+                </details>
+              ) : null}
               {q.id === "8a3ea525-c3e8-41ab-873e-6cfee5e3687d" ? (
                 <details className="mt-3"><summary className="cursor-pointer font-semibold">Entenda a questão passo a passo</summary>
                   <p><b>1. O que pede?</b> Julgar se preservar a ordem original significa manter qualquer disposição física anterior.</p>

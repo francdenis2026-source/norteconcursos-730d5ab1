@@ -43,6 +43,18 @@ export const ARQ_FUNDAMENTOS_TEORIA = `
 
 <h3>2. Princípios e atributos arquivísticos</h3>
 
+<h4>Reversibilidade — entenda a questão</h4>
+<p><b>Reversibilidade</b> é a possibilidade de desfazer uma intervenção arquivística quando necessário e viável. Pense em uma alteração cujo histórico permite recuperar a organização anterior.</p>
+<div class="exemplo"><b>Exemplo passo a passo.</b> Um arquivista precisa alterar a classificação de documentos. Antes da mudança, registra os códigos e vínculos anteriores. Se a mudança se mostrar inadequada, o registro ajuda a restaurar a situação anterior. Essa possibilidade ilustra a reversibilidade.</div>
+<table class="t"><thead><tr><th>Conceito</th><th>Pergunta-chave</th></tr></thead><tbody>
+<tr><td>Reversibilidade</td><td>É possível desfazer a intervenção?</td></tr>
+<tr><td>Ordem original</td><td>A organização dada pelo produtor foi preservada?</td></tr>
+</tbody></table>
+<p><b>Questão — ERRADO.</b> O enunciado afirma que a reversibilidade mantém os documentos como foram acumulados pelo produtor. Essa descrição corresponde ao respeito à ordem original. Reversibilidade trata da possibilidade de reverter um tratamento.</p>
+<details class="t-quiz"><summary>Restaurar uma classificação anterior com base no histórico exemplifica qual conceito?</summary><p>Reversibilidade. O histórico permite desfazer a alteração, se viável.</p></details>
+<p><small>Referência para ordem original: <a href="https://www.gov.br/arquivonacional/pt-br/servicos/gestao-de-documentos/orientacao-tecnica-1/publicacoes-tecnicas-de-referencia/copy_of_gestao_de_documentos.pdf">Arquivo Nacional, Gestão de Documentos</a>. A reversibilidade depende do tipo de intervenção e de suas condições técnicas.</small></p>
+
+
 <h4>Ordem original — compreenda o princípio</h4>
 
 <div class="exemplo"><b>Comece pelo conceito.</b> Ordem original é a organização que o produtor deu aos documentos ao trabalhar. Ela mostra quais documentos pertencem a cada atividade ou processo e como se relacionam. A organização pode estar em pastas físicas ou em registros de um sistema.</div>

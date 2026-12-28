@@ -8,6 +8,36 @@ import { ARQ_PRESERVACAO_COMPLEMENTOS } from "./arquivologiaPreservacao.ts";
 export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
   ...([
   {
+    "id": "nc-arq-reversibilidade-mapa-gpt",
+    "kind": "esquema",
+    "title": "Mapa mental: reversibilidade",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Princípios arquivísticos",
+    "image": "/media/visuais/arquivologia/nc-arq-reversibilidade-mapa.webp",
+    "alt": "Reversibilidade permite desfazer uma intervenção quando viável; ordem original preserva a organização do produtor.",
+    "caption": "Diferencie desfazer um tratamento de preservar a ordem original.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 1
+  },
+  {
+    "id": "nc-arq-reversibilidade-postit-gpt",
+    "kind": "postit",
+    "title": "Post-it: reversibilidade",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Princípios arquivísticos",
+    "image": "/media/visuais/arquivologia/nc-arq-reversibilidade-postit.webp",
+    "alt": "Reversibilidade permite desfazer uma intervenção quando viável; ordem original preserva a organização do produtor.",
+    "caption": "Diferencie desfazer um tratamento de preservar a ordem original.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 2
+  }
+] as VisualCard[]),
+  ...([
+  {
     "id": "nc-arq-ordem-original-mapa-gpt",
     "kind": "esquema",
     "title": "Mapa mental: ordem original",
