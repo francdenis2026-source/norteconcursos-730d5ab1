@@ -116,6 +116,16 @@ export const ARQ_FUNDAMENTOS_TEORIA = `
 <details class="t-quiz"><summary>O destinatário informa o suporte?</summary><p>Não. Destinatário indica a quem se dirige o documento. Suporte é o meio de registro.</p></details>
 
 <h3>3. Classificação: natureza, espécie, gênero e suporte</h3>
+<h4>Espécie e tipo documental — questão PF / CEBRASPE 2009</h4>
+<p><b>Espécie documental</b> é a configuração assumida pelo documento conforme a disposição das informações. Ofício, memorando, carta e telegrama são exemplos usuais de espécies de comunicação. <b>Tipo documental</b> é a configuração da espécie segundo a atividade que a gerou. O contexto é indispensável para identificar o tipo.</p>
+<table class="t"><thead><tr><th>Espécie</th><th>Atividade</th><th>Tipo</th></tr></thead><tbody>
+<tr><td>Ofício</td><td>Solicitar informações</td><td>Ofício de solicitação de informações</td></tr>
+<tr><td>Memorando</td><td>Comunicar uma designação</td><td>Memorando de designação</td></tr>
+<tr><td>Requerimento</td><td>Solicitar aposentadoria</td><td>Requerimento de aposentadoria</td></tr>
+</tbody></table>
+<div class="exemplo"><b>Por que E (errado)?</b> O item enumera formas de comunicação sem identificar as atividades que as originaram. Um ofício pode solicitar informações ou comunicar uma decisão. E-mail identifica sobretudo um meio ou forma de comunicação eletrônica; seu tipo depende da atividade e do contexto. A banca não fornece essa especialização.</div>
+<p><b>Macete:</b> pergunte qual é a forma e qual atividade a gerou. Se houver só a forma, geralmente falta informação para identificar o tipo. O mesmo documento pode circular por e-mail sem mudar de tipo.</p>
+<details class="t-quiz"><summary>“Ofício” e “ofício de cobrança” são equivalentes?</summary><p>Ofício indica a espécie. Ofício de cobrança relaciona a espécie à atividade de cobrar e exemplifica o tipo documental.</p></details>
 <h4>Questão CEBRASPE — requerimento de aposentadoria</h4>
 <p><b>Espécie</b> identifica a configuração documental, como requerimento, ofício ou portaria. <b>Tipo</b> especializa a espécie conforme a atividade representada. Em muitos exemplos didáticos, pode-se memorizar espécie + atividade.</p>
 <table class="t"><thead><tr><th>Espécie</th><th>Atividade</th><th>Tipo documental</th></tr></thead><tbody>
