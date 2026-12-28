@@ -1,10 +1,12 @@
 import { QuestionCode } from "@/components/dashboard/QuestionCode";
+import { QuestionCrowd } from "@/components/dashboard/QuestionCrowd";
+import { RoundReport } from "@/components/dashboard/RoundReport";
 // Painel de questões do assunto: sessão de até 50 questões, nativa e integrada ao histórico do treinador.
 // Regras mantidas: uma tentativa por questão (o histórico trava a resposta), tempo mínimo de leitura,
 // registro em question_training_responses e pulos em question_skips.
 import { tidyText } from "@/lib/tidyText";
 import * as React from "react";
-import { ArrowLeft, BookOpen, Check, ChevronLeft, ChevronRight, Loader2, Play, RefreshCw, SkipForward, Square, Trophy, X } from "lucide-react";
+import { ArrowLeft, BookOpen, Check, ChevronLeft, ChevronRight, Loader2, Play, RefreshCw, SkipForward, Square, X } from "lucide-react";
 import { toast } from "sonner";
 import { useQuery } from "@tanstack/react-query";
 import { hydrateQuestionTexts, useQuestionCatalog } from "@/hooks/useQuestionCatalog";
@@ -25,7 +27,7 @@ import { AnsweredTag } from "@/components/questions/AnsweredTag";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { TrainingClock } from "@/components/dashboard/TrainingClock";
 import { clockText } from "@/lib/clockText";
-import { planNextRound, type RoundPlan } from "@/lib/nextRound";
+import { planNextRound } from "@/lib/nextRound";
 import { setStudyPaused } from "@/lib/studyClock";
 import type { PanelResumeInfo } from "@/lib/sessionResume";
 import "@/styles/topic-panel.css";
@@ -377,6 +379,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
       </div>
 
       {desk?.compact ? <details className="tpn-map"><summary>Mapa de questões · {index + 1}/{list.length}</summary>{chips}</details> : chips}
+      {!showReport && <QuestionCrowd questionId={q.id} source={q.source} answered={!!past} />}
 
       </div>
 
@@ -387,7 +390,9 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
           onExit={desk?.onExit ? leaveNow : undefined}
           onTheory={desk?.onTheory ? () => desk.onTheory?.(q, index + 1) : renderTheory ? () => setTheoryOpen(true) : undefined} />
       ) : showReport ? (
-        <Report list={list} locked={locked} skipped={list.length - answeredN} plan={plan} renewText={renewText} canRenew={canRenew} onExit={desk?.onExit ? askExit : undefined} onNew={newPanel} onBack={() => { const i = list.findIndex((x) => !locked.has(questionIdentity(x))); go(i >= 0 ? i : 0); }} />
+        <RoundReport list={list} stateOf={stateOf} topicOf={labelOf} seconds={total.seconds} plan={plan} renewText={renewText} canRenew={canRenew} onNew={newPanel} onGo={go}
+          onBack={() => { const i = list.findIndex((x) => !locked.has(questionIdentity(x))); go(i >= 0 ? i : 0); }}
+          onExit={desk?.onExit ? askExit : undefined} onTheory={desk?.onTheory} />
       ) : (
         <article ref={questionCard} className="tpn-q" data-fresh={fresh?.id === id ? (fresh.ok ? "ok" : "erro") : undefined}>
           <div className="tpn-top">
@@ -603,37 +608,3 @@ function PauseView({ number, total, answered, pct, question, round, topics, stat
   );
 }
 
-function Report({ list, locked, skipped, plan, renewText, canRenew, onExit, onNew, onBack }: { skipped: number; plan: RoundPlan | null; renewText: string; canRenew: boolean; onExit?: (() => void) | undefined; list: Question[]; locked: Map<string, { selected: Answer; isCorrect: boolean }>; onNew: () => void; onBack: () => void }) {
-  const rows = list.map((q) => ({ q, p: locked.get(questionIdentity(q)) })).filter((r) => !!r.p);
-  const total = rows.length;
-  const ok = rows.filter((r) => r.p!.isCorrect).length;
-  const pct = total ? Math.round((ok / total) * 100) : 0;
-  const groups = new Map<string, { n: number; ok: number }>();
-  for (const r of rows) {
-    const g = groups.get(labelOf(r.q)) ?? { n: 0, ok: 0 };
-    g.n += 1; g.ok += r.p!.isCorrect ? 1 : 0;
-    groups.set(labelOf(r.q), g);
-  }
-  const ranked = [...groups.entries()].map(([label, g]) => ({ label, ...g, rate: g.ok / g.n })).sort((a, b) => b.rate - a.rate || b.n - a.n);
-  const strong = ranked.filter((g) => g.rate >= 0.8).slice(0, 4);
-  const weak = [...ranked].filter((g) => g.rate < 0.6).sort((a, b) => a.rate - b.rate || b.n - a.n).slice(0, 4);
-  const msg = pct >= 85 ? "Excelente! Você domina este assunto." : pct >= 70 ? "Muito bem! Você está no caminho certo." : pct >= 50 ? "Bom progresso. Ainda há pontos a reforçar." : "Você concluiu a rodada. Os erros mostram exatamente o que estudar agora.";
-  return (
-    <div className="tpn-report" role="status">
-      <Trophy aria-hidden="true" />
-      <h4>Rodada concluída: {ok} de {total} certas ({pct}%)</h4>
-      <p>{msg}</p>
-      <div className="tpn-report-cols">
-        <div><h5>Pontos fortes</h5>{strong.length ? <ul>{strong.map((g) => <li key={g.label}>{g.label} <small>{g.ok}/{g.n}</small></li>)}</ul> : <p>Ainda sem ponto forte consolidado nesta rodada.</p>}</div>
-        <div><h5>Pontos fracos</h5>{weak.length ? <ul>{weak.map((g) => <li key={g.label}>{g.label} <small>{g.ok}/{g.n}</small></li>)}</ul> : <p>Nenhum ponto fraco evidente. Continue assim.</p>}</div>
-      </div>
-      <p className="tpn-report-do"><b>Próxima rodada:</b> {!plan?.ids.length ? "você já viu todas as questões deste conteúdo. Avance para o próximo assunto."
-        : `${plan.ids.length} ${plan.ids.length === 1 ? "questão" : "questões"}${plan.reinforced ? `, começando por ${plan.reinforced} dos assuntos que você errou` : ""}${plan.skipped ? `${plan.reinforced ? " e" : ","} terminando com ${plan.skipped === 1 ? "a que você pulou" : `as ${plan.skipped} que você pulou`}` : ""}.`}</p>
-      <div className="tpn-nav">
-        <button type="button" className="tpn-next" onClick={onNew} disabled={!canRenew}><RefreshCw aria-hidden="true" /> {renewText}</button>
-        <button type="button" className="tpn-ghost" onClick={onBack}>{skipped ? "Rever ou responder puladas" : "Rever questões"}</button>
-        {onExit ? <button type="button" className="tpn-ghost" onClick={onExit}><Square aria-hidden="true" /> Parar</button> : null}
-      </div>
-    </div>
-  );
-}

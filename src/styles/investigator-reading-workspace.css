@@ -368,7 +368,7 @@ html body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader {
   }
 }
 html.dark body .pnl[data-view="lesson"]:not(#_):not(#__) .ir-reader { --ir-accent: oklch(from var(--ir-tone) .8 min(c, .14) h); --ir-on: var(--background); --ir-l: .8; --ir-c: .13; }
-html body .pnl[data-view="lesson"][data-topbar="true"] .ir-reader .pnl-tools { display: none !important; }
+html body .pnl[data-view="lesson"][data-topbar="true"] :is(.ir-reader, .ir-command--training) .pnl-tools { display: none !important; }
 @keyframes ir-pop { 0% { transform: scale(.5); } 60% { transform: scale(1.25); } }
 @keyframes ir-draw { from { stroke-dashoffset: 24; } }
 @keyframes ir-in { from { opacity: 0; transform: translateY(6px); } }
