@@ -6,6 +6,36 @@ import { ARQ_PRESERVACAO_COMPLEMENTOS } from "./arquivologiaPreservacao.ts";
 
 /** Conteúdo original PC-AC, alinhado aos seis blocos do edital. */
 export const ARQUIVOLOGIA_CARDS: VisualCard[] = [
+  ...([
+  {
+    "id": "nc-arq-ordem-original-mapa-gpt",
+    "kind": "esquema",
+    "title": "Mapa mental: ordem original",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Princípios arquivísticos",
+    "image": "/media/visuais/arquivologia/nc-arq-ordem-original-mapa.webp",
+    "alt": "Preservar a organização dada pelo produtor e os vínculos entre documentos; a posição física anterior não basta.",
+    "caption": "Pedido, parecer e decisão mantêm o contexto do processo.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 1
+  },
+  {
+    "id": "nc-arq-ordem-original-postit-gpt",
+    "kind": "postit",
+    "title": "Post-it: ordem original",
+    "area": "arquivologia",
+    "topic": "arq_conc",
+    "sub": "Princípios arquivísticos",
+    "image": "/media/visuais/arquivologia/nc-arq-ordem-original-postit.webp",
+    "alt": "Preservar a organização dada pelo produtor e os vínculos entre documentos; a posição física anterior não basta.",
+    "caption": "Pedido, parecer e decisão mantêm o contexto do processo.",
+    "signedImage": true,
+    "generatedWith": "gpt",
+    "order": 2
+  }
+] as VisualCard[]),
   {
   "id": "nc-arq-caracteristicas-questao-postit-gpt",
   "kind": "postit",

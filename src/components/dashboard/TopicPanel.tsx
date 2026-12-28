@@ -426,6 +426,11 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
             <div className="tpn-feedback" data-ok={past.isCorrect} role="status">
               <strong>{past.isCorrect ? "Resposta correta" : `Você marcou ${past.selected} · gabarito ${q.answer}`}</strong>
               {q.explanation?.trim() ? <p>{q.explanation}</p> : null}
+              {!past.isCorrect && q.id === "8a3ea525-c3e8-41ab-873e-6cfee5e3687d" ? (
+                <details className="mt-3"><summary className="cursor-pointer font-semibold">Revisão visual — ordem original</summary>
+                  <img src="/media/visuais/arquivologia/nc-arq-ordem-original-postit.webp" alt="Post-it sobre ordem original e vínculos documentais" className="mt-2 max-h-[32rem] w-full object-contain" />
+                </details>
+              ) : null}
               {!past.isCorrect && ["168e7cdd-8338-4944-8cbf-a7c24d9dbe27", "19b70a47-b7f1-4623-9062-2e08a383fb4f"].includes(q.id) ? (
                 <details className="mt-3"><summary className="cursor-pointer font-semibold">Revisão visual do conceito</summary>
                   <img src={q.id === "19b70a47-b7f1-4623-9062-2e08a383fb4f" ? "/media/visuais/arquivologia/nc-arq-fundo-postit.webp" : "/media/visuais/arquivologia/nc-arq-caracteres-externos-postit.webp"} alt="Post-it de revisão do conceito da questão" className="mt-2 max-h-[32rem] w-full object-contain" />
