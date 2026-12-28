@@ -6,6 +6,7 @@ import { tidyText } from "@/lib/tidyText";
 import type { RoundPlan } from "@/lib/nextRound";
 import "@/styles/round-report.css";
 
+export type OpenTopic = { id: string; text: string; open: number };
 type Outcome = "ok" | "erro" | "skip" | "pend";
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -18,10 +19,11 @@ function verdict(pct: number, answered: number) {
 }
 
 /** Fim da rodada: resultado, desempenho por assunto, questões para rever e a rodada seguinte. */
-export function RoundReport({ list, stateOf, topicOf, seconds, plan, renewText, canRenew, onNew, onGo, onBack, onExit, onTheory }: {
+export function RoundReport({ list, stateOf, topicOf, seconds, plan, renewText, canRenew, onNew, onGo, onBack, onExit, onTheory, elsewhere = [], onTopic }: {
   list: Question[]; stateOf: (q: Question) => Outcome; topicOf: (q: Question) => string; seconds: number;
   plan: RoundPlan | null; renewText: string; canRenew: boolean;
   onNew: () => void; onGo: (index: number) => void; onBack: () => void;
+  elsewhere?: OpenTopic[] | undefined; onTopic?: ((id?: string) => void) | undefined;
   onExit?: (() => void) | undefined; onTheory?: ((q: Question, number: number) => void) | undefined;
 }) {
   const rows = list.map((q, index) => ({ q, index, topic: topicOf(q), state: stateOf(q) }));
@@ -101,14 +103,23 @@ export function RoundReport({ list, stateOf, topicOf, seconds, plan, renewText, 
           <h5 id="rr-next"><RefreshCw aria-hidden="true" /> Próxima rodada</h5>
           {plan?.ids.length ? (
             <>
-              <p className="rr-count"><b>{plan.ids.length}</b> {plan.ids.length === 1 ? "questão" : "questões"}</p>
+              <p className="rr-count"><b>{plan.ids.length}</b> {plan.ids.length === 1 ? "questão aberta" : "questões abertas"}</p>
               <ul>
                 {plan.reinforced > 0 && <li data-k="erro"><b>{plan.reinforced}</b> dos assuntos que você errou</li>}
                 {fresh > 0 && <li data-k="ok"><b>{fresh}</b> {fresh === 1 ? "nova" : "novas"}</li>}
                 {plan.skipped > 0 && <li data-k="skip"><b>{plan.skipped}</b> que você pulou</li>}
               </ul>
             </>
-          ) : <p>Você já viu todas as questões deste conteúdo. Avance para o próximo assunto.</p>}
+          ) : <p>Você já viu todas as questões deste conteúdo. Escolha outro assunto abaixo.</p>}
+          {onTopic && (
+            <div className="rr-else">
+              {elsewhere.length > 0 && <>
+                <span>Abertas em outros assuntos</span>
+                <ul>{elsewhere.map((t) => <li key={t.id}><button type="button" onClick={() => onTopic(t.id)}><span>{t.text}</span><b>{t.open.toLocaleString("pt-BR")}</b></button></li>)}</ul>
+              </>}
+              <button type="button" className="tpn-ghost" onClick={() => onTopic()}>Ver todas as disciplinas</button>
+            </div>
+          )}
           {focus && (
             <div className="rr-focus">
               <span>Estude antes</span>

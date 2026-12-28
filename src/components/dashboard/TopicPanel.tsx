@@ -1,6 +1,6 @@
 import { QuestionCode } from "@/components/dashboard/QuestionCode";
 import { QuestionCrowd } from "@/components/dashboard/QuestionCrowd";
-import { RoundReport } from "@/components/dashboard/RoundReport";
+import { RoundReport, type OpenTopic } from "@/components/dashboard/RoundReport";
 // Painel de questões do assunto: sessão de até 50 questões, nativa e integrada ao histórico do treinador.
 // Regras mantidas: uma tentativa por questão (o histórico trava a resposta), tempo mínimo de leitura,
 // registro em question_training_responses e pulos em question_skips.
@@ -65,7 +65,7 @@ function writeSaved(key: string, value: Saved) {
 }
 
 /** Modo tela cheia: lateral fixa com o mapa de questões e a consulta à teoria em outra tela. */
-export type TopicDesk = { title: string; paused: boolean; compact?: boolean; /** Endereço que reabre esta rodada. */ back?: Pick<PanelResumeInfo, "to" | "search" | "origin">; onTheory?: (question: Question, number: number) => void; onExit?: () => void };
+export type TopicDesk = { title: string; paused: boolean; compact?: boolean; /** Endereço que reabre esta rodada. */ back?: Pick<PanelResumeInfo, "to" | "search" | "origin">; onTheory?: (question: Question, number: number) => void; onExit?: () => void; /** Outros assuntos da disciplina com questões ainda sem resposta. */ elsewhere?: OpenTopic[]; /** Abre o treino de outro assunto; sem id, a lista de disciplinas. */ onTopic?: (id?: string) => void };
 
 /** Carregamento no formato do painel: a lateral e a questão já ficam no lugar definitivo. */
 export function TopicPanelLoading({ title, text }: { title: string; text: string }) {
@@ -235,7 +235,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     ? planNextRound({ pool: [...byId.values()], round: new Set(ids), answers: locked, skipped, size: PANEL_SIZE, idOf: questionIdentity, topicOf: labelOf })
     : null, [cycleDone, byId, ids, locked, skipped]);
   const canRenew = !!plan?.ids.length && rest === 0;
-  const renewText = !plan ? `Nova rodada: faltam ${pendingIds.length}` : !plan.ids.length ? "Sem novas questões" : rest > 0 ? `Nova rodada em ${rest} s` : "Iniciar nova rodada";
+  const renewText = !plan ? `Nova rodada: faltam ${pendingIds.length}` : !plan.ids.length ? "Sem novas questões" : rest > 0 ? `Nova rodada em ${rest} s` : plan.ids.length === 1 ? "Responder a 1 aberta" : `Responder as ${plan.ids.length} abertas`;
 
   const go = (i: number) => {
     window.clearTimeout(timer.current);
@@ -295,11 +295,12 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     if (n >= 0) go(n); else setShowReport(true);
   };
 
-  const newPanel = () => {
+  /** Começa a rodada seguinte; `at` abre direto a questão escolhida no mapa. */
+  const newPanel = (at = 0) => {
     if (!canRenew || !plan) return;
     window.clearTimeout(timer.current);
     resume.current = { at: "", ms: 0, total: 0 };
-    setIds(plan.ids); setSkipped(new Set()); setStrikes({}); setIndex(0); setFresh(null); setShowReport(false); setDoneAt(null); setEngaged(false); setRound((n) => n + 1);
+    setIds(plan.ids); setSkipped(new Set()); setStrikes({}); setIndex(at); setFresh(null); setShowReport(false); setDoneAt(null); setEngaged(false); setRound((n) => n + 1);
     toast.success(`Nova rodada com ${plan.ids.length} ${plan.ids.length === 1 ? "questão" : "questões"}${plan.reinforced ? `, ${plan.reinforced} de reforço no que você errou` : ""}.`);
   };
   const halt = () => { sessionActive.current = false; window.clearTimeout(timer.current); setPaused(true); };
@@ -341,7 +342,12 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     return p ? (p.isCorrect ? "ok" : "erro") : skipped.has(xi) ? "skip" : "pend";
   };
 
+  // Abertas fora desta rodada: as puladas já estão no mapa acima.
+  const inRound = new Set(ids);
+  const openIds = plan ? plan.ids.filter((x) => !inRound.has(x)) : [];
+  const openN = [...byId.keys()].reduce((n, x) => n + (locked.has(x) || inRound.has(x) ? 0 : 1), 0);
   const chips = (
+    <>
       <div className="tpn-chips" role="group" aria-label="Escolher questão">
         {list.map((x, i) => (
           <button key={questionIdentity(x)} type="button" className="tpn-chip" data-s={stateOf(x)} data-now={i === index && !showReport ? "true" : undefined}
@@ -349,6 +355,18 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
             aria-label={`Questão ${i + 1}: ${{ ok: "certa", erro: "errada", skip: "pulada", pend: "pendente" }[stateOf(x)]}`} onClick={() => resumeAt(i)}>{i + 1}</button>
         ))}
       </div>
+      {openN > 0 && (openIds.length ? (
+        <>
+          <p className="tpn-open"><b>{openN}</b> ainda {openN === 1 ? "aberta" : "abertas"} neste conteúdo{openN > openIds.length ? `; estas são as próximas ${openIds.length}` : ""}</p>
+          <div className="tpn-chips" role="group" aria-label="Questões ainda abertas">
+            {openIds.map((x, i) => (
+              <button key={x} type="button" className="tpn-chip" data-s="pend" disabled={!canRenew} aria-label={`Questão ${list.length + i + 1}: aberta. Começa a próxima rodada por ela`}
+                onClick={() => newPanel(plan!.ids.indexOf(x))}>{list.length + i + 1}</button>
+            ))}
+          </div>
+        </>
+      ) : <p className="tpn-open">Mais <b>{openN}</b> {openN === 1 ? "aberta" : "abertas"} depois desta rodada</p>)}
+    </>
   );
 
   return (
@@ -376,7 +394,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
           <li data-k="pend">{pendingIds.length} pendentes</li>
         </ul>
         <label className="tpn-auto"><input type="checkbox" checked={auto} onChange={toggleAuto} /> Avançar ao acertar</label>
-        <button type="button" className="tpn-ghost" data-renew={canRenew || undefined} onClick={newPanel} disabled={!canRenew} title="Liberada 10 segundos depois que você responde ou pula todas as questões desta rodada"><RefreshCw aria-hidden="true" /> {renewText}</button>
+        <button type="button" className="tpn-ghost" data-renew={canRenew || undefined} onClick={() => newPanel()} disabled={!canRenew} title="Liberada 10 segundos depois que você responde ou pula todas as questões desta rodada"><RefreshCw aria-hidden="true" /> {renewText}</button>
       </div>
 
       {desk?.compact ? <details className="tpn-map" open><summary>Mapa de questões · {index + 1}/{list.length}</summary>{chips}</details> : chips}
@@ -391,7 +409,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
           onExit={desk?.onExit ? leaveNow : undefined}
           onTheory={desk?.onTheory ? () => desk.onTheory?.(q, index + 1) : renderTheory ? () => setTheoryOpen(true) : undefined} />
       ) : showReport ? (
-        <RoundReport list={list} stateOf={stateOf} topicOf={labelOf} seconds={total.seconds} plan={plan} renewText={renewText} canRenew={canRenew} onNew={newPanel} onGo={go}
+        <RoundReport list={list} stateOf={stateOf} topicOf={labelOf} seconds={total.seconds} plan={plan} renewText={renewText} canRenew={canRenew} onNew={() => newPanel()} elsewhere={desk?.elsewhere} onTopic={desk?.onTopic} onGo={go}
           onBack={() => { const i = list.findIndex((x) => !locked.has(questionIdentity(x))); go(i >= 0 ? i : 0); }}
           onExit={desk?.onExit ? askExit : undefined} onTheory={desk?.onTheory} />
       ) : (

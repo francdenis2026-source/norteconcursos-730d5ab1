@@ -14,6 +14,10 @@ html body .tpn .tpn-chips .tpn-chip[data-s="erro"] { background: color-mix(in sr
 html body .tpn .tpn-chips .tpn-chip[data-s="skip"] { background: none; border: 1.5px dashed var(--skip); color: var(--foreground); }
 html body .tpn .tpn-chips .tpn-chip[data-now="true"] { background: var(--foreground); border-color: var(--foreground); color: var(--background); font-weight: 800; }
 
+.tpn-open { margin: .5rem 0 0; font-size: .8125rem; line-height: 1.35; color: var(--muted-foreground); }
+.tpn-open b { color: var(--foreground); }
+html body .tpn .tpn-chips .tpn-chip:disabled { cursor: default; opacity: .6; }
+
 /* Treino da aula: as 50 questões cabem na lateral, sem rolar. O mapa vem antes da legenda e dos controles. */
 html body .ir-train .tpn-side { gap: .5rem; scrollbar-width: thin; }
 html body .ir-train :is(.tpn-head, .tpn-tools, .tpn-map, .tpn-bar) { flex: none; }
