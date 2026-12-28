@@ -10,7 +10,7 @@ import "@/styles/library-explorer.css";
 import { relatedTopics } from "@/lib/relatedTopics";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { STUDY_LABEL, studyState, type StudyState } from "@/lib/lessonStudyState";
+import { MASTERY_LABEL, masteryOf, studyState, type StudyState } from "@/lib/lessonStudyState";
 import "@/styles/discipline-desk.css";
 
 const LessonMedia = lazy(() => import("@/components/dashboard/LessonMedia").then((m) => ({ default: m.LessonMedia })));
@@ -104,11 +104,11 @@ export function InvestigatorDesk({ blocks, originFilter, syncing }: { blocks: De
 /** Quanto da disciplina já foi estudado; nada aparece enquanto o aluno não começou. */
 function studied(d: DeskDiscipline) {
   const topics = d.topics.filter((t) => !isExtra(t));
-  const done = topics.filter((t) => studyState(t) === "done").length;
-  const doing = topics.filter((t) => studyState(t) === "doing").length;
+  const done = topics.filter((t) => ["lida", "feitas", "dominado"].includes(masteryOf(t))).length;
+  const doing = topics.filter((t) => masteryOf(t) === "doing").length;
   if (!done && !doing) return null;
   if (!done) return { all: false, text: `${doing} ${doing === 1 ? "assunto em andamento" : "assuntos em andamento"}` };
-  return { all: done === topics.length, text: `${done} de ${topics.length} ${topics.length === 1 ? "assunto estudado" : "assuntos estudados"}` };
+  return { all: done === topics.length, text: `${done} de ${topics.length} ${topics.length === 1 ? "assunto concluído" : "assuntos concluídos"}` };
 }
 
 function Meter({ value, max }: { value: number; max: number }) {
@@ -135,12 +135,13 @@ function topicStatus(t: DeskTopic) {
   return t.done ? `${num(t.done)} de ${num(t.questions)}` : count;
 }
 /** Situação do assunto no menu, em palavras; as questões vêm depois, quando o acervo chega. */
-function railNote(t: DeskTopic, syncing: boolean) {
-  const state = studyState(t);
-  const reading = t.parts > 0 && t.read > 0 && t.read < t.parts ? `${t.read} de ${t.parts} partes lidas` : STUDY_LABEL[state];
-  if (syncing) return [reading];
-  const hits = t.done ? `, ${pct(t.right ?? 0, t.done)}% de acerto` : "";
-  return state === "new" ? [`${reading}, ${topicStatus(t).toLowerCase()}`] : [reading, `${topicStatus(t)}${t.done ? " questões" : ""}${hits}`];
+function railNote(t: DeskTopic, syncing: boolean): [string, string | undefined] {
+  const m = masteryOf(t);
+  const aula = t.parts > 0 ? (t.read >= t.parts ? "Aula lida" : t.read ? `Aula: ${t.read} de ${t.parts} partes` : "Aula por ler") : undefined;
+  const note = m === "dominado" ? MASTERY_LABEL.dominado : aula ?? MASTERY_LABEL[m];
+  if (syncing || !t.questions) return [note, undefined];
+  const hits = t.done ? ` · ${pct(t.right ?? 0, t.done)}% de acerto` : "";
+  return [note, `Questões: ${num(t.done ?? 0)} de ${num(t.questions)}${hits}`];
 }
 /** Próximo passo: primeiro o que não começou, depois acerto abaixo da meta, depois o menos avançado. */
 function nextTopic(topics: DeskTopic[]) {
@@ -215,7 +216,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
   });
   const extrasDone = extraAnswers.data ?? 0;
   const lessons = disc.topics.filter((t) => !isExtra(t));
-  const finished = lessons.filter((t) => studyState(t) === "done").length;
+  const finished = lessons.filter((t) => masteryOf(t) === "dominado").length;
   const state: StudyState = topic ? studyState(topic) : "new";
   const onMedia = useCallback((value: NonNullable<typeof media>) => setMedia(value), []);
   return (
@@ -229,7 +230,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
           <RailHead title="Ordem de estudo" mini={rail.mini} onToggle={rail.toggle} />
           <div className="lx-rail__scroll">
             {!stages.length && <p className="iv-note" role="status">{syncing ? "Carregando os conteúdos…" : "Nenhum conteúdo com esta origem."}</p>}
-            {lessons.length > 0 && <p className="dk-total"><span><b>{finished} de {lessons.length}</b> {lessons.length === 1 ? "assunto estudado" : "assuntos estudados"}</span><i aria-hidden="true"><u style={{ width: `${pct(finished, lessons.length)}%` }} /></i></p>}
+            {lessons.length > 0 && <p className="dk-total"><span><b>{finished} de {lessons.length}</b> {lessons.length === 1 ? "assunto dominado" : "assuntos dominados"}</span><i aria-hidden="true"><u style={{ width: `${pct(finished, lessons.length)}%` }} /></i></p>}
             {stages.map((s) => {
               const open = !closed.includes(s.key);
               return (
@@ -244,7 +245,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
                         const [note, more] = railNote(t, syncing);
                         return (
                           <li key={t.id} data-tone={tone(t.id)} data-study={mark}>
-                            <button type="button" title={`${topicName(t)}: ${STUDY_LABEL[mark].toLowerCase()}`} aria-current={t.id === topic?.id ? "true" : undefined} onClick={() => show(t.id)}>
+                            <button type="button" title={`${topicName(t)}: ${MASTERY_LABEL[masteryOf(t)].toLowerCase()}`} aria-current={t.id === topic?.id ? "true" : undefined} onClick={() => show(t.id)}>
                               <em className="dk-n no-tone">{mark === "done" ? <Check aria-label="Estudado" /> : order.indexOf(t.id) + 1}</em>
                               <span className="iv-topic"><b>{topicName(t)}</b><small className="dk-state">{note}</small>{more && <small>{more}</small>}</span>
                               {mark === "doing" ? <i className="dk-bar" aria-hidden="true"><u style={{ width: `${Math.max(3, t.parts ? pct(t.read, t.parts) : pct(t.done ?? 0, t.questions))}%` }} /></i> : null}
@@ -265,7 +266,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
             <div className="lx-detail" data-stage={stage?.key} data-tone={tone(topic.id)}>
               <header className="dk-head">
                 <div>
-                  <h2><em className="dk-n no-tone">{order.indexOf(topic.id) + 1}</em><span>{topicName(topic)} <mark className="dk-pill" data-study={state}>{state === "done" && <Check aria-hidden="true" />}{STUDY_LABEL[state]}</mark></span></h2>
+                  <h2><em className="dk-n no-tone">{order.indexOf(topic.id) + 1}</em><span>{topicName(topic)} <mark className="dk-pill" data-study={state}>{masteryOf(topic) === "dominado" && <Check aria-hidden="true" />}{MASTERY_LABEL[masteryOf(topic)]}</mark></span></h2>
                   <p><b className="dk-tier">{topic.id === next?.id ? "Próximo passo: " : ""}{topic.tierLabel}</b> {plan.reason ? `${plan.reason}.` : isExtra(topic) ? "Questões da disciplina para revisar depois da teoria." : topic.history ? `${num(topic.history)} questões já cobradas em provas.` : "Conteúdo do programa do edital."}</p>
                 </div>
                 {topic.hasTheory
@@ -288,8 +289,8 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
                       return (
                         <li key={r.id} data-tone={tone(r.id)} data-study={studyState(target)}>
                           <button type="button" onClick={() => show(r.id)}>
-                            <em className="dk-n no-tone">{studyState(target) === "done" ? <Check aria-label="Estudado" /> : order.indexOf(r.id) + 1}</em>
-                            <span><b>{topicName(target)}</b><small>{studyState(target) === "done" ? "Você já estudou este assunto" : r.why}</small></span>
+                            <em className="dk-n no-tone">{masteryOf(target) === "dominado" ? <Check aria-label="Dominado" /> : order.indexOf(r.id) + 1}</em>
+                            <span><b>{topicName(target)}</b><small>{masteryOf(target) === "dominado" ? "Você já domina este assunto" : r.why}</small></span>
                             <ArrowRight aria-hidden="true" />
                           </button>
                         </li>
