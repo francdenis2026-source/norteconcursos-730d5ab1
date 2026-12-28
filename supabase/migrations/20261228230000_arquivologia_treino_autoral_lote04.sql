@@ -1,6 +1,6 @@
 -- Arquivologia: 40 questões autorais de treino (estilo IDECAN) nas áreas com menos questões no banco:
 -- preservação, documentos digitais, SIGAD, acesso e sigilo, NOBRADE, classificação e arquivamento, protocolo.
--- Questões autorais, não são transcrição de prova. Gabaritos conferidos em DBTA, NOBRADE, e-ARQ Brasil, OAIS e Lei 12.527/2011 (art. 24 §1º e art. 31 §1º, conferidos na Câmara).
+-- Questões autorais, não são transcrição de prova. A Lei 12.527/2011 (art. 24 §1º e art. 31 §1º) foi conferida no texto da Câmara. DBTA, e-ARQ Brasil, NOBRADE, OAIS e Lei 12.682/2012 foram escritos sem reconferência nesta rodada: conferir antes de usar em material publicado.
 insert into public.board_exam_questions
   (contest_name, board, exam_type, exam_year, state, career_category, career_name, subject, tested_topic, syllabus_topic_id, difficulty,
    item_number, stem, options, official_answer, explanation, content_status, needs_visual, legal_review_required, source_url, answer_key_url, verified_at, review_note)
