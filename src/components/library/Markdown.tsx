@@ -1,4 +1,5 @@
 import { GlossaryScopeProvider, GlossaryText } from "./GlossaryText";
+import { StrikeButton, StrikeSummary } from "@/components/questions/StrikeButton";
 import type { GlossaryEntry } from "@/lib/glossary";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
@@ -294,7 +295,8 @@ function InteractiveQuestion({
     if (!letter) setStruck([]);
   };
   const toggleStrike = (letter: string) => {
-    const next = struck.includes(letter) ? struck.filter((l) => l !== letter) : [...struck, letter];
+    const now = readAnswers(uid)[qkey]?.x ?? struck;
+    const next = now.includes(letter) ? now.filter((l) => l !== letter) : [...now, letter];
     setStruck(next);
     saveAnswer(uid, qkey, { s: selected ?? undefined, x: next });
   };
@@ -310,7 +312,7 @@ function InteractiveQuestion({
           ))}
         </div>
       )}
-      <p className="study-question-instruction">{restored ? "Sua resposta anterior está marcada abaixo." : "Escolha uma alternativa. Use a tesoura para riscar as que você descartou."}</p>
+      <p className="study-question-instruction">{restored ? "Sua resposta anterior está marcada abaixo." : "Escolha uma alternativa. Use a tesoura para descartar as que você eliminou."}</p>
       <div className="study-question-options" role="group" aria-label="Alternativas da questão">
         {parsed.options.map((option) => {
           const isChosen = selected === option.letter;
@@ -318,7 +320,7 @@ function InteractiveQuestion({
           const isWrongChoice = Boolean(feedback.correct) && isChosen && !isRight;
           const isStruck = struck.includes(option.letter) && !isChosen;
           return (
-            <div className="study-question-row" key={option.letter} data-struck={isStruck || undefined}>
+            <div className="study-question-row alt-row" key={option.letter} data-struck={isStruck || undefined}>
             <button
               type="button"
               className="study-question-option"
@@ -328,7 +330,8 @@ function InteractiveQuestion({
               data-incorrect={isWrongChoice || undefined}
               aria-pressed={isChosen}
               disabled={answered}
-              onClick={() => setSelected(option.letter)}
+              title={isStruck ? "Descartada: " + option.text : undefined}
+              onClick={() => (isStruck ? toggleStrike(option.letter) : setSelected(option.letter))}
             >
               <strong className="study-question-option__label">{option.letter}</strong>
               <span>{plain(option.text, "option-" + option.letter)}</span>
@@ -336,13 +339,14 @@ function InteractiveQuestion({
               {isWrongChoice && <span className="study-question-option__status" aria-label="Resposta selecionada incorreta">×</span>}
             </button>
             {!answered && (
-              <button type="button" className="study-question-strike" aria-pressed={isStruck} aria-label={isStruck ? `Desfazer o risco da alternativa ${option.letter}` : `Riscar a alternativa ${option.letter}`} title={isStruck ? "Desfazer risco" : "Riscar (descartar) esta alternativa"} onClick={() => toggleStrike(option.letter)}>
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
-              </button>
+              <StrikeButton letter={option.letter} on={isStruck} last={struck.length >= parsed.options.length - 1} onToggle={() => toggleStrike(option.letter)} />
             )}
             </div>
           );
         })}
+        {!answered && parsed.options.length > 2 && (
+          <StrikeSummary letters={parsed.options.map((option) => option.letter)} struck={struck} onToggle={toggleStrike} />
+        )}
       </div>
       {answered && !feedback.correct && (
         <div className="study-question-feedback" role="region" aria-live="polite" aria-label="Sua marcação">

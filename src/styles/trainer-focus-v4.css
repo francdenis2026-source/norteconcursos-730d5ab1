@@ -34,7 +34,6 @@ html:not(.dark) .qf{background:linear-gradient(180deg,#f6f8fb,#eceff5);--qf-pane
   .qf .qf-opt{min-height:clamp(56px,8.6dvh,96px);padding:12px 16px;gap:14px;grid-template-columns:34px minmax(0,1fr) auto;align-items:center}
   .qf .qf-opt__letter{width:34px;height:34px;font-size:14px;align-self:center}
   .qf .qf-opt__text{font-size:clamp(.98rem,1.2vw,1.22rem);line-height:1.5}
-  .qf .qf-strike{width:42px}
   .qf .qf-choice{min-height:clamp(64px,11dvh,110px)}
   /* barra de ações: botões horizontais, proporcionais, com o confirmar à direita */
   .qf .qf-dock{padding:10px var(--qf-pad-x) max(10px,env(safe-area-inset-bottom,0px));gap:12px}
@@ -208,7 +207,6 @@ html:not(.dark) .qf{background:#f4f6f9!important}
   .qf .qf-opt{min-height:52px!important;padding:10px 14px!important;gap:12px!important;grid-template-columns:28px minmax(0,1fr) auto!important;border-radius:10px!important}
   .qf .qf-opt__letter{width:28px!important;height:28px!important;font-size:13px!important}
   .qf .qf-opt__text{font-size:1rem!important;line-height:1.45!important}
-  .qf .qf-strike{width:34px!important}
   .qf .qf-choice{min-height:56px!important}
   .qf .qf-dock{padding:8px var(--qf-pad-x)!important;gap:8px!important}
   .qf .qf-tool{height:36px!important;padding:0 12px!important;gap:6px!important;border-radius:9px!important;font-size:13px!important;font-weight:600!important;background:transparent!important}

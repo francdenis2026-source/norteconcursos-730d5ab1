@@ -12,7 +12,7 @@ function load(file,overrides={}) {
  const code=ts.transpileModule(readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  vm.runInNewContext(code,{module,exports:module.exports,require:n=>overrides[n]??(n.endsWith('.css')?{}:native(n))});return module.exports;
 }
-const markdown=load('src/components/library/Markdown.tsx',{
+const markdown=load('src/components/library/Markdown.tsx',{'@/components/questions/StrikeButton':{StrikeButton:()=>null,StrikeSummary:()=>null},
  './GlossaryText':{GlossaryText:({text})=>text},
  '@/lib/studySourceUrl':{isStudySourceUrl:v=>v.startsWith('https://')},
  '@/lib/internalNavigation':{dashboardHref:v=>v.startsWith('/dashboard/')?v:null},

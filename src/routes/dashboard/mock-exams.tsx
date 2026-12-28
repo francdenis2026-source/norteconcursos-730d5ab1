@@ -2,7 +2,7 @@ import "@/styles/simulados-compact.css";
 import { useEditalIncidence } from "@/hooks/useEditalIncidence";
 import { PCAC_INVESTIGATOR_INCIDENCE_ITEMS } from "@/lib/pcAcIncidenceItems";
 import { bestItemFor, normalizeSubjectKey, prepareItems } from "@/lib/topicIncidence";
-import { StrikeButton } from "@/components/questions/StrikeButton";
+import { StrikeButton, StrikeSummary } from "@/components/questions/StrikeButton";
 import { useStrikes } from "@/hooks/useStrikes";
 import { useQuestionResponseClock } from "@/hooks/useQuestionResponseClock";
 import { matchesPlannedStudy, plannedSubjects, plannedAvailability } from "@/lib/plannedStudy";
@@ -1951,10 +1951,15 @@ function ActiveSimulator(p: {
                     }
                     selected={answers[current.id] === option}
                     struck={!!strikes[current.id]?.includes(option)}
+                    last={(strikes[current.id]?.length ?? 0) >= simulatorAnswers(current).length - 1}
                     onStrike={simulatorAnswers(current).length > 2 ? () => toggleStrike(current.id, option) : undefined}
                   />
                 ))}
               </RadioGroup>
+              {simulatorAnswers(current).length > 2 && (
+                <StrikeSummary shortcut letters={simulatorAnswers(current)} struck={strikes[current.id] ?? []} disabled={saving}
+                  onToggle={(letter) => { if (answers[current.id] !== letter) toggleStrike(current.id, letter); }} />
+              )}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <Button
@@ -2530,18 +2535,22 @@ function AnswerOption({
   label,
   selected,
   struck,
+  last,
   onStrike,
 }: {
   value: Answer;
   label: string;
   selected: boolean;
   struck: boolean;
+  last: boolean;
   onStrike?: (() => void) | undefined;
 }) {
   return (
     <div className="alt-row">
     <label
       data-struck={struck || undefined}
+      title={struck ? `Descartada: ${label}` : undefined}
+      onClick={(event) => { if (struck && onStrike) { event.preventDefault(); onStrike(); } }}
       className={cn(
         "sim-option flex cursor-pointer items-center gap-3 rounded-xl border-2 p-4 transition",
         selected ? "border-primary bg-primary/5" : "hover:border-primary/40 hover:bg-muted/40",
@@ -2552,7 +2561,7 @@ function AnswerOption({
         {value} — <LawText text={label} />
       </span>
     </label>
-    {onStrike && <StrikeButton letter={value} on={struck} disabled={selected} onToggle={onStrike} />}
+    {onStrike && <StrikeButton letter={value} on={struck} last={last} disabled={selected} onToggle={onStrike} />}
     </div>
   );
 }

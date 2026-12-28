@@ -5,3 +5,6 @@ export const glossaryStub = {
   GlossaryScopeProvider: ({ children }) => children,
 };
 export const signatureStub = { MaterialSignature: () => null };
+
+/** Botão e resumo das alternativas descartadas: não aparecem no texto conferido por estes testes. */
+export const strikeStub = { StrikeButton: () => null, StrikeSummary: () => null };

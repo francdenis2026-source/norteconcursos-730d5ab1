@@ -33,7 +33,6 @@ import {
   RotateCcw,
   Settings2,
   SkipForward,
-  Scissors,
   Target,
   TrendingUp,
   X,
@@ -42,6 +41,7 @@ import {
   MessageSquare,
   Tv as TvIcon,
 } from "lucide-react";
+import { StrikeButton, StrikeSummary } from "@/components/questions/StrikeButton";
 import { openTv, useTv } from "@/lib/tvLink";
 import { supabase } from "@/integrations/supabase/client";
 import { useLegalCourses, useLegalRefIndex } from "@/lib/legalCourses";
@@ -1609,14 +1609,15 @@ function QuestionTrainerBody() {
                   const isRight = answered && option.letter === question.answer;
                   const isWrong = answered && isSelected && option.letter !== question.answer;
                   return (
-                    <div key={option.letter} className="qf-opt-row">
+                    <div key={option.letter} className="qf-opt-row alt-row">
                       <button
                         type="button"
                         aria-pressed={isSelected}
                         data-state={isRight ? "right" : isWrong ? "wrong" : isSelected ? "selected" : undefined}
                         data-struck={isStruck || undefined}
                         disabled={answered || saving || !answerClock.ready}
-                        onClick={() => chooseOption(option.letter)}
+                        title={isStruck ? `Descartada: ${unwrapLines(option.text)}` : undefined}
+                        onClick={() => (isStruck ? toggleStrike(option.letter) : chooseOption(option.letter))}
                         className="qf-opt"
                       >
                         <span className="qf-opt__letter">{option.letter}</span>
@@ -1625,21 +1626,14 @@ function QuestionTrainerBody() {
                         {isWrong && <XCircle className="qf-opt__mark" aria-label="Sua resposta" />}
                       </button>
                       {!answered && (
-                        <button
-                          type="button"
-                          className="qf-strike"
-                          disabled={saving}
-                          aria-pressed={isStruck}
-                          aria-label={isStruck ? `Desfazer risco da alternativa ${option.letter}` : `Riscar alternativa ${option.letter}`}
-                          title={isStruck ? "Desfazer risco" : "Riscar alternativa"}
-                          onClick={() => toggleStrike(option.letter)}
-                        >
-                          <Scissors aria-hidden="true" />
-                        </button>
+                        <StrikeButton letter={option.letter} on={isStruck} last={struck.length >= parsed.options.length - 1} disabled={saving} onToggle={() => toggleStrike(option.letter)} />
                       )}
                     </div>
                   );
                 })}
+                {!answered && parsed.options.length > 2 && (
+                  <StrikeSummary shortcut letters={parsed.options.map((option) => option.letter)} struck={struck} disabled={saving || modal !== null} onToggle={(letter) => toggleStrike(letter as Answer)} />
+                )}
               </div>
             ) : (
               <div className="qf-choices" data-count={questionAnswers(question).length}>

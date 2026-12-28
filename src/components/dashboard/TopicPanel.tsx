@@ -21,7 +21,7 @@ import { originOf } from "@/lib/investigatorCatalog";
 import { parseQuestion, type Answer, type Question } from "@/lib/questionFormat";
 import { insertTrainerAnswer, type TrainerAnswerRow } from "@/lib/trainerAnswerQueue";
 import { recordQuestionSkip } from "@/lib/questionSkips";
-import { StrikeButton } from "@/components/questions/StrikeButton";
+import { StrikeButton, StrikeSummary } from "@/components/questions/StrikeButton";
 import { useStrikes, type Strikes } from "@/hooks/useStrikes";
 import { AnsweredTag } from "@/components/questions/AnsweredTag";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -486,16 +486,17 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
               const struck = !past && !!strikes[id]?.includes(o.letter);
               return (
                 <div key={o.letter} className="alt-row">
-                <button type="button" className="tpn-opt" data-struck={struck || undefined} title={struck ? "Alternativa riscada: toque para desfazer" : undefined} data-s={state} data-mine={past && o.letter === past.selected ? "true" : undefined}
+                <button type="button" className="tpn-opt" data-struck={struck || undefined} title={struck ? `Descartada: ${tidyText(o.text)}` : undefined} data-s={state} data-mine={past && o.letter === past.selected ? "true" : undefined}
                   disabled={!!past || !active || !clock.ready || saving || theoryOpen} onClick={() => (struck ? toggleStrike(id, o.letter) : void choose(o.letter))}>
                   <b>{o.letter}</b><span>{tidyText(o.text)}</span>
                   {state === "ok" ? <Check className="tpn-mark" aria-hidden="true" /> : state === "erro" ? <X className="tpn-mark" aria-hidden="true" /> : null}
                 </button>
-                {!past && view.options.length > 2 && <StrikeButton letter={o.letter} on={struck} disabled={!active || saving} onToggle={() => toggleStrike(id, o.letter)} />}
+                {!past && view.options.length > 2 && <StrikeButton letter={o.letter} on={struck} last={(strikes[id]?.length ?? 0) >= view.options.length - 1} disabled={!active || saving} onToggle={() => toggleStrike(id, o.letter)} />}
                 </div>
               );
             })}
           </div>
+          {!past && view.options.length > 2 && <StrikeSummary shortcut letters={view.options.map((o) => o.letter)} struck={strikes[id] ?? []} disabled={!active || saving || theoryOpen} onToggle={(letter) => toggleStrike(id, letter)} />}
           {saveError ? <p className="tpn-error" role="alert">{saveError}</p> : null}
           {past ? (
             <div className="tpn-feedback" data-ok={past.isCorrect} role="status">
