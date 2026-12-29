@@ -31,7 +31,7 @@ import { materialPracticePool, materialTopic } from "@/lib/materialPractice";
 import { classifyTopic } from "@/lib/questionTopics";
 import { parseQuestion, type Question } from "@/lib/questionFormat";
 import { contLida, contQuestionTopic } from "@/data/contSubtemas";
-import { pointOfQuestion, pointsOf } from "@/lib/studyPoints";
+import { pointOfQuestion, pointsOf, topicOfQuestion } from "@/lib/studyPoints";
 import { ALL_TOPICS } from "@/lib/disciplineViews";
 import "@/styles/investigador-panel.css";
 import "@/styles/painel-home.css";
@@ -101,7 +101,7 @@ const OTHER = { id: "geral", name: "Outras questões do assunto" };
 function subtopicFor(topicId: string, q: Question): { id: string; name: string } {
   const label = q.testedTopic || q.subtopic || "";
   if (!pointsOf(topicId)) return label ? { id: label, name: label } : OTHER;
-  const point = pointOfQuestion(topicId, q.id, label);
+  const point = pointOfQuestion(topicId, q.id, labelsOf(q));
   return point ? { id: point.id, name: point.nome } : OTHER;
 }
 /** Questões do assunto por ponto: na ordem da aula ou, sem pontos definidos, do maior para o menor. */
@@ -302,7 +302,9 @@ type DiscData = { subs: Sub[]; idecan: number; outras: number; autorais: number 
 
 function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   const subject = TREINO[lid] ?? lid;
-  const extras = Array.from(new Set(pool.map(q => q.panelTopic)
+  // Disciplina já dividida em pontos: a leitura e o nome do tema dizem o assunto.
+  const place = new Map(pool.map(q => [q, topicOfQuestion(lid, q.id, labelsOf(q), q.panelTopic) ?? q.panelTopic]));
+  const extras = Array.from(new Set([...place.values()]
     .filter((key): key is string => !!key?.startsWith("+")))).sort();
   const lessons: Local[] = [...localTopics(lid), ...extras.map(key => ({
     id: key, nome: "Complementar · " + key.slice(1),
@@ -311,7 +313,7 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   const buckets = lessons.map(() => [] as Question[]);
   const unmatched: Question[] = [];
   for (const q of pool) {
-    let idx = q.panelTopic && !(lid === "contabilidade" && contLida(q.id)) ? lessons.findIndex(l => l.id === q.panelTopic) : -1;
+    let idx = place.get(q) && !(lid === "contabilidade" && contLida(q.id)) ? lessons.findIndex(l => l.id === place.get(q)) : -1;
     if (idx < 0 && (!q.panelTopic?.startsWith("+") || (lid === "contabilidade" && contLida(q.id)))) for (const label of labelsOf(q)) {
       const known = lid === "arquivologia" ? arqQuestionTopic(label) : lid === "contabilidade" ? contQuestionTopic(q.id, label) : null;
       idx = known ? lessons.findIndex((l) => l.id === known) : bestLesson(localTopics(lid), materialTopic(subject, label));
