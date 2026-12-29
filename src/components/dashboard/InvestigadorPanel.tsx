@@ -30,6 +30,8 @@ import { arqQuestionTopic } from "@/lib/arqQuestionTopic";
 import { materialPracticePool, materialTopic } from "@/lib/materialPractice";
 import { classifyTopic } from "@/lib/questionTopics";
 import { parseQuestion, type Question } from "@/lib/questionFormat";
+import { ARQ_SUBTEMAS, arqSubtema } from "@/data/arqSubtemas";
+import { ALL_TOPICS } from "@/lib/disciplineViews";
 import "@/styles/investigador-panel.css";
 import "@/styles/painel-home.css";
 import { DisciplineContents, InvestigatorDesk, TheoryShelf, type DeskBlock, type DeskDiscipline, type TopicOutline } from "@/components/dashboard/InvestigatorDesk";
@@ -93,24 +95,31 @@ function totals(pool: Question[]) {
   return { idecan, outras, autorais };
 }
 
-/** Subtema declarado pela questão (ex.: "Arquivologia: protocolo e controle da tramitação"). */
-const subtopicName = (q: Question) => q.testedTopic || q.subtopic || "Sem subtema";
-/** Questões do assunto agrupadas pelo subtema que a própria questão declara. */
-function subtopicsOf(items: Question[], answer: (q: Question) => boolean | undefined) {
-  const map = new Map<string, { name: string; total: number; done: number; right: number }>();
+/** Ponto do assunto que a questão cobra. Em Arquivologia, os pontos da aula; nas demais, o tema que a questão declara. */
+const OTHER = { id: "geral", name: "Outras questões do assunto" };
+function subtopicFor(topicId: string, q: Question): { id: string; name: string } {
+  const label = q.testedTopic || q.subtopic || "";
+  if (!isArqTopic(topicId)) return label ? { id: label, name: label } : OTHER;
+  const point = arqSubtema(topicId, q.id, label);
+  return point ? { id: point.id, name: point.nome } : OTHER;
+}
+/** Questões do assunto por ponto: na ordem da aula em Arquivologia, do maior para o menor nas demais. */
+function subtopicsOf(topicId: string, items: Question[], answer: (q: Question) => boolean | undefined) {
+  const map = new Map<string, { id: string; name: string; total: number; done: number; right: number }>();
   for (const q of items) {
-    const name = subtopicName(q);
-    const s = map.get(name) ?? { name, total: 0, done: 0, right: 0 };
+    const point = subtopicFor(topicId, q);
+    const s = map.get(point.id) ?? { ...point, total: 0, done: 0, right: 0 };
     s.total++;
     const a = answer(q);
     if (a !== undefined) { s.done++; if (a) s.right++; }
-    map.set(name, s);
+    map.set(point.id, s);
   }
+  if (isArqTopic(topicId)) return [...ARQ_SUBTEMAS[topicId].flatMap((p) => map.get(p.id) ?? []), ...(map.has(OTHER.id) ? [map.get(OTHER.id)!] : [])];
   return [...map.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "pt-BR"));
 }
 
-function StudyPool({ items, origin, subject, row, userId, desk }: {
-  items: Question[]; origin: Origin; subject: string; row: Sub; userId: string; desk: TopicDesk;
+function StudyPool({ items, origin, subject, row, userId, desk, label }: {
+  /** Nome da rodada guardada: cada ponto tem a sua. */ label: string; items: Question[]; origin: Origin; subject: string; row: Sub; userId: string; desk: TopicDesk;
 }) {
   const result = useQuery({
     queryKey: ["investigator-practice", userId, origin, subject, row.id, items.map(questionIdentity)],
@@ -131,7 +140,7 @@ function StudyPool({ items, origin, subject, row, userId, desk }: {
   if (items.length && !result.data) return <TopicPanelLoading title={desk.title} text="Preparando as questões…" />;
   const pool = result.data ?? [];
   return <>
-    {pool.length ? <TopicPanel subject={subject} topicLabel={row.text} selection={{ pool, origin }} desk={desk} />
+    {pool.length ? <TopicPanel subject={subject} topicLabel={label} selection={{ pool, origin }} desk={desk} />
       : <p>Este conteúdo ainda não tem questões nesta origem.</p>}
   </>;
 }
@@ -142,7 +151,11 @@ function TopicStudy({ entry, row, tierLabel, stats, disc, subject, origin, userI
   subject: string; origin: Origin; userId: string; syncing: boolean; training: boolean; part: number; subtopic?: string | undefined;
 }) {
   const navigate = useNavigate();
-  const pool = useMemo(() => (subtopic ? row.items.filter((q) => subtopicName(q) === subtopic) : row.items), [row.items, subtopic]);
+  // Link antigo, com o tema escrito por extenso, abre o assunto inteiro.
+  const chosen = useMemo(() => (subtopic ? row.items.filter((q) => subtopicFor(row.id, q).id === subtopic) : []), [row.id, row.items, subtopic]);
+  const pool = chosen.length ? chosen : row.items;
+  const point = chosen[0] ? subtopicFor(row.id, chosen[0]).name : undefined;
+  const whole = row.id === ALL_TOPICS;
   const parts = useMemo(() => (row.lesson?.teoria ? splitTheory(lessonHtml(row.lesson)) : []), [row.lesson]);
   const [asked, setAsked] = useState<number | null>(null);
   const workspace = useRef<HTMLElement>(null);
@@ -195,6 +208,8 @@ function TopicStudy({ entry, row, tierLabel, stats, disc, subject, origin, userI
     };
   }, [row.id]);
   const search = { d: disc.id, a: row.id };
+  /** Área de questões da disciplina, já neste assunto. */
+  const hub = { d: disc.id, v: "questoes", ...(row.id === ALL_TOPICS ? {} : { a: row.id }) };
   const leave = () => {
     setAsked(null);
     void navigate({ to: "/dashboard/painel-investigador", search: { ...search, s: part } as never });
@@ -212,19 +227,19 @@ function TopicStudy({ entry, row, tierLabel, stats, disc, subject, origin, userI
       {training ? (<>
         <header className="ir-command ir-command--training">
           <div className="ir-identity">
-            <Link className="ir-control ir-icon" to="/dashboard/painel-investigador" search={{ d: disc.id } as never} aria-label="Voltar aos assuntos" title="Voltar aos assuntos"><ArrowLeft aria-hidden="true" /></Link>
+            <Link className="ir-control ir-icon" to="/dashboard/painel-investigador" search={hub as never} aria-label="Voltar às questões da disciplina" title="Voltar às questões da disciplina"><ArrowLeft aria-hidden="true" /></Link>
             <div><small>{subject}</small><h1>{row.text}</h1></div>
           </div>
-          <span className="ir-training-count">{subtopic ? <>{num(pool.length)} questões do subtema <b>{subtopic.replace(/^Arquivologia:\s*/i, "")}</b></> : <>{num(row.items.length)} questões</>} · {origins[origin]}</span>
+          <span className="ir-training-count">{point ? <>{num(pool.length)} {pool.length === 1 ? "questão" : "questões"} de <b>{point}</b></> : <>{num(row.items.length)} questões</>} · {origins[origin]}</span>
           {parts.length > 0 && <button type="button" className="ir-control" onClick={leave}><BookOpen aria-hidden="true" /> Voltar à aula</button>}
           <PanelTools />
         </header>
         <section className="ir-train" aria-label="Questões do assunto">
           {syncing && !row.items.length ? <TopicPanelLoading title={row.text} text="Preparando as questões…" />
-            : <StudyPool key={origin + ":" + row.id + ":" + (subtopic ?? "")} items={pool} origin={origin} subject={subject} row={row} userId={userId}
-                desk={{ title: row.text, paused: false, back: { to: "/dashboard/painel-investigador", search: { ...search, v: "treino" }, origin }, elsewhere: entry.topics.filter((t) => t.id !== row.id && t.done !== null && t.questions > t.done).map((t) => ({ id: t.id, text: t.text, open: t.questions - t.done! })),
+            : <StudyPool key={origin + ":" + row.id + ":" + (subtopic ?? "")} items={pool} origin={origin} subject={subject} row={row} userId={userId} label={point ? `${row.text} › ${point}` : row.text}
+                desk={{ title: point ?? row.text, paused: false, back: { to: "/dashboard/painel-investigador", search: { ...search, v: "treino", ...(point && subtopic ? { sub: subtopic } : {}) }, origin }, elsewhere: entry.topics.filter((t) => !whole && t.id !== row.id && t.done !== null && t.questions > t.done).map((t) => ({ id: t.id, text: t.text, open: t.questions - t.done! })),
                   onTopic: (id) => void navigate({ to: "/dashboard/painel-investigador", search: (id ? { d: disc.id, a: id, v: "treino" } : {}) as never }),
-                  compact: true, onExit: parts.length ? leave : () => void navigate({ to: "/dashboard/painel-investigador", search: { d: disc.id } as never }), ...(parts.length ? { onTheory: consult } : {}) }} />}
+                  compact: true, onExit: () => void navigate({ to: "/dashboard/painel-investigador", search: hub as never }), ...(parts.length ? { onTheory: consult } : {}) }} />}
         </section>
         <MaterialSignature />
       </>) : parts.length ? <TopicTheory userId={userId} legacyLabels={legacyLabels} localDiscipline={disc.lid} subject={subject} title={row.text} priority={priority} parts={parts} part={part} search={search} backTo={asked} syncing={syncing}
@@ -326,7 +341,7 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   return { subs, ...totals(pool) };
 }
 
-export function InvestigadorPanel({ userId, disciplineId, topicId, training = false, part = 0, pieceId, subtopic }: { userId: string; disciplineId: string | undefined; topicId?: string | undefined; training?: boolean; part?: number; pieceId?: string | undefined; subtopic?: string | undefined }) {
+export function InvestigadorPanel({ userId, disciplineId, topicId, training = false, hub = false, part = 0, pieceId, subtopic }: { /** Área de questões da disciplina. */ hub?: boolean; userId: string; disciplineId: string | undefined; topicId?: string | undefined; training?: boolean; part?: number; pieceId?: string | undefined; subtopic?: string | undefined }) {
   const trainer = useQuestionCatalog(userId, true);
   const cargo = pcAcVerticalCargos.find((c) => c.id === "investigador");
   const [origin, setOrigin] = useState<Origin>(() => {
@@ -496,7 +511,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       return {
         id: d.id, name: d.name, subject: TREINO[d.lid] ?? d.name, icon: DISC_ICON[d.lid] ?? BookOpen, material: MATERIAL[d.lid],
         exam: d.qs, topicsCount: d.count, history: d.idecan + d.outras, authored: d.autorais,
-        topics: subs.map((r) => ({ id: r.id, text: r.text, tier: r.tier, tierLabel: tierName(r), weight: Math.round((100 * r.score) / max), questions: r.items.length, history: r.idecan + r.outras, hasTheory: !!r.lesson?.teoria, ...lessonRead(d.id, r.lesson), ...answered(r.items), subtopics: subtopicsOf(r.items, answerOf) })),
+        topics: subs.map((r) => ({ id: r.id, text: r.text, tier: r.tier, tierLabel: tierName(r), weight: Math.round((100 * r.score) / max), questions: r.items.length, history: r.idecan + r.outras, hasTheory: !!r.lesson?.teoria, ...lessonRead(d.id, r.lesson), ...answered(r.items), subtopics: subtopicsOf(r.id, r.items, answerOf) })),
         ...answered(subs.flatMap((r) => r.items)),
       };
     }),
@@ -521,8 +536,11 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
 
   if (disc) {
     const rows = data.get(disc.lid)?.subs ?? [];
-    const at = topicId ? rows.findIndex((r) => r.id === topicId) : -1;
-    const row = rows[at];
+    const whole = topicId === ALL_TOPICS;
+    const at = topicId && !hub ? rows.findIndex((r) => r.id === topicId) : -1;
+    const row: Sub | undefined = whole && training
+      ? { items: rows.flatMap((r) => r.items), id: ALL_TOPICS, text: `Todas as questões de ${disc.name}`, lesson: null, idecan: disc.idecan, outras: disc.outras, autorais: disc.autorais, provas: 0, score: 0, tier: "sem" }
+      : rows[at];
     const linkedPart = pieceId && row?.lesson ? drawingPart(pieceId, partLabels(row.lesson)) : -1;
     const block = desk.find((b) => b.key === disc.block.key)!;
     const entry = block.discs.find((d) => d.id === disc.id)!;
@@ -531,7 +549,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
         {!row && <Bar crumb={disc.name} />}
         {row ? <TopicStudy key={userId + ":" + disc.id + ":" + row.id} entry={entry} row={row} tierLabel={tierName(row)} stats={entry.topics[at] ?? { done: null, right: null }}
           disc={{ id: disc.id, key: disc.block.key, lid: disc.lid }} subject={TREINO[disc.lid] ?? disc.name} origin={origin} userId={userId} syncing={syncing} training={training} part={linkedPart >= 0 ? linkedPart : part} subtopic={subtopic} />
-          : <DisciplineContents key={disc.id} disc={entry} block={block} originFilter={filter} syncing={syncing} outline={outline} userId={userId} seen={seen} />}
+          : <DisciplineContents key={disc.id} disc={entry} block={block} originFilter={filter} syncing={syncing} outline={outline} userId={userId} seen={seen} hub={hub || whole} focus={topicId} />}
       </div>
     );
   }

@@ -88,3 +88,43 @@ test("Mapa IDECAN: Arquivologia na ordem do que mais cai, com os seis assuntos d
   assert.equal(linhas.reduce((n, [todas]) => n + todas, 3), ARQ_HISTORICO_TOTAL.questoes);
   assert.equal(linhas.reduce((n, [, idecan]) => n + idecan, 1), ARQ_HISTORICO_TOTAL.idecan);
 });
+
+test("Arquivologia: questões e aula usam os mesmos pontos, sem rótulo solto", async () => {
+  const { ARQ_SUBTEMAS, arqSubtema, arqSubtemaDaParte } = await import("../src/data/arqSubtemas.ts");
+  const { arqQuestionTopic } = await import("../src/lib/arqQuestionTopic.ts");
+  const ids = Object.values(ARQ_SUBTEMAS).flat().map((p) => p.id);
+  assert.equal(new Set(ids).size, ids.length);
+  // Cada começo de título existe na aula, e cada parte fica em um ponto só.
+  for (const aula of aulas) {
+    const partes = splitTheory(aula.teoria).map((p) => p.label);
+    for (const ponto of ARQ_SUBTEMAS[aula.id]) for (const inicio of ponto.partes) assert.ok(partes.some((p) => p.startsWith(inicio)), `${aula.id}: ${inicio}`);
+    const soltas = partes.filter((p) => !arqSubtemaDaParte(aula.id, p));
+    for (const p of soltas) assert.match(p, /^Para começar|^Revisão|^Extra|exemplo comentado|^Aplicação guiada|^Caso resolvido|^Teste|^Resumo|^Pegadinhas/, `${aula.id}: ${p}`);
+  }
+  // Questão lida: vale a leitura, mesmo com nome genérico; código repetido em dois pontos seria erro.
+  const lidas = [...ler("src/data/arqSubtemas.ts").matchAll(/^ {2}(\w+): "([0-9a-f ]+)",$/gm)].flatMap(([, ponto, l]) => l.split(" ").map((id) => [id, ponto]));
+  assert.equal(new Set(lidas.map(([id]) => id)).size, lidas.length);
+  assert.ok(lidas.every(([id, ponto]) => /^[0-9a-f]{8}$/.test(id) && ids.includes(ponto)));
+  assert.equal(arqSubtema("arq_gest", "26b1ff0e-0000", "Gestão documental").id, "gest_met");
+  // Nomes reais do banco: cada um cai no ponto certo do assunto certo.
+  for (const [nome, assunto, ponto] of [
+    ["Arquivologia: protocolo e controle da tramitação", "arq_gest", "gest_prot"], ["04 · Avaliação e temporalidade", "arq_gest", "gest_ttd"],
+    ["Arquivologia: avaliação documental", "arq_gest", "gest_aval"], ["Método geográfico de arquivamento", "arq_gest", "gest_met"],
+    ["Classificação de documentos de arquivo: critérios", "arq_gest", "gest_clas"], ["Gestão de documentos: níveis do programa segundo a Unesco", "arq_gest", "gest_fases"],
+    ["Lei 8.159/1991", "arq_conc", "conc_lei"], ["Espécies documentais", "arq_conc", "conc_esp"], ["07 · Proveniência, organicidade e ordem original", "arq_conc", "conc_princ"],
+    ["Teoria das três idades", "arq_ciclo", "ciclo_idades"], ["Transferência e recolhimento", "arq_ciclo", "ciclo_pass"], ["Valores primário e secundário dos documentos", "arq_ciclo", "ciclo_valor"],
+    ["Microfilmagem", "arq_pres", "pres_micro"], ["Degradação de documentos", "arq_pres", "pres_agentes"], ["Preservação digital: modelo OAIS", "arq_dig", "dig_pres"],
+    ["Metadados e indexação documental", "arq_dig", "dig_meta"], ["Acesso à informação", "arq_info", "info_acesso"], ["Descrição arquivística (NOBRADE)", "arq_desc", "desc_nob"],
+  ]) {
+    assert.equal(arqQuestionTopic(nome), assunto, nome);
+    assert.equal(arqSubtema(assunto, "zzzzzzzz", nome)?.id, ponto, nome);
+  }
+  assert.equal(arqSubtema("arq_gest", "zzzzzzzz", "Tema desconhecido"), undefined);
+});
+
+test("Disciplina: área de questões própria e rodada separada por ponto", () => {
+  const painel = ler("src/components/dashboard/InvestigadorPanel.tsx");
+  assert.match(painel, /label=\{point \? `\$\{row\.text\} › \$\{point\}` : row\.text\}/);
+  assert.match(ler("src/routes/dashboard/painel-investigador.tsx"), /hub=\{v === "questoes"\}/);
+  assert.doesNotMatch(ler("src/components/dashboard/InvestigatorDesk.tsx"), /Questões por subtema/);
+});

@@ -12,12 +12,16 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { MASTERY_LABEL, masteryOf, studyState, type StudyState } from "@/lib/lessonStudyState";
 import "@/styles/discipline-desk.css";
+import "@/styles/discipline-questions-hub.css";
+import { DisciplineQuestions } from "@/components/dashboard/DisciplineQuestions";
+import { ARQ_SUBTEMAS, arqSubtemaDaParte } from "@/data/arqSubtemas";
+import { isArqTopic } from "@/data/arquivologiaCobranca";
 
 const LessonMedia = lazy(() => import("@/components/dashboard/LessonMedia").then((m) => ({ default: m.LessonMedia })));
 
 const PcAcLegalReader = lazy(() => import("@/components/library/PcAcLegalReader").then((m) => ({ default: m.PcAcLegalReader })));
 
-export type DeskTopic = { id: string; text: string; tier: string; tierLabel: string; weight: number; questions: number; history: number; hasTheory: boolean; /** Questões do assunto por subtema declarado na questão. */ subtopics?: { name: string; total: number; done: number; right: number }[]; /** Partes da aula e quantas o aluno já leu. */ parts: number; read: number; done: number | null; right: number | null };
+export type DeskTopic = { id: string; text: string; tier: string; tierLabel: string; weight: number; questions: number; history: number; hasTheory: boolean; /** Questões do assunto por ponto (ou pelo tema declarado na questão). */ subtopics?: { id: string; name: string; total: number; done: number; right: number }[]; /** Partes da aula e quantas o aluno já leu. */ parts: number; read: number; done: number | null; right: number | null };
 export type DeskDiscipline = {
   id: string; name: string; subject: string; icon: LucideIcon; material: string | undefined;
   exam: number; topicsCount: number; history: number; authored: number; topics: DeskTopic[];
@@ -140,11 +144,15 @@ function railNote(t: DeskTopic, syncing: boolean): [string, string | undefined] 
   const aula = t.parts > 0 ? (t.read >= t.parts ? "Aula lida" : t.read ? `Aula: ${t.read} de ${t.parts} partes` : "Aula por ler") : undefined;
   const note = m === "dominado" ? MASTERY_LABEL.dominado : aula ?? MASTERY_LABEL[m];
   if (syncing || !t.questions) return [note, undefined];
-  const hits = t.done ? ` · ${pct(t.right ?? 0, t.done)}% de acerto` : "";
-  return [note, `Questões: ${num(t.done ?? 0)} de ${num(t.questions)}${hits}`];
+  return [note, `${num(t.done ?? 0)} de ${num(t.questions)} ${t.questions === 1 ? "questão" : "questões"}`];
 }
-/** Próximo passo: primeiro o que não começou, depois acerto abaixo da meta, depois o menos avançado. */
-function nextTopic(topics: DeskTopic[]) {
+/** Próximo passo: primeiro o que ainda não é dominado; nele, o que não começou, depois acerto abaixo da meta, depois o menos avançado. */
+function nextTopic(topics: DeskTopic[]): DeskTopic | null {
+  const pending = topics.filter((t) => masteryOf(t) !== "dominado");
+  if (pending.length && pending.length < topics.length) return nextTopic(pending) ?? nextOpen(topics);
+  return nextOpen(topics);
+}
+function nextOpen(topics: DeskTopic[]): DeskTopic | null {
   for (const stage of STAGES) {
     const open = topics.filter((t) => stage.has(t) && t.questions && (t.done ?? 0) < t.questions);
     const pick = open.find((t) => !t.done)
@@ -173,8 +181,20 @@ function Step({ kind, icon, title, detail, done, ...link }: { done?: boolean | u
   );
 }
 
+/** Partes da aula agrupadas pelos pontos do assunto; fora de Arquivologia a aula segue em lista. */
+function partGroups(topicId: string, labels: string[]) {
+  if (!isArqTopic(topicId)) return null;
+  const at = labels.map((label, i) => ({ label, i, point: arqSubtemaDaParte(topicId, label)?.id }));
+  const first = at.findIndex((p) => p.point);
+  return [
+    { id: "inicio", name: "Para começar", parts: at.filter((p) => !p.point && p.i < first) },
+    ...ARQ_SUBTEMAS[topicId].map((s) => ({ id: s.id, name: s.nome, parts: at.filter((p) => p.point === s.id) })),
+    { id: "revisao", name: "Revisão e complementos", parts: at.filter((p) => !p.point && p.i > first) },
+  ].filter((g) => g.parts.length || !["inicio", "revisao"].includes(g.id));
+}
+
 /** Passo 2: a ordem de estudo à esquerda e, ao lado, o percurso do conteúdo escolhido. */
-export function DisciplineContents({ disc, block, originFilter, syncing, outline, userId, seen }: { userId: string; seen: ReadonlySet<string>; disc: DeskDiscipline; block: DeskBlock; originFilter: ReactNode; syncing: boolean; outline: (topicId: string) => TopicOutline }) {
+export function DisciplineContents({ disc, block, originFilter, syncing, outline, userId, seen, hub, focus }: { /** Mostra a área de questões em vez da de estudo. */ hub: boolean; /** Assunto que chega aberto na área de questões. */ focus: string | undefined; userId: string; seen: ReadonlySet<string>; disc: DeskDiscipline; block: DeskBlock; originFilter: ReactNode; syncing: boolean; outline: (topicId: string) => TopicOutline }) {
   const [picked, setPicked] = useState<string | null>(null);
   const [closed, setClosed] = useState<string[]>([]);
   const [step, setStep] = useState<"rail" | "detail">("rail");
@@ -215,17 +235,33 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
     },
   });
   const extrasDone = extraAnswers.data ?? 0;
+  const groups = topic ? partGroups(topic.id, plan.parts) : null;
+  /** Ponto que abre sozinho: o da próxima parte por ler. */
+  const current = groups?.find((g) => g.id !== "inicio" && g.parts.some((p) => p.i >= resume))?.id;
+  const partItem = (label: string, i: number) => (
+    <li key={`${i}-${label}`}><Link to="/dashboard/painel-investigador" search={link({ s: i }) as never} data-read={plan.read[i] || undefined}><em className="dk-n no-tone">{plan.read[i] ? <Check aria-label="Lida" /> : groups ? null : i + 1}</em><span>{partName(label)}</span>{plan.read[i] ? <small>Lida</small> : read > 0 && i === resume && <small data-next="">Continue aqui</small>}</Link></li>
+  );
   const lessons = disc.topics.filter((t) => !isExtra(t));
   const finished = lessons.filter((t) => masteryOf(t) === "dominado").length;
   const state: StudyState = topic ? studyState(topic) : "new";
   const onMedia = useCallback((value: NonNullable<typeof media>) => setMedia(value), []);
   return (
-    <div className="lx iv dk" data-step={step} data-k={block.key} data-rail={rail.mini ? "mini" : undefined}>
+    <div className="lx iv dk" data-view={hub ? "questoes" : "estudar"} data-step={step} data-k={block.key} data-rail={rail.mini ? "mini" : undefined}>
       <div className="lx-bar">
-        <p className="iv-note">{block.title}, {block.pct}% da prova. {block.weight2 ? `${examQuestions(block)} questões no bloco` : `${disc.exam} questões desta disciplina`}, peso {weightOf(block)}{disc.done ? `. ${num(disc.done)} de ${num(total(disc))} questões respondidas, ${pct(disc.right ?? 0, disc.done)}% de acerto` : ""}</p>
+        <nav className="dk-tabs" aria-label={`Áreas de ${disc.name}`}>
+          <Link to="/dashboard/painel-investigador" search={{ d: disc.id } as never} activeOptions={{ exact: true, includeSearch: true }} data-on={hub ? undefined : ""}><BookOpen aria-hidden="true" /> Estudar</Link>
+          <Link to="/dashboard/painel-investigador" search={{ d: disc.id, v: "questoes" } as never} activeOptions={{ includeSearch: true }} data-on={hub ? "" : undefined}><ListChecks aria-hidden="true" /> Questões{!syncing && total(disc) > 0 && <small>{num(total(disc))}</small>}</Link>
+        </nav>
+        <p className="iv-note">{block.weight2 ? `${examQuestions(block)} questões no bloco` : `${disc.exam} questões na prova`}, peso {weightOf(block)}</p>
         {originFilter}
       </div>
-      <div className="lx-body">
+      {hub ? <DisciplineQuestions discId={disc.id} name={disc.name} waiting={syncing || disc.done === null} start={focus ?? next?.id ?? order[0]} errors={errorsSearch(area)}
+        all={{ total: total(disc), done: disc.done ?? 0, right: disc.right ?? 0 }}
+        topics={stages.flatMap((s) => s.topics).filter((t) => t.questions > 0).map((t) => ({
+          id: t.id, name: topicName(t), note: isExtra(t) ? "Questões sem aula própria" : t.tierLabel, tone: tone(t.id), hasTheory: t.hasTheory,
+          total: t.questions, done: t.done ?? 0, right: t.right ?? 0, points: t.subtopics ?? [],
+        }))} />
+      : <div className="lx-body">
         <nav className="lx-rail" aria-label={`Conteúdos de ${disc.name}`}>
           <RailHead title="Ordem de estudo" mini={rail.mini} onToggle={rail.toggle} />
           <div className="lx-rail__scroll">
@@ -248,7 +284,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
                             <button type="button" title={`${topicName(t)}: ${MASTERY_LABEL[masteryOf(t)].toLowerCase()}`} aria-current={t.id === topic?.id ? "true" : undefined} onClick={() => show(t.id)}>
                               <em className="dk-n no-tone">{mark === "done" ? <Check aria-label="Estudado" /> : order.indexOf(t.id) + 1}</em>
                               <span className="iv-topic"><b>{topicName(t)}</b><small className="dk-state">{note}</small>{more && <small>{more}</small>}</span>
-                              {mark === "doing" ? <i className="dk-bar" aria-hidden="true"><u style={{ width: `${Math.max(3, t.parts ? pct(t.read, t.parts) : pct(t.done ?? 0, t.questions))}%` }} /></i> : null}
+                              {!syncing && t.done ? <i className="dk-bar" aria-hidden="true"><u style={{ width: `${Math.max(3, pct(t.done, t.questions))}%` }} /></i> : null}
                             </button>
                           </li>
                         );
@@ -280,6 +316,39 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
                 {(syncing || topic.questions > 0) && <Step kind="treinar" icon={ListChecks} title="Treinar" done={topic.questions > 0 && (topic.done ?? 0) >= topic.questions} detail={syncing ? "Carregando questões…" : topic.done ? `${num(topic.done)} de ${num(topic.questions)}, ${hit}% de acerto` : `${num(topic.questions)} ${topic.questions === 1 ? "questão" : "questões"}`} to="/dashboard/painel-investigador" search={link({ v: "treino" })} />}
                 <Step kind="revisar" icon={RotateCcw} title="Rever erros" detail={wrong ? `${num(wrong)} neste conteúdo` : "Caderno da disciplina"} to="/dashboard/errors" search={errorsSearch(area, topic.id)} />
               </ol>
+              <div className="dk-cols" data-single={own ? undefined : ""}>
+                <div className="dk-col">
+                  {plan.parts.length > 0 ? (
+                    <section>
+                      <h3>O que você vai estudar</h3>
+                      {/^\d[\d.–-]*:/.test(plan.edital) && <p className="dk-edital"><b>No edital, item {plan.edital.split(":")[0]}:</b>{plan.edital.slice(plan.edital.indexOf(":") + 1)}.</p>}
+                      {groups ? groups.map((g) => {
+                        if (g.id === "inicio") return <ol key={g.id} className="dk-parts dk-first">{g.parts.map(({ label, i }) => partItem(label, i))}</ol>;
+                        const lidas = g.parts.filter((p) => plan.read[p.i]).length;
+                        const own = topic.subtopics?.find((p) => p.id === g.id);
+                        return (
+                          <details key={topic.id + g.id} className="dk-point" open={g.id === current}>
+                            <summary data-read={(g.parts.length > 0 && lidas === g.parts.length) || undefined}>
+                              <em className="dk-n no-tone">{g.parts.length > 0 && lidas === g.parts.length ? <Check aria-label="Lido" /> : <BookOpen aria-hidden="true" />}</em>
+                              <span><b>{g.name}</b><small>{g.parts.length ? `${lidas} de ${g.parts.length} ${g.parts.length === 1 ? "parte lida" : "partes lidas"}` : "Só questões"}{own && !syncing ? `, ${num(own.done)} de ${num(own.total)} questões respondidas` : ""}</small></span>
+                              <ChevronDown aria-hidden="true" />
+                            </summary>
+                            {g.parts.length > 0 && <ol className="dk-parts">{g.parts.map(({ label, i }) => partItem(label, i))}</ol>}
+                            {own && <Link className="dk-train" to="/dashboard/painel-investigador" search={link({ v: "treino", sub: g.id }) as never}><ListChecks aria-hidden="true" /> {own.done < own.total ? `Resolver ${num(own.total - own.done)} deste ponto` : "Rever as questões deste ponto"}</Link>}
+                          </details>
+                        );
+                      }) : null}
+                      {(!groups || extras > 0) && <ol className="dk-parts">
+                        {!groups && plan.parts.map(partItem)}
+                        {extras > 0 && <li><Link to="/dashboard/painel-investigador" search={link({ s: plan.parts.length - 1 }) as never} hash={EXTRAS_ID} data-read={extrasDone >= extras || undefined}><em className="dk-n no-tone">{extrasDone >= extras ? <Check aria-hidden="true" /> : <ListChecks aria-hidden="true" />}</em><span>Questões extras ({extras})</span>{extrasDone > 0 && <small>{extrasDone >= extras ? "Respondidas" : `${extrasDone} de ${extras} respondidas`}</small>}</Link></li>}
+                      </ol>}
+                    </section>
+                  ) : <TheoryShelf disc={disc} except={topic.id} />}
+                  {plan.macete && <section className="dk-tip"><h3><Lightbulb aria-hidden="true" /> Macete</h3><p>{plan.macete}</p></section>}
+                </div>
+                {own && <Suspense fallback={<div className="dk-col" />}><LessonMedia key={topic.id} area={area!} topicId={topic.id} variant="desk" onFound={onMedia} seen={seen} /></Suspense>}
+                {LAWS[disc.id] && <LawShelf key={disc.id} group={LAWS[disc.id]!} />}
+              </div>
               {related.length > 0 && (
                 <section className="dk-links" aria-label="Assuntos ligados">
                   <h3>Este assunto se liga a</h3>
@@ -299,48 +368,10 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
                   </ul>
                 </section>
               )}
-              {topic.subtopics && topic.subtopics.length > 0 && (
-                <section className="dk-links dk-subs" aria-label="Questões por subtema">
-                  <h3>Questões por subtema</h3>
-                  <ul>
-                    {topic.subtopics.map((s) => (
-                      <li key={s.name} data-study={s.done >= s.total ? "done" : s.done ? "doing" : "new"}>
-                        <Link to="/dashboard/painel-investigador" search={{ d: disc.id, a: topic.id, v: "treino", sub: s.name } as never}>
-                          <span>
-                            <b>{s.name.replace(/^Arquivologia:\s*/i, "")}</b>
-                            <small>{num(s.total)} {s.total === 1 ? "questão" : "questões"} · {s.done ? `${num(s.done)} respondidas, ${pct(s.right, s.done)}% de acerto` : "nenhuma respondida"}</small>
-                          </span>
-                          <Meter value={s.done} max={s.total} />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="iv-note">Toque em um subtema para treinar só as questões dele.</p>
-                </section>
-              )}
-              <div className="dk-cols" data-single={own ? undefined : ""}>
-                <div className="dk-col">
-                  {plan.parts.length > 0 ? (
-                    <section>
-                      <h3>O que você vai estudar</h3>
-                      {/^\d[\d.–-]*:/.test(plan.edital) && <p className="dk-edital"><b>No edital, item {plan.edital.split(":")[0]}:</b>{plan.edital.slice(plan.edital.indexOf(":") + 1)}.</p>}
-                      <ol className="dk-parts">
-                        {plan.parts.map((label, i) => (
-                          <li key={`${i}-${label}`}><Link to="/dashboard/painel-investigador" search={link({ s: i }) as never} data-read={plan.read[i] || undefined}><em className="dk-n no-tone">{plan.read[i] ? <Check aria-label="Lida" /> : i + 1}</em><span>{partName(label)}</span>{plan.read[i] ? <small>Lida</small> : read > 0 && i === resume && <small data-next="">Continue aqui</small>}</Link></li>
-                        ))}
-                        {extras > 0 && <li><Link to="/dashboard/painel-investigador" search={link({ s: plan.parts.length - 1 }) as never} hash={EXTRAS_ID} data-read={extrasDone >= extras || undefined}><em className="dk-n no-tone">{extrasDone >= extras ? <Check aria-hidden="true" /> : <ListChecks aria-hidden="true" />}</em><span>Questões extras ({extras})</span>{extrasDone > 0 && <small>{extrasDone >= extras ? "Respondidas" : `${extrasDone} de ${extras} respondidas`}</small>}</Link></li>}
-                      </ol>
-                    </section>
-                  ) : <TheoryShelf disc={disc} except={topic.id} />}
-                  {plan.macete && <section className="dk-tip"><h3><Lightbulb aria-hidden="true" /> Macete</h3><p>{plan.macete}</p></section>}
-                </div>
-                {own && <Suspense fallback={<div className="dk-col" />}><LessonMedia key={topic.id} area={area!} topicId={topic.id} variant="desk" onFound={onMedia} seen={seen} /></Suspense>}
-                {LAWS[disc.id] && <LawShelf key={disc.id} group={LAWS[disc.id]!} />}
-              </div>
             </div>
           )}
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

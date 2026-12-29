@@ -11,10 +11,10 @@ if (typeof window !== "undefined" && window.location.pathname.startsWith("/dashb
 
 export const Route = createFileRoute("/dashboard/painel-investigador")({
   component: PainelInvestigador,
-  validateSearch: (search: Record<string, unknown>): { d: string | undefined; a?: string | undefined; v?: "treino" | undefined; s?: number | undefined; peca?: string | undefined; sub?: string | undefined } => ({
+  validateSearch: (search: Record<string, unknown>): { d: string | undefined; a?: string | undefined; v?: "treino" | "questoes" | undefined; s?: number | undefined; peca?: string | undefined; sub?: string | undefined } => ({
     d: typeof search["d"] === "string" && /^[a-z0-9-]{1,60}$/i.test(search["d"]) ? search["d"] : undefined,
     a: typeof search["a"] === "string" && search["a"].length <= 160 ? search["a"] : undefined,
-    v: search["v"] === "treino" ? "treino" : undefined,
+    v: search["v"] === "treino" || search["v"] === "questoes" ? search["v"] : undefined,
     s: Number.isInteger(search["s"]) && Number(search["s"]) >= 0 ? Number(search["s"]) : undefined,
     peca: typeof search["peca"] === "string" && /^[a-z0-9_-]{1,120}$/i.test(search["peca"]) ? search["peca"] : undefined,
     sub: typeof search["sub"] === "string" && search["sub"].length <= 160 ? search["sub"] : undefined,
@@ -27,7 +27,7 @@ function PainelInvestigador() {
   const { user, isLoading } = useAuthStatus();
   const real = !!user && user.id !== "demo-user";
   useQuestionCatalog(user?.id, real);
-  if (real) return <Suspense fallback={<p role="status" className="px-page text-sm text-muted-foreground">Abrindo o Painel do Investigador…</p>}><InvestigadorPanel userId={user.id} disciplineId={d} topicId={a} training={v === "treino"} part={s ?? 0} subtopic={sub} pieceId={peca} /></Suspense>;
+  if (real) return <Suspense fallback={<p role="status" className="px-page text-sm text-muted-foreground">Abrindo o Painel do Investigador…</p>}><InvestigadorPanel userId={user.id} disciplineId={d} topicId={a} training={v === "treino"} hub={v === "questoes"} part={s ?? 0} subtopic={sub} pieceId={peca} /></Suspense>;
   return (
     <p className="px-page text-sm text-muted-foreground">
       {isLoading
