@@ -90,7 +90,8 @@ test("Mapa IDECAN: Arquivologia na ordem do que mais cai, com os seis assuntos d
 });
 
 test("Arquivologia: questões e aula usam os mesmos pontos, sem rótulo solto", async () => {
-  const { ARQ_SUBTEMAS, arqSubtema, arqSubtemaDaParte } = await import("../src/data/arqSubtemas.ts");
+  const { ARQ_SUBTEMAS, arqSubtema } = await import("../src/data/arqSubtemas.ts");
+  const { pointOfPart } = await import("../src/lib/studyPoints.ts");
   const { arqQuestionTopic } = await import("../src/lib/arqQuestionTopic.ts");
   const ids = Object.values(ARQ_SUBTEMAS).flat().map((p) => p.id);
   assert.equal(new Set(ids).size, ids.length);
@@ -98,7 +99,7 @@ test("Arquivologia: questões e aula usam os mesmos pontos, sem rótulo solto", 
   for (const aula of aulas) {
     const partes = splitTheory(aula.teoria).map((p) => p.label);
     for (const ponto of ARQ_SUBTEMAS[aula.id]) for (const inicio of ponto.partes) assert.ok(partes.some((p) => p.startsWith(inicio)), `${aula.id}: ${inicio}`);
-    const soltas = partes.filter((p) => !arqSubtemaDaParte(aula.id, p));
+    const soltas = partes.filter((p) => !pointOfPart(aula.id, p));
     for (const p of soltas) assert.match(p, /^Para começar|^Revisão|^Extra|exemplo comentado|^Aplicação guiada|^Caso resolvido|^Teste|^Resumo|^Pegadinhas/, `${aula.id}: ${p}`);
   }
   // Questão lida: vale a leitura, mesmo com nome genérico; código repetido em dois pontos seria erro.

@@ -30,7 +30,8 @@ import { arqQuestionTopic } from "@/lib/arqQuestionTopic";
 import { materialPracticePool, materialTopic } from "@/lib/materialPractice";
 import { classifyTopic } from "@/lib/questionTopics";
 import { parseQuestion, type Question } from "@/lib/questionFormat";
-import { ARQ_SUBTEMAS, arqSubtema } from "@/data/arqSubtemas";
+import { contLida, contQuestionTopic } from "@/data/contSubtemas";
+import { pointOfQuestion, pointsOf } from "@/lib/studyPoints";
 import { ALL_TOPICS } from "@/lib/disciplineViews";
 import "@/styles/investigador-panel.css";
 import "@/styles/painel-home.css";
@@ -95,15 +96,15 @@ function totals(pool: Question[]) {
   return { idecan, outras, autorais };
 }
 
-/** Ponto do assunto que a questão cobra. Em Arquivologia, os pontos da aula; nas demais, o tema que a questão declara. */
+/** Ponto do assunto que a questão cobra: o da aula, onde o assunto já tem pontos; senão, o tema que a questão declara. */
 const OTHER = { id: "geral", name: "Outras questões do assunto" };
 function subtopicFor(topicId: string, q: Question): { id: string; name: string } {
   const label = q.testedTopic || q.subtopic || "";
-  if (!isArqTopic(topicId)) return label ? { id: label, name: label } : OTHER;
-  const point = arqSubtema(topicId, q.id, label);
+  if (!pointsOf(topicId)) return label ? { id: label, name: label } : OTHER;
+  const point = pointOfQuestion(topicId, q.id, label);
   return point ? { id: point.id, name: point.nome } : OTHER;
 }
-/** Questões do assunto por ponto: na ordem da aula em Arquivologia, do maior para o menor nas demais. */
+/** Questões do assunto por ponto: na ordem da aula ou, sem pontos definidos, do maior para o menor. */
 function subtopicsOf(topicId: string, items: Question[], answer: (q: Question) => boolean | undefined) {
   const map = new Map<string, { id: string; name: string; total: number; done: number; right: number }>();
   for (const q of items) {
@@ -114,7 +115,8 @@ function subtopicsOf(topicId: string, items: Question[], answer: (q: Question) =
     if (a !== undefined) { s.done++; if (a) s.right++; }
     map.set(point.id, s);
   }
-  if (isArqTopic(topicId)) return [...ARQ_SUBTEMAS[topicId].flatMap((p) => map.get(p.id) ?? []), ...(map.has(OTHER.id) ? [map.get(OTHER.id)!] : [])];
+  const points = pointsOf(topicId);
+  if (points) return [...points.flatMap((p) => map.get(p.id) ?? []), ...(map.has(OTHER.id) ? [map.get(OTHER.id)!] : [])];
   return [...map.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name, "pt-BR"));
 }
 
@@ -309,10 +311,10 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   const buckets = lessons.map(() => [] as Question[]);
   const unmatched: Question[] = [];
   for (const q of pool) {
-    let idx = q.panelTopic ? lessons.findIndex(l => l.id === q.panelTopic) : -1;
-    if (idx < 0 && !q.panelTopic?.startsWith("+")) for (const label of labelsOf(q)) {
-      const arq = lid === "arquivologia" ? arqQuestionTopic(label) : null;
-      idx = arq ? lessons.findIndex((l) => l.id === arq) : bestLesson(localTopics(lid), materialTopic(subject, label));
+    let idx = q.panelTopic && !(lid === "contabilidade" && contLida(q.id)) ? lessons.findIndex(l => l.id === q.panelTopic) : -1;
+    if (idx < 0 && (!q.panelTopic?.startsWith("+") || (lid === "contabilidade" && contLida(q.id)))) for (const label of labelsOf(q)) {
+      const known = lid === "arquivologia" ? arqQuestionTopic(label) : lid === "contabilidade" ? contQuestionTopic(q.id, label) : null;
+      idx = known ? lessons.findIndex((l) => l.id === known) : bestLesson(localTopics(lid), materialTopic(subject, label));
       if (idx >= 0) break;
     }
     if (idx >= 0) buckets[idx]!.push(q); else unmatched.push(q);

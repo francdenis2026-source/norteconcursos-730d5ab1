@@ -73,7 +73,7 @@ export function DisciplineQuestions({ discId, name, topics, all, start, waiting,
                         <li key={p.id}>
                           <Link to="/dashboard/painel-investigador" search={train(t.id, p.id)}>
                             <b>{p.name}</b>
-                            <span>{num(p.done)} de {num(p.total)} respondidas{p.done > 0 && `, ${pct(p.right, p.done)}% de acerto`}</span>
+                            <span>{num(p.done)} de {num(p.total)} {p.total === 1 ? "respondida" : "respondidas"}{p.done > 0 && `, ${pct(p.right, p.done)}% de acerto`}</span>
                             <Bar {...p} />
                             <strong>{left(p) ? `Resolver ${num(left(p))}` : "Rever"}</strong>
                           </Link>

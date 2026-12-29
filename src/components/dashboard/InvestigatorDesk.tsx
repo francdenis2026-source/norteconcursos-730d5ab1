@@ -14,8 +14,7 @@ import { MASTERY_LABEL, masteryOf, studyState, type StudyState } from "@/lib/les
 import "@/styles/discipline-desk.css";
 import "@/styles/discipline-questions-hub.css";
 import { DisciplineQuestions } from "@/components/dashboard/DisciplineQuestions";
-import { ARQ_SUBTEMAS, arqSubtemaDaParte } from "@/data/arqSubtemas";
-import { isArqTopic } from "@/data/arquivologiaCobranca";
+import { pointOfPart, pointsOf } from "@/lib/studyPoints";
 
 const LessonMedia = lazy(() => import("@/components/dashboard/LessonMedia").then((m) => ({ default: m.LessonMedia })));
 
@@ -181,14 +180,15 @@ function Step({ kind, icon, title, detail, done, ...link }: { done?: boolean | u
   );
 }
 
-/** Partes da aula agrupadas pelos pontos do assunto; fora de Arquivologia a aula segue em lista. */
+/** Partes da aula agrupadas pelos pontos do assunto; sem pontos definidos, a aula segue em lista. */
 function partGroups(topicId: string, labels: string[]) {
-  if (!isArqTopic(topicId)) return null;
-  const at = labels.map((label, i) => ({ label, i, point: arqSubtemaDaParte(topicId, label)?.id }));
+  const points = pointsOf(topicId);
+  if (!points) return null;
+  const at = labels.map((label, i) => ({ label, i, point: pointOfPart(topicId, label)?.id }));
   const first = at.findIndex((p) => p.point);
   return [
     { id: "inicio", name: "Para começar", parts: at.filter((p) => !p.point && p.i < first) },
-    ...ARQ_SUBTEMAS[topicId].map((s) => ({ id: s.id, name: s.nome, parts: at.filter((p) => p.point === s.id) })),
+    ...points.map((s) => ({ id: s.id, name: s.nome, parts: at.filter((p) => p.point === s.id) })),
     { id: "revisao", name: "Revisão e complementos", parts: at.filter((p) => !p.point && p.i > first) },
   ].filter((g) => g.parts.length || !["inicio", "revisao"].includes(g.id));
 }
@@ -330,7 +330,7 @@ export function DisciplineContents({ disc, block, originFilter, syncing, outline
                           <details key={topic.id + g.id} className="dk-point" open={g.id === current}>
                             <summary data-read={(g.parts.length > 0 && lidas === g.parts.length) || undefined}>
                               <em className="dk-n no-tone">{g.parts.length > 0 && lidas === g.parts.length ? <Check aria-label="Lido" /> : <BookOpen aria-hidden="true" />}</em>
-                              <span><b>{g.name}</b><small>{g.parts.length ? `${lidas} de ${g.parts.length} ${g.parts.length === 1 ? "parte lida" : "partes lidas"}` : "Só questões"}{own && !syncing ? `, ${num(own.done)} de ${num(own.total)} questões respondidas` : ""}</small></span>
+                              <span><b>{g.name}</b><small>{g.parts.length ? `${lidas} de ${g.parts.length} ${g.parts.length === 1 ? "parte lida" : "partes lidas"}` : "Só questões"}{own && !syncing ? `, ${num(own.done)} de ${num(own.total)} ${own.total === 1 ? "questão respondida" : "questões respondidas"}` : ""}</small></span>
                               <ChevronDown aria-hidden="true" />
                             </summary>
                             {g.parts.length > 0 && <ol className="dk-parts">{g.parts.map(({ label, i }) => partItem(label, i))}</ol>}

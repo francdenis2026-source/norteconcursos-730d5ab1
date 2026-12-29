@@ -2,9 +2,9 @@ import { isArqTopic, type ArqTopic } from "./arquivologiaCobranca";
 
 /** Pontos de cada assunto de Arquivologia. A aula e as questões usam esta mesma divisão.
  * `partes`: começo do título das partes da aula que ensinam o ponto. O que não entra em nenhum fica em "Para começar" ou "Revisão". */
-export type ArqSubtema = { id: string; nome: string; partes: string[] };
+export type Subtema = { id: string; nome: string; partes: string[] };
 
-export const ARQ_SUBTEMAS: Record<ArqTopic, ArqSubtema[]> = {
+export const ARQ_SUBTEMAS: Record<ArqTopic, Subtema[]> = {
   arq_gest: [
     { id: "gest_fases", nome: "Gestão de documentos: conceito e fases", partes: ["1 Produção", "Níveis de aplicação", "Exemplo guiado"] },
     { id: "gest_prot", nome: "Protocolo e tramitação", partes: ["2 Protocolo", "Peças que não", "Questão PC-PE 2024", "Juntada"] },
@@ -98,14 +98,10 @@ const REGRAS: Record<ArqTopic, [RegExp, string][]> = {
 const fold = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^\s*(?:\d+\s*·\s*)?(?:arquivologia:\s*)?/, "");
 
 /** Ponto do assunto que a questão cobra; undefined quando nem a leitura nem o nome dizem. */
-export function arqSubtema(topicId: string, questionId: string, label: string): ArqSubtema | undefined {
+export function arqSubtema(topicId: string, questionId: string, label: string): Subtema | undefined {
   if (!isArqTopic(topicId)) return undefined;
   const pontos = ARQ_SUBTEMAS[topicId];
   const lida = POR_ID.get(questionId.slice(0, 8));
   const nome = fold(label);
   return pontos.find((p) => p.id === lida) ?? pontos.find((p) => p.id === REGRAS[topicId].find(([regra]) => regra.test(nome))?.[1]);
 }
-
-/** Ponto que uma parte da aula ensina, pelo título da parte. */
-export const arqSubtemaDaParte = (topicId: string, label: string): ArqSubtema | undefined =>
-  isArqTopic(topicId) ? ARQ_SUBTEMAS[topicId].find((p) => p.partes.some((inicio) => label.startsWith(inicio))) : undefined;
