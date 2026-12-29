@@ -51,8 +51,8 @@ test("catálogo estático não tem matéria+assunto+youtube_id duplicado", () =>
     mediaEntryKey(e.subject, e.topic, e.youtubeId),
   );
   assert.equal(new Set(entryKeys).size, entryKeys.length);
-  assert.equal(STATIC_MEDIA_VIDEO_IDS.size, 875);
-  assert.equal(STATIC_MEDIA_ENTRIES.length, 906);
+  assert.equal(STATIC_MEDIA_VIDEO_IDS.size, 882);
+  assert.equal(STATIC_MEDIA_ENTRIES.length, 913);
 });
 
 test("banco parcial: união deduplicada, banco vence em título/canal, nada some", () => {

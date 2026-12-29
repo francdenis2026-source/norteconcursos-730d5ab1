@@ -28,7 +28,7 @@ for (const [lid, d] of Object.entries(PONTOS)) {
       const partes = splitTheory(lessonHtml(aula)).map((p) => p.label);
       for (const ponto of d.subtemas[aula.id]) for (const inicio of ponto.partes) assert.ok(partes.some((p) => p.startsWith(inicio)), `${aula.id}: ${inicio}`);
       for (const parte of partes.filter((p) => !pointOfPart(aula.id, p)))
-        assert.match(parte, /^(Para começar|Resumo|Macetes|Como diferenciar|Exemplos? |Pegadinhas|Teste rápido|Cuidados?|Ligação|Armadilhas?|Questões de prova|Erros comuns)/, `${aula.id}: ${parte}`);
+        assert.match(parte, /^(Para começar|Resumo|Macetes|Como diferenciar|Exemplos? |Exercícios? resolvidos?|Pegadinhas|Teste rápido|Cuidados?|Ligação|Armadilhas?|Questões de prova|Erros comuns)/, `${aula.id}: ${parte}`);
     }
   });
 
