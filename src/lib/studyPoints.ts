@@ -4,14 +4,16 @@ import { CONT_SUBTEMAS, contSubtema } from "@/data/contSubtemas";
 import acre from "@/data/pontos/acre";
 import adm from "@/data/pontos/adm";
 import analise from "@/data/pontos/analise";
+import constitucional from "@/data/pontos/const";
 import estatistica from "@/data/pontos/estatistica";
+import info from "@/data/pontos/info";
 import leginst from "@/data/pontos/leginst";
 import rl from "@/data/pontos/rl";
 import ti from "@/data/pontos/ti";
 import { disciplina, lugarDe, pontoDe, type Disciplina, type Pontos } from "@/lib/pontos";
 
 /** Disciplinas divididas em pontos pelo modelo comum; Arquivologia e Contabilidade têm arquivo próprio. */
-export const PONTOS: Record<string, Pontos> = { acre, adm, analise, estatistica, leginst, rl, ti };
+export const PONTOS: Record<string, Pontos> = { acre, adm, analise, const: constitucional, estatistica, info, leginst, rl, ti };
 const DISCIPLINAS = new Map<string, Disciplina>(Object.entries(PONTOS).map(([lid, d]) => [lid, disciplina(d)]));
 const DONA = new Map([...DISCIPLINAS.values()].flatMap((d) => Object.keys(d.subtemas).map((assunto) => [assunto, d] as const)));
 
