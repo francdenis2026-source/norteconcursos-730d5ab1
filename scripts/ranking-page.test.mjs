@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   rankingSearch,
   rankingPositionPage,
@@ -99,12 +100,17 @@ test("só aparece na classificação quem tem a pontuação mínima de 5 pontos"
 });
 
 test("nível e progresso seguem os mesmos cortes do banco", () => {
-  assert.deepEqual(RANKING_LEVELS.map((l) => l.min), [0, 100, 300, 750, 1500]);
-  assert.deepEqual(levelProgress(0), { name: "Aspirante", stars: 1, next: { name: "Competidor", min: 100 }, missing: 100, percent: 0 });
+  assert.deepEqual(RANKING_LEVELS.map((l) => l.min), [0, 50, 100, 200, 300, 500, 750, 1000, 1500, 2500, 4000, 6000, 10000]);
+  const sql = readFileSync(new URL("../supabase/migrations/20261229020000_more_ranking_levels.sql", import.meta.url), "utf8");
+  const cuts = [...sql.matchAll(/\((\d+), (\d), '([^']+)'\)/g)].map((m) => ({ name: m[3], min: Number(m[1]), stars: Number(m[2]) }));
+  assert.deepEqual(cuts, RANKING_LEVELS.map((l) => ({ ...l })));
+  assert.deepEqual(levelProgress(0), { name: "Aspirante", rank: 1, stars: 1, next: { name: "Dedicado", min: 50 }, missing: 50, percent: 0 });
   assert.equal(levelProgress(70).missing, 30);
-  assert.equal(levelProgress(70).percent, 70);
+  assert.equal(levelProgress(70).percent, 40);
+  assert.equal(levelProgress(623).name, "Veterano");
+  assert.equal(levelProgress(623).missing, 127);
   assert.equal(levelProgress(100).name, "Competidor");
-  assert.equal(levelProgress(749).name, "Avançado");
-  assert.deepEqual(levelProgress(1500), { name: "Elite", stars: 5, next: null, missing: 0, percent: 100 });
+  assert.equal(levelProgress(749).name, "Veterano");
+  assert.deepEqual(levelProgress(10000), { name: "Lenda", rank: 13, stars: 5, next: null, missing: 0, percent: 100 });
   assert.equal(levelProgress(-10).name, "Aspirante");
 });

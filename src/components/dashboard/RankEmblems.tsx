@@ -126,18 +126,28 @@ export function TrophyEmblem({ size = 72 }: { size?: number }) {
   );
 }
 
-const SHIELDS = [
-  { hi: "#e3b58a", mid: "#b06a34", lo: "#6e3b17" }, // Aspirante
-  { hi: "#ffffff", mid: "#c3ccd8", lo: "#6f7b8c" }, // Competidor
-  { hi: "#fff1a8", mid: "#f2b705", lo: "#a8690a" }, // Avançado
-  { hi: "#b8f3ea", mid: "#2fb8a8", lo: "#12665d" }, // Especialista
-  { hi: "#d9ccff", mid: "#7c5cf0", lo: "#3d24a6" }, // Elite
-] as const;
+/** Cores e insígnias de cada nível: divisas marcam o avanço dentro da mesma faixa de estrelas; coroa, os níveis de topo. */
+const SHIELDS: Record<string, { hi: string; mid: string; lo: string; bars?: number; crown?: boolean }> = {
+  Aspirante: { hi: "#e3b58a", mid: "#b06a34", lo: "#6e3b17" },
+  Dedicado: { hi: "#f3c39a", mid: "#c9632f", lo: "#7a3314", bars: 1 },
+  Competidor: { hi: "#ffffff", mid: "#c3ccd8", lo: "#6f7b8c" },
+  Persistente: { hi: "#dbe9ff", mid: "#7f9cc4", lo: "#3f587d", bars: 1 },
+  "Avançado": { hi: "#fff1a8", mid: "#f2b705", lo: "#a8690a" },
+  Veterano: { hi: "#ffe0a3", mid: "#e88a1a", lo: "#8f4a08", bars: 1 },
+  Especialista: { hi: "#b8f3ea", mid: "#2fb8a8", lo: "#12665d" },
+  Perito: { hi: "#c4f3c8", mid: "#35a853", lo: "#17602c", bars: 1 },
+  Elite: { hi: "#d9ccff", mid: "#7c5cf0", lo: "#3d24a6" },
+  Mestre: { hi: "#bfe0ff", mid: "#2f7de0", lo: "#143f86", crown: true },
+  "Grão-Mestre": { hi: "#ffc9dc", mid: "#d63a78", lo: "#7d1440", crown: true, bars: 1 },
+  Comandante: { hi: "#ffc2b8", mid: "#cf3030", lo: "#701313", crown: true, bars: 2 },
+  Lenda: { hi: "#fff3b0", mid: "#4a4458", lo: "#17131f", crown: true, bars: 3 },
+};
+const BY_STARS = ["Aspirante", "Competidor", "Avançado", "Especialista", "Elite"] as const;
 
-export function LevelEmblem({ stars, size = 40 }: { stars: number; size?: number }) {
+export function LevelEmblem({ stars, level, size = 40 }: { stars: number; level?: string; size?: number }) {
   const id = useId().replace(/:/g, "");
   const n = Math.min(5, Math.max(1, stars));
-  const c = SHIELDS[n - 1]!;
+  const c = SHIELDS[level ?? ""] ?? SHIELDS[BY_STARS[n - 1]!]!;
   return (
     <svg
       className="rk-emblem"
@@ -173,6 +183,10 @@ export function LevelEmblem({ stars, size = 40 }: { stars: number; size?: number
           );
         })}
       </g>
+      {c.crown && <path d="M17 19l-1.500-8 4.500 3.500L24 9l4 5.500 4.500-3.500L31 19z" fill="#ffe08a" stroke={c.lo} strokeWidth=".8" strokeLinejoin="round" />}
+      {Array.from({ length: c.bars ?? 0 }, (_, i) => (
+        <path key={i} d={`M19 ${32 + i * 3}l5 2.500 5-2.500`} fill="none" stroke="#fff" strokeWidth="1.700" strokeLinecap="round" strokeLinejoin="round" />
+      ))}
     </svg>
   );
 }

@@ -251,7 +251,7 @@ function ProfileDialog({ userId, ownId, onClose }: { userId: string | null; ownI
                     <div className="rkp-level">
                       {p.general_points > 0 ? (
                         <>
-                          <LevelEmblem stars={p.stars} size={20} />
+                          <LevelEmblem stars={p.stars} level={p.level_name} size={20} />
                           <span>Nível {p.level_name}</span>
                           <Stars n={p.stars} />
                         </>
@@ -569,7 +569,7 @@ function RankingPage() {
                   <>
                     <div className="rk-me__top">
                       <span className="rk-ring" style={{ "--p": lv.percent } as React.CSSProperties} role="img" aria-label={`Progresso no nível ${lv.name}: ${lv.percent}%`}>
-                        <LevelEmblem stars={lv.stars} size={28} />
+                        <LevelEmblem stars={lv.stars} level={lv.name} size={28} />
                       </span>
                       <p>
                         <b>{me.rank_position ? `${me.rank_position}º` : "—"}</b>
@@ -577,7 +577,7 @@ function RankingPage() {
                       </p>
                     </div>
                     <p className="rk-note">
-                      {lv.name}. {lv.next ? `Faltam ${lv.missing.toLocaleString("pt-BR")} pts para ${lv.next.name}.` : "Nível máximo alcançado."}
+                      {lv.name}, nível {lv.rank} de {RANKING_LEVELS.length}. {lv.next ? `Faltam ${lv.missing.toLocaleString("pt-BR")} pts para ${lv.next.name}.` : "Nível máximo alcançado."}
                     </p>
                     <p className="rk-note">
                       {me.questions.toLocaleString("pt-BR")} questões, {me.accuracy}% de acerto
@@ -643,7 +643,7 @@ function RankingPage() {
               <ol className="rk-levels" aria-label="Níveis e estrelas">
                 {RANKING_LEVELS.map((level) => (
                   <li key={level.name} data-current={lv?.name === level.name || undefined}>
-                    <LevelEmblem stars={level.stars} size={22} />
+                    <LevelEmblem stars={level.stars} level={level.name} size={22} />
                     <b>{level.name}</b>
                     <small>{level.min.toLocaleString("pt-BR")}+ pts</small>
                   </li>

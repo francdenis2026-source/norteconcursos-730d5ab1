@@ -129,13 +129,24 @@ export function partialRankingPage(
   };
 }
 
-/** Níveis do ranking (mesmos cortes de public.level_of no banco). */
+/**
+ * Níveis do ranking (mesmos cortes de public.level_of no banco).
+ * As estrelas continuam de 1 a 5; níveis com as mesmas estrelas mudam de cor e de insígnia no escudo.
+ */
 export const RANKING_LEVELS = [
   { name: "Aspirante", min: 0, stars: 1 },
+  { name: "Dedicado", min: 50, stars: 1 },
   { name: "Competidor", min: 100, stars: 2 },
+  { name: "Persistente", min: 200, stars: 2 },
   { name: "Avançado", min: 300, stars: 3 },
+  { name: "Veterano", min: 500, stars: 3 },
   { name: "Especialista", min: 750, stars: 4 },
+  { name: "Perito", min: 1000, stars: 4 },
   { name: "Elite", min: 1500, stars: 5 },
+  { name: "Mestre", min: 2500, stars: 5 },
+  { name: "Grão-Mestre", min: 4000, stars: 5 },
+  { name: "Comandante", min: 6000, stars: 5 },
+  { name: "Lenda", min: 10000, stars: 5 },
 ] as const;
 
 /** Quem ainda não pontuou não ocupa posição nem recebe estrelas na tela. */
@@ -153,6 +164,7 @@ export function levelProgress(points: number) {
   const span = next ? next.min - level.min : 0;
   return {
     name: level.name,
+    rank: index + 1,
     stars: level.stars,
     next: next ? { name: next.name, min: next.min } : null,
     missing: next ? next.min - safe : 0,
