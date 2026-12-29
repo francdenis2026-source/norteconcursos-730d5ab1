@@ -33,6 +33,7 @@ import type { PanelResumeInfo } from "@/lib/sessionResume";
 import "@/styles/topic-panel.css";
 import "@/styles/question-map.css";
 import "@/styles/training-pause.css";
+import "@/styles/training-landscape.css";
 
 const EMPTY_QUESTIONS: Question[] = [];
 const PANEL_SIZE = 50;
