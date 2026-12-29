@@ -71,6 +71,13 @@ export const PCAC_EDITAL_VIDEOS: Record<string, Record<string, TopicVideo[]>> = 
       { id: "n9ITBNUvdWc", title: "Preservação, conservação e restauração documental com questões comentadas" },
       { id: "hwIqwqcVghk", title: "Preservação documental — bloco 1 (videoaula 8)" },
       { id: "mpuSFg5yvrU", title: "Preservação documental — bloco 2 (videoaula 9)" },
+      { id: "o9rOzEkl01o", title: "Acondicionamento: Documentos | 6 Semanas de Conservação Preventiva" },
+      { id: "Zrl8VOaevC0", title: "Conservação de Documentos e Fotos parte II — Limpeza e acondicionamento", channel: "Coletivo Fólio" },
+      { id: "jBZ5zagMqVo", title: "Terminologia, termos e conceitos na área de conservação-restauração de obras em papel", channel: "Instituto de Estudos Brasileiros — USP" },
+      { id: "qUriTxxMuZ0", title: "Recuperando página rasgada com Papel Japonês Tengucho e CMC", channel: "Clio & Calíope" },
+      { id: "vb_NVxQunQI", title: "Desacidificação — conservação e restauração", channel: "Ateliê, Arte e Restauração" },
+      { id: "RCOmrKrgQGA", title: "Paper restoration | Applying backing paper — paper consolidation (inglês)", channel: "Sherif Afifi" },
+      { id: "Lt-FK8Ft3Po", title: "Práticas de conservação básica: o reparo de papéis frágeis e ácidos (inglês)", channel: "UNCG Special Collections and University Archives" },
     ],
     "Documentos digitais, digitalização e SIGAD": [
       { id: "fsfazYQSPZA", title: "e-ARQ Brasil e SIGAD — Prof.ª Izabel Ataíde" },
