@@ -1,0 +1,119 @@
+/* Demonstração 3D das técnicas do papel, dentro da aula. O leitor justifica e redimensiona
+   textos com !important: aqui os tamanhos e alinhamentos são próprios. */
+.pd {
+  --pd-line: color-mix(in srgb, var(--foreground) 16%, transparent);
+  --pd-soft: color-mix(in srgb, var(--foreground) 62%, var(--card));
+  --pd-on: #0f5f74;
+  --pd-tint: color-mix(in srgb, var(--pd-on) 9%, var(--card));
+  container: pd / inline-size;
+  margin: 1.1rem 0 1.4rem;
+  border: 1px solid var(--pd-line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--foreground);
+  overflow: hidden;
+  font-size: .9375rem;
+  line-height: 1.5;
+}
+html.dark .pd { --pd-on: #6cc7dc; }
+.pd :is(button, i, small, span, div, b) { text-align: left; letter-spacing: 0; hyphens: manual; }
+.pd :is(ol, ul) { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+.pd li { margin: 0 !important; padding: 0 !important; text-align: left !important; text-align-last: auto !important; line-height: 1.45 !important; }
+.pd li::before, .pd li::marker { content: none !important; }
+.pd i { font-style: normal; }
+.pd button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.pd button:focus-visible { outline: 2px solid var(--pd-on); outline-offset: 2px; }
+
+.pd-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--pd-line); }
+.pd-tabs button { min-height: 44px; padding: 6px 8px; text-align: center; font-size: .875rem; font-weight: 600; color: var(--pd-soft); box-shadow: inset 0 -3px transparent; }
+.pd-tabs button:hover { background: var(--pd-tint); }
+.pd-tabs button[aria-selected="true"] { color: var(--pd-on); background: var(--pd-tint); box-shadow: inset 0 -3px var(--pd-on); }
+
+.pd-problem { padding: 10px 14px; }
+.pd-problem b, .pd-exam b { color: var(--pd-on); margin-right: .35em; }
+/* Bancada: tampo de mesa de trabalho, claro nos dois temas para a folha manter a cor real. */
+.pd-stage { position: relative; height: clamp(270px, 62cqi, 400px); overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; background: radial-gradient(ellipse at 50% 42%, #a9bcc0, #6f878e 78%); }
+.pd-stage:active { cursor: grabbing; }
+html.dark .pd-stage { background: radial-gradient(ellipse at 50% 42%, #6f868d, #34484f 80%); }
+.pd-stage canvas { display: block; width: 100%; height: 100%; }
+.pd-tags { position: absolute; inset: 0; pointer-events: none; }
+.pd-tags span { position: absolute; top: 0; left: 0; padding: 3px 8px; border-radius: 6px; background: #10242c; color: #fff; font-size: .8125rem; font-weight: 600; line-height: 1.35; white-space: nowrap; opacity: 0; transition: opacity .25s; }
+.pd-tags span[data-on="true"] { opacity: 1; }
+.pd-tags span::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 12px; margin-left: -1px; background: #10242c; }
+.pd-hint { position: absolute; right: 10px; bottom: 8px; display: flex; align-items: center; gap: 5px; font-size: .75rem; color: #fff; background: rgb(16 36 44 / .72); padding: 2px 8px; border-radius: 6px; pointer-events: none; }
+.pd-hint svg { width: 14px; height: 14px; }
+.pd-note { position: absolute; inset: 0; display: grid; place-content: center; padding: 20px; color: #fff; font-weight: 600; text-align: center !important; text-shadow: 0 1px 3px rgb(0 0 0 / .5); }
+.pd-ph { position: absolute; left: 10px; top: 10px; width: 170px; padding: 8px 10px; border-radius: 8px; background: #10242c; color: #fff; pointer-events: none; }
+.pd .pd-ph b { display: block; color: #fff !important; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.pd-ph i { position: relative; display: block; height: 10px; margin: 4px 0 5px; border-radius: 5px; background: linear-gradient(90deg, #d23f31, #e8962e 28%, #e9d64a 42%, #58ab57 50%, #3f89c4 70%, #6a4fa3); }
+.pd-ph i::after { content: ""; position: absolute; top: -4px; left: calc(var(--ph, .32) * 100%); width: 4px; height: 18px; margin-left: -2px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1.5px #10242c; }
+.pd-ph small { display: block; font-size: .75rem; color: #d3dfe3; }
+
+.pd-controls { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; }
+.pd-controls button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; min-height: 44px; border: 1px solid var(--pd-line); border-radius: 10px; }
+.pd-controls button:hover:not(:disabled) { background: var(--pd-tint); }
+.pd-controls button:disabled { opacity: .45; cursor: default; }
+.pd-controls svg { width: 20px; height: 20px; }
+.pd-controls .pd-play { min-width: 148px; padding: 0 16px; font-weight: 700; background: var(--pd-on); border-color: var(--pd-on); color: #fff; }
+.pd-controls .pd-play:hover:not(:disabled) { background: color-mix(in srgb, var(--pd-on) 88%, #000); }
+html.dark .pd-controls .pd-play { color: #06232b; }
+
+.pd-side { padding: 4px 14px 14px; }
+.pd-steps button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 4px 0; font-weight: 600; color: var(--pd-soft); }
+.pd-steps button:hover { color: var(--foreground); }
+.pd-steps i { flex: none; display: grid; place-content: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--pd-line); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.pd-steps [data-done="true"] i { border-color: var(--pd-on); color: var(--pd-on); }
+.pd-steps [data-on="true"] button { color: var(--foreground); }
+.pd-steps [data-on="true"] i { background: var(--pd-on); border-color: var(--pd-on); color: #fff; }
+html.dark .pd-steps [data-on="true"] i { color: #06232b; }
+.pd-text { padding: 0 0 8px 36px; }
+
+.pd-cut { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--pd-line); }
+.pd-cut > b { font-size: .875rem; }
+.pd-cut ul { display: grid; gap: 3px; margin-top: 8px !important; }
+.pd-cut li { display: grid; grid-template-columns: minmax(60px, 40%) 1fr; align-items: center; gap: 10px; min-height: 22px; font-size: .8125rem !important; }
+.pd-cut i { display: block; height: 9px; border-radius: 2px; border: 1px solid #8a6a3a; background: #eadbb6; }
+.pd-cut [data-layer="ondulada"] i { height: 12px; border: 0; border-radius: 0; background: #b98f4e; mask: radial-gradient(9px at 50% 14px, #0000 97%, #000) 0 0 / 28px 12px repeat-x, radial-gradient(9px at 50% -4px, #000 97%, #0000) 14px 0 / 28px 12px repeat-x; mask-composite: intersect; }
+.pd-cut [data-layer="acida"] i { background: #c08a45; }
+.pd-cut [data-layer="alcalina"] i { background: linear-gradient(#c08a45 55%, #58ab57 0); }
+.pd-cut [data-layer="poliester"] i { height: 6px; border-color: #2f83b5; background: #bfe0f2; }
+.pd-cut [data-layer="selo"] i { height: 8px; border: 0; background: linear-gradient(90deg, #2f83b5 12%, transparent 0 88%, #2f83b5 0); }
+.pd-cut [data-layer="adesivo"] i { height: 5px; border-color: #c98a1b; background: #f3b63f; }
+.pd-cut [data-layer="reforco"] i { border-color: #35806f; background: repeating-linear-gradient(90deg, #cfe5dd 0 5px, #8fbfb0 5px 7px); }
+.pd-cut [data-layer="fino"] i { height: 6px; border-color: #35806f; background: #dcece6; }
+.pd-cut [data-layer="mata"] i { border-color: #8b979b; background: #eceff0; }
+.pd-cut [data-layer="peso"] i { height: 16px; border-color: #6b431c; background: #9b6a3a; }
+.pd-cut [data-layer="insetos"] i { height: 8px; border: 0; background: radial-gradient(ellipse 6px 3.5px at center, #6b4327 96%, transparent) 0 0 / 25% 100%; }
+html.dark .pd-cut [data-layer="insetos"] i { background-image: radial-gradient(ellipse 6px 3.5px at center, #d09a6d 96%, transparent); }
+.pd-cut [data-layer="caixa"] i { height: 8px; border: 2px solid #3e7f93; border-bottom: 0; background: none; }
+
+.pd-exam { padding: 11px 14px; border-top: 1px solid var(--pd-line); background: var(--pd-tint); }
+
+@container pd (min-width: 640px) {
+  .pd-body { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(230px, 1fr); }
+  .pd-view { border-right: 1px solid var(--pd-line); }
+  .pd-side { padding-top: 8px; }
+  .pd-stage { height: 400px; }
+}
+@container pd (min-width: 760px) { .pd-tabs { grid-template-columns: repeat(6, auto); } }
+@media (prefers-reduced-motion: reduce) { .pd-tags span { transition: none; } }
+
+.ir-text h5 { margin: 1.1rem 0 .5rem; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; color: var(--foreground); }
+
+/* O painel impõe cor, recuo e alinhamento com !important em camadas: o ajuste precisa estar na primeira camada. */
+@layer nc-interface {
+  html body .pd:not(#_):not(#__):not(#___) :is(ol, ul, li) { list-style: none !important; margin-inline: 0 !important; padding: 0 !important; }
+  html body .pd:not(#_):not(#__):not(#___) .pd-cut li { display: grid !important; grid-template-columns: minmax(60px, 40%) 1fr !important; align-items: center !important; gap: 10px !important; margin: 0 !important; }
+  html body .pd:not(#_):not(#__):not(#___) .pd-tabs { border-radius: 0 !important; padding: 0 !important; gap: 0 !important; }
+  html body .pd:not(#_):not(#__):not(#___) .pd-tabs button { justify-content: center !important; text-align: center !important; border-radius: 0 !important; margin: 0 !important; color: var(--pd-soft) !important; }
+  html body .pd:not(#_):not(#__):not(#___) .pd-tabs button[aria-selected="true"] { color: var(--pd-on) !important; background: var(--pd-tint) !important; }
+  html body .pd:not(#_):not(#__):not(#___) .pd-ph :is(b, small) { color: #fff !important; }
+  html body .pd:not(#_):not(#__):not(#___) :is(.pd-problem, .pd-exam) b { color: var(--pd-on) !important; }
+  html body .pd:not(#_):not(#__):not(#___) svg { color: currentColor !important; stroke: currentColor !important; }
+  html body .pd:not(#_):not(#__):not(#___) .pd-hint svg { color: #fff !important; }
+  html body .pd:not(#_):not(#__):not(#___) .pd-controls button svg { color: var(--foreground) !important; }
+  html body .pd:not(#_):not(#__):not(#___) .pd-controls .pd-play svg { color: #fff !important; }
+  html.dark body .pd:not(#_):not(#__):not(#___) .pd-controls .pd-play svg { color: #06232b !important; }
+  html body .pd:not(#_):not(#__):not(#___) .pd-play svg * { stroke: #fff !important; }
+  html.dark body .pd:not(#_):not(#__):not(#___) .pd-play svg * { stroke: #06232b !important; }
+}

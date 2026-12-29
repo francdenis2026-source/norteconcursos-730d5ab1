@@ -2,7 +2,8 @@ import { PanelTools } from "@/components/dashboard/PanelTools";
 import { MaterialSignature } from "@/components/brand/MaterialSignature";
 import { MaterialAudio } from "@/components/study/MaterialAudio";
 import { MaterialPrintButton } from "@/components/study/MaterialPrint";
-import { memo, type Ref, lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from "react";
+import { memo, type Ref, lazy, Suspense, useEffect, useImperativeHandle, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from "react";
+import { createPortal } from "react-dom";
 import { EXTRAS_ID, extraQuestions } from "@/lib/extraQuestions";
 import { ARQ_FOCO, arqFonte, isArqTopic } from "@/data/arquivologiaCobranca";
 import { examNote, isSupportSubject, visualSearch } from "@/lib/lessonSupport";
@@ -21,6 +22,7 @@ import { useLessonPieces } from "@/lib/lessonPieces";
 import { disciplineTheme } from "@/lib/disciplineTheme";
 
 const ExtraQuestions = lazy(() => import("@/components/dashboard/ExtraQuestions").then((m) => ({ default: m.ExtraQuestions })));
+const PaperDemo = lazy(() => import("@/components/study/PaperDemo"));
 const LessonMedia = lazy(() => import("@/components/dashboard/LessonMedia").then((m) => ({ default: m.LessonMedia })));
 type UnderstandKit = typeof import("@/components/study/Understand");
 const fold = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -67,9 +69,21 @@ function teaser(part: TheoryPart) {
   return body.length <= 130 ? body : `${body.slice(0, 130).replace(/\s+\S*$/, "")}…`;
 }
 
-/** Texto da aula. Sem o `memo`, o React recoloca o HTML a cada atualização da tela e fecha o (i) ou a solução que o aluno abriu. */
+/**
+ * Texto da aula. Sem o `memo`, o React recoloca o HTML a cada atualização da tela e fecha o (i) ou a solução que o aluno abriu.
+ * Um `<div data-demo="papel">` no texto marca o lugar da demonstração interativa.
+ */
 const LessonText = memo(function LessonText({ html, tone, ref }: { html: string; tone: TheoryPart["tone"]; ref?: Ref<HTMLDivElement> }) {
-  return <div ref={ref} className="ir-text en-teoria" data-tone={tone} lang="pt-BR" dangerouslySetInnerHTML={{ __html: html }} />;
+  const text = useRef<HTMLDivElement>(null);
+  const [demo, setDemo] = useState<HTMLElement | null>(null);
+  useImperativeHandle(ref, () => text.current!, []);
+  useEffect(() => setDemo(text.current?.querySelector<HTMLElement>('[data-demo="papel"]') ?? null), [html]);
+  // O `useMemo` guarda o objeto: ligar a demonstração não pode recolocar o HTML.
+  const content = useMemo(() => ({ __html: html }), [html]);
+  return <>
+    <div ref={text} className="ir-text en-teoria" data-tone={tone} lang="pt-BR" dangerouslySetInnerHTML={content} />
+    {demo && createPortal(<Suspense fallback={null}><PaperDemo /></Suspense>, demo)}
+  </>;
 });
 
 /** The primary reader: one toolbar, the lesson in the middle and the outline/support rails beside it. */

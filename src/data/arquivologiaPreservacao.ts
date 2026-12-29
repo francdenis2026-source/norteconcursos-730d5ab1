@@ -25,21 +25,33 @@ export const ARQ_PRESERVACAO_TEORIA = `
 </tbody></table>
 <p><b>Boas práticas:</b> evitar contato direto com chão, paredes úmidas, tubulações de risco e luz solar direta; utilizar mobiliário apropriado e não superlotar caixas. Materiais neutros ou alcalinos podem ser indicados conforme o suporte e a orientação técnica; nem todo material alcalino é adequado a toda fotografia ou documento. Não retirar grampos de documentos frágeis sem avaliação, pois a retirada também pode causar danos.</p>
 <h4>Técnicas de proteção e reforço do papel</h4>
-<p>A banca descreve o problema e pede o nome da técnica. Procure o que foi feito com a folha.</p>
-<figure class="arq-study-figure is-poster"><img src="/media/visuais/claude/claude-arquivologia-tecnicas-papel.svg" alt="Pôster com quatro técnicas: encapsulação, velatura, laminação e planificação" loading="lazy"><figcaption>Qual técnica o caso pede? · Gerado com Claude · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_pres&amp;peca=claude-arquivologia-tecnicas-papel">Ampliar no Estudo Visual</a></figcaption></figure>
-<table class="t"><thead><tr><th>Técnica</th><th>O que é</th><th>Pista</th></tr></thead><tbody>
-<tr><td><b>Encapsulação</b></td><td>Documento entre folhas de poliéster transparente, com as bordas seladas</td><td>Poliéster, transparente</td></tr>
-<tr><td><b>Velatura</b></td><td>Reforço de papel ou tecido aplicado em qualquer face da folha</td><td>Folha fraca que precisa de reforço</td></tr>
-<tr><td><b>Laminação</b></td><td>Documento entre folhas de papel de baixa gramatura, fixadas por adesivo</td><td>Dois lados e adesivo</td></tr>
-<tr><td><b>Planificação</b></td><td>Aplainar, com pressão, o que está dobrado, enrolado ou amassado</td><td>Dobra, rolo, amassado</td></tr>
-<tr><td><b>Desacidificação</b></td><td>Elevar o pH do papel a no mínimo 7</td><td>Acidez, pH</td></tr>
-<tr><td><b>Desinfestação</b></td><td>Destruir ou inibir a atividade de insetos</td><td>Insetos</td></tr>
+<p>A banca conta o problema de uma folha e pede o nome da técnica. Faça duas perguntas: <b>qual é o problema?</b> e <b>o que foi feito com a folha?</b></p>
+<p>Escolha uma técnica abaixo e toque em <b>Assistir</b>. Você vê a folha sendo tratada, passo a passo.</p>
+<div data-demo="papel"></div>
+<p><b>1. Encapsulação.</b> A folha frágil precisa ser consultada. Ela fica entre duas lâminas de poliéster transparente, e só as bordas das lâminas são seladas. Nada é colado no documento. Ele fica protegido do toque, mas o papel continua tão fraco quanto antes.</p>
+<p><b>2. Velatura.</b> A folha inteira está fraca. Um reforço de papel ou tecido é aplicado em uma das faces, qualquer uma delas. O papel ganha resistência, porque o reforço passa a trabalhar junto com ele.</p>
+<p><b>3. Laminação.</b> A folha fica no meio de duas folhas de papel de baixa gramatura, isto é, papel bem fino. O adesivo fixa tudo. Reforça os dois lados, mas o texto passa a ser lido através do papel fino.</p>
+<p><b>4. Planificação.</b> O papel está dobrado, enrolado ou amassado. A pressão deixa a folha plana de novo. O problema era a forma, então nenhum reforço é colado.</p>
+<p><b>5. Desacidificação.</b> A acidez quebra as fibras e deixa o papel quebradiço. O tratamento eleva o pH a no mínimo 7. Isso freia o dano, mas não clareia a folha nem devolve a força perdida.</p>
+<p><b>6. Desinfestação.</b> Há insetos no documento. O tratamento destrói os insetos ou inibe a atividade deles. Os furos continuam lá e pedem outra técnica.</p>
+<h5>As três que a banca troca</h5>
+<table class="t"><thead><tr><th>Pergunta</th><th>Encapsulação</th><th>Velatura</th><th>Laminação</th></tr></thead><tbody>
+<tr><td><b>Material</b></td><td>Poliéster transparente</td><td>Papel ou tecido</td><td>Papel de baixa gramatura</td></tr>
+<tr><td><b>Onde fica</b></td><td>Dos dois lados</td><td>Em uma face</td><td>Dos dois lados</td></tr>
+<tr><td><b>Cola na folha?</b></td><td>Não, só a borda é selada</td><td>Sim</td><td>Sim</td></tr>
+<tr><td><b>A folha fica mais forte?</b></td><td>Não, fica protegida</td><td>Sim</td><td>Sim</td></tr>
+<tr><td><b>Pista</b></td><td>Transparente, selada</td><td>Fragilidade geral, reforço</td><td>Duas folhas finas e adesivo</td></tr>
 </tbody></table>
-<div class="exemplo"><b>Como caiu (AOCP, PC-BA 2026): velatura.</b> Um manuscrito tinha fragilidade generalizada, pequenas rupturas e perda de resistência. Era preciso reforçar a folha.</div>
+<div class="exemplo"><b>Como caiu (AOCP, PC-BA 2026): velatura.</b> Um manuscrito tinha fragilidade generalizada, pequenas rupturas e perda de resistência. Era preciso reforçar a folha. Encapsular só protegeria do toque, e planificar só mudaria a forma.</div>
 <div class="exemplo"><b>Como caiu (AOCP, PC-BA 2026): letra A.</b> Embalagem é acondicionamento, estante é armazenamento, e folhas transparentes de poliéster são encapsulação.</div>
-<p><b>Macete:</b> en<b>caps</b>ulação = cápsula transparente. <b>Vela</b>tura = um véu que reforça a folha.</p>
-<details class="t-quiz"><summary>Um mapa está enrolado e amassado, mas com o papel firme. Qual técnica?</summary><p>Planificação. O problema é a forma, e a folha não precisa de reforço.</p></details><details class="t-quiz"><summary>Encapsulação usa cola sobre o documento?</summary><p>Não. O documento fica entre folhas de poliéster, e só as bordas são seladas.</p></details>
-<p><small>Fonte: Dicionário Brasileiro de Terminologia Arquivística (Arquivo Nacional, 2005), verbetes conferidos em 28/12/2026. Essas técnicas são trabalho de profissional habilitado.</small></p>
+<p><b>Macete:</b> en<b>caps</b>ulação = cápsula transparente. <b>Vela</b>tura = um véu que reforça a folha. <b>Lâmina</b> dos dois lados = laminação.</p>
+<h5>Treine: qual técnica o caso pede?</h5>
+<details class="t-quiz"><summary>Um mapa está enrolado e amassado, mas com o papel firme.</summary><p>Planificação. O problema é a forma, e a folha não precisa de reforço.</p></details>
+<details class="t-quiz"><summary>Uma certidão frágil é muito consultada. O arquivo quer que leiam os dois lados sem tocar no papel e sem colar nada nele.</summary><p>Encapsulação. O documento fica solto entre lâminas de poliéster, e só as bordas são seladas.</p></details>
+<details class="t-quiz"><summary>Um processo antigo está amarelado e quebradiço, e o teste indicou pH 4,8.</summary><p>Desacidificação. É preciso elevar o pH a no mínimo 7. Se a folha também estiver fraca, o reforço é outra etapa.</p></details>
+<details class="t-quiz"><summary>A folha foi colocada entre duas folhas de papel fino, presas com adesivo. É velatura?</summary><p>Não. É laminação: papel fino e adesivo dos dois lados. Na velatura, o reforço vai em uma face.</p></details>
+<details class="t-quiz"><summary>Depois da desinfestação, o livro voltou sem insetos e com furos. O tratamento falhou?</summary><p>Não. Desinfestar é destruir ou inibir insetos. Consertar os furos é trabalho de restauração.</p></details>
+<p><small>Definições: Dicionário Brasileiro de Terminologia Arquivística (Arquivo Nacional, 2005), verbetes conferidos em 28/12/2026. A demonstração é uma simulação para estudo: os passos variam com o documento, e o trabalho é de profissional habilitado. <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_pres&amp;peca=claude-arquivologia-tecnicas-papel">Ver o pôster das técnicas no Estudo Visual</a>.</small></p>
 <h3>3. Agentes de deterioração e medidas preventivas — item 4.2</h3>
 <table class="t"><thead><tr><th>Agente</th><th>Possível efeito</th><th>Prevenção</th></tr></thead><tbody>
 <tr><td>Físico: luz</td><td>Desbotamento, alterações químicas e fragilização cumulativa.</td><td>Limitar exposição, usar filtros quando necessários e evitar luz solar direta.</td></tr>
