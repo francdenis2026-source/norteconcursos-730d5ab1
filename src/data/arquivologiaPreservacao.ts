@@ -42,8 +42,18 @@ export const ARQ_PRESERVACAO_TEORIA = `
 <tr><td><b>A folha fica mais forte?</b></td><td>Não, fica protegida</td><td>Sim</td><td>Sim</td></tr>
 <tr><td><b>Pista</b></td><td>Transparente, selada</td><td>Fragilidade geral, reforço</td><td>Duas folhas finas e adesivo</td></tr>
 </tbody></table>
-<div class="exemplo"><b>Como caiu (AOCP, PC-BA 2026): velatura.</b> Um manuscrito tinha fragilidade generalizada, pequenas rupturas e perda de resistência. Era preciso reforçar a folha. Encapsular só protegeria do toque, e planificar só mudaria a forma.</div>
-<div class="exemplo"><b>Como caiu (AOCP, PC-BA 2026): letra A.</b> Embalagem é acondicionamento, estante é armazenamento, e folhas transparentes de poliéster são encapsulação.</div>
+<div class="exemplo"><b>Como caiu (AOCP, PC-BA 2026, Escrivão de Polícia Civil, questão 97):</b>
+<p><i>"Durante o tratamento de um documento manuscrito em papel, o profissional responsável identifica que a folha apresenta fragilidade generalizada, pequenas rupturas e perda de resistência física, embora o suporte ainda mantenha sua forma original. Após a avaliação do estado de conservação, verifica-se a necessidade de reforçar a estrutura da folha, de modo a proporcionar maior resistência e estabilidade ao documento. Considerando as técnicas de restauração de documento, a intervenção mais adequada para o caso descrito é"</i></p>
+<ul><li>(A) obturação.</li><li>(B) planificação.</li><li>(C) desacidificação.</li><li>(D) desinfestação.</li><li>(E) velatura.</li></ul>
+<p><b>Gabarito: E, velatura.</b> Encapsular só protegeria do toque, e planificar só mudaria a forma.</p></div>
+<div class="exemplo"><b>Como caiu (AOCP, PC-BA 2026, Escrivão de Polícia Civil, questão 96):</b>
+<p><i>"De acordo com os conceitos de preservação de documentos, relacione as colunas e assinale a alternativa com a sequência correta."</i></p>
+<p>1. Acondicionamento. 2. Armazenamento. 3. Encapsulação.</p>
+<ul><li>( ) Utilização de invólucros ou embalagens apropriadas para proteger documentos contra danos e agentes de deterioração.</li>
+<li>( ) Sistema ou mobiliário destinado à guarda dos documentos, como estantes, arquivos e armários.</li>
+<li>( ) Técnica que consiste em colocar o documento entre duas folhas de material transparente e inerte, como poliéster, mantendo-o protegido.</li></ul>
+<ul><li>(A) 1 – 2 – 3.</li><li>(B) 2 – 1 – 3.</li><li>(C) 1 – 3 – 2.</li><li>(D) 3 – 2 – 1.</li><li>(E) 2 – 3 – 1.</li></ul>
+<p><b>Gabarito: A, 1 – 2 – 3.</b> Embalagem é acondicionamento, estante é armazenamento, e folhas transparentes de poliéster são encapsulação.</p></div>
 <p><b>Macete:</b> en<b>caps</b>ulação = cápsula transparente. <b>Vela</b>tura = um véu que reforça a folha. <b>Lâmina</b> dos dois lados = laminação.</p>
 <h5>Treine: qual técnica o caso pede?</h5>
 <details class="t-quiz"><summary>Um mapa está enrolado e amassado, mas com o papel firme.</summary><p>Planificação. O problema é a forma, e a folha não precisa de reforço.</p></details>

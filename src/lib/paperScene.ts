@@ -198,6 +198,9 @@ export function createPaperScene(canvas: HTMLCanvasElement, onFrame: (tags: Tag[
   /** Monta a cena inteira para o instante `t` da técnica. Devolve as etiquetas e a altura preferida da câmera. */
   function pose(t: number): { tags: [string, number, number, number, boolean][]; low: number } {
     for (const o of [filmLow.group, filmTop.group, ...seals, tool, ...glue, brush, thinLow.group, thinTop.group, blotLow, blotTop, press, drops, box, ...bugs.map((b) => b.bug)]) o.visible = false;
+    // Sem isto, uma posição deixada por outra técnica (ex.: o deslize da laminação) sobrevive
+    // à troca de aba: a folha de reforço reaparece fora do lugar na próxima técnica que a usa.
+    for (const g of [filmLow.group, filmTop.group, thinLow.group, thinTop.group]) g.position.set(0, 0, 0);
     stack.position.set(0, 0.03, 0); stack.rotation.set(0, 0, 0); doc.group.position.set(0, 0, 0);
     const look: Look = { tear: technique !== "planificacao" && technique !== "desinfestacao", holes: technique === "desinfestacao", acid: technique === "desacidificacao", folds: technique === "planificacao" };
     const key = JSON.stringify(look), face = texture(key, () => paperTexture(look)), verso = texture("v" + key, () => paperTexture({ ...look, back: true }));
