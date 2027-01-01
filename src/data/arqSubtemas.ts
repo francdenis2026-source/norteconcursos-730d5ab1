@@ -10,7 +10,7 @@ export const ARQ_SUBTEMAS: Record<ArqTopic, Subtema[]> = {
     { id: "gest_prot", nome: "Protocolo e tramitação", partes: ["2 Protocolo", "Peças que não", "Questão PC-PE 2024", "Juntada"] },
     { id: "gest_clas", nome: "Classificação e plano de classificação", partes: ["3 Classificação", "Plano de classificação", "Atividade-meio", "Critérios de", "Série documental"] },
     { id: "gest_met", nome: "Métodos de arquivamento", partes: ["4 Métodos", "Método", "Unitermo", "Entenda a questão FGV"] },
-    { id: "gest_aval", nome: "Avaliação e destinação", partes: ["5 Avaliação"] },
+    { id: "gest_aval", nome: "Avaliação e destinação", partes: ["5 Avaliação", "Plano de destinação: como"] },
     { id: "gest_ttd", nome: "Tabela de temporalidade", partes: ["6 Tabelas"] },
   ],
   arq_conc: [
