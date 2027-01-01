@@ -61,8 +61,10 @@ grant execute on function public.my_study_topic_progress() to authenticated;
 
 -- 2) Diagnóstico por disciplina/assunto ("Onde focar"): agora soma treino + exercícios da
 --    Biblioteca + respostas do simulado (cada uma só entra 1x, pela trava de uma tentativa por
---    questão entre os modos). Resposta do simulado não tem tempo de resposta gravado: entra no
---    acerto/total, mas fica fora da média/mediana de tempo (NULL é ignorado por avg/percentile_cont).
+--    questão entre os modos). material_practice_responses não guarda disciplina/assunto: vem de
+--    study_materials (discipline/topic_label) via material_id; material removido cai no rótulo
+--    de reserva "Biblioteca". Resposta do simulado usa o próprio response_seconds quando houver
+--    (coluna aceita NULL pra histórico sem tempo medido; NULL é ignorado por avg/percentile_cont).
 create or replace function public.my_difficulty_analysis()
 returns table (
   subject text, topic text, answered integer, correct integer, accuracy integer,
@@ -77,14 +79,16 @@ as $$
     from public.question_training_responses r
     where r.user_id = auth.uid() and r.question_id is not null and r.is_correct is not null
     union all
-    select (m.material_id::text || ':' || m.item_index::text) as qid, m.subject,
-      coalesce(nullif(m.topic, ''), m.subject) as recorded_topic,
+    select (m.material_id::text || ':' || m.item_index::text) as qid,
+      coalesce(sm.discipline, 'Biblioteca') as subject,
+      coalesce(nullif(sm.topic_label, ''), sm.discipline, 'Biblioteca') as recorded_topic,
       m.is_correct, greatest(m.response_seconds, 0) as seconds, m.created_at
     from public.material_practice_responses m
+    left join public.study_materials sm on sm.id = m.material_id
     where m.user_id = auth.uid()
     union all
     select s.question_id::text as qid, s.subject, s.subject as recorded_topic,
-      s.is_correct, null::integer as seconds, s.created_at
+      s.is_correct, s.response_seconds as seconds, s.created_at
     from public.simulator_responses s
     where s.user_id = auth.uid() and s.is_correct is not null
   ),
@@ -154,8 +158,9 @@ begin
     where t.user_id = _uid and t.question_id is not null and t.is_correct is not null
     union all
     select m.id::text, (m.material_id::text || ':' || m.item_index::text), 'material'::text,
-      m.subject, m.is_correct, m.created_at
+      coalesce(sm.discipline, 'Biblioteca'), m.is_correct, m.created_at
     from public.material_practice_responses m
+    left join public.study_materials sm on sm.id = m.material_id
     where m.user_id = _uid
     union all
     select s.id::text, s.question_id::text, ('simulado:' || s.question_source),
