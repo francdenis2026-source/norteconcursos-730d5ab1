@@ -116,12 +116,12 @@ as $$
     from enriched group by subject, topic
   )
   select subject, topic, answered, correct,
-    case when answered > 0 then round(100.0 * correct / answered)::int else 0 end,
-    coalesce(avg_seconds, 0), coalesce(median_seconds, 0),
+    case when answered > 0 then round(100.0 * correct / answered)::int else 0 end as accuracy,
+    coalesce(avg_seconds, 0) as avg_seconds, coalesce(median_seconds, 0) as median_seconds,
     greatest(0, least(100, round(
       (100 - case when answered > 0 then 100.0 * correct / answered else 0 end) * 0.7
       + least(coalesce(median_seconds, 0), 180) / 180.0 * 30
-    )::int))
+    )::int)) as difficulty_score
   from grouped order by difficulty_score desc, answered desc, subject, topic
 $$;
 
@@ -170,8 +170,10 @@ begin
     order by source, qid, created_at, id
   ),
   latest_reinforcement as (
+    -- question_reinforcement_attempts.question_id is uuid; first_answers.question_id is text
+    -- (material/simulado rows use a synthetic text key), so cast here to keep the join below valid.
     select distinct on (r.question_source, r.question_id)
-      r.id, r.question_id, r.question_source, r.is_correct, r.created_at
+      r.id, r.question_id::text as question_id, r.question_source, r.is_correct, r.created_at
     from public.question_reinforcement_attempts r
     where r.user_id = _uid
     order by r.question_source, r.question_id, r.created_at desc, r.id desc
