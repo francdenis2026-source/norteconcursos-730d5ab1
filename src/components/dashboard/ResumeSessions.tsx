@@ -125,6 +125,7 @@ export function ResumeSessions({ userId }: { userId: string }) {
           <li key={keyOf(s)}>
             <CirclePause aria-hidden="true" className="pq-icon" />
             <p>
+              <b className="pq-badge">Em andamento</b>
               <span>
                 Você parou na questão {s.position} de {s.total}
               </span>
