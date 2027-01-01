@@ -27,9 +27,9 @@ export const ARQ_SUBTEMAS: Record<ArqTopic, Subtema[]> = {
     { id: "ciclo_pass", nome: "Transferência, recolhimento e eliminação", partes: ["Transferência"] },
   ],
   arq_pres: [
-    { id: "pres_conc", nome: "Preservação, conservação e restauração", partes: ["Preservação, conservação"] },
+    { id: "pres_conc", nome: "Preservação, conservação e restauração", partes: ["Preservação, conservação", "Conservação por suporte"] },
     { id: "pres_acond", nome: "Acondicionamento e rotinas de cuidado", partes: ["Acondicionamento", "Técnicas de", "Rotinas"] },
-    { id: "pres_agentes", nome: "Agentes de deterioração e ambiente", partes: ["Agentes"] },
+    { id: "pres_agentes", nome: "Agentes de deterioração e ambiente", partes: ["Agentes", "Faixas ambientais"] },
     { id: "pres_micro", nome: "Microfilmagem e reprodução", partes: ["Reprodução"] },
   ],
   arq_dig: [
