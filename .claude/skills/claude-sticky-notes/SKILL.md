@@ -36,6 +36,7 @@ O bilhete e a sugestão de quando reler: na véspera e no dia em que errar uma q
     "kind": "postit",
     "title": "Correlação não é causa",
     "area": "estatistica",
+    "topic": "correlacao",
     "sub": "Distinção entre correlação e causalidade",
     "alt": "Post-it lembrando que correlação mostra variação conjunta entre duas variáveis e que, sozinha, não prova que uma causa a outra.",
     "caption": "Duas variáveis podem andar juntas por causa de uma terceira.",

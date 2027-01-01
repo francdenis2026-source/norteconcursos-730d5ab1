@@ -5,6 +5,7 @@
     "kind": "interativo",
     "title": "Probabilidade condicional e independência",
     "area": "estatistica",
+    "topic": "probabilidade",
     "sub": "Probabilidade condicional e independência de eventos",
     "alt": "Painel com quatro questões inéditas de cinco alternativas sobre probabilidade condicional, sorteio sem reposição, eventos independentes e inversão da condição.",
     "caption": "Questões inéditas com dados fictícios. Antes de calcular, veja o que já é dado e se um evento altera o outro.",

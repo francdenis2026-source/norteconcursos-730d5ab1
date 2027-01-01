@@ -5,6 +5,7 @@
     "kind": "exemplo",
     "title": "Coeficiente de variação em dois grupos",
     "area": "estatistica",
+    "topic": "dispersao",
     "sub": "Coeficiente de variação",
     "alt": "Exemplo resolvido que compara dois grupos fictícios pelo coeficiente de variação: o grupo A tem 40% e o grupo B tem 15%, por isso A é relativamente mais disperso, embora B tenha o maior desvio-padrão.",
     "caption": "Divida cada desvio-padrão pela média do próprio grupo e só então compare.",
