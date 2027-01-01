@@ -320,10 +320,33 @@ export const ARQ_GESTAO_TEORIA = `
 
 <figure class="arq-study-figure"><img src="/media/visuais/arquivologia/gpt-operacoes-arquivisticas.webp" alt="Carga, apensação, desentranhamento, expedição e recolhimento" loading="lazy"><figcaption>Comparação das cinco operações · Arte gerada com GPT. As figuras são simbólicas, os procedimentos dependem das normas. <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_gest&amp;peca=gpt-operacoes-arquivisticas">Estudo Visual</a></figcaption></figure>
 
+## Despacho e rotinas de protocolo
+
+**Despacho** é a manifestação da autoridade competente que dá andamento ao expediente ou decide uma questão. Pode ser lançado no próprio documento ou em folha de continuação. Pode ter caráter informativo ou decisório. O contexto e as normas do órgão determinam a competência e a forma.
+
+**Exemplos didáticos** “Encaminhe-se ao setor de pessoal para análise” impulsiona o processo. “Defiro o pedido” decide a solicitação, quando proferido pela autoridade competente.
+
+| Operação | O que acontece | Exemplo |
+|---|---|---|
+| Despacho | Autoridade manifesta orientação ou decisão | “Encaminhe-se para análise” |
+| Registro | Dados do documento são registrados para controle | Lançar número, data e origem |
+| Autuação | Constitui-se formalmente um processo | Abrir processo a partir de requerimento |
+| Apensação | Processos são reunidos temporariamente, preservando a identidade | Juntar temporariamente dois processos relacionados |
+| Expedição | Documento é enviado ao destinatário | Enviar ofício ao órgão destinatário |
+
+Na questão apresentada, a expressão “manifestação da autoridade competente” indica **despacho (A)**. A autuação cria formalmente o processo e não corresponde à manifestação sobre seu andamento.
+
+**Treino** Um chefe competente determina que um processo seja encaminhado ao setor técnico. O texto da determinação é um despacho. O envio efetivo de um ofício ao destinatário é expedição. Os atos podem ocorrer no mesmo procedimento.
+
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/gpt-despacho-protocolo.webp" alt="Cinco exemplos visuais de despacho, registro, autuação, apensação e expedição" loading="lazy"><figcaption>Arte gerada com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_gest&amp;peca=gpt-despacho-protocolo">Abrir no Estudo Visual</a></figcaption></figure>
+
+Referência: [Portaria Interministerial nº 1.677/2015, item 2.9](https://dspace.mj.gov.br/bitstream/1/467/1/PRI_GM_2015_1677.pdf). Consulte também o [Dicionário Brasileiro de Terminologia Arquivística](https://www.gov.br/arquivonacional/pt-br/servicos/publicacoes/dicionrio_de_terminologia_arquivistica.pdf).
+
 `;
 
 const base = { area: "arquivologia", topic: "arq_gest", generatedWith: "gpt" } as const;
 export const ARQ_GESTAO_COMPLEMENTOS: VisualCard[] = [
+  { ...base, id:"gpt-despacho-protocolo", kind:"resumo", title:"Despacho e rotinas de protocolo", order:37, image:"/media/visuais/arquivologia/gpt-despacho-protocolo.webp", alt:"Despacho, registro, autuação, apensação e expedição comparados.", caption:"Arte gerada com GPT. Identifique a manifestação da autoridade e diferencie as demais operações." },
   { ...base, id:"gpt-operacoes-arquivisticas", kind:"resumo", title:"Cinco operações arquivísticas", order:36, image:"/media/visuais/arquivologia/gpt-operacoes-arquivisticas.webp", alt:"Carga, apensação, desentranhamento, expedição e recolhimento.", caption:"Arte gerada com GPT. Compare a responsabilidade pelo processo, a reunião temporária e as demais operações." },
   { ...base, id:"gpt-hierarquia-classificacao", kind:"resumo", title:"Hierarquia do plano de classificação", order:34, image:"/media/visuais/arquivologia/gpt-hierarquia-classificacao.webp", alt:"Hierarquia do plano de classificação", caption:"Arte gerada com GPT. Consulte a teoria para exemplos e diferenças." },
   { ...base, id:"gpt-carga-processo", kind:"resumo", title:"Carga de processo", order:35, image:"/media/visuais/arquivologia/gpt-carga-processo.webp", alt:"Carga de processo", caption:"Arte gerada com GPT. Consulte a teoria para exemplos e diferenças." },
