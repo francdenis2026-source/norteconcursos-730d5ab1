@@ -89,11 +89,9 @@ export interface MaterialPracticeActivity {
   id: string;
   material_id: string;
   item_index: number;
-  subject: string;
   is_correct: boolean;
   response_seconds: number;
   selected_answer: string;
-  official_answer: string;
   created_at: string;
 }
 export interface SimulatorResponseActivity {
@@ -180,10 +178,12 @@ export function usePerformanceOverview(userId: string | undefined, enabled: bool
             .rpc("my_rank_summary", { _period: "all", _metric: "points" })
             .maybeSingle(),
           supabase.rpc("my_difficulty_analysis"),
+          // material_practice_responses não guarda disciplina/assunto (ver study_materials abaixo);
+          // também não tem official_answer.
           fetchAllRows<MaterialPracticeActivity>((from, to) =>
             supabase
               .from("material_practice_responses")
-              .select("id,material_id,item_index,subject,is_correct,response_seconds,selected_answer,official_answer,created_at")
+              .select("id,material_id,item_index,is_correct,response_seconds,selected_answer,created_at")
               .eq("user_id", userId)
               .order("created_at")
               .order("id")
@@ -215,6 +215,17 @@ export function usePerformanceOverview(userId: string | undefined, enabled: bool
         if (!materialAvailable) {
           state.warnings.push("Exercícios da Biblioteca: histórico indisponível nesta atualização.");
         }
+        // material_practice_responses não guarda disciplina: busca em study_materials pelos
+        // material_id usados (material removido depois de respondido cai no rótulo de reserva).
+        const materialIds = [...new Set(materialRows.map((row) => row.material_id))];
+        const materialSubjectById = new Map<string, string>();
+        if (materialIds.length) {
+          const { data: materials } = await supabase
+            .from("study_materials")
+            .select("id,discipline")
+            .in("id", materialIds);
+          for (const m of materials ?? []) materialSubjectById.set(m.id, m.discipline);
+        }
         const simulatorResponsesResult = results[7];
         const simulatorResponsesAvailable =
           simulatorResponsesResult?.status === "fulfilled" &&
@@ -229,11 +240,11 @@ export function usePerformanceOverview(userId: string | undefined, enabled: bool
             id: row.id,
             question_id: `${row.material_id}:${row.item_index}`,
             question_source: "material",
-            subject: row.subject,
+            subject: materialSubjectById.get(row.material_id) ?? "Biblioteca",
             is_correct: row.is_correct,
             response_seconds: row.response_seconds,
             selected_answer: row.selected_answer,
-            official_answer: row.official_answer,
+            official_answer: "",
             created_at: row.created_at,
           })),
           // Resposta do simulado conta pro diagnóstico por disciplina/assunto (não pro ranking/pontos,
