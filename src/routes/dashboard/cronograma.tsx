@@ -25,9 +25,10 @@ import { useSlidingTabIndicator } from "@/hooks/useSlidingTabIndicator";
 import { LockedState, PageHero, HeroStat } from "@/components/dashboard/PageHero";
 import { MODELOS_CRONOGRAMA, type ModeloCronograma } from "@/data/cronogramaModelos";
 import {
-  canonicalDiscipline, accuracy, buildWeek, catchUpMinutes, coverage, discStats, dueRevisions, essayMinutes, explainWeek, simuladoMinutes, studyPhase, isGenericDiscipline, EMPTY_PROGRESS, nextTopic, topicDone,
+  canonicalDiscipline, accuracy, buildWeek, catchUpMinutes, coverage, discStats, dueRevisions, essayMinutes, explainWeek, simuladoMinutes, studyPhase, isGenericDiscipline, EMPTY_PROGRESS, nextTopic, topicDone, withRealDiscStats,
   type CronoConfig, type CronoDisc, type TopicProgress,
 } from "@/lib/cronograma";
+import { usePerformanceOverview } from "@/hooks/usePerformanceOverview";
 import { confirmDialog } from "@/lib/confirm";
 import { checkFeatureAccess } from "@/lib/subscriptions.config";
 import { acreDateKey, acreDaysAgoKey } from "@/lib/acreTime";
@@ -372,6 +373,14 @@ function PlanView({ plan, userId, autoRun, onBack, onChange, onDeleted }: {
     },
   });
   const { catalog: mediaCatalog } = useMediaCatalog();
+  // Reforça o tempo de quem vai mal de verdade (histórico real de respostas), não só de quem
+  // digitou um número baixo de acertos no tópico — sem mudar o que está digitado/salvo.
+  const { data: performance } = usePerformanceOverview(userId, true);
+  const realBySubject = React.useMemo(() => {
+    const map: Record<string, { qtde: number; acertos: number }> = {};
+    for (const s of performance?.trainer.bySubject ?? []) map[s.subject] = { qtde: s.total, acertos: s.correct };
+    return map;
+  }, [performance]);
   const tabsListRef = React.useRef<HTMLDivElement>(null);
   const indicatorStyle = useSlidingTabIndicator(tabsListRef);
   const theoryIndex = React.useMemo(() => buildTheoryIndex(materials.data ?? [], syllabus.data ?? []), [materials.data, syllabus.data]);
@@ -457,12 +466,13 @@ function PlanView({ plan, userId, autoRun, onBack, onChange, onDeleted }: {
   const total = all.reduce((s, x) => s + x.s.total, 0);
   const pct = total ? Math.round((100 * done) / total) : 0;
   const carry = catchUpMinutes(cfg.weeklyHours, studiedMin);
-  const week = buildWeek(cfg, progress, { carryMinutes: carry });
-  const explain = explainWeek(cfg, progress, week);
+  const weighted = withRealDiscStats(cfg, progress, realBySubject);
+  const week = buildWeek(cfg, weighted, { carryMinutes: carry });
+  const explain = explainWeek(cfg, weighted, week);
   const revisions = dueRevisions(cfg, progress);
   const cover = coverage(cfg, progress, examDaysLeft(plan.exam_date));
   const phase = studyPhase(examDaysLeft(plan.exam_date));
-  const next = nextTopic(cfg, progress);
+  const next = nextTopic(cfg, weighted);
   const dateKey = acreDateKey();
   const roadmap = buildRoadmap(cfg, progress, plan.exam_date, dateKey);
   const todayDow = new Date(`${dateKey}T12:00:00Z`).getUTCDay();

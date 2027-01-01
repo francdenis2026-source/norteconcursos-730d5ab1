@@ -6,6 +6,7 @@ import {
   editalProgressId,
   isStudyDone,
   materialProgressId,
+  mergeAccountProgress,
   migrateLegacyStudyProgress,
   normalizeStudyText,
   pcAcChecklistProgressId,
@@ -144,6 +145,25 @@ test("ponte do iframe importa assuntos estudados e respeita desmarcação poster
   setStudyItem(storage, "u1", "pcac-estudo:port-crase", false, "checklist-pcac", NOW);
   migrateLegacyStudyProgress(storage, "u1", NOW);
   assert.equal(isStudyDone(readStudyProgress(storage, "u1"), "pcac-estudo:port-crase"), false);
+});
+
+test("mesclar progresso da conta preenche o que falta, sem sobrescrever decisão local", () => {
+  const storage = fakeStorage();
+  setStudyItem(storage, "u1", "pcac-checklist:investigador:a1", true, "checklist-pcac", NOW);
+  setStudyItem(storage, "u1", "pcac-checklist:investigador:a2", false, "checklist-pcac", NOW);
+  const state = readStudyProgress(storage, "u1");
+  const { state: merged, added } = mergeAccountProgress(state, [
+    // Já decidido localmente (marcado): a conta não sobrescreve.
+    { id: "pcac-checklist:investigador:a1", done: false, at: "2026-12-01T00:00:00.000Z", src: "conta" },
+    // Já decidido localmente (lápide de desmarcação): a conta também não ressuscita.
+    { id: "pcac-checklist:investigador:a2", done: true, at: "2026-12-01T00:00:00.000Z", src: "conta" },
+    // Novo para este aparelho: a conta preenche.
+    { id: "pcac-checklist:investigador:a3", done: true, at: "2026-12-01T00:00:00.000Z", src: "conta" },
+  ]);
+  assert.equal(added, 1);
+  assert.equal(isStudyDone(merged, "pcac-checklist:investigador:a1"), true);
+  assert.equal(isStudyDone(merged, "pcac-checklist:investigador:a2"), false);
+  assert.equal(isStudyDone(merged, "pcac-checklist:investigador:a3"), true);
 });
 
 test("estado corrompido não quebra a leitura", () => {

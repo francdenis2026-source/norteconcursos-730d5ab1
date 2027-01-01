@@ -28,6 +28,7 @@ import { StudyTimeCard } from "@/components/dashboard/StudyTimeCard";
 import { RecentAttempts } from "@/components/dashboard/RecentAttempts";
 import { usePerformanceOverview, type SubjectAccuracy } from "@/hooks/usePerformanceOverview";
 import { useSlidingTabIndicator } from "@/hooks/useSlidingTabIndicator";
+import { MASTERED_ACCURACY_THRESHOLD, MIN_ITEMS_FOR_SIGNAL, WEAK_ACCURACY_THRESHOLD as WEAK_THRESHOLD } from "@/lib/weakPoints";
 import { useStudyMaterialList, type StudyMaterialSummary } from "@/lib/studyMaterials";
 import { rhythmInsights, type RhythmKind } from "@/lib/rhythmInsights";
 import { PerformanceChartsGrid } from "@/components/dashboard/PerformanceCharts";
@@ -83,9 +84,6 @@ function ErrorAnalysisTab() {
   if (!user) return <p className="py-6 text-sm">Entre na sua conta para ver a análise dos seus erros.</p>;
   return <ErrorAnalysis key={user.id} userId={user.id} />;
 }
-
-const MIN_ITEMS_FOR_SIGNAL = 5;
-const WEAK_THRESHOLD = 60;
 
 function PerformanceOverview() {
   const { user, isLoading } = useAuthStatus();
@@ -269,7 +267,7 @@ function PerformanceOverviewTab({
     (s) => s.total >= MIN_ITEMS_FOR_SIGNAL && s.accuracy < WEAK_THRESHOLD,
   );
   const strongSubjects = trainer.bySubject.filter(
-    (s) => s.total >= MIN_ITEMS_FOR_SIGNAL && s.accuracy >= 80,
+    (s) => s.total >= MIN_ITEMS_FOR_SIGNAL && s.accuracy >= MASTERED_ACCURACY_THRESHOLD,
   );
   const libraryByDiscipline = new Map<string, StudyMaterialSummary>();
   for (const item of libraryMaterials) {

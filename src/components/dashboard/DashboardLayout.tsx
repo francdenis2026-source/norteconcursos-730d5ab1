@@ -292,6 +292,7 @@ import type { LucideIcon } from "lucide-react";
 
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { startStudyStateSync } from "@/lib/studyStateSync";
+import { hydrateStudyProgressFromAccount } from "@/lib/studyProgress";
 import { StudySyncStatus } from "@/components/dashboard/StudySyncStatus";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -701,6 +702,11 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const navigate = useNavigate();
   const { user } = useAuthStatus();
   React.useEffect(() => (user?.id && user.id !== "demo-user" ? startStudyStateSync(user.id) : undefined), [user?.id]);
+  // Traz da conta, uma vez por sessão, o "já estudei a teoria" marcado em outro aparelho
+  // (nunca sobrescreve o que já foi decidido neste navegador — ver mergeAccountProgress).
+  React.useEffect(() => {
+    if (user?.id && user.id !== "demo-user") void hydrateStudyProgressFromAccount(user.id);
+  }, [user?.id]);
   // Mantém em sincronia, em tempo real, todas as contagens de questões (Treinador, Acervo,
   // painel administrativo): qualquer tela do dashboard reflete na hora uma questão cadastrada,
   // editada ou removida, sem depender do cache de cada tela expirar por conta própria.

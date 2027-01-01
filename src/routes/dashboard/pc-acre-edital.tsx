@@ -36,6 +36,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useSlidingTabIndicator } from "@/hooks/useSlidingTabIndicator";
 import { useAuthStatus } from "@/hooks/useDashboard";
 import { usePerformanceOverview } from "@/hooks/usePerformanceOverview";
+import { subjectCoverage, type SubjectCoverage } from "@/lib/weakPoints";
 import { supabase } from "@/integrations/supabase/client";
 import {
   pcAcVerticalCargos,
@@ -362,6 +363,18 @@ function DisciplineAccordionItem({
     }
     return total > 0 ? { correct, total, accuracy: Math.round((correct / total) * 100) } : null;
   }, [link, subjectStats]);
+  // Estado único por disciplina: nunca respondida, poucas respostas ainda, precisa de atenção
+  // ou dominada — antes só aparecia "X questões · Y%" quando já havia resposta, sem distinguir
+  // "nunca estudei isso" de "respondi pouco" em lugar nenhum da tela.
+  const coverage = link?.subjects?.length
+    ? subjectCoverage(questionStats?.total ?? 0, questionStats?.accuracy ?? 0)
+    : null;
+  const coverageBadge: Record<SubjectCoverage, { label: string; className: string }> = {
+    "nunca-respondida": { label: "Nunca respondida", className: "border-muted-foreground/30 text-muted-foreground" },
+    "amostra-inicial": { label: `${questionStats?.total ?? 0} questões · amostra inicial`, className: "border-muted-foreground/30 text-muted-foreground" },
+    atencao: { label: `${questionStats?.total ?? 0} questões · ${questionStats?.accuracy ?? 0}% · atenção`, className: "border-rose-400/50 text-rose-700 dark:text-rose-300" },
+    dominada: { label: `${questionStats?.total ?? 0} questões · ${questionStats?.accuracy ?? 0}% · dominada`, className: "border-emerald-500/50 text-emerald-700 dark:text-emerald-400" },
+  };
 
   const header = (
     <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 text-left">
@@ -386,13 +399,13 @@ function DisciplineAccordionItem({
           {highCount} de alta chance
         </span>
       )}
-      {questionStats && (
+      {coverage && (
         <Badge
           variant="outline"
-          className="shrink-0 border-primary/30 text-[11px] text-primary"
-          title="Questões respondidas e % de acertos nesta matéria, pelo treinador de questões"
+          className={cn("shrink-0 text-[11px]", coverageBadge[coverage].className)}
+          title="Questões respondidas e % de acertos nesta matéria, pelo treinador de questões, Biblioteca e simulado"
         >
-          {questionStats.total} questões · {questionStats.accuracy}% acertos
+          {coverageBadge[coverage].label}
         </Badge>
       )}
     </div>

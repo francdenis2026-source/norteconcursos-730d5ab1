@@ -138,6 +138,25 @@ function writeStudyProgress(
   storage.setItem(studyProgressKey(userId), JSON.stringify(state));
 }
 
+/**
+ * Funde linhas vindas da conta (tabela study_topic_progress) no estado local, sem nunca
+ * sobrescrever um item que o aluno já decidiu neste navegador (marcado ou com lápide de
+ * desmarcação) — mesma regra já usada pela migração das chaves legadas acima. Só preenche o
+ * que falta aqui (ex.: primeira vez neste aparelho, ou depois de limpar os dados do site).
+ */
+export function mergeAccountProgress(
+  state: StudyProgressState,
+  rows: { id: string; done: boolean; at: string; src: string }[],
+): { state: StudyProgressState; added: number } {
+  let added = 0;
+  for (const row of rows) {
+    if (!row.id || state.items[row.id]) continue;
+    state.items[row.id] = { done: row.done, at: row.at, src: row.src };
+    added += 1;
+  }
+  return { state, added };
+}
+
 /** Ids marcados como estudados (opcionalmente só os de um prefixo, ex.: "material:"). */
 export function doneStudyIds(state: StudyProgressState, prefix?: string): Set<string> {
   const done = new Set<string>();
@@ -361,12 +380,35 @@ export function ensureStudyProgress(userId: string): StudyProgressState {
   return readStudyProgress(storage, userId);
 }
 
+/**
+ * Espelha a marcação na conta (tabela study_topic_progress), melhor esforço: import dinâmico
+ * (não entra no bundle nem roda em teste de node por estática) e falha em silêncio sem rede —
+ * o navegador continua sendo a fonte imediata, a conta só evita perder o progresso ao trocar
+ * de aparelho ou limpar os dados do site.
+ */
+function pushStudyItemToAccount(userId: string, id: string, done: boolean, src: string): void {
+  if (!userId || typeof window === "undefined") return;
+  void import("@/integrations/supabase/client")
+    .then(({ supabase }) => {
+      // Cast: a função ainda não está nos tipos gerados do Supabase (migração aplicada manualmente por Franc).
+      const rpc = supabase.rpc.bind(supabase) as unknown as (
+        fn: string,
+        args: Record<string, unknown>,
+      ) => Promise<{ error: unknown }>;
+      return rpc("record_study_topic_progress", { _item_id: id, _done: done, _src: src });
+    })
+    .catch(() => {
+      /* sem rede ou migração ainda não aplicada: tenta de novo na próxima marcação */
+    });
+}
+
 export function markStudied(userId: string, id: string, src: string): void {
   const storage = browserStorage();
   if (!storage) return;
   try {
     setStudyItem(storage, userId, id, true, src);
     emitStudyProgress(userId, id);
+    pushStudyItemToAccount(userId, id, true, src);
   } catch {
     /* sem armazenamento: marcação vale só nesta sessão, na tela que chamou */
   }
@@ -378,8 +420,49 @@ export function unmarkStudied(userId: string, id: string, src: string): void {
   try {
     setStudyItem(storage, userId, id, false, src);
     emitStudyProgress(userId, id);
+    pushStudyItemToAccount(userId, id, false, src);
   } catch {
     /* idem */
+  }
+}
+
+/**
+ * Traz da conta o que falta no aparelho atual (nunca sobrescreve uma decisão já tomada aqui —
+ * ver mergeAccountProgress). Chamar uma vez por sessão, ao carregar a área do aluno logada.
+ * Melhor esforço: sem rede, segue só com o progresso local e tenta de novo na próxima sessão.
+ */
+export async function hydrateStudyProgressFromAccount(userId: string): Promise<void> {
+  if (!userId) return;
+  const storage = browserStorage();
+  if (!storage) return;
+  try {
+    const { supabase } = await import("@/integrations/supabase/client");
+    // Cast: a função ainda não está nos tipos gerados do Supabase (migração aplicada manualmente por Franc).
+    const rpc = supabase.rpc.bind(supabase) as unknown as (
+      fn: string,
+      args?: Record<string, unknown>,
+    ) => Promise<{
+      data: { item_id: string; done: boolean; src: string | null; updated_at: string | null }[] | null;
+      error: unknown;
+    }>;
+    const { data, error } = await rpc("my_study_topic_progress");
+    if (error || !data?.length) return;
+    const state = readStudyProgress(storage, userId);
+    const { state: merged, added } = mergeAccountProgress(
+      state,
+      data.map((row) => ({
+        id: row.item_id,
+        done: row.done,
+        at: row.updated_at ?? new Date().toISOString(),
+        src: row.src || "conta",
+      })),
+    );
+    if (added > 0) {
+      writeStudyProgress(storage, userId, merged);
+      emitStudyProgress(userId);
+    }
+  } catch {
+    /* sem rede ou tabela ainda não migrada: segue só com o progresso local */
   }
 }
 

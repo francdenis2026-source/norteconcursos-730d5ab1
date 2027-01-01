@@ -9,6 +9,7 @@ import {
 import { canonicalSubject } from "@/lib/subjects";
 import { topicLabel } from "@/lib/studyTopicNames";
 import { levelProgress } from "@/lib/rankingPage";
+import { MIN_ITEMS_FOR_SIGNAL } from "@/lib/weakPoints";
 
 export interface SubjectAccuracy {
   subject: string;
@@ -95,6 +96,14 @@ export interface MaterialPracticeActivity {
   official_answer: string;
   created_at: string;
 }
+export interface SimulatorResponseActivity {
+  id: string;
+  question_id: string;
+  question_source: string;
+  subject: string;
+  is_correct: boolean;
+  created_at: string;
+}
 export interface SimulatorActivity {
   id: string;
   title: string;
@@ -107,8 +116,6 @@ export interface SimulatorActivity {
   finished_at: string;
   contest_filter: string | null;
 }
-
-const MIN_ITEMS_FOR_SIGNAL = 5;
 
 export function usePerformanceOverview(userId: string | undefined, enabled: boolean) {
   const [data, setData] = useState<PerformanceOverview | null>(null);
@@ -182,6 +189,18 @@ export function usePerformanceOverview(userId: string | undefined, enabled: bool
               .order("id")
               .range(from, to),
           ),
+          // Erros cometidos só no simulado tinham o detalhe por questão gravado (simulator_responses),
+          // mas ficavam de fora do diagnóstico por disciplina/assunto mais visível do app.
+          fetchAllRows<SimulatorResponseActivity>((from, to) =>
+            supabase
+              .from("simulator_responses")
+              .select("id,question_id,question_source,subject,is_correct,created_at")
+              .eq("user_id", userId)
+              .not("is_correct", "is", null)
+              .order("created_at")
+              .order("id")
+              .range(from, to),
+          ),
         ]);
         if (!active) return;
 
@@ -196,6 +215,13 @@ export function usePerformanceOverview(userId: string | undefined, enabled: bool
         if (!materialAvailable) {
           state.warnings.push("Exercícios da Biblioteca: histórico indisponível nesta atualização.");
         }
+        const simulatorResponsesResult = results[7];
+        const simulatorResponsesAvailable =
+          simulatorResponsesResult?.status === "fulfilled" &&
+          !(simulatorResponsesResult.value as { error?: unknown } | null)?.error;
+        const simulatorResponseRows = simulatorResponsesAvailable
+          ? (simulatorResponsesResult.value as SimulatorResponseActivity[])
+          : [];
         state.available.training = state.available.training || materialAvailable;
         const responsesRes = [
           ...(state.values[0] as TrainingActivity[]),
@@ -208,6 +234,22 @@ export function usePerformanceOverview(userId: string | undefined, enabled: bool
             response_seconds: row.response_seconds,
             selected_answer: row.selected_answer,
             official_answer: row.official_answer,
+            created_at: row.created_at,
+          })),
+          // Resposta do simulado conta pro diagnóstico por disciplina/assunto (não pro ranking/pontos,
+          // que continuam só pelo simulator_attempts agregado). Sem response_seconds: não distorce a
+          // média de tempo por questão do Treinador.
+          ...simulatorResponseRows.map((row): TrainingActivity => ({
+            id: row.id,
+            question_id: row.question_id,
+            // Prefixo próprio: sem tempo de resposta gravado (não entra na média de tempo) e
+            // sem risco de colidir na deduplicação com a mesma questão respondida no Treinador.
+            question_source: `simulado:${row.question_source}`,
+            subject: row.subject,
+            is_correct: row.is_correct,
+            response_seconds: 0,
+            selected_answer: "",
+            official_answer: "",
             created_at: row.created_at,
           })),
         ].sort((a, b) => a.created_at.localeCompare(b.created_at) || a.id.localeCompare(b.id));
@@ -235,31 +277,42 @@ export function usePerformanceOverview(userId: string | undefined, enabled: bool
           seen.add(key);
           return true;
         });
-        const bySubjectMap = new Map<string, { correct: number; total: number; seconds: number }>();
+        // Resposta do simulado (prefixo "simulado:") não tem tempo gravado: conta pro acerto/total,
+        // mas fica fora da média de tempo por questão (timedTotal), que senão cairia sem motivo real.
+        const bySubjectMap = new Map<
+          string,
+          { correct: number; total: number; seconds: number; timedTotal: number }
+        >();
         let totalCorrect = 0;
         let totalSeconds = 0;
+        let timedTotal = 0;
         for (const r of responses) {
           const key = canonicalSubject(r.subject);
-          const entry = bySubjectMap.get(key) ?? { correct: 0, total: 0, seconds: 0 };
+          const entry = bySubjectMap.get(key) ?? { correct: 0, total: 0, seconds: 0, timedTotal: 0 };
           entry.total += 1;
           if (r.is_correct) {
             entry.correct += 1;
             totalCorrect += 1;
           }
-          // Respostas antigas, gravadas quando o cronômetro contava também o tempo parado, podem ter valores
-          // absurdos; limitar a 15 minutos evita distorcer a média de tempo por questão.
-          const secs = Math.max(0, Math.min(r.response_seconds ?? 0, 900));
-          entry.seconds += secs;
-          totalSeconds += secs;
+          const timed = !r.question_source.startsWith("simulado:");
+          if (timed) {
+            // Respostas antigas, gravadas quando o cronômetro contava também o tempo parado, podem ter
+            // valores absurdos; limitar a 15 minutos evita distorcer a média de tempo por questão.
+            const secs = Math.max(0, Math.min(r.response_seconds ?? 0, 900));
+            entry.seconds += secs;
+            entry.timedTotal += 1;
+            totalSeconds += secs;
+            timedTotal += 1;
+          }
           bySubjectMap.set(key, entry);
         }
         const bySubject: SubjectAccuracy[] = Array.from(bySubjectMap.entries())
-          .map(([subject, { correct, total, seconds }]) => ({
+          .map(([subject, { correct, total, seconds, timedTotal: subjectTimedTotal }]) => ({
             subject,
             correct,
             total,
             accuracy: total ? Math.round((correct / total) * 100) : 0,
-            avgSeconds: total ? Math.round(seconds / total) : 0,
+            avgSeconds: subjectTimedTotal ? Math.round(seconds / subjectTimedTotal) : 0,
           }))
           .sort((a, b) => a.accuracy - b.accuracy);
 
@@ -276,7 +329,7 @@ export function usePerformanceOverview(userId: string | undefined, enabled: bool
             totalAnswered: responses.length,
             totalCorrect,
             accuracy: responses.length ? Math.round((totalCorrect / responses.length) * 100) : 0,
-            avgSeconds: responses.length ? Math.round(totalSeconds / responses.length) : 0,
+            avgSeconds: timedTotal ? Math.round(totalSeconds / timedTotal) : 0,
             bySubject,
           },
           difficulty: mergeDifficulty(
