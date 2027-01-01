@@ -5,6 +5,7 @@
     "kind": "fluxograma",
     "title": "Quartil, decil ou percentil?",
     "area": "estatistica",
+    "topic": "posicao",
     "sub": "Medidas de posição: quartis, decis e percentis",
     "alt": "Fluxograma: transforme o pedido na porcentagem de dados abaixo do corte. Se for múltiplo de 25%, use quartil. Se não for, mas for múltiplo de 10%, use decil. Nos demais casos, use percentil.",
     "caption": "Quartil divide em 4 partes, decil em 10 e percentil em 100.",

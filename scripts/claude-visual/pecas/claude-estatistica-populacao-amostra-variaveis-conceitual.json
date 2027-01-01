@@ -5,6 +5,7 @@
     "kind": "esquema",
     "title": "População, amostra e variáveis",
     "area": "estatistica",
+    "topic": "conceitos",
     "sub": "Conceitos fundamentais de estatística",
     "alt": "Mapa conceitual: a amostra é parte da população; o parâmetro descreve a população; a estatística descreve a amostra e estima o parâmetro; a variável caracteriza a população e pode ser qualitativa ou quantitativa.",
     "caption": "A estatística, calculada na amostra, estima o parâmetro da população.",

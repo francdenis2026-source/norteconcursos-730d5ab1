@@ -36,6 +36,7 @@ As duas imagens e a instrução: responda em voz alta, vire, separe o que errou 
     "kind": "flashcard",
     "title": "Medidas de dispersão",
     "area": "estatistica",
+    "topic": "dispersao",
     "sub": "Medidas de dispersão",
     "alt": "Quatro flashcards sobre amplitude, variância, desvio-padrão e coeficiente de variação, com perguntas na frente e respostas no verso.",
     "caption": "Quatro medidas para dizer o quanto os dados se espalham.",

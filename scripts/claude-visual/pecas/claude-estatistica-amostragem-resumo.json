@@ -5,6 +5,7 @@
     "kind": "resumo",
     "title": "População, amostra e amostragem",
     "area": "estatistica",
+    "topic": "conceitos",
     "sub": "População, amostra e técnicas de amostragem",
     "alt": "Resumo em cinco blocos que separa população de amostra, apresenta as técnicas com sorteio e sem sorteio e alerta para viés e para a troca entre estratificada e conglomerados.",
     "caption": "A conclusão depende de como a amostra foi escolhida, não só do seu tamanho.",

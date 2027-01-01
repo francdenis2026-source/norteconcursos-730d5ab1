@@ -37,6 +37,7 @@ A peça e o treino. Não mostre a resposta do treino até a pessoa tentar.
     "kind": "exemplo",
     "title": "Desvio-padrão em seis passos",
     "area": "estatistica",
+    "topic": "dispersao",
     "sub": "Medidas de dispersão",
     "alt": "Exemplo resolvido do desvio-padrão populacional de oito valores, com média 5, variância 4 e desvio-padrão 2, e a conferência do resultado.",
     "caption": "Média, desvios, quadrados, soma, divisão e raiz: sempre nesta ordem.",
