@@ -343,3 +343,22 @@ test("selectable pool and facets share the same alias-aware identity and syllabu
     trainerSelectableQuestions(focused, filtered, new Map(), aliases).length);
   assert.deepEqual(trainerSelectableQuestions(focused, filtered, new Map(), aliases).map(item=>item.id), ["b"]);
 });
+
+test("PC-AC syllabus relevance excludes Arquivologia questions about other states' own legislation", async () => {
+  const { matchesPcacOipSyllabus } = await import("../src/lib/trainerFilters.ts");
+  const arq = (testedTopic, text = "Enunciado qualquer.") => ({
+    ...q("x", "AOCP"),
+    table: "board_exam_questions",
+    subject: "Arquivologia",
+    syllabusTopicId: null,
+    testedTopic,
+    subtopic: "",
+    text,
+  });
+  assert.equal(matchesPcacOipSyllabus(arq("Gestão documental")), true);
+  assert.equal(matchesPcacOipSyllabus(arq("Microfilmagem — sinalética")), true);
+  assert.equal(matchesPcacOipSyllabus(arq("Lei de Arquivos (Lei 8.159/1991): gestão documental pelo Poder Público")), true);
+  assert.equal(matchesPcacOipSyllabus(arq("Acesso à informação em PE: Lei 14.804/2012 e Decreto 38.787/2012")), false);
+  assert.equal(matchesPcacOipSyllabus(arq("Política Estadual de Gestão Documental de PE (Lei 15.529/2015): competência da CEPE")), false);
+  assert.equal(matchesPcacOipSyllabus(arq("Qualquer tema", "Segundo a Lei estadual de Pernambuco, compete ao órgão...")), false);
+});

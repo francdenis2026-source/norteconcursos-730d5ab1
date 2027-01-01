@@ -44,6 +44,13 @@ export function matchesPcacOipSyllabus(question: Question) {
     if (/goodwill|impairment|valor recuperavel|nbc tsp|vida util|valor residual|mudanca de estimativa|passivo atuarial|equivalencia patrimonial|dva\\b|avp\\b|contabilidade publica|custos atuariais/.test(detail)) return false;
     return /patrimonio|ativo|passivo|contas contabeis|receita|receita bruta|receita liquida|tributos sobre vendas|deducoes da receita bruta|despesa|custos|contas redutoras|resultado|fatos contabeis|partidas dobradas|lancamentos contabeis|escrituracao|livros contabeis|balancete|balanco patrimonial|demonstracao do resultado|\\bdre\\b|regime de caixa|regime de competencia|interpretacao de demonstracoes|indices de liquidez|liquidez seca|liquidez corrente|liquidez geral|liquidez imediata|capital circulante liquido|perdas estimadas com creditos|creditos de liquidacao duvidosa|devedores duvidosos|perda de credito esperada|contas redutoras do ativo|juros simples|juros compostos|taxas de juros|descontos|atualizacao de valores|calculos percentuais|sistema bancario|extratos bancarios|creditos|debitos|depositos|saques|pagamentos|transferencias|\\bpix\\b|\\bted\\b|conciliacao|movimentacoes financeiras|origem e destino|fluxos financeiros|transacoes atipicas|fracionadas/.test(topic || detail);
   }
+  if (/arquivolog/.test(subject)) {
+    const detail = `${topic} ${text}`;
+    // Legislação estadual de outra unidade da federação (ex.: Pernambuco) aparece em provas reais de
+    // Arquivologia de outras polícias civis, mas não está no Anexo III do PC-AC — sai só desta trilha,
+    // a questão continua servindo ao concurso de origem.
+    if (/\b14\.?804\b|\b38\.?787\b|\b15\.?529\b|\bcepe\b|pernambuco/.test(detail)) return false;
+  }
   return /lingua portuguesa|portugues|raciocinio logico|estatistica|noções de informatica|nocoes de informatica|informatica|realidade do estado do acre|realidade do acre|noções de direito|nocoes de direito|direito penal|direito processual penal|direito administrativo|direito constitucional|legislacao institucional|noções de administracao|nocoes de administracao|analise de dados e informacoes|arquivologia|tecnologia da informacao|seguranca da informacao/.test(subject);
 }
 
