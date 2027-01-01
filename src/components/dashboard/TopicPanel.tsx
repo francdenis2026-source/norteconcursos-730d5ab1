@@ -28,6 +28,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { TrainingClock } from "@/components/dashboard/TrainingClock";
 import { clockText } from "@/lib/clockText";
 import { planNextRound } from "@/lib/nextRound";
+import { topicOfQuestionFactory } from "@/lib/topicPanelGrouping";
 import { setStudyPaused } from "@/lib/studyClock";
 import type { PanelResumeInfo } from "@/lib/sessionResume";
 import "@/styles/topic-panel.css";
@@ -79,7 +80,6 @@ function optionsOf(q: Question): { stem: string; base: string; options: Option[]
   if (parsed.options.length) return { stem: parsed.stem, base: parsed.base, options: parsed.options };
   return { stem: parsed.stem || q.text, base: parsed.base, options: [{ letter: "C", text: "Certo" }, { letter: "E", text: "Errado" }] };
 }
-const labelOf = (q: Question) => (q.testedTopic || q.subtopic || questionTopic(q) || "Geral").trim();
 const storeKey = (userId: string, subject: string, topic: string) => `topic-panel:v1:${userId}:${subject}:${topic}`;
 
 /** Sessão guardada: rodada, puladas e onde o aluno parou (questão, tempos e pausa). */
@@ -126,7 +126,8 @@ function subjectOrder(list: Question[]): Question[] {
   return list.map((q, i) => ({ q, i, r: rank(q) })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.q);
 }
 
-export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk, wholeSubject }: { wholeSubject?: boolean; desk?: TopicDesk; selection?: { pool: Question[]; origin: string }; subject: string; topicLabel: string; renderTheory?: (() => React.ReactNode) | undefined }) {
+export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk, wholeSubject, topicId }: { wholeSubject?: boolean; desk?: TopicDesk; selection?: { pool: Question[]; origin: string }; subject: string; topicLabel: string; renderTheory?: (() => React.ReactNode) | undefined; /** Id do assunto (ex.: "arq_gest") para agrupar "Assuntos desta rodada" pelo ponto de estudo, quando existir. */ topicId?: string }) {
+  const topicOf = React.useMemo(() => topicOfQuestionFactory(topicId), [topicId]);
   const { user } = useAuthStatus();
   const userId = user?.id;
   const enabled = !!userId && userId !== "demo-user";
@@ -268,8 +269,8 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     return () => window.clearInterval(tick);
   }, [doneAt]);
   const plan = React.useMemo(() => cycleDone
-    ? planNextRound({ pool: [...byId.values()], round: new Set(ids), answers: locked, skipped, size: PANEL_SIZE, idOf: questionIdentity, topicOf: labelOf })
-    : null, [cycleDone, byId, ids, locked, skipped]);
+    ? planNextRound({ pool: [...byId.values()], round: new Set(ids), answers: locked, skipped, size: PANEL_SIZE, idOf: questionIdentity, topicOf })
+    : null, [cycleDone, byId, ids, locked, skipped, topicOf]);
   const canRenew = !!plan?.ids.length && rest === 0;
   const renewText = !plan ? `Nova rodada: faltam ${pendingIds.length}` : !plan.ids.length ? "Sem novas questões" : rest > 0 ? `Nova rodada em ${rest} s` : plan.ids.length === 1 ? "Responder a 1 aberta" : `Responder as ${plan.ids.length} abertas`;
 
@@ -455,11 +456,11 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
       {paused ? (
         <PauseView number={index + 1} total={list.length} answered={answeredN} pct={answeredN ? pct : null}
           question={clockText(past ? 0 : clock.seconds)} round={clockText(total.seconds)}
-          topics={list} stateOf={stateOf} onGo={resumeAt} onContinue={() => setPaused(false)}
+          topics={list} stateOf={stateOf} topicOf={topicOf} onGo={resumeAt} onContinue={() => setPaused(false)}
           onExit={desk?.onExit ? leaveNow : undefined}
           onTheory={desk?.onTheory ? () => desk.onTheory?.(q, index + 1) : renderTheory ? () => setTheoryOpen(true) : undefined} />
       ) : showReport ? (
-        <RoundReport list={list} stateOf={stateOf} topicOf={labelOf} seconds={total.seconds} plan={plan} renewText={renewText} canRenew={canRenew} onNew={() => newPanel()} elsewhere={desk?.elsewhere} onTopic={desk?.onTopic} onGo={go}
+        <RoundReport list={list} stateOf={stateOf} topicOf={topicOf} seconds={total.seconds} plan={plan} renewText={renewText} canRenew={canRenew} onNew={() => newPanel()} elsewhere={desk?.elsewhere} onTopic={desk?.onTopic} onGo={go}
           onBack={() => { const i = list.findIndex((x) => !locked.has(questionIdentity(x))); go(i >= 0 ? i : 0); }}
           onExit={desk?.onExit ? askExit : undefined} onTheory={desk?.onTheory} />
       ) : (
@@ -618,22 +619,22 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
 type ChipState = "ok" | "erro" | "skip" | "pend";
 
 /** Treino em pausa: placar da rodada e os assuntos dela, cada um levando à sua próxima questão. */
-function PauseView({ number, total, answered, pct, question, round, topics, stateOf, onGo, onContinue, onExit, onTheory }: {
+function PauseView({ number, total, answered, pct, question, round, topics, stateOf, topicOf, onGo, onContinue, onExit, onTheory }: {
   number: number; total: number; answered: number; pct: number | null; question: string; round: string;
-  topics: Question[]; stateOf: (q: Question) => ChipState; onGo: (index: number) => void; onContinue: () => void;
+  topics: Question[]; stateOf: (q: Question) => ChipState; topicOf: (q: Question) => string; onGo: (index: number) => void; onContinue: () => void;
   onExit?: (() => void) | undefined; onTheory?: (() => void) | undefined;
 }) {
   const groups = new Map<string, { n: number; done: number; ok: number; next: number }>();
   topics.forEach((q, i) => {
-    const g = groups.get(labelOf(q)) ?? { n: 0, done: 0, ok: 0, next: -1 };
+    const g = groups.get(topicOf(q)) ?? { n: 0, done: 0, ok: 0, next: -1 };
     const state = stateOf(q);
     g.n += 1;
     if (state === "ok" || state === "erro") g.done += 1;
     if (state === "ok") g.ok += 1;
     if (g.next < 0 && (state === "pend" || state === "skip")) g.next = i;
-    groups.set(labelOf(q), g);
+    groups.set(topicOf(q), g);
   });
-  const rows = [...groups.entries()].map(([label, g]) => ({ label, ...g, first: topics.findIndex((q) => labelOf(q) === label) }));
+  const rows = [...groups.entries()].map(([label, g]) => ({ label, ...g, first: topics.findIndex((q) => topicOf(q) === label) }));
   const wrong = topics.findIndex((q) => stateOf(q) === "erro");
   const skipped = topics.findIndex((q) => stateOf(q) === "skip");
   return (

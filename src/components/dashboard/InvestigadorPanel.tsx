@@ -142,7 +142,7 @@ function StudyPool({ items, origin, subject, row, userId, desk, label }: {
   if (items.length && !result.data) return <TopicPanelLoading title={desk.title} text="Preparando as questões…" />;
   const pool = result.data ?? [];
   return <>
-    {pool.length ? <TopicPanel subject={subject} topicLabel={label} selection={{ pool, origin }} desk={desk} />
+    {pool.length ? <TopicPanel subject={subject} topicLabel={label} selection={{ pool, origin }} desk={desk} topicId={row.id} />
       : <p>Este conteúdo ainda não tem questões nesta origem.</p>}
   </>;
 }
