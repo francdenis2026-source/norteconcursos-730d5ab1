@@ -291,10 +291,25 @@ export const ARQ_GESTAO_TEORIA = `
 <p><b>Guarda até evento.</b> Quando previsto, o término depende de condição como o fim da vigência. Verifique se a tabela estabelece prazo adicional ou impedimento legal.</p>
 <div class="exemplo"><b>Treino de prova.</b> Cinco anos após aprovação das contas é diferente de até a aprovação das contas. O primeiro combina duração e marco inicial. O segundo pode indicar condição de término. O vencimento não autoriza eliminação automática.</div>
 
+<h4>Distribuição × tramitação — diferença cobrada em provas</h4>
+<p><b>Distribuição</b> é o primeiro encaminhamento interno do documento, processo ou expediente ao destinatário, conforme a terminologia do Guia de Gestão de Documentos do Arquivo Nacional. Exemplo: o protocolo encaminha um requerimento à unidade de pessoal.</p>
+<p><b>Tramitação</b> é o percurso do documento desde sua produção ou recebimento até o cumprimento da função administrativa. Inclui as movimentações posteriores, como envio à análise jurídica e retorno à unidade responsável. A distribuição integra esse percurso.</p>
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/gpt-distribuicao-tramitacao.webp" alt="Comparação entre o primeiro encaminhamento e o percurso documental" loading="lazy"><figcaption>Distribuição e tramitação · Arte gerada com GPT · <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_gest&amp;peca=gpt-distribuicao-tramitacao">Abrir no Estudo Visual</a></figcaption></figure>
+<table class="t"><thead><tr><th>Operação</th><th>Pista de identificação</th><th>Exemplo</th></tr></thead><tbody>
+<tr><td>Distribuição</td><td>Primeiro encaminhamento interno</td><td>Protocolo envia à unidade de pessoal</td></tr>
+<tr><td>Tramitação</td><td>Curso e movimentações do documento</td><td>Unidade de pessoal envia ao jurídico e recebe o retorno</td></tr>
+<tr><td>Expedição</td><td>Envio ao destinatário com registro de saída</td><td>Remessa de ofício a outro órgão</td></tr>
+</tbody></table>
+<div class="exemplo"><b>Como interpretar o item.</b> A passagem do protocolo ao setor responsável descreve a distribuição, uma parte do percurso. Se o enunciado a apresenta como definição completa de tramitação, falta o curso mais amplo do documento. A distribuição pode ser uma movimentação dentro da tramitação.</div>
+<details class="t-quiz"><summary>Um processo vai do protocolo ao setor de pessoal e depois ao jurídico. Qual operação abrange todo o percurso?</summary><p>Tramitação. O primeiro encaminhamento interno caracteriza a distribuição.</p></details>
+<details class="t-quiz"><summary>Se o documento volta ao setor de origem, a movimentação ainda integra a tramitação?</summary><p>Sim. O retorno também compõe o percurso até o cumprimento da função administrativa.</p></details>
+<p><small>Fonte · <a href="https://www.gov.br/arquivonacional/pt-br/servicos/publicacoes/Guiadegestaodedocumentos.pdf#page=59">Arquivo Nacional, Guia de Gestão de Documentos, p. 59</a>. Exemplos didáticos.</small></p>
+
 `;
 
 const base = { area: "arquivologia", topic: "arq_gest", generatedWith: "gpt" } as const;
 export const ARQ_GESTAO_COMPLEMENTOS: VisualCard[] = [
+  { ...base, id:"gpt-distribuicao-tramitacao", kind:"resumo", title:"Distribuição e tramitação", order:33, image:"/media/visuais/arquivologia/gpt-distribuicao-tramitacao.webp", alt:"Primeiro encaminhamento interno e percurso documental.", caption:"Arte gerada com GPT. Compare a distribuição com a tramitação completa." },
   { ...base, id:"gpt-rotinas-protocolo", kind:"resumo", title:"Rotinas de protocolo", order:30, image:"/media/visuais/arquivologia/gpt-rotinas-protocolo.webp", alt:"Reconstituição, juntada, tramitação e expedição", caption:"Arte gerada com GPT. Reconstituição, juntada, tramitação e expedição. Consulte a teoria e os exemplos comentados." },
   { ...base, id:"gpt-avaliacao-destinacao", kind:"resumo", title:"Avaliação e destinação", order:31, image:"/media/visuais/arquivologia/gpt-avaliacao-destinacao.webp", alt:"Avaliação, plano de destinação e tabela de temporalidade", caption:"Arte gerada com GPT. Avaliação, plano de destinação e tabela de temporalidade. Consulte a teoria e os exemplos comentados." },
   { ...base, id:"gpt-prazos-guarda", kind:"resumo", title:"Prazos de guarda", order:32, image:"/media/visuais/arquivologia/gpt-prazos-guarda.webp", alt:"Prazo em anos, evento inicial e condição de encerramento", caption:"Arte gerada com GPT. Prazo em anos, evento inicial e condição de encerramento. Consulte a teoria e os exemplos comentados." },
