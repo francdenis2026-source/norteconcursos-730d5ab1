@@ -318,10 +318,13 @@ export const ARQ_GESTAO_TEORIA = `
 <div class="exemplo"><b>Exemplo de prova.</b> O setor jurídico recebe um processo para consulta. O protocolo registra o responsável e acompanha a devolução. Essa carga não une dois processos nem altera a destinação final.</div>
 <details class="t-quiz"><summary>Dois processos são reunidos temporariamente para estudo. É carga?</summary><p>Não. A reunião temporária caracteriza apensação. A carga registra a responsabilidade pelo processo em poder de alguém.</p></details>
 
+<figure class="arq-study-figure"><img src="/media/visuais/arquivologia/gpt-operacoes-arquivisticas.webp" alt="Carga, apensação, desentranhamento, expedição e recolhimento" loading="lazy"><figcaption>Comparação das cinco operações · Arte gerada com GPT. As figuras são simbólicas, os procedimentos dependem das normas. <a href="/dashboard/flashcards?area=arquivologia&amp;assunto=arq_gest&amp;peca=gpt-operacoes-arquivisticas">Estudo Visual</a></figcaption></figure>
+
 `;
 
 const base = { area: "arquivologia", topic: "arq_gest", generatedWith: "gpt" } as const;
 export const ARQ_GESTAO_COMPLEMENTOS: VisualCard[] = [
+  { ...base, id:"gpt-operacoes-arquivisticas", kind:"resumo", title:"Cinco operações arquivísticas", order:36, image:"/media/visuais/arquivologia/gpt-operacoes-arquivisticas.webp", alt:"Carga, apensação, desentranhamento, expedição e recolhimento.", caption:"Arte gerada com GPT. Compare a responsabilidade pelo processo, a reunião temporária e as demais operações." },
   { ...base, id:"gpt-hierarquia-classificacao", kind:"resumo", title:"Hierarquia do plano de classificação", order:34, image:"/media/visuais/arquivologia/gpt-hierarquia-classificacao.webp", alt:"Hierarquia do plano de classificação", caption:"Arte gerada com GPT. Consulte a teoria para exemplos e diferenças." },
   { ...base, id:"gpt-carga-processo", kind:"resumo", title:"Carga de processo", order:35, image:"/media/visuais/arquivologia/gpt-carga-processo.webp", alt:"Carga de processo", caption:"Arte gerada com GPT. Consulte a teoria para exemplos e diferenças." },
   { ...base, id:"gpt-distribuicao-tramitacao", kind:"resumo", title:"Distribuição e tramitação", order:33, image:"/media/visuais/arquivologia/gpt-distribuicao-tramitacao.webp", alt:"Primeiro encaminhamento interno e percurso documental.", caption:"Arte gerada com GPT. Compare a distribuição com a tramitação completa." },
