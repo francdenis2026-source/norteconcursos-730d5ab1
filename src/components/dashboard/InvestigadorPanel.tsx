@@ -239,7 +239,7 @@ function TopicStudy({ entry, row, tierLabel, stats, disc, subject, origin, userI
         <section className="ir-train" aria-label="Questões do assunto">
           {syncing && !row.items.length ? <TopicPanelLoading title={row.text} text="Preparando as questões…" />
             : <StudyPool key={origin + ":" + row.id + ":" + (subtopic ?? "")} items={pool} origin={origin} subject={subject} row={row} userId={userId} label={point ? `${row.text} › ${point}` : row.text}
-                desk={{ title: point ?? row.text, paused: false, back: { to: "/dashboard/painel-investigador", search: { ...search, v: "treino", ...(point && subtopic ? { sub: subtopic } : {}) }, origin }, elsewhere: entry.topics.filter((t) => !whole && t.id !== row.id && t.done !== null && t.questions > t.done).map((t) => ({ id: t.id, text: t.text, open: t.questions - t.done! })),
+                desk={{ title: `${subject} · ${point ?? row.text}`, paused: false, back: { to: "/dashboard/painel-investigador", search: { ...search, v: "treino", ...(point && subtopic ? { sub: subtopic } : {}) }, origin }, elsewhere: entry.topics.filter((t) => !whole && t.id !== row.id && t.done !== null && t.questions > t.done).map((t) => ({ id: t.id, text: t.text, open: t.questions - t.done! })),
                   onTopic: (id) => void navigate({ to: "/dashboard/painel-investigador", search: (id ? { d: disc.id, a: id, v: "treino" } : {}) as never }),
                   compact: true, onExit: () => void navigate({ to: "/dashboard/painel-investigador", search: hub as never }), ...(parts.length ? { onTheory: consult } : {}) }} />}
         </section>

@@ -2,8 +2,9 @@
    O !important vence as regras gerais de botão, lista e texto do painel, que também o usam. */
 @layer nc-interface {
   html body .app-shell.app-shell .student-home .pq:is(.pq, #_#_) {
-    margin: 0 !important; padding: 0 !important; border: 1px solid var(--pn-line) !important; border-radius: 12px !important;
-    background: var(--pn-bg) !important; color: var(--pn-text) !important; box-shadow: none !important; overflow: hidden;
+    margin: 0 !important; padding: 0 !important; border: 1px solid var(--pn-line) !important;
+    border-inline-start: 3px solid var(--pn-gold) !important; border-radius: 12px !important;
+    background: color-mix(in srgb, var(--pn-gold) 6%, var(--pn-bg)) !important; color: var(--pn-text) !important; box-shadow: none !important; overflow: hidden;
     & ul { margin: 0 !important; padding: 0 !important; list-style: none; }
     & li { display: flex; align-items: center; gap: 10px !important; min-height: 42px; margin: 0 !important; padding: 2px 6px 2px 16px !important; }
     & li + li { border-top: 1px solid var(--pn-line) !important; }
@@ -11,6 +12,9 @@
     & .pq-icon { color: var(--pn-gold) !important; }
     & p { display: flex; align-items: baseline; gap: 10px; flex: 1; min-width: 0; margin: 0 !important; font-size: 13px !important; line-height: 1.4 !important; text-align: left !important; white-space: nowrap; }
     & p > * { font-size: 13px !important; line-height: 1.4 !important; }
+    & .pq-badge { flex: none; padding: 2px 8px !important; border-radius: 999px !important;
+      background: color-mix(in srgb, var(--pn-gold) 24%, transparent) !important; color: var(--pn-link) !important;
+      font-size: 10.5px !important; font-weight: 750 !important; letter-spacing: .04em !important; text-transform: uppercase; }
     & p > span { flex: none; color: var(--pn-text) !important; }
     & p > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--pn-text) !important; font-weight: 650 !important; }
     & p > small { flex: none; color: var(--pn-muted) !important; font-size: 12px !important; }

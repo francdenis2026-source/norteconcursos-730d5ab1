@@ -44,6 +44,7 @@ import * as React from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
+  BookMarked,
   BookOpen,
   BrainCircuit,
   CalendarClock,
@@ -75,6 +76,7 @@ import {
   daysToExam,
 } from "@/lib/studentDashboard";
 import { canonicalDiscipline } from "@/lib/cronograma";
+import { canonicalSubject } from "@/lib/subjects";
 import { acreDateKey, acreHour, ACRE_TZ } from "@/lib/acreTime";
 import { platformDate } from "@/lib/platformClock";
 import { hasActiveEdital } from "@/lib/cronogramaGuard";
@@ -502,6 +504,17 @@ function StudentHome({ user }: { user: UserProfile }) {
   const hour = acreHour(now),
     hello = hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
   const review = stats?.signals[0];
+  // Última disciplina em que o aluno respondeu questões, independente de haver rodada em aberto.
+  const lastSubject = React.useMemo(() => {
+    if (!q.training.data?.length) return null;
+    let latest: { subject: string; at: number } | null = null;
+    for (const row of q.training.data) {
+      const at = Date.parse(row.created_at);
+      if (!Number.isFinite(at)) continue;
+      if (!latest || at > latest.at) latest = { subject: canonicalSubject(row.subject) || row.subject, at };
+    }
+    return latest;
+  }, [q.training.data]);
   const choosePlan = (id: string) => {
     setSelectedId(id);
     try {
@@ -793,6 +806,18 @@ function StudentHome({ user }: { user: UserProfile }) {
           <Link to="/dashboard/material" className="study-resume-strip__item" data-tone="violet">
             <BookOpen aria-hidden="true" />
             <span><strong>Leitura</strong><small>Materiais</small></span>
+            <ArrowRight aria-hidden="true" className="pn-go" />
+          </Link>
+        )}
+        {lastSubject && (
+          <Link
+            to="/dashboard/question-trainer"
+            search={{ subject: lastSubject.subject }}
+            className="study-resume-strip__item"
+            data-tone="blue"
+          >
+            <BookMarked aria-hidden="true" />
+            <span><strong>Última disciplina</strong><small>{lastSubject.subject}</small></span>
             <ArrowRight aria-hidden="true" className="pn-go" />
           </Link>
         )}
