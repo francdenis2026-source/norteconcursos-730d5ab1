@@ -1,5 +1,6 @@
 import { acreDateKey } from "./acreTime";
 import { canonicalSubject } from "./subjects";
+import { MIN_ITEMS_FOR_SIGNAL, WEAK_ACCURACY_THRESHOLD } from "./weakPoints";
 import {
   buildWeek,
   canonicalDiscipline,
@@ -66,7 +67,7 @@ export function summarizeTraining(
       .map((s) => ({ ...s, accuracy: Math.round((s.correct / s.total) * 100) }))
       .sort((a, b) => b.total - a.total || a.subject.localeCompare(b.subject)),
     signals: [...subjects.values()]
-      .filter((s) => s.total >= 5 && s.correct / s.total < 0.6)
+      .filter((s) => s.total >= MIN_ITEMS_FOR_SIGNAL && (100 * s.correct) / s.total < WEAK_ACCURACY_THRESHOLD)
       .sort((a, b) => a.correct / a.total - b.correct / b.total || b.total - a.total)
       .slice(0, 3),
   };

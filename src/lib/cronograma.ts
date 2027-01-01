@@ -3,6 +3,7 @@
  * A semana é determinística e se ajusta ao que o aluno já fez (menos conteúdo concluído e
  * desempenho abaixo de 70% aumentam o tempo da disciplina).
  */
+import { normalizeStudyText } from "./studyProgress";
 const strip = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 /** Nomes que os editais escrevem de jeitos diferentes viram um só (chave sem acento/minúscula → nome padrão). */
 const ALIAS: Record<string, string> = {
@@ -71,6 +72,37 @@ export function discStats(d: CronoDisc, progress: Record<string, TopicProgress>)
     acertos += p?.acertos ?? 0;
   }
   return { done, total: d.topicos.length, qtde, acertos };
+}
+
+/**
+ * Antes, o "reforça quem erra mais" do cronograma (effectiveWeight) só enxergava
+ * qtde/acertos digitados à mão pelo aluno em cada tópico (ContentTab/DayRun) — o histórico real
+ * de respostas (Treinador, Biblioteca, simulado) nunca chegava até aqui. Isto substitui, só para
+ * decidir quanto tempo cada disciplina recebe na semana (buildWeek/nextTopic), o total manual pelo
+ * total real quando a disciplina tem amostra real suficiente — sem apagar nem reescrever o que o
+ * aluno digitou (os números manuais continuam intactos em cronograma_progress e na tela).
+ * Casamento por nome normalizado (acento/caixa) porque a disciplina do cronograma é texto livre.
+ */
+export function withRealDiscStats(
+  cfg: CronoConfig,
+  progress: Record<string, TopicProgress>,
+  realBySubject: Record<string, { qtde: number; acertos: number }>,
+  minSample = 5,
+): Record<string, TopicProgress> {
+  if (!Object.keys(realBySubject).length) return progress;
+  const real = new Map(Object.entries(realBySubject).map(([k, v]) => [normalizeStudyText(k), v]));
+  const merged = { ...progress };
+  for (const d of cfg.discs) {
+    const r = real.get(normalizeStudyText(d.nome));
+    if (!r || r.qtde < minSample) continue;
+    let first = true;
+    for (const t of d.topicos) {
+      const p = merged[t.id] ?? EMPTY_PROGRESS;
+      merged[t.id] = { ...p, qtde: first ? r.qtde : 0, acertos: first ? r.acertos : 0 };
+      first = false;
+    }
+  }
+  return merged;
 }
 
 export interface WeekBlock {
