@@ -254,7 +254,56 @@ export const ESTUDO_PCAC_INDEX: Record<string, { id: string; title: string }[]> 
    "title": "Sistema bancário e operações financeiras"
   }
  ],
- "estatistica": [],
+ "estatistica": [
+  {
+   "id": "conceitos",
+   "title": "Conceitos fundamentais"
+  },
+  {
+   "id": "frequencias",
+   "title": "Distribuição de frequências, tabelas e gráficos"
+  },
+  {
+   "id": "tendencia",
+   "title": "Medidas de tendência central"
+  },
+  {
+   "id": "dispersao",
+   "title": "Medidas de dispersão"
+  },
+  {
+   "id": "posicao",
+   "title": "Medidas de posição (quartis, decis, percentis)"
+  },
+  {
+   "id": "probabilidade",
+   "title": "Probabilidade"
+  },
+  {
+   "id": "valor_esperado",
+   "title": "Valor esperado"
+  },
+  {
+   "id": "binomial",
+   "title": "Distribuição binomial"
+  },
+  {
+   "id": "poisson",
+   "title": "Distribuição de Poisson"
+  },
+  {
+   "id": "correlacao",
+   "title": "Correlação e regressão linear simples"
+  },
+  {
+   "id": "series",
+   "title": "Séries temporais e interpretação de dados"
+  },
+  {
+   "id": "comb",
+   "title": "Análise combinatória e progressões"
+  }
+ ],
  "arquivologia": [
   {
    "id": "arq_gest",
