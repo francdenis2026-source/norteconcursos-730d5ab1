@@ -16,3 +16,31 @@ export function topicOfQuestionFactory(topicId: string | undefined) {
     return point ? point.nome : rawTopicLabel(q);
   };
 }
+
+/** Só assuntos com pontos cadastrados (ex.: Arquivologia) entram na rodada equilibrada abaixo; os
+ * demais continuam com o comportamento de sempre (ordem da consulta), sem risco de regressão. */
+export const hasStudyPoints = (topicId: string | undefined): boolean => !!topicId && !!pointsOf(topicId);
+
+/** Intercala os itens pelo grupo que `topicOf` dá a cada um, preservando a ordem dentro de cada
+ * grupo: uma rodada de N questões sai equilibrada entre as partes do assunto, conforme o que houver
+ * disponível — uma parte com poucas questões não "rouba" espaço das outras, só contribui menos. */
+export function interleaveByTopic<T>(items: T[], topicOf: (item: T) => string): T[] {
+  const groups = new Map<string, T[]>();
+  const order: string[] = [];
+  for (const item of items) {
+    const key = topicOf(item);
+    let group = groups.get(key);
+    if (!group) { group = []; groups.set(key, group); order.push(key); }
+    group.push(item);
+  }
+  const out: T[] = [];
+  let remaining = items.length;
+  while (remaining > 0) {
+    for (const key of order) {
+      const group = groups.get(key)!;
+      const next = group.shift();
+      if (next !== undefined) { out.push(next); remaining--; }
+    }
+  }
+  return out;
+}

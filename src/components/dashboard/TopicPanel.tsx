@@ -28,7 +28,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { TrainingClock } from "@/components/dashboard/TrainingClock";
 import { clockText } from "@/lib/clockText";
 import { planNextRound } from "@/lib/nextRound";
-import { topicOfQuestionFactory } from "@/lib/topicPanelGrouping";
+import { hasStudyPoints, interleaveByTopic, topicOfQuestionFactory } from "@/lib/topicPanelGrouping";
 import { setStudyPaused } from "@/lib/studyClock";
 import type { PanelResumeInfo } from "@/lib/sessionResume";
 import "@/styles/topic-panel.css";
@@ -128,6 +128,7 @@ function subjectOrder(list: Question[]): Question[] {
 
 export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk, wholeSubject, topicId }: { wholeSubject?: boolean; desk?: TopicDesk; selection?: { pool: Question[]; origin: string }; subject: string; topicLabel: string; renderTheory?: (() => React.ReactNode) | undefined; /** Id do assunto (ex.: "arq_gest") para agrupar "Assuntos desta rodada" pelo ponto de estudo, quando existir. */ topicId?: string }) {
   const topicOf = React.useMemo(() => topicOfQuestionFactory(topicId), [topicId]);
+  const balanced = hasStudyPoints(topicId);
   const { user } = useAuthStatus();
   const userId = user?.id;
   const enabled = !!userId && userId !== "demo-user";
@@ -188,11 +189,12 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     const pend = (q: Question) => !locked.has(questionIdentity(q)) && !exclude?.has(questionIdentity(q));
     const pick: string[] = [];
     const add = (list: Question[]) => { for (const q of list) { const id = questionIdentity(q); if (pick.length < PANEL_SIZE && !pick.includes(id)) pick.push(id); } };
-    add(topicPool.filter(pend));
+    const orderedTopicPool = balanced ? interleaveByTopic(topicPool, topicOf) : topicPool;
+    add(orderedTopicPool.filter(pend));
     add(subjectPool.filter((q) => pend(q) && !topicIds.has(questionIdentity(q))));
     add(topicPool.filter((q) => !pend(q)));
     return pick;
-  }, [locked, topicPool, subjectPool, topicIds]);
+  }, [locked, topicPool, subjectPool, topicIds, balanced, topicOf]);
 
   const ready = enabled && !catalogLoading && !loadingTexts && !historyLoading && !historyError && !catalogError && !prepared.isError && byId.size > 0;
   React.useEffect(() => {
@@ -269,8 +271,8 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     return () => window.clearInterval(tick);
   }, [doneAt]);
   const plan = React.useMemo(() => cycleDone
-    ? planNextRound({ pool: [...byId.values()], round: new Set(ids), answers: locked, skipped, size: PANEL_SIZE, idOf: questionIdentity, topicOf })
-    : null, [cycleDone, byId, ids, locked, skipped, topicOf]);
+    ? planNextRound({ pool: [...byId.values()], round: new Set(ids), answers: locked, skipped, size: PANEL_SIZE, idOf: questionIdentity, topicOf, balance: balanced })
+    : null, [cycleDone, byId, ids, locked, skipped, topicOf, balanced]);
   const canRenew = !!plan?.ids.length && rest === 0;
   const renewText = !plan ? `Nova rodada: faltam ${pendingIds.length}` : !plan.ids.length ? "Sem novas questões" : rest > 0 ? `Nova rodada em ${rest} s` : plan.ids.length === 1 ? "Responder a 1 aberta" : `Responder as ${plan.ids.length} abertas`;
 

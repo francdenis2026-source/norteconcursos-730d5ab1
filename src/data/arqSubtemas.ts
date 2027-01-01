@@ -54,8 +54,8 @@ export const ARQ_SUBTEMAS: Record<ArqTopic, Subtema[]> = {
 /** Questões com rótulo genérico ("Gestão documental") ou que junta dois pontos: classificadas pela leitura do enunciado
  * em 29/12/2026. Cada código é o começo do id da questão. */
 const LIDAS: Record<string, string> = {
-  gest_fases: "08329241 4b7f54f5 61676d2e 7dfb9ab8 e880a0bf f00a611f cf5d35c6 cc3e1e1f 1e93afd1",
-  gest_prot: "19b28737 1a60c5f0 455fbd6f 625c7c62 81ba83ca 8c54d56d b81110c9 c83bd473 e17f8eb1 ecb139d1 f8726c5f 7e63d88a",
+  gest_fases: "08329241 4b7f54f5 61676d2e 7dfb9ab8 e880a0bf f00a611f cf5d35c6 cc3e1e1f 1e93afd1 40a5f765 4ecede0b 01269336 60188ac8",
+  gest_prot: "19b28737 1a60c5f0 455fbd6f 625c7c62 81ba83ca 8c54d56d b81110c9 c83bd473 e17f8eb1 ecb139d1 f8726c5f 7e63d88a 99e147f5",
   gest_clas: "0106dec2 0e30fdf3 1c5c94a6 1fae03d7 49b115ae 594228e7 7516cf14 7dee5415 9287e31c 9e89d387 a0b0d6e4 a76b2b52 a9bb8484 cfa34e18 f190756b 32acda21 15312c76 1b38b093 80b413ba ee09a241 af2724bb 7a0200a0",
   gest_met: "26b1ff0e 54679ddd 64cd9717 913b6b0f b539e156 c3c07788 cfa8849b f8c4f1d1 1e910e62 75f08b2e",
   gest_aval: "0117e245 0acf4a3b 21692952 53be180c 6b856f69 afdeb160 cec7f691 beefc247 0f4b64d0 d0dbf163 b4f3183e 6bbd08f1 c7903685",
