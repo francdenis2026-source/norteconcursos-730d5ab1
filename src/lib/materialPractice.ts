@@ -116,7 +116,9 @@ export function matchesMaterialScope(q: Question, scope: MaterialPracticeScope):
     const reviewed = reviewedPcacQuestion(q);
     if (reviewed) {
       const lesson = reviewedLessonTitles[reviewed.topic] ?? reviewed.topic.slice(1);
-      return requested === normalize(reviewed.label) || requested === normalize(lesson);
+      const point = pointOfQuestion(reviewed.topic, q.id, [reviewed.label]);
+      return requested === normalize(reviewed.label) || requested === normalize(lesson) ||
+        (!!point && requested === normalize(point.nome));
     }
     const read = readLesson(q);
     if (read) {

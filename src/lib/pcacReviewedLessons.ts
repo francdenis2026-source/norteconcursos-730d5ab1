@@ -4,6 +4,8 @@ import { pcacSyllabusSubjects } from "./investigatorCatalog";
 // Revisão individual de autorais PC-AC: ID completo, disciplina e rótulo conferido.
 // O mesmo rótulo de origem pode reunir perguntas de aulas diferentes.
 const groups: [string, string, string, string[]][] = [
+  ["const", "const_adm", "Administração Pública e servidores (arts. 37 a 41)", ["e586d483-cbac-49f0-8001-07feed2602ee"]],
+  ["const", "const_ac", "Segurança pública e Polícia Civil na Constituição estadual", ["83d34d03-572f-46e6-8df8-c3f348a97b02","2f6830ab-1d68-46f2-8441-cb122f4a82f3"]],
   ["analise", "ana_conc", "Dado, informação, conhecimento e inteligência", ["22175986-d539-46d2-b5c3-00c9f8515968"]],
   ["analise", "ana_org", "Qualidade e problemas comuns", ["c2f23df3-983a-454b-9c8f-c7f9146406ef"]],
   ["analise", "ana_cruz", "Falso positivo, homônimos e divergências", ["2bc892e9-7d1a-4135-9121-a271d1140007"]],
@@ -153,6 +155,8 @@ export const reviewedLessonTitles: Record<string, string> = {
   dadm_pod: "Poderes administrativos e poder de polícia",
   dadm_princ: "Princípios da Administração Pública",
   dadm_resp: "Responsabilidade civil do Estado",
+  const_adm: "Administração Pública e servidores (arts. 37 a 41)",
+  const_ac: "Constituição do Acre: segurança pública e Polícia Civil",
   const_dir: "Direitos e garantias fundamentais e remédios",
   info_win: "Windows e atalhos",
   rl_comb: "Contagem e probabilidade",
@@ -180,6 +184,7 @@ export function reviewedPcacQuestion(q: Question) {
 
 // Variantes do mesmo exercício, em ordem de preferência. Não unificar IDs nem respostas.
 const variants = [
+  ["83d34d03-572f-46e6-8df8-c3f348a97b02","2f6830ab-1d68-46f2-8441-cb122f4a82f3"],
   ["4fb15cd6-9ec1-489d-bd7c-49eb882ee3f1", "fd929e18-e74a-4e2e-b5fa-1695cb9d4452"],
   ["1f82f8f2-75f3-41a1-8974-6a58f7a7cce4", "d86eab7a-80b9-4299-b0b9-7a04e605b926"],
   ["0454929b-58ea-4ed0-8efa-c6d90b4b374b", "da5433fa-7250-41af-b593-0073b970bef3"],
