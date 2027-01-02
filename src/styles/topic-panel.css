@@ -196,6 +196,9 @@ html body .tpn .tpn-chips .tpn-chip[data-s="pend"] { color: var(--foreground); b
 html body .tpn .tpn-chips .tpn-chip[data-now="true"] { outline: 2px solid var(--tp); outline-offset: 1px; font-weight: 800; }
 .tpn .tpn-map-hint { font-size: .7rem; color: var(--muted-foreground); line-height: 1.3; }
 @media (min-width: 761px) {
-  html body .ir-train .tpn .tpn-map .tpn-chips { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; max-height: 17rem; overflow-y: auto; padding: .35rem .2rem; scrollbar-width: thin; }
+  /* Sem max-height/overflow próprio: a última linha (questão 50) ficava cortada porque
+     .tpn-side (investigator-reading-workspace.css) já rola sozinho; um recorte aqui dentro
+     só escondia a ponta sem dar sinal de que havia mais pra ver. */
+  html body .ir-train .tpn .tpn-map .tpn-chips { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; padding: .35rem .2rem; }
   html body .ir-train .tpn .tpn-map .tpn-chips .tpn-chip { width: 100%; height: 2rem; min-width: 0; }
 }
