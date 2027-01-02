@@ -34,3 +34,12 @@ test("equivalentes entram uma única vez pelo representante", () => {
     { question_id: "8", representative_id: "7", topic_key: "cont_conc" }]);
   assert.equal(g.get("contabilidade").length, 1);
 });
+
+test("vínculos de estatística por nome completo entram na disciplina correta", () => {
+  const g = indexCatalog([q("9", { subject: "Métodos quantitativos" }), q("10", { subject: "Métodos quantitativos" })],
+    { estatistica: "Estatística" }, [
+      { question_id: "9", representative_id: "9", topic_key: "correlacao" },
+      { question_id: "10", representative_id: "10", topic_key: "binomial" },
+    ]);
+  assert.deepEqual(g.get("estatistica").map(x => x.q.id), ["9", "10"]);
+});
