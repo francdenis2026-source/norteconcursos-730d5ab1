@@ -1,4 +1,4 @@
-import { PageHero } from "@/components/dashboard/PageHero";
+import { PageHero, HeroStat } from "@/components/dashboard/PageHero";
 import { canonicalSubject } from "@/lib/subjects";
 import React from "react";
 import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
@@ -647,24 +647,60 @@ function StudentExamIntelligence() {
   };
 
   return (
-    <div className="student-exams-page space-y-5 pb-8">
-      <Hero
-        attempts={attempts.length}
-        action={
+    <div className="student-exams-page space-y-4 pb-8">
+      <PageHero
+        image="exam-hall"
+        size="sm"
+        kicker="Provas"
+        title={
+          <>
+            Provas realizadas <em>e diagnóstico</em>
+          </>
+        }
+        description="Registre provas que você já fez e consulte o diagnóstico. Para treinar, use Simulados."
+        actions={
           <AddExamCard
             user={user}
             contestSuggestions={contests}
             onChanged={() => setReloadKey((v) => v + 1)}
           />
         }
-      />
+      >
+        <div className="page-hero__stats">
+          <HeroStat icon={FileStack} label="Provas com resultado" value={attempts.length} />
+        </div>
+      </PageHero>
 
-      <section className="space-y-4">
-        <SectionTitle
-          step={1}
-          title="Seu diagnóstico"
-          description="Leitura de todas as suas provas com resultado, e o que fazer agora."
-        />
+      <CollapsibleSection
+        step={1}
+        title="Histórico de provas"
+        description="Cada concurso que você registrou. Abra um para ver a correção, item a item, e o caderno digitalizado."
+        count={`${attempts.length} prova(s)`}
+        defaultOpen
+      >
+        {[...groups].reverse().map((group) => (
+          <ContestCard
+            key={group.key}
+            group={group}
+            references={questions}
+            canUpload={canAdd}
+            open={openExam === group.key}
+            pageUrls={pageUrls}
+            onToggle={() => void toggleExam(group)}
+            onUploaded={() => {
+              setOpenExam(null);
+              setReloadKey((value) => value + 1);
+            }}
+          />
+        ))}
+      </CollapsibleSection>
+
+      <CollapsibleSection
+        step={2}
+        title="Seu diagnóstico"
+        description="Leitura de todas as suas provas com resultado, e o que fazer agora."
+        defaultOpen
+      >
         <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
           <MetricCard
             icon={Target}
@@ -710,35 +746,37 @@ function StudentExamIntelligence() {
           wrong={totalWrong}
           blank={totalBlank}
         />
-      </section>
+      </CollapsibleSection>
 
-      <section className="space-y-4">
-        <SectionTitle
-          step={2}
-          title="Sua evolução"
-          description="Aproveitamento (acertos ÷ respondidas) em cada prova. Clique numa prova para ver só ela nas disciplinas e na correção."
-        />
+      <CollapsibleSection
+        step={3}
+        title="Sua evolução"
+        description="Aproveitamento (acertos ÷ respondidas) em cada prova. Clique numa prova para ver só ela nas disciplinas."
+        defaultOpen
+      >
         <Timeline groups={groups} selectedKey={selectedExam} onSelect={selectExam} />
-      </section>
+      </CollapsibleSection>
 
-      <section className="space-y-4">
-        <SectionTitle
-          step={3}
-          title="Onde você acerta e erra"
-          description={`Análise por disciplina: ${scopeLabel}.`}
-          action={
-            allSelected ? null : (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() => setSelectedExam(ALL_CONTESTS)}
-              >
-                Ver todas as provas
-              </Button>
-            )
-          }
-        />
+      <CollapsibleSection
+        step={4}
+        title="Onde você acerta e erra"
+        description={`Análise por disciplina: ${scopeLabel}.`}
+        action={
+          allSelected ? null : (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={(event) => {
+                event.stopPropagation();
+                setSelectedExam(ALL_CONTESTS);
+              }}
+            >
+              Ver todas as provas
+            </Button>
+          )
+        }
+      >
         <DisciplineAnalysis
           report={scopeReport}
           title={`Disciplinas — ${scopeLabel}`}
@@ -748,15 +786,14 @@ function StudentExamIntelligence() {
               : "Só a prova escolhida na linha do tempo."
           }
         />
-      </section>
+      </CollapsibleSection>
 
       {families.length > 0 && (
-        <section className="space-y-4">
-          <SectionTitle
-            step={4}
-            title="Rumo à nota de corte"
-            description="Todas as edições de cada concurso juntas, com o mapa dos seus erros e o caminho até a nota de corte."
-          />
+        <CollapsibleSection
+          step={5}
+          title="Rumo à nota de corte"
+          description="Todas as edições de cada concurso juntas, com o mapa dos seus erros e o caminho até a nota de corte."
+        >
           {families.map((family) => (
             <ContestPlanCard
               key={family.contest}
@@ -769,31 +806,8 @@ function StudentExamIntelligence() {
               defaultOpen={family.hasCutoff}
             />
           ))}
-        </section>
+        </CollapsibleSection>
       )}
-
-      <section className="space-y-4">
-        <SectionTitle
-          step={families.length > 0 ? 5 : 4}
-          title="Minhas provas e correção"
-          description="Abra uma prova para ver o resultado, corrigir erros e omissões com a base oficial e consultar o caderno digitalizado."
-        />
-        {[...groups].reverse().map((group) => (
-          <ContestCard
-            key={group.key}
-            group={group}
-            references={questions}
-            canUpload={canAdd}
-            open={openExam === group.key}
-            pageUrls={pageUrls}
-            onToggle={() => void toggleExam(group)}
-            onUploaded={() => {
-              setOpenExam(null);
-              setReloadKey((value) => value + 1);
-            }}
-          />
-        ))}
-      </section>
     </div>
   );
 }
@@ -837,53 +851,69 @@ function AddExamCard({
   );
 }
 
-function Hero({ attempts, action }: { attempts: number; action: React.ReactNode }) {
-  return (
-    <section className="page-hero page-hero--lg workspace-banner" data-hero="exam-hall">
-      <div className="page-hero__row">
-        <div className="page-hero__text">
-          <Link to="/dashboard/performance" search={{ aba: undefined, day: undefined }} className="hero-chip">← Desempenho</Link>
-          <h1>
-            Provas realizadas <em>e diagnóstico</em>
-          </h1>
-          <p className="page-hero__desc">
-            Registre provas de concursos que você já fez e consulte o diagnóstico. Para treinar na plataforma, use Simulados.
-          </p>
-          {action && <div className="mt-4">{action}</div>}
-        </div>
-        <div className="hero-stat min-w-[120px]">
-          <span>Provas com resultado</span>
-          <strong className="tabular">{attempts}</strong>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function SectionTitle({
+function CollapsibleSection({
   step,
   title,
   description,
   action,
+  count,
+  defaultOpen = false,
+  children,
 }: {
   step: number;
   title: string;
   description: string;
   action?: React.ReactNode;
+  count?: string;
+  defaultOpen?: boolean;
+  children: React.ReactNode;
 }) {
+  const [open, setOpen] = React.useState(defaultOpen);
   return (
-    <div className="flex flex-wrap items-start justify-between gap-3">
-      <div className="flex items-start gap-3">
-        <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-black text-primary-foreground">
-          {step}
-        </span>
-        <div>
-          <h2 className="text-xl font-black text-primary">{title}</h2>
-          <p className="text-sm text-muted-foreground">{description}</p>
+    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-card shadow-sm dark:border-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+        <button
+          type="button"
+          onClick={() => setOpen((value) => !value)}
+          aria-expanded={open}
+          className="flex min-w-0 flex-1 items-start gap-3 text-left"
+        >
+          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-black text-primary-foreground">
+            {step}
+          </span>
+          <span className="min-w-0">
+            <span className="block text-base font-black leading-tight text-primary sm:text-lg">
+              {title}
+            </span>
+            <span className="block text-xs text-muted-foreground line-clamp-2 sm:line-clamp-1 sm:text-sm">
+              {description}
+            </span>
+          </span>
+        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          {count && (
+            <Badge variant="outline" className="whitespace-nowrap text-[11px]">
+              {count}
+            </Badge>
+          )}
+          {action}
+          <button
+            type="button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-label={open ? "Recolher seção" : "Expandir seção"}
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-muted-foreground transition hover:bg-slate-100 dark:hover:bg-slate-900"
+          >
+            <ChevronDown className={cn("h-4 w-4 transition-transform", open && "rotate-180")} />
+          </button>
         </div>
       </div>
-      {action}
-    </div>
+      {open && (
+        <div className="space-y-4 border-t border-slate-200 px-4 pb-4 pt-4 dark:border-slate-800">
+          {children}
+        </div>
+      )}
+    </section>
   );
 }
 
