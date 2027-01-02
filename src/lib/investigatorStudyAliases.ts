@@ -15,6 +15,7 @@ const groups: Record<string, Record<string, string[]>> = {
     port_tempos: ["Verbos — modo subjuntivo","Gerúndio: emprego adequado"],
     port_red: ["Pronomes de tratamento: destinatário correto"]
   },
+  const: { const_ac: ["Constituição do Acre", "Constituições estaduais e simetria"] },
   dadm: { dadm_ag: ["Estabilidade do servidor","Servidor policial — direito de greve"] }
 };
 const aliases = new Map<string,string>();
@@ -25,6 +26,7 @@ export function reviewedStudyTopic(subject: string, labels: string[]): string | 
   return undefined;
 }
 const lessonNames: Record<string,string> = {
+  const_ac:"Constituição do Acre: segurança pública e Polícia Civil",
   penal_crime:"Lei penal e teoria do crime", penal_esp:"Crimes contra a pessoa, o patrimônio, a dignidade sexual e os mortos",
   penal_func:"Fé pública e administração pública", penal_prova:"Prova, perícia e identificação criminal",
   penal_pris:"Prisões e medidas cautelares", penal_ip:"Inquérito policial",
@@ -33,7 +35,7 @@ const lessonNames: Record<string,string> = {
 };
 export function matchesReviewedStudyLesson(subject: string, labels: string[], lesson: string): boolean {
   const s=fold(subject);
-  const lid=s.includes("portugues")?"port":s.includes("direito administrativo")?"dadm":
+  const lid=s.includes("direito constitucional")?"const":s.includes("portugues")?"port":s.includes("direito administrativo")?"dadm":
     s.includes("direito penal")||s.includes("processual penal")?"penal":"";
   const topic=lid && reviewedStudyTopic(lid,labels);
   return !!topic && fold(lessonNames[topic]??"")===fold(lesson);

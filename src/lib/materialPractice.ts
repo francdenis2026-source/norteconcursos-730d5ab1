@@ -1,3 +1,4 @@
+import { distinctReviewedPcac, reviewedLessonTitles, reviewedPcacQuestion } from "./pcacReviewedLessons";
 import { arqReadTopic } from "../data/arqSubtemas";
 import { pcacSyllabusSubjects } from "./investigatorCatalog";
 import { topicOfQuestion, pointOfQuestion } from "./studyPoints";
@@ -112,6 +113,11 @@ export function matchesMaterialScope(q: Question, scope: MaterialPracticeScope):
   } else if (scope.article) return false;
   if (scope.topic) {
     const requested = normalize(scope.topic);
+    const reviewed = reviewedPcacQuestion(q);
+    if (reviewed) {
+      const lesson = reviewedLessonTitles[reviewed.topic] ?? reviewed.topic.slice(1);
+      return requested === normalize(reviewed.label) || requested === normalize(lesson);
+    }
     const read = readLesson(q);
     if (read) {
       const point = pointOfQuestion(read, q.id, []);
@@ -133,7 +139,7 @@ export function materialPracticePool(
   scope: MaterialPracticeScope,
 ): Question[] {
   const seen = new Set<string>();
-  return dedupeSharedExamItems(
+  return dedupeSharedExamItems(distinctReviewedPcac(
     catalog.filter((q) => {
       const key = questionIdentity(q);
       if (
@@ -153,7 +159,7 @@ export function materialPracticePool(
       seen.add(key);
       return true;
     }),
-  );
+  ));
 }
 /** Same immutable scope is consumed by the inline session and the full trainer. */
 export function materialPracticeSearch(scope: MaterialPracticeScope) {

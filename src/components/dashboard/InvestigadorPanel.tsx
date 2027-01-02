@@ -1,3 +1,4 @@
+import { distinctReviewedPcac, reviewedPcacQuestion, reviewedProgressIdentity, isSupplementaryLesson } from "@/lib/pcacReviewedLessons";
 import { reviewedStudyTopic } from "@/lib/investigatorStudyAliases";
 import { historicalIncidence, recentPoliceEvidence } from "@/lib/investigatorPriority";
 import { errorsSearch, examNote } from "@/lib/lessonSupport";
@@ -301,16 +302,17 @@ const labelsOf = (q: Question): string[] => {
 };
 
 type Sub = { items: Question[]; id: string; text: string; lesson: Local | null; idecan: number; outras: number; autorais: number; provas: number; score: number; recent: number; recentIdecan: number; tier: Tier };
-const tierName = (r: Sub) => r.id.startsWith("+") ? "Complementar" : r.score > 0 ? TIER[r.tier] : isArqTopic(r.id) ? ARQ_ROTULO[ARQ_PRIORIDADE[r.id]] + " · orientação editorial" : TIER[r.tier] + (r.tier === "sem" ? "" : " · orientação editorial");
+const tierName = (r: Sub) => isSupplementaryLesson(r.id) ? "Complementar" : r.score > 0 ? TIER[r.tier] : isArqTopic(r.id) ? ARQ_ROTULO[ARQ_PRIORIDADE[r.id]] + " · orientação editorial" : TIER[r.tier] + (r.tier === "sem" ? "" : " · orientação editorial");
 type DiscData = { subs: Sub[]; idecan: number; outras: number; autorais: number };
 
 function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
+  pool = distinctReviewedPcac(pool);
   const subject = TREINO[lid] ?? lid;
   // Disciplina já dividida em pontos: a leitura e o nome do tema dizem o assunto.
   const place = new Map(pool.map(q => {
     const labels = labelsOf(q);
     const read = lid === "arquivologia" && !q.panelTopic?.startsWith("+") ? arqReadTopic(q.id) : undefined;
-    return [q, read ?? topicOfQuestion(lid, q.id, labels, q.panelTopic) ?? q.panelTopic ?? reviewedStudyTopic(lid, labels)] as const;
+    return [q, reviewedPcacQuestion(q)?.topic ?? read ?? topicOfQuestion(lid, q.id, labels, q.panelTopic) ?? q.panelTopic ?? reviewedStudyTopic(lid, labels)] as const;
   }));
   const extras = Array.from(new Set([...place.values()]
     .filter((key): key is string => !!key?.startsWith("+")))).sort();
@@ -321,7 +323,7 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   const buckets = lessons.map(() => [] as Question[]);
   const unmatched: Question[] = [];
   for (const q of pool) {
-    let idx = place.get(q) && !(lid === "contabilidade" && contLida(q.id)) ? lessons.findIndex(l => l.id === place.get(q)) : -1;
+    let idx = place.get(q) && !(lid === "contabilidade" && contLida(q.id) && !reviewedPcacQuestion(q)) ? lessons.findIndex(l => l.id === place.get(q)) : -1;
     if (idx < 0 && (!q.panelTopic?.startsWith("+") || (lid === "contabilidade" && contLida(q.id)))) for (const label of labelsOf(q)) {
       const known = lid === "arquivologia" ? arqQuestionTopic(label) : lid === "contabilidade" ? contQuestionTopic(q.id, label) : null;
       idx = known ? lessons.findIndex((l) => l.id === known) : bestLesson(localTopics(lid), materialTopic(subject, label));
@@ -335,15 +337,15 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
     const { idecan, outras, autorais } = totals(qs);
     const { papers: provas, score } = historicalIncidence(qs);
     const recent = recentPoliceEvidence(qs);
-    return { items: qs, id: lesson.id, text: lesson.titulo ?? lesson.nome, lesson, idecan, outras, autorais, provas, score, recent: recent.police, recentIdecan: recent.idecan, tier: "sem" as Tier };
+    return { items: qs, id: lesson.id, text: lesson.titulo ?? lesson.nome, lesson, idecan, outras, autorais, provas, score: isSupplementaryLesson(lesson.id) ? 0 : score, recent: recent.police, recentIdecan: recent.idecan, tier: "sem" as Tier };
   });
-  const ranked = subs.filter((r) => r.score > 0 && !r.id.endsWith("_pending") && !r.id.startsWith("+")).sort((a, b) => b.score - a.score);
+  const ranked = subs.filter((r) => r.score > 0 && !r.id.endsWith("_pending") && !isSupplementaryLesson(r.id)).sort((a, b) => b.score - a.score);
   for (const r of subs) {
     const i = ranked.indexOf(r);
-    r.tier = i >= 0 ? (i / ranked.length < 0.15 ? "maxima" : i / ranked.length < 0.4 ? "alta" : i / ranked.length < 0.7 ? "media" : "baixa") : PRIO_TIER[r.lesson?.prio ?? ""] ?? "sem";
+    r.tier = isSupplementaryLesson(r.id) ? "sem" : i >= 0 ? (i / ranked.length < 0.15 ? "maxima" : i / ranked.length < 0.4 ? "alta" : i / ranked.length < 0.7 ? "media" : "baixa") : PRIO_TIER[r.lesson?.prio ?? ""] ?? "sem";
   }
   // A evidência histórica orienta todas as disciplinas; sem amostra, usa-se a prioridade editorial.
-  subs.sort((a, b) => b.score - a.score || (a.lesson?.nome ?? "").localeCompare(b.lesson?.nome ?? "", "pt-BR"));
+  subs.sort((a, b) => Number(isSupplementaryLesson(a.id)) - Number(isSupplementaryLesson(b.id)) || b.score - a.score || (a.lesson?.nome ?? "").localeCompare(b.lesson?.nome ?? "", "pt-BR"));
   return { subs, ...totals(pool) };
 }
 
@@ -408,13 +410,13 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
       "board_exam_questions:" + m.representative_id,
     ]),
   ), [mapping.data]);
-  const answerOf = (q: Question) => representativeProgress?.get(representativeByQuestion.get(questionIdentity(q)) ?? questionIdentity(q));
+  const answerOf = (q: Question) => representativeProgress?.get(representativeByQuestion.get(questionIdentity(q)) ?? reviewedProgressIdentity(questionIdentity(q)));
   const representativeProgress = useMemo(() => {
     if (!mine.data) return undefined;
     const result = new Map<string, boolean>();
     // The query is ordered by answered_at: preserve the earliest answer per group.
     for (const [identity, correct] of mine.data) {
-      const key = representativeByQuestion.get(identity) ?? identity;
+      const key = representativeByQuestion.get(identity) ?? reviewedProgressIdentity(identity);
       if (!result.has(key)) result.set(key, correct);
     }
     return result;
@@ -510,7 +512,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
         let n = 0, ok = 0;
         for (const q of items) {
           const identity = questionIdentity(q);
-          const hit = representativeProgress?.get(representativeByQuestion.get(identity) ?? identity);
+          const hit = representativeProgress?.get(representativeByQuestion.get(identity) ?? reviewedProgressIdentity(identity));
           if (hit !== undefined) { n++; if (hit) ok++; }
         }
         return mine.data ? { done: n, right: ok } : { done: null, right: null };
