@@ -72,6 +72,7 @@ import { Route as DashboardMaterialRouteImport } from './routes/dashboard/materi
 import { Route as DashboardMedalsRouteImport } from './routes/dashboard/medals'
 import { Route as DashboardMediaRouteImport } from './routes/dashboard/media'
 import { Route as DashboardMockExamsRouteImport } from './routes/dashboard/mock-exams'
+import { Route as DashboardModoTvRouteImport } from './routes/dashboard/modo-tv'
 import { Route as DashboardMyContestRouteImport } from './routes/dashboard/my-contest'
 import { Route as DashboardNotebooksRouteImport } from './routes/dashboard/notebooks'
 import { Route as DashboardPainelInvestigadorRouteImport } from './routes/dashboard/painel-investigador'
@@ -432,6 +433,11 @@ const DashboardMockExamsRoute = DashboardMockExamsRouteImport.update({
   path: '/mock-exams',
   getParentRoute: () => DashboardRoute,
 } as any)
+const DashboardModoTvRoute = DashboardModoTvRouteImport.update({
+  id: '/modo-tv',
+  path: '/modo-tv',
+  getParentRoute: () => DashboardRoute,
+} as any)
 const DashboardMyContestRoute = DashboardMyContestRouteImport.update({
   id: '/my-contest',
   path: '/my-contest',
@@ -673,6 +679,7 @@ export interface FileRoutesByFullPath {
   '/dashboard/medals': typeof DashboardMedalsRoute
   '/dashboard/media': typeof DashboardMediaRoute
   '/dashboard/mock-exams': typeof DashboardMockExamsRoute
+  '/dashboard/modo-tv': typeof DashboardModoTvRoute
   '/dashboard/my-contest': typeof DashboardMyContestRoute
   '/dashboard/notebooks': typeof DashboardNotebooksRoute
   '/dashboard/painel-investigador': typeof DashboardPainelInvestigadorRoute
@@ -769,6 +776,7 @@ export interface FileRoutesByTo {
   '/dashboard/medals': typeof DashboardMedalsRoute
   '/dashboard/media': typeof DashboardMediaRoute
   '/dashboard/mock-exams': typeof DashboardMockExamsRoute
+  '/dashboard/modo-tv': typeof DashboardModoTvRoute
   '/dashboard/my-contest': typeof DashboardMyContestRoute
   '/dashboard/notebooks': typeof DashboardNotebooksRoute
   '/dashboard/painel-investigador': typeof DashboardPainelInvestigadorRoute
@@ -869,6 +877,7 @@ export interface FileRoutesById {
   '/dashboard/medals': typeof DashboardMedalsRoute
   '/dashboard/media': typeof DashboardMediaRoute
   '/dashboard/mock-exams': typeof DashboardMockExamsRoute
+  '/dashboard/modo-tv': typeof DashboardModoTvRoute
   '/dashboard/my-contest': typeof DashboardMyContestRoute
   '/dashboard/notebooks': typeof DashboardNotebooksRoute
   '/dashboard/painel-investigador': typeof DashboardPainelInvestigadorRoute
@@ -970,6 +979,7 @@ export interface FileRouteTypes {
     | '/dashboard/medals'
     | '/dashboard/media'
     | '/dashboard/mock-exams'
+    | '/dashboard/modo-tv'
     | '/dashboard/my-contest'
     | '/dashboard/notebooks'
     | '/dashboard/painel-investigador'
@@ -1066,6 +1076,7 @@ export interface FileRouteTypes {
     | '/dashboard/medals'
     | '/dashboard/media'
     | '/dashboard/mock-exams'
+    | '/dashboard/modo-tv'
     | '/dashboard/my-contest'
     | '/dashboard/notebooks'
     | '/dashboard/painel-investigador'
@@ -1165,6 +1176,7 @@ export interface FileRouteTypes {
     | '/dashboard/medals'
     | '/dashboard/media'
     | '/dashboard/mock-exams'
+    | '/dashboard/modo-tv'
     | '/dashboard/my-contest'
     | '/dashboard/notebooks'
     | '/dashboard/painel-investigador'
@@ -1665,6 +1677,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardMockExamsRouteImport
       parentRoute: typeof DashboardRoute
     }
+    '/dashboard/modo-tv': {
+      id: '/dashboard/modo-tv'
+      path: '/modo-tv'
+      fullPath: '/dashboard/modo-tv'
+      preLoaderRoute: typeof DashboardModoTvRouteImport
+      parentRoute: typeof DashboardRoute
+    }
     '/dashboard/my-contest': {
       id: '/dashboard/my-contest'
       path: '/my-contest'
@@ -1980,6 +1999,7 @@ interface DashboardRouteChildren {
   DashboardMedalsRoute: typeof DashboardMedalsRoute
   DashboardMediaRoute: typeof DashboardMediaRoute
   DashboardMockExamsRoute: typeof DashboardMockExamsRoute
+  DashboardModoTvRoute: typeof DashboardModoTvRoute
   DashboardMyContestRoute: typeof DashboardMyContestRoute
   DashboardNotebooksRoute: typeof DashboardNotebooksRoute
   DashboardPainelInvestigadorRoute: typeof DashboardPainelInvestigadorRoute
@@ -2059,6 +2079,7 @@ const DashboardRouteChildren: DashboardRouteChildren = {
   DashboardMedalsRoute: DashboardMedalsRoute,
   DashboardMediaRoute: DashboardMediaRoute,
   DashboardMockExamsRoute: DashboardMockExamsRoute,
+  DashboardModoTvRoute: DashboardModoTvRoute,
   DashboardMyContestRoute: DashboardMyContestRoute,
   DashboardNotebooksRoute: DashboardNotebooksRoute,
   DashboardPainelInvestigadorRoute: DashboardPainelInvestigadorRoute,

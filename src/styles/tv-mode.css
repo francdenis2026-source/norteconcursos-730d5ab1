@@ -1,0 +1,156 @@
+/* Modo TV: pensado pra quem está espelhando o celular numa TV (AirPlay/Transmitir tela), a
+   alguns metros de distância. Reaproveita o foco de workspace (tela cheia + menus escondidos,
+   ver useWorkspaceFullscreen) e só soma letras maiores em todo o conteúdo do painel. */
+html[data-tv-mode="true"] #dashboard-content {
+  font-size: clamp(17px, 1.1vw + 13px, 23px);
+}
+
+.tv-home {
+  display: grid;
+  gap: 20px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 8px 4px 40px;
+}
+.tv-home__intro h1 {
+  font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.2rem);
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.tv-home__intro p {
+  color: var(--muted-foreground);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.tv-steps {
+  display: grid;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  padding: 16px 18px;
+}
+.tv-steps__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tv-steps__tab {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--foreground);
+  font-weight: 600;
+  cursor: pointer;
+}
+.tv-steps__tab[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--primary, #c9a24b) 16%, transparent);
+  border-color: color-mix(in oklab, var(--primary, #c9a24b) 60%, transparent);
+  color: var(--primary, #c9a24b);
+}
+.tv-steps__list {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+  line-height: 1.5;
+}
+.tv-steps__note {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted-foreground);
+}
+
+.tv-home__start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 60px;
+  border: none;
+  border-radius: 16px;
+  background: var(--primary, #c9a24b);
+  color: var(--primary-foreground, #1b1506);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tv-home__start[data-variant="exit"] {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+}
+.tv-home__wakelock {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted-foreground);
+  margin: 0;
+}
+
+.tv-home__tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.tv-tile {
+  display: grid;
+  gap: 8px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--foreground);
+  text-align: left;
+  cursor: pointer;
+  min-height: 140px;
+  align-content: start;
+}
+.tv-tile:hover {
+  border-color: color-mix(in oklab, var(--primary, #c9a24b) 55%, transparent);
+}
+.tv-tile svg {
+  width: 30px;
+  height: 30px;
+  color: var(--primary, #c9a24b);
+}
+.tv-tile strong {
+  font-size: 1.15rem;
+}
+.tv-tile span {
+  color: var(--muted-foreground);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .tv-home { padding-bottom: 96px; }
+}
+
+/* Visível só quando o Modo TV segue ligado fora da tela cheia do navegador (ex.: Esc saiu da
+   tela cheia, mas o aluno ainda não apertou "Sair do Modo TV") — sem isso não haveria como
+   desligar a tela sempre acesa e as letras grandes nessa situação. */
+.tv-mode-controls {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 70;
+}
+.tv-mode-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / .45);
+  cursor: pointer;
+  font-weight: 600;
+}
+.tv-mode-controls svg { width: 18px; height: 18px; color: var(--primary, #c9a24b); }
