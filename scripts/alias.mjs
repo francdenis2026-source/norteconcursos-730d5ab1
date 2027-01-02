@@ -23,6 +23,7 @@ registerHooks({
     return next(spec, ctx);
   },
   load(url, ctx, next) {
+    if (url.endsWith(".css")) return { format: "module", source: "export {};", shortCircuit: true };
     if (url.endsWith(".tsx")) {
       const source = readFileSync(fileURLToPath(url), "utf8");
       return { format: "module", source: ts.transpileModule(source, {
