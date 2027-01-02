@@ -1,0 +1,445 @@
+[
+  [
+    "info_win",
+    "Software livre, licenças e acessibilidade",
+    "Uma repartição precisa estudar, modificar e redistribuir um programa conforme sua licença. Qual característica permite essas ações?",
+    "As liberdades concedidas pela licença de software livre.",
+    [
+      "A simples gratuidade do download.",
+      "A ausência de qualquer licença.",
+      "A obrigação de usar somente um sistema operacional.",
+      "A proibição de acesso ao código-fonte."
+    ],
+    "Software livre envolve liberdades de uso, estudo, modificação e redistribuição, observadas as condições da licença. Gratuidade isolada não garante essas liberdades."
+  ],
+  [
+    "info_net",
+    "Camadas OSI, TCP e UDP",
+    "Uma aplicação envia datagramas sem estabelecer conexão nem garantir entrega ou ordem. Qual protocolo de transporte corresponde à descrição?",
+    "UDP",
+    [
+      "TCP",
+      "IP",
+      "HTTP",
+      "DNS"
+    ],
+    "UDP opera na camada de transporte e não oferece por si só confirmação de entrega ou ordenação. TCP fornece transporte confiável e ordenado."
+  ],
+  [
+    "acre_soc",
+    "Segurança pública e fronteira",
+    "Na faixa de fronteira do Acre, uma ação integrada entre órgãos estaduais e federais exige reconhecer qual característica territorial?",
+    "A existência de fronteiras internacionais com Peru e Bolívia.",
+    [
+      "A divisa internacional exclusiva com a Colômbia.",
+      "A presença de litoral oceânico.",
+      "A fronteira terrestre com o Paraguai.",
+      "O isolamento territorial de todos os demais estados."
+    ],
+    "O Acre faz fronteira com Peru e Bolívia e com os estados do Amazonas e de Rondônia. A faixa de fronteira internacional favorece ações coordenadas entre esferas de governo."
+  ],
+  [
+    "const_dir",
+    "Propriedade e função social",
+    "A Constituição estabelece que o direito de propriedade deve atender a qual requisito?",
+    "À sua função social.",
+    [
+      "À livre disposição sem limites constitucionais.",
+      "À autorização prévia do município para existir.",
+      "À transferência obrigatória ao Estado.",
+      "À exploração exclusivamente industrial."
+    ],
+    "O art. 5º, XXII e XXIII, garante a propriedade e exige o atendimento à função social. Os requisitos específicos variam conforme a natureza da propriedade.",
+    "cf5"
+  ],
+  [
+    "const_ac",
+    "Constituições estaduais e simetria",
+    "Ao elaborar sua Constituição, o Estado deve observar qual parâmetro expresso da Constituição Federal?",
+    "Os princípios da Constituição Federal.",
+    [
+      "Somente as leis municipais.",
+      "A independência para afastar toda norma federal.",
+      "A inexistência de limites constitucionais.",
+      "A aprovação do texto por todos os municípios."
+    ],
+    "O art. 25 da CF prevê que os estados se organizam pelas constituições e leis que adotarem, observados os princípios da Constituição Federal.",
+    "cf25"
+  ],
+  [
+    "const_dp",
+    "Condições de elegibilidade",
+    "Entre as condições constitucionais de elegibilidade, qual é exigida?",
+    "A filiação partidária.",
+    [
+      "A aprovação em concurso público.",
+      "A idade mínima de 35 anos para todo cargo.",
+      "A dispensa de alistamento eleitoral.",
+      "A filiação simultânea a dois partidos."
+    ],
+    "O art. 14, § 3º, inclui a filiação partidária e outras condições, como o pleno exercício dos direitos políticos. A idade mínima varia com o cargo.",
+    "cf14"
+  ],
+  [
+    "const_dp",
+    "Inelegibilidade e desincompatibilização",
+    "A inelegibilidade reflexa por parentesco prevista na Constituição refere-se, em regra, a quem?",
+    "Ao cônjuge e aos parentes até o segundo grau ou por adoção das autoridades indicadas, no território de jurisdição, observada a exceção constitucional.",
+    [
+      "A qualquer parente até o quinto grau em todo o país.",
+      "A todos os servidores públicos sem exceção.",
+      "Somente aos filhos maiores de 35 anos.",
+      "A qualquer pessoa filiada ao mesmo partido."
+    ],
+    "O art. 14, § 7º, delimita parentesco, autoridades e território e prevê exceção para quem já é titular de mandato eletivo e candidato à reeleição. Prazos de desincompatibilização dependem da legislação aplicável.",
+    "cf14"
+  ],
+  [
+    "const_dp",
+    "Partidos políticos",
+    "Qual característica a Constituição assegura aos partidos políticos dentro dos limites constitucionais?",
+    "Autonomia para definir sua estrutura interna e estabelecer regras sobre organização e funcionamento.",
+    [
+      "Dispensa de prestação de contas à Justiça Eleitoral.",
+      "Subordinação obrigatória ao Executivo.",
+      "Poder de impedir o pluralismo partidário.",
+      "Liberdade para receber recursos de entidade estrangeira."
+    ],
+    "O art. 17 assegura autonomia partidária, sujeita aos princípios e regras constitucionais, inclusive prestação de contas à Justiça Eleitoral.",
+    "cf17"
+  ],
+  [
+    "const_os",
+    "Base e objetivo da ordem social",
+    "Qual é a base da ordem social segundo a Constituição?",
+    "O primado do trabalho.",
+    [
+      "A livre concorrência.",
+      "A soberania monetária.",
+      "A separação dos Poderes.",
+      "A exclusividade do capital."
+    ],
+    "O art. 193 estabelece o primado do trabalho como base e o bem-estar e a justiça sociais como objetivo.",
+    "cf193"
+  ],
+  [
+    "const_os",
+    "Seguridade social e saúde",
+    "A seguridade social compreende um conjunto integrado de ações destinadas a assegurar direitos relativos a quais áreas?",
+    "Saúde, previdência e assistência social.",
+    [
+      "Educação, cultura e esporte.",
+      "Saúde, habitação e transporte.",
+      "Previdência, segurança pública e defesa.",
+      "Assistência social, educação e tributação."
+    ],
+    "O art. 194 reúne saúde, previdência e assistência social. A assistência social é prestada a quem dela necessitar, independentemente de contribuição.",
+    "cf194"
+  ],
+  [
+    "const_os",
+    "Educação, cultura e ciência",
+    "Na Constituição, o ensino é direito de todos e dever de quais sujeitos?",
+    "Do Estado e da família, com colaboração da sociedade.",
+    [
+      "Somente do município.",
+      "Exclusivamente das instituições privadas.",
+      "Apenas da família.",
+      "Somente da União, sem colaboração."
+    ],
+    "O art. 205 estabelece o direito à educação e o dever do Estado e da família, com colaboração da sociedade.",
+    "cf205"
+  ],
+  [
+    "const_os",
+    "Família, criança e idoso",
+    "A proteção com absoluta prioridade à criança e ao adolescente é dever de quem?",
+    "Da família, da sociedade e do Estado.",
+    [
+      "Exclusivamente do Estado.",
+      "Somente dos pais.",
+      "Apenas do Conselho Tutelar.",
+      "Somente da escola."
+    ],
+    "O art. 227 atribui à família, à sociedade e ao Estado o dever de assegurar os direitos ali previstos com absoluta prioridade.",
+    "cf227"
+  ],
+  [
+    "const_os",
+    "Povos indígenas",
+    "A Constituição reconhece aos povos indígenas direitos originários sobre quais terras?",
+    "As que tradicionalmente ocupam.",
+    [
+      "Somente as compradas com recursos públicos.",
+      "Todas as terras privadas do município.",
+      "Apenas aquelas que ocupam temporariamente para comércio.",
+      "Exclusivamente as terras urbanas."
+    ],
+    "O art. 231 reconhece os direitos originários sobre as terras tradicionalmente ocupadas e atribui à União sua demarcação e proteção.",
+    "cf231"
+  ],
+  [
+    "valor_esperado",
+    "Propriedades e variância da variável aleatória",
+    "Uma variável assume 0 e 2 com probabilidades iguais. Qual é sua variância?",
+    "1",
+    [
+      "0",
+      "2",
+      "4",
+      "0,5"
+    ],
+    "A média é 1. Os desvios quadráticos são 1 e 1; a média ponderada desses valores é 1."
+  ],
+  [
+    "binomial",
+    "Média e variância da binomial",
+    "Em 10 tentativas independentes com probabilidade de sucesso 0,2, qual é a variância binomial?",
+    "1,6",
+    [
+      "2",
+      "8",
+      "0,2",
+      "10"
+    ],
+    "Na binomial, a variância é n·p·(1−p). Assim, 10·0,2·0,8 = 1,6."
+  ],
+  [
+    "poisson",
+    "Média, variância e propriedades",
+    "Se o número de ocorrências segue Poisson com parâmetro 3, qual é a variância?",
+    "3",
+    [
+      "9",
+      "1,5",
+      "6",
+      "√3"
+    ],
+    "Na distribuição de Poisson, média e variância são iguais ao parâmetro λ. O desvio padrão é √λ."
+  ],
+  [
+    "comb",
+    "Contagem: ordem e princípio multiplicativo",
+    "Uma equipe escolhe um entre 4 formulários e um entre 3 horários. Quantas combinações de formulário e horário existem?",
+    "12",
+    [
+      "7",
+      "4",
+      "3",
+      "24"
+    ],
+    "Pelo princípio multiplicativo, cada um dos quatro formulários admite três horários. São 4 × 3 = 12 pares."
+  ],
+  [
+    "comb",
+    "Progressões aritmética e geométrica",
+    "Uma sequência começa em 5 e cada termo aumenta 3 unidades. Qual é o sexto termo?",
+    "20",
+    [
+      "18",
+      "23",
+      "15",
+      "30"
+    ],
+    "Na PA, aₙ = a₁ + (n−1)r. Para n = 6, temos 5 + 5·3 = 20."
+  ],
+  [
+    "arq_desc",
+    "Arranjo e instrumentos de pesquisa",
+    "Um arquivo deseja oferecer uma visão sintética dos fundos e das condições gerais de consulta. Qual instrumento é especialmente adequado?",
+    "Guia de arquivo.",
+    [
+      "Termo de eliminação.",
+      "Tabela de temporalidade.",
+      "Guia de transferência.",
+      "Comprovante de protocolo."
+    ],
+    "O guia apresenta informações gerais sobre a instituição e seus fundos ou coleções. A tabela de temporalidade estabelece prazos e destinação."
+  ],
+  [
+    "ana_met",
+    "Avaliação da fonte e do conteúdo",
+    "Dois relatos digitais repetem a mesma afirmação e ambos citam uma única postagem. Qual procedimento ajuda a avaliar a informação?",
+    "Verificar a fonte original e buscar confirmação independente.",
+    [
+      "Contar os dois relatos como confirmações independentes.",
+      "Aceitar a informação pelo número de compartilhamentos.",
+      "Descartar a fonte sem examinar seu conteúdo.",
+      "Tratar a repetição como prova de autenticidade."
+    ],
+    "Relatos derivados da mesma origem não constituem confirmação independente. Verificar procedência, data e evidências ajuda a avaliar a confiabilidade."
+  ],
+  [
+    "port_conc",
+    null,
+    "Assinale a frase em que a concordância verbal está adequada à norma-padrão.",
+    "Faz dois anos que o arquivo foi transferido.",
+    [
+      "Fazem dois anos que o arquivo foi transferido.",
+      "Houveram falhas no registro.",
+      "Existe documentos pendentes.",
+      "Devem haver novas cópias."
+    ],
+    "Fazer indicando tempo decorrido é impessoal e fica no singular. Haver com sentido de existir também é impessoal; existir concorda com seu sujeito."
+  ],
+  [
+    "rl_cond",
+    null,
+    "A afirmação 'Se o processo foi registrado, então recebeu número' é falsa somente quando",
+    "o processo foi registrado e não recebeu número.",
+    [
+      "o processo não foi registrado e recebeu número.",
+      "o processo não foi registrado e não recebeu número.",
+      "o processo foi registrado e recebeu número.",
+      "ambas as proposições são verdadeiras ou ambas falsas."
+    ],
+    "Uma condicional P → Q é falsa apenas quando P é verdadeira e Q é falsa. O antecedente precisa ocorrer sem o consequente."
+  ],
+  [
+    "acre_geo",
+    null,
+    "Qual rio atravessa a cidade de Rio Branco, capital do Acre?",
+    "Rio Acre.",
+    [
+      "Rio Purus.",
+      "Rio Juruá.",
+      "Rio Madeira.",
+      "Rio Tarauacá."
+    ],
+    "Rio Branco se desenvolveu às margens do rio Acre. O Juruá e o Purus pertencem a outras bacias importantes na região."
+  ],
+  [
+    "const_adm",
+    null,
+    "Uma campanha oficial promove pessoalmente uma autoridade com seu nome e imagem. Qual regra constitucional é diretamente relevante?",
+    "A vedação à promoção pessoal na publicidade oficial.",
+    [
+      "A exigência de voto secreto.",
+      "A autonomia partidária.",
+      "A imunidade parlamentar.",
+      "A liberdade de associação sindical."
+    ],
+    "O art. 37, § 1º, exige caráter educativo, informativo ou de orientação social e veda elementos que caracterizem promoção pessoal.",
+    "cf37"
+  ],
+  [
+    "dadm_atos",
+    null,
+    "No âmbito da Lei 9.784/1999, a Administração Federal identifica ilegalidade em ato administrativo e o desfaz. Qual instituto descreve a medida?",
+    "Anulação.",
+    [
+      "Revogação.",
+      "Convalidação automática.",
+      "Delegação.",
+      "Avocação."
+    ],
+    "O art. 53 determina a anulação de atos com vício de legalidade. A revogação se fundamenta em conveniência e oportunidade, respeitados os direitos adquiridos.",
+    "sum473"
+  ],
+  [
+    "penal_prova",
+    null,
+    "Na cadeia de custódia, qual é a finalidade do registro das movimentações do vestígio?",
+    "Documentar sua posse e manuseio desde o reconhecimento até o descarte.",
+    [
+      "Dispensar o exame pericial em todos os casos.",
+      "Substituir a identificação do vestígio por presunção.",
+      "Autorizar acesso irrestrito ao material.",
+      "Eliminar o registro de quem recebeu o vestígio."
+    ],
+    "O CPP, art. 158-A, define a cadeia de custódia como procedimentos para manter e documentar a história cronológica do vestígio.",
+    "cpp158"
+  ],
+  [
+    "leginst_lon",
+    null,
+    "Segundo a Lei Orgânica Nacional das Polícias Civis, qual cargo consta no quadro policial ao lado do delegado?",
+    "Oficial investigador de polícia.",
+    [
+      "Agente penitenciário.",
+      "Promotor de justiça.",
+      "Escrivão judicial.",
+      "Auditor fiscal."
+    ],
+    "O art. 19 da Lei 14.735/2023 inclui delegado e oficial investigador, além do perito oficial criminal na hipótese prevista no inciso III.",
+    "lon19"
+  ],
+  [
+    "cont_conc",
+    null,
+    "Uma entidade tem ativo de R$ 120 mil e passivo de R$ 75 mil. Qual é o patrimônio líquido?",
+    "R$ 45 mil.",
+    [
+      "R$ 195 mil.",
+      "R$ 75 mil.",
+      "R$ 120 mil.",
+      "R$ 30 mil."
+    ],
+    "A equação patrimonial é ativo = passivo + patrimônio líquido. Logo, PL = 120 − 75 = 45 mil."
+  ],
+  [
+    "frequencias",
+    null,
+    "Em uma amostra de 80 registros, 20 pertencem a uma categoria. Qual é sua frequência relativa?",
+    "25%.",
+    [
+      "20%.",
+      "40%.",
+      "4%.",
+      "60%."
+    ],
+    "A frequência relativa é 20/80 = 0,25, equivalente a 25%."
+  ],
+  [
+    "arq_ciclo",
+    null,
+    "Um processo é consultado raramente, aguarda o fim do prazo de guarda e ainda pode ser eliminado ou recolhido. Em qual fase está?",
+    "Intermediária.",
+    [
+      "Corrente.",
+      "Permanente.",
+      "Produção.",
+      "Descrição."
+    ],
+    "Na fase intermediária, o uso é reduzido e o documento aguarda a destinação prevista na avaliação e na tabela de temporalidade."
+  ],
+  [
+    "ti_cripto",
+    null,
+    "Ao conferir o hash de um arquivo com um valor de referência confiável, qual propriedade se busca verificar?",
+    "A integridade do conteúdo.",
+    [
+      "A identidade do autor por si só.",
+      "A confidencialidade do arquivo.",
+      "A disponibilidade da rede.",
+      "A localização geográfica do usuário."
+    ],
+    "O hash permite comparar a integridade dos bytes com uma referência confiável. Isoladamente, não prova autoria nem cifra o conteúdo."
+  ],
+  [
+    "ana_vinc",
+    null,
+    "Dois registros mencionam o mesmo telefone. Qual conclusão é adequada em uma análise inicial de vínculos?",
+    "Há uma coincidência a verificar com outras evidências.",
+    [
+      "Está comprovada a identidade das pessoas.",
+      "Está comprovada a prática de crime.",
+      "Os registros têm necessariamente a mesma origem.",
+      "O telefone identifica com certeza o usuário atual."
+    ],
+    "Uma coincidência pode sugerir um vínculo, mas exige verificação de contexto, datas e fontes antes de uma conclusão."
+  ],
+  [
+    "adm_ctrl",
+    null,
+    "Na função administrativa de controle, o que se faz ao comparar resultados reais com metas?",
+    "Identificam-se desvios para orientar correções.",
+    [
+      "Define-se exclusivamente a missão inicial.",
+      "Eliminam-se indicadores de desempenho.",
+      "Distribuem-se cargos sem acompanhar resultados.",
+      "Substitui-se todo planejamento por improvisação."
+    ],
+    "O controle compara desempenho e padrões, identifica desvios e orienta ajustes. O planejamento estabelece objetivos e meios."
+  ]
+]
