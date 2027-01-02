@@ -24,7 +24,7 @@ export const THEME_INIT_SCRIPT = `(function(){
     if(!meta.parentNode)document.head.appendChild(meta);
   }
   forceDark();
-  window.addEventListener('pageshow',function(e){ if(e.persisted) forceDark(); });
+  if(typeof window!=='undefined') window.addEventListener('pageshow',function(e){ if(e.persisted) forceDark(); });
 })();`;
 
 export function getActiveTheme(): Theme {
