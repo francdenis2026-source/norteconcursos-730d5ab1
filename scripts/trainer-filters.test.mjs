@@ -121,6 +121,17 @@ test("practice facets only include the selected student's unanswered, answered o
  assert.equal(trainerPracticeQuestions(catalog,"all",new Map(),new Map()).length,0);
 });
 
+test("a skipped question stops counting as new so it does not come back in every fresh battery", () => {
+ const catalog=[q("skipped","CEBRASPE"),q("fresh","CEBRASPE")];
+ const skipped=new Set(["official:skipped"]);
+ assert.deepEqual(trainerPracticeQuestions(catalog,"new",new Map(),new Map(),skipped).map(q=>q.id),["fresh"]);
+ // Sem o pulo registrado, a mesma questão volta a contar como nova.
+ assert.deepEqual(trainerPracticeQuestions(catalog,"new",new Map(),new Map()).map(q=>q.id),["skipped","fresh"]);
+ // Outros modos nunca são afetados pelo pulo: reforço e "todas" continuam pela resposta de verdade.
+ const answers=new Map([["official:skipped",{isCorrect:false}]]);
+ assert.deepEqual(trainerPracticeQuestions(catalog,"wrong",answers,new Map(),skipped).map(q=>q.id),["skipped"]);
+});
+
 test("syllabus practice targets the exact topic and never broadens to the whole discipline", () => {
  const catalog=[{...q("one","CEBRASPE"),syllabusTopicId:"topic-a"},{...q("two","CEBRASPE"),syllabusTopicId:"topic-b"},{...q("historic","FGV"),syllabusTopicId:"topic-a"}];
  assert.deepEqual(syllabusQuestions(catalog,"topic-a").map(q=>q.id),["one","historic"]);
