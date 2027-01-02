@@ -153,3 +153,49 @@ html body .tpn-leave-stop { border: 1px solid var(--border); background: transpa
 .tpn-leave-actions button:focus-visible { outline: 2px solid var(--tp); outline-offset: 2px; }
 @media (max-width: 480px) { .tpn-leave-actions { flex-direction: column-reverse; } .tpn-leave-actions button { width: 100%; } }
 html body .tpn-leave .tpn-leave-head { align-items: flex-start !important; } html body .tpn-leave .tpn-leave-head h2 { width: fit-content; }
+
+/* Mapa da rodada: estado explícito, filtros e acesso às questões sem resposta. */
+.tpn .tpn-map-tools { display: grid; gap: .55rem; padding: .65rem; border: 1px solid var(--border); border-radius: .8rem; background: color-mix(in srgb, var(--foreground) 3%, var(--card)); }
+.tpn .tpn-map-filters { display: flex; flex-wrap: wrap; gap: .3rem; }
+html body .tpn .tpn-map-filters button { display: inline-flex; align-items: center; gap: .3rem; min-height: 1.8rem; padding: .25rem .5rem; border: 1px solid var(--border); border-radius: .45rem; color: var(--muted-foreground); background: var(--background); font-size: .72rem; font-weight: 600; cursor: pointer; }
+html body .tpn .tpn-map-filters button[aria-pressed="true"] { color: var(--foreground); border-color: var(--tp); background: color-mix(in srgb, var(--tp) 17%, var(--background)); }
+.tpn .tpn-map-filters button b { font-variant-numeric: tabular-nums; }
+html body .tpn .tpn-map-next { display: inline-flex; justify-content: center; align-items: center; gap: .45rem; min-height: 2.1rem; padding: .3rem .7rem; border: 1px solid color-mix(in srgb, var(--tp) 65%, var(--border)); border-radius: .5rem; background: color-mix(in srgb, var(--tp) 14%, var(--background)); color: var(--foreground); font-size: .78rem; font-weight: 650; cursor: pointer; }
+.tpn .tpn-map-next svg { width: .95rem; height: .95rem; }
+html body .tpn .tpn-map-next:disabled { opacity: .55; cursor: default; }
+.tpn .tpn-chips { display: flex; flex-wrap: wrap; gap: .38rem; }
+html body .tpn .tpn-chip { position: relative; width: 2.25rem; height: 2.25rem; border-radius: .55rem; border: 1px solid var(--border); font-size: .8rem; color: var(--foreground); background: var(--background); font-variant-numeric: tabular-nums; }
+html body .tpn .tpn-chip[data-s="ok"] { color: #16915b; border-color: color-mix(in srgb, #16a36a 55%, var(--border)); background: color-mix(in srgb, #16a36a 15%, var(--background)); }
+html body .tpn .tpn-chip[data-s="erro"] { color: #d95757; border-color: color-mix(in srgb, #dc4545 60%, var(--border)); background: color-mix(in srgb, #dc4545 13%, var(--background)); }
+html body .tpn .tpn-chip[data-s="skip"] { color: var(--foreground); border: 1px dashed #a888da; background: color-mix(in srgb, #9670d0 15%, var(--background)); }
+html body .tpn .tpn-chip[data-s="pend"] { color: var(--foreground); border-color: color-mix(in srgb, var(--foreground) 28%, var(--border)); background: var(--background); }
+.tpn .tpn-chip::after { position: absolute; right: .17rem; bottom: .12rem; font-size: .55rem; line-height: 1; font-weight: 800; }
+.tpn .tpn-chip[data-s="ok"]::after { content: "✓"; }
+.tpn .tpn-chip[data-s="erro"]::after { content: "×"; }
+.tpn .tpn-chip[data-s="skip"]::after { content: "↷"; }
+html body .tpn .tpn-chip[data-now="true"] { outline: 2px solid var(--tp); outline-offset: 1px; font-weight: 800; }
+.tpn .tpn-map-empty { margin: .3rem 0; color: var(--muted-foreground); font-size: .8rem; }
+.tpn .tpn-legend li[data-k="ok"]::before { background: #16a36a; }
+.tpn .tpn-legend li[data-k="erro"]::before { background: #dc4545; }
+.tpn .tpn-legend li[data-k="skip"]::before { background: #9670d0; }
+.tpn .tpn-legend li[data-k="pend"]::before { background: transparent; border: 1px solid var(--muted-foreground); }
+.tpn .tpn-map summary { cursor: pointer; font-size: .85rem; font-weight: 700; color: var(--foreground); }
+.tpn .tpn-map[open] > .tpn-map-tools { margin-top: .5rem; }
+.tpn .tpn-map[open] > .tpn-chips { margin-top: .55rem; }
+.tpn .tpn-map-filters button:focus-visible, .tpn .tpn-map-next:focus-visible, .tpn .tpn-chip:focus-visible { outline: 2px solid var(--tp); outline-offset: 2px; }
+@media (max-width: 640px) {
+  html body .tpn .tpn-chip { width: 2.4rem; height: 2.4rem; }
+  .tpn .tpn-map-tools { padding: .5rem; }
+}
+
+/* Prevalece sobre a paleta compartilhada do mapa e mantém números legíveis na lateral. */
+html body .tpn .tpn-chips .tpn-chip[data-s="ok"] { color: var(--foreground); background: color-mix(in srgb, #16a36a 20%, var(--card)); border-color: color-mix(in srgb, #16a36a 55%, var(--border)); }
+html body .tpn .tpn-chips .tpn-chip[data-s="erro"] { color: var(--foreground); background: color-mix(in srgb, #dc4545 18%, var(--card)); border-color: color-mix(in srgb, #dc4545 60%, var(--border)); }
+html body .tpn .tpn-chips .tpn-chip[data-s="skip"] { color: var(--foreground); background: color-mix(in srgb, #9670d0 14%, var(--card)); border: 1px dashed #9670d0; }
+html body .tpn .tpn-chips .tpn-chip[data-s="pend"] { color: var(--foreground); background: var(--background); border-color: color-mix(in srgb, var(--foreground) 30%, var(--border)); }
+html body .tpn .tpn-chips .tpn-chip[data-now="true"] { outline: 2px solid var(--tp); outline-offset: 1px; font-weight: 800; }
+.tpn .tpn-map-hint { font-size: .7rem; color: var(--muted-foreground); line-height: 1.3; }
+@media (min-width: 761px) {
+  html body .ir-train .tpn .tpn-map .tpn-chips { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; max-height: 17rem; overflow-y: auto; padding: .35rem .2rem; scrollbar-width: thin; }
+  html body .ir-train .tpn .tpn-map .tpn-chips .tpn-chip { width: 100%; height: 2rem; min-width: 0; }
+}

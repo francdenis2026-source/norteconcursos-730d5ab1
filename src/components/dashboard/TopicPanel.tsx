@@ -1,3 +1,4 @@
+import { matchesTopicMapFilter, nextUnansweredTopicMapIndex, type TopicMapState, type TopicMapFilter } from "@/lib/topicPanelMap";
 import { QuestionCode } from "@/components/dashboard/QuestionCode";
 import { QuestionCrowd } from "@/components/dashboard/QuestionCrowd";
 import { RoundReport, type OpenTopic } from "@/components/dashboard/RoundReport";
@@ -166,6 +167,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   const [ids, setIds] = React.useState<string[]>([]);
   const [skipped, setSkipped] = React.useState<Set<string>>(new Set());
   const [index, setIndex] = React.useState(0);
+  const [mapFilter, setMapFilter] = React.useState<TopicMapFilter>("all");
   const { strikes, setStrikes, toggle: toggleStrike } = useStrikes();
   const [auto, setAuto] = React.useState(() => { try { return localStorage.getItem("topic-panel-auto") !== "off"; } catch { return true; } });
   /** Painel lateral recolhido: a escolha fica guardada no aparelho. */
@@ -339,7 +341,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
     if (!canRenew || !plan) return;
     window.clearTimeout(timer.current);
     resume.current = { at: "", ms: 0, total: 0 };
-    setIds(plan.ids); setSkipped(new Set()); setStrikes({}); setIndex(at); setFresh(null); setShowReport(false); setDoneAt(null); setEngaged(false); setRound((n) => n + 1);
+    setIds(plan.ids); setMapFilter("all"); setSkipped(new Set()); setStrikes({}); setIndex(at); setFresh(null); setShowReport(false); setDoneAt(null); setEngaged(false); setRound((n) => n + 1);
     toast.success(`Nova rodada com ${plan.ids.length} ${plan.ids.length === 1 ? "questão" : "questões"}${plan.reinforced ? `, ${plan.reinforced} de reforço no que você errou` : ""}.`);
   };
   const halt = () => { sessionActive.current = false; window.clearTimeout(timer.current); setPaused(true); };
@@ -383,7 +385,7 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   ));
   const fromTopic = list.filter((x) => topicIds.has(questionIdentity(x))).length;
   const pct = answeredN ? Math.round((correctN / answeredN) * 100) : 0;
-  const stateOf = (x: Question) => {
+  const stateOf = (x: Question): TopicMapState => {
     const xi = questionIdentity(x);
     const p = locked.get(xi);
     return p ? (p.isCorrect ? "ok" : "erro") : skipped.has(xi) ? "skip" : "pend";
@@ -393,22 +395,52 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
   const inRound = new Set(ids);
   const openIds = plan ? plan.ids.filter((x) => !inRound.has(x)) : [];
   const openN = [...byId.keys()].reduce((n, x) => n + (locked.has(x) || inRound.has(x) ? 0 : 1), 0);
+  // A contagem vem das questões desta rodada, sem misturar pulos de outras sessões.
+  const skippedN = list.filter((x) => stateOf(x) === "skip").length;
+  const mapStates = list.map(stateOf);
+  const visibleChips = list.map((x, i) => ({ x, i, state: mapStates[i]! }))
+    .filter(({ state }) => matchesTopicMapFilter(state, mapFilter));
+  const goToUnanswered = () => {
+    const target = nextUnansweredTopicMapIndex(mapStates, index);
+    if (target >= 0) resumeAt(target);
+  };
   const chips = (
     <>
+      <div className="tpn-map-tools">
+        <div className="tpn-map-filters" role="group" aria-label="Filtrar mapa de questões">
+          {([
+            ["all", "Todas", list.length],
+            ["unanswered", "Sem resposta", pendingN],
+            ["wrong", "Erradas", answeredN - correctN],
+            ["skipped", "Puladas", skippedN],
+          ] as const).map(([value, label, count]) => (
+            <button key={value} type="button" aria-pressed={mapFilter === value} onClick={() => setMapFilter(value)}>
+              {label} <b>{count}</b>
+            </button>
+          ))}
+        </div>
+        {skippedN > 0 && <small className="tpn-map-hint">Sem resposta inclui as puladas.</small>}
+        <button className="tpn-map-next" type="button" disabled={!pendingN} onClick={goToUnanswered}>
+          <SkipForward aria-hidden="true" /> Próxima sem resposta
+        </button>
+      </div>
       <div className="tpn-chips" role="group" aria-label="Escolher questão">
-        {list.map((x, i) => (
-          <button key={questionIdentity(x)} type="button" className="tpn-chip" data-s={stateOf(x)} data-now={i === index && !showReport ? "true" : undefined}
+        {visibleChips.map(({ x, i, state }) => (
+          <button key={questionIdentity(x)} type="button" className="tpn-chip" data-s={state} data-now={i === index && !showReport ? "true" : undefined}
             aria-current={i === index && !showReport ? "true" : undefined}
-            aria-label={`Questão ${i + 1}: ${{ ok: "certa", erro: "errada", skip: "pulada", pend: "pendente" }[stateOf(x)]}`} onClick={() => resumeAt(i)}>{i + 1}</button>
+            title={"Questão " + (i + 1) + " · " + { ok: "certa", erro: "errada", skip: "pulada", pend: "sem resposta" }[state]}
+            aria-label={"Questão " + (i + 1) + ": " + { ok: "certa", erro: "errada", skip: "pulada", pend: "sem resposta" }[state]}
+            onClick={() => resumeAt(i)}>{i + 1}</button>
         ))}
       </div>
+      {!visibleChips.length && <p className="tpn-map-empty">Nenhuma questão neste filtro.</p>}
       {openN > 0 && (openIds.length ? (
         <>
-          <p className="tpn-open"><b>{openN}</b> ainda {openN === 1 ? "aberta" : "abertas"} neste conteúdo{openN > openIds.length ? `; estas são as próximas ${openIds.length}` : ""}</p>
-          <div className="tpn-chips" role="group" aria-label="Questões ainda abertas">
+          <p className="tpn-open"><b>{openN}</b> ainda {openN === 1 ? "aberta" : "abertas"} neste conteúdo{openN > openIds.length ? "; estas são as próximas " + openIds.length : ""}</p>
+          <div className="tpn-chips" role="group" aria-label="Questões da próxima rodada">
             {openIds.map((x, i) => (
-              <button key={x} type="button" className="tpn-chip" data-s="pend" disabled={!canRenew} aria-label={`Questão ${list.length + i + 1}: aberta. Começa a próxima rodada por ela`}
-                onClick={() => newPanel(plan!.ids.indexOf(x))}>{list.length + i + 1}</button>
+              <button key={x} type="button" className="tpn-chip" data-s="pend" disabled={!canRenew} aria-label={"Próxima rodada, questão " + (i + 1)}
+                onClick={() => newPanel(plan!.ids.indexOf(x))}>{i + 1}</button>
             ))}
           </div>
         </>
@@ -443,14 +475,14 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
         <ul className="tpn-legend">
           <li data-k="ok">{correctN} certas</li>
           <li data-k="erro">{answeredN - correctN} erradas</li>
-          <li data-k="skip">{[...skipped].filter((s) => !locked.has(s)).length} puladas</li>
-          <li data-k="pend">{pendingIds.length} pendentes</li>
+          <li data-k="skip">{skippedN} puladas</li>
+          <li data-k="pend">{pendingN} sem resposta</li>
         </ul>
         <label className="tpn-auto"><input type="checkbox" checked={auto} onChange={toggleAuto} /> Avançar ao acertar</label>
         <button type="button" className="tpn-ghost" data-renew={canRenew || undefined} onClick={() => newPanel()} disabled={!canRenew} title="Liberada 10 segundos depois que você responde ou pula todas as questões desta rodada"><RefreshCw aria-hidden="true" /> {renewText}</button>
       </div>
 
-      {desk?.compact ? <details className="tpn-map" open><summary>Mapa de questões · {index + 1}/{list.length}</summary>{chips}</details> : chips}
+      {desk?.compact ? <details className="tpn-map" open><summary>Mapa de questões · {pendingN} sem resposta</summary>{chips}</details> : chips}
       {!showReport && <QuestionCrowd questionId={q.id} source={q.source} answered={!!past} />}
 
       </div>
