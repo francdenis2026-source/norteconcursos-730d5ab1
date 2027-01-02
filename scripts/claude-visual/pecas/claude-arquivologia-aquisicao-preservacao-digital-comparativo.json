@@ -1,0 +1,68 @@
+{
+  "skill": "claude-compare",
+  "card": {
+    "id": "claude-arquivologia-aquisicao-preservacao-digital-comparativo",
+    "kind": "comparativo",
+    "title": "Formas de aquisição x preservação digital",
+    "area": "arquivologia",
+    "topic": "arq_gest",
+    "sub": "3.1 Produção, recebimento, registro e tramitação de documentos",
+    "alt": "Quadro que compara as formas de aquisição de documentos (compra, doação, permuta, dação em pagamento, transferência e recolhimento) com as estratégias de preservação digital (migração, emulação, encapsulamento e refrescamento), mostrando que emulação pertence só ao segundo grupo.",
+    "caption": "Aquisição é como o documento chega ao acervo; preservação digital é como ele continua legível depois que já chegou.",
+    "order": 22,
+    "generatedWith": "claude",
+    "body": [
+      {
+        "h": "Dois momentos diferentes",
+        "table": {
+          "head": [
+            "Critério",
+            "Formas de aquisição",
+            "Preservação digital"
+          ],
+          "rows": [
+            [
+              "O que é",
+              "Como um documento passa a integrar o acervo",
+              "Como um documento digital continua acessível e legível com o tempo"
+            ],
+            [
+              "Quando acontece",
+              "Na entrada: o documento vem de fora ou muda de fase dentro do órgão",
+              "Depois da entrada, enquanto o arquivo já guarda o documento"
+            ],
+            [
+              "Exemplos",
+              "Compra, doação, permuta, dação em pagamento, transferência, recolhimento",
+              "Migração, emulação, encapsulamento, refrescamento (refreshing)"
+            ],
+            [
+              "Emulação",
+              "Não está aqui",
+              "Está aqui: imita o ambiente (hardware/software) antigo para rodar o arquivo original"
+            ]
+          ]
+        },
+        "alert": "Pergunte: o documento está chegando agora ao acervo, ou ele já está lá e o que muda é a tecnologia que o lê? No primeiro caso é forma de aquisição; no segundo, preservação digital."
+      },
+      {
+        "h": "Por que confunde",
+        "p": "Transferência e recolhimento aparecem nos dois contextos do arquivo: como movimento entre as três idades (corrente → intermediário → permanente) e como forma de um acervo permanente receber documentos de outro órgão. Emulação nunca aparece como forma de aquisição: ela só existe no mundo digital, depois que o documento já foi incorporado."
+      }
+    ]
+  },
+  "fontes": [
+    {
+      "titulo": "Material do projeto: Gestão documental (entrada e tramitação de documentos)",
+      "arquivo": "src/data/estudoPcAcConteudo.json"
+    },
+    {
+      "titulo": "Material do projeto: Documentos digitais (estratégias de preservação digital: migração, emulação, encapsulamento, refrescamento)",
+      "arquivo": "src/data/estudoPcAcConteudo.json"
+    },
+    {
+      "titulo": "Edital nº 001 SEAD/PCAC, programa do Oficial Investigador, item 3 (Gestão documental)",
+      "arquivo": "src/data/pcAcreVerticalizado.ts"
+    }
+  ]
+}
