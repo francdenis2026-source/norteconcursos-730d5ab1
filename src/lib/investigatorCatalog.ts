@@ -56,7 +56,7 @@ const mappedPrefixes: Record<string, string> = {
   con: "estatistica", fre: "estatistica", ten: "estatistica", dis: "estatistica", pos: "estatistica", pro: "estatistica",
   cor: "estatistica", bin: "estatistica", poi: "estatistica", ve: "estatistica",
   conceitos: "estatistica", frequencias: "estatistica", tendencia: "estatistica",
-  posicao: "estatistica", correlacao: "estatistica", binomial: "estatistica", poisson: "estatistica", valor: "estatistica",
+  posicao: "estatistica", correlacao: "estatistica", binomial: "estatistica", poisson: "estatistica", valor: "estatistica", series: "estatistica",
 };
 
 
