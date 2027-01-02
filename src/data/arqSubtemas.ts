@@ -7,15 +7,15 @@ export type Subtema = { id: string; nome: string; partes: string[] };
 export const ARQ_SUBTEMAS: Record<ArqTopic, Subtema[]> = {
   arq_gest: [
     { id: "gest_fases", nome: "Gestão de documentos: conceito e fases", partes: ["1 Produção", "Níveis de aplicação", "Exemplo guiado"] },
-    { id: "gest_prot", nome: "Protocolo e tramitação", partes: ["2 Protocolo", "Peças que não", "Questão PC-PE 2024", "Juntada", "Protocolo institucional", "Distribuição"] },
+    { id: "gest_prot", nome: "Protocolo e tramitação", partes: ["2 Protocolo", "Peças que não", "Questão PC-PE 2024", "Juntada", "Protocolo institucional", "Distribuição", "Carga de processo"] },
     { id: "gest_clas", nome: "Classificação e plano de classificação", partes: ["3 Classificação", "Plano de classificação", "Hierarquia do plano de classificação", "Atividade-meio", "Critérios de", "Série documental"] },
-    { id: "gest_met", nome: "Métodos de arquivamento", partes: ["4 Métodos", "Método", "Unitermo", "Entenda a questão FGV"] },
+    { id: "gest_met", nome: "Métodos de arquivamento", partes: ["4 Métodos", "Método", "Unitermo", "Entenda a questão FGV", "Alfabetação de instituições", "Aprenda os métodos", "Variadex", "Soundex", "Mnemônico", "Rôneo", "Automático", "Sistemas de arquivamento", "Direto —", "Indireto —", "Semi-indireto —", "Compare o que você sabe"] },
     { id: "gest_aval", nome: "Avaliação e destinação", partes: ["5 Avaliação", "Plano de destinação: como"] },
     { id: "gest_ttd", nome: "Tabela de temporalidade", partes: ["6 Tabelas"] },
   ],
   arq_conc: [
     { id: "conc_arq", nome: "Arquivo: conceito, finalidade e funções", partes: ["Natureza, finalidade"] },
-    { id: "conc_princ", nome: "Princípios e características do documento", partes: ["Características dos", "Princípios e atributos", "Proveniência", "Ordem original", "Reversibilidade", "Os princípios juntos"] },
+    { id: "conc_princ", nome: "Princípios e características do documento", partes: ["Características dos", "Características do documento arquivístico", "Princípios e atributos", "Proveniência", "Ordem original", "Reversibilidade", "Os princípios juntos"] },
     { id: "conc_fundo", nome: "Fundo e série", partes: ["Fundo"] },
     { id: "conc_esp", nome: "Espécie, tipo, gênero e suporte", partes: ["Classificação: natureza", "Espécie e tipo", "Caracteres externos", "Natureza do assunto"] },
     { id: "conc_lei", nome: "Lei de Arquivos e base normativa", partes: ["Funções arquivísticas"] },

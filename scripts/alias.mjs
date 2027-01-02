@@ -1,3 +1,4 @@
+import ts from "typescript";
 // Deixa o `node --test` resolver o alias "@/..." (-> src/...ts) e imports relativos sem extensão
 // dos módulos testados sem navegador, além de .json importado como módulo ES (como o bundler já
 // faz, sem precisar de "with { type: 'json' }" em cada import).
@@ -22,6 +23,12 @@ registerHooks({
     return next(spec, ctx);
   },
   load(url, ctx, next) {
+    if (url.endsWith(".tsx")) {
+      const source = readFileSync(fileURLToPath(url), "utf8");
+      return { format: "module", source: ts.transpileModule(source, {
+        compilerOptions: { module: ts.ModuleKind.ESNext, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 }
+      }).outputText, shortCircuit: true };
+    }
     if (url.endsWith(".json")) {
       return { format: "json", source: readFileSync(fileURLToPath(url)), shortCircuit: true };
     }
