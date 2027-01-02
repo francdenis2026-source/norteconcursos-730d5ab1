@@ -1,3 +1,6 @@
+import { arqReadTopic } from "../data/arqSubtemas";
+import { pcacSyllabusSubjects } from "./investigatorCatalog";
+import { topicOfQuestion, pointOfQuestion } from "./studyPoints";
 import { matchesReviewedStudyLesson } from "./investigatorStudyAliases";
 import { matchesDidacticReview, matchesManualReview, matchesPracticeReview } from "./materialPracticeReview";
 import { normalizeDifficulty } from "./questionFormat";
@@ -47,9 +50,46 @@ function sameArticle(citation: string, requested: string): boolean {
   const wanted = articles(requested);
   return wanted.length === 1 && namespace(citation) === namespace(requested) && articles(citation).includes(wanted[0]!);
 }
+// Vínculo por leitura, limitado a questões autorais do edital de Investigador.
+const lessonNames: Record<string, string> = {
+  arq_conc: "Conceitos fundamentais",
+  arq_ciclo: "Ciclo de vida dos documentos (três idades)",
+  arq_gest: "Gestão documental",
+  arq_desc: "Descrição, classificação e avaliação (NOBRADE, SIGAD)",
+  arq_pres: "Preservação e conservação",
+  arq_dig: "Documentos digitais",
+  arq_info: "Gestão da informação arquivística (acesso, sigilo)",
+  conceitos: "Conceitos fundamentais",
+  frequencias: "Distribuição de frequências, tabelas e gráficos",
+  tendencia: "Medidas de tendência central",
+  dispersao: "Medidas de dispersão",
+  posicao: "Medidas de posição (quartis, decis, percentis)",
+  probabilidade: "Probabilidade",
+  valor_esperado: "Valor esperado",
+  binomial: "Distribuição binomial",
+  poisson: "Distribuição de Poisson",
+  correlacao: "Correlação e regressão linear simples",
+  series: "Séries temporais e interpretação de dados",
+  comb: "Análise combinatória e progressões",
+};
+function readLesson(q: Question): string | undefined {
+  if (q.source === "personal" || !(q.isOriginal || q.board === "AUTORAL")) return undefined;
+  const lid = q.syllabusTopicId && pcacSyllabusSubjects[q.syllabusTopicId];
+  if (lid === "arquivologia") return arqReadTopic(q.id);
+  if (lid === "estatistica") return topicOfQuestion(lid, q.id, []);
+  return undefined;
+}
+
 export function matchesMaterialScope(q: Question, scope: MaterialPracticeScope): boolean {
-  if (scope.subject && canonicalSubject(q.subject) !== canonicalSubject(scope.subject))
-    return false;
+  if (scope.subject && canonicalSubject(q.subject) !== canonicalSubject(scope.subject)) {
+    const lid = q.syllabusTopicId && pcacSyllabusSubjects[q.syllabusTopicId];
+    const expected = normalize(scope.subject);
+    const actual = normalize(q.subject);
+    const linked = (lid === "acre" && expected === "realidade do acre" && actual === "realidade do estado do acre")
+      || (lid === "penal" && expected === "direito penal e processual penal" &&
+          ["nocoes de direito penal e processual penal", "direito penal", "direito processual penal"].includes(actual));
+    if (!linked) return false;
+  }
   if (scope.contest && normalize(q.contest) !== normalize(scope.contest)) return false;
   if (scope.law) {
     const entry = legalLibraryEntry(scope.law);
@@ -72,6 +112,13 @@ export function matchesMaterialScope(q: Question, scope: MaterialPracticeScope):
   } else if (scope.article) return false;
   if (scope.topic) {
     const requested = normalize(scope.topic);
+    const read = readLesson(q);
+    if (read) {
+      const point = pointOfQuestion(read, q.id, []);
+      return requested === normalize(lessonNames[read] ?? "") ||
+        (read === "arq_desc" && requested === "descricao e instrumentos de pesquisa") ||
+        (!!point && requested === normalize(point.nome));
+    }
     const explicit = [q.testedTopic, q.subtopic].filter((v): v is string => !!v);
     const labels = explicit.length
       ? explicit

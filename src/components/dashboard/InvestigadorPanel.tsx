@@ -28,6 +28,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { indexCatalog, type InvestigatorItem, type MappedQuestion, originKeys, origins, originOf, type Origin } from "@/lib/investigatorCatalog";
 import { questionIdentity } from "@/lib/questionIdentity";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { arqReadTopic } from "@/data/arqSubtemas";
 import { arqQuestionTopic } from "@/lib/arqQuestionTopic";
 import { materialPracticePool, materialTopic } from "@/lib/materialPractice";
 import { classifyTopic } from "@/lib/questionTopics";
@@ -306,7 +307,11 @@ type DiscData = { subs: Sub[]; idecan: number; outras: number; autorais: number 
 function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   const subject = TREINO[lid] ?? lid;
   // Disciplina já dividida em pontos: a leitura e o nome do tema dizem o assunto.
-  const place = new Map(pool.map(q => [q, topicOfQuestion(lid, q.id, labelsOf(q), q.panelTopic) ?? q.panelTopic ?? reviewedStudyTopic(lid, labelsOf(q))]));
+  const place = new Map(pool.map(q => {
+    const labels = labelsOf(q);
+    const read = lid === "arquivologia" && !q.panelTopic?.startsWith("+") ? arqReadTopic(q.id) : undefined;
+    return [q, read ?? topicOfQuestion(lid, q.id, labels, q.panelTopic) ?? q.panelTopic ?? reviewedStudyTopic(lid, labels)] as const;
+  }));
   const extras = Array.from(new Set([...place.values()]
     .filter((key): key is string => !!key?.startsWith("+")))).sort();
   const lessons: Local[] = [...localTopics(lid), ...extras.map(key => ({
