@@ -1,4 +1,4 @@
-import { Contest, Question, Discipline, Subject } from "../../types";
+import type { Contest, Question, Discipline, Subject } from "../../types";
 
 export const disciplines: Discipline[] = [
   { id: "1", name: "Língua Portuguesa" },
