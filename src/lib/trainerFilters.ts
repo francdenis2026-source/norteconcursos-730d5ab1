@@ -286,13 +286,16 @@ export function trainerPracticeQuestions(
   mode: TrainerPracticeMode,
   answers: ReadonlyMap<string, { isCorrect: boolean }>,
   reinforcements: ReadonlyMap<string, { lastCorrect: boolean }>,
+  // Puladas não são respostas, mas também não devem voltar sozinhas em toda bateria "nova":
+  // uma vez pulada, só aparece de novo se o aluno pedir explicitamente (ex.: "incluir respondidas").
+  skipped: ReadonlySet<string> = new Set(),
 ) {
   return catalog.filter((question) => {
     if (mode === "catalog") return true;
     const legacy = `${question.source}:${question.id}`;
     const key = questionIdentity(question);
     const answer = answers.get(key) ?? (!question.table ? answers.get(legacy) : undefined);
-    if (mode === "new") return !answer;
+    if (mode === "new") return !answer && !skipped.has(key) && !skipped.has(legacy);
     if (mode === "all") return !!answer;
     return answer?.isCorrect === false && !reinforcements.get(legacy)?.lastCorrect;
   });

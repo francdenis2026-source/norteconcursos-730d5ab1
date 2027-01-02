@@ -52,6 +52,7 @@ import { useAutoAdvance } from "@/lib/trainerPrefs";
 import { hydrateQuestionTexts, useQuestionCatalog, useExamPaperQuestions } from "@/hooks/useQuestionCatalog";
 import { useLockedAnswers } from "@/hooks/useLockedAnswers";
 import { useReinforcement } from "@/hooks/useReinforcement";
+import { useQuestionSkipHistory } from "@/hooks/useQuestionSkipHistory";
 import {
   enqueuePendingAnswer,
   flushPendingAnswers,
@@ -305,6 +306,7 @@ function QuestionTrainerBody() {
   const library = useStudyMaterialList(canLoad);
   const { locked, loading: lockedLoading, error: lockedError, reload: reloadLocked, markLocked } = useLockedAnswers(userId, canLoad, catalog);
   const { reinforced, markReinforced } = useReinforcement(userId, canLoad);
+  const { skipped: skippedBefore, markSkipped } = useQuestionSkipHistory(userId, canLoad);
   const practiceMode = routeFilters.mode === "reforco";
   const [questions, setQuestions] = React.useState<Question[]>([]);
   const [started, setStarted] = React.useState(false);
@@ -701,8 +703,8 @@ function QuestionTrainerBody() {
         ? trainerPracticeQuestions(effectiveCatalog, "wrong", locked, reinforced)
         : includeAnswered
           ? effectiveCatalog
-          : trainerPracticeQuestions(effectiveCatalog, "new", locked, reinforced),
-    [effectiveCatalog, includeAnswered, locked, reinforced, practiceMode],
+          : trainerPracticeQuestions(effectiveCatalog, "new", locked, reinforced, skippedBefore),
+    [effectiveCatalog, includeAnswered, locked, reinforced, practiceMode, skippedBefore],
   );
   // Deduplicate only within the selected practice pool, not the source exams
   // or historic question identities. Keep the eligible exam occurrence if the
@@ -1143,7 +1145,7 @@ function QuestionTrainerBody() {
     if (answered || index + 1 >= questions.length) return;
     const q = questions[index];
     if (!q) return;
-    if (user?.id)
+    if (user?.id) {
       void recordQuestionSkip({
         id: crypto.randomUUID(),
         user_id: user.id,
@@ -1155,6 +1157,9 @@ function QuestionTrainerBody() {
         topic: questionTopic(q),
         seconds_before_skip: Math.min(86399, Math.max(0, Math.round((Date.now() - startedAt) / 1000))),
       });
+      // Não espera o servidor pra já não insistir nela numa próxima bateria desta mesma visita.
+      markSkipped({ question_id: q.id, question_table: q.table ?? null, question_source: q.source });
+    }
     const key = questionIdentity(q);
     setSkippedKeys((keys) => (keys.includes(key) ? keys : [...keys, key]));
     setQuestions((items) => [...items.slice(0, index), ...items.slice(index + 1), q]);
