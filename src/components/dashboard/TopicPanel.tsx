@@ -21,6 +21,8 @@ import { questionTopic } from "@/lib/filterTaxonomy";
 import { originOf } from "@/lib/investigatorCatalog";
 import { isPlaceholderExplanation, parseQuestion, type Answer, type Question } from "@/lib/questionFormat";
 import { insertTrainerAnswer, type TrainerAnswerRow } from "@/lib/trainerAnswerQueue";
+import { saveFirstTrainerAnswer } from "@/lib/firstTrainerAnswer";
+import { isQuestionTable } from "@/lib/questionIdentity";
 import { recordQuestionSkip } from "@/lib/questionSkips";
 import { StrikeButton, StrikeSummary } from "@/components/questions/StrikeButton";
 import { useStrikes, type Strikes } from "@/hooks/useStrikes";
@@ -295,7 +297,8 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
 
   const choose = async (letter: Answer) => {
     if (!q || !userId || past || !active || saving || !clock.canAnswer()) return;
-    const isCorrect = letter === q.answer;
+    let isCorrect = letter === q.answer;
+    let recordedLetter = letter;
     setSaving(true); setSaveError(null);
     const row: TrainerAnswerRow = {
       id: crypto.randomUUID(), user_id: userId, question_id: q.id, question_source: q.source, question_table: q.table,
@@ -303,9 +306,15 @@ export function TopicPanel({ subject, topicLabel, renderTheory, selection, desk,
       asked_for_help: false, topic: questionTopic(q), response_seconds: clock.readSeconds(),
     };
     try {
-      const error = await insertTrainerAnswer(row);
-      if (error) throw error;
-      markLocked(q, { selected: letter, isCorrect });
+      if (isQuestionTable(q.table) && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(q.id)) {
+        const result = await saveFirstTrainerAnswer(row);
+        recordedLetter = result.selected;
+        isCorrect = result.isCorrect;
+      } else {
+        const error = await insertTrainerAnswer(row);
+        if (error) throw error;
+      }
+      markLocked(q, { selected: recordedLetter, isCorrect });
       setEngaged(true);
       setSkipped((s) => { const n = new Set(s); n.delete(id); return n; });
       setFresh({ id, ok: isCorrect });

@@ -2,6 +2,11 @@ import { GlossaryScopeProvider, GlossaryText } from "./GlossaryText";
 import { StrikeButton, StrikeSummary } from "@/components/questions/StrikeButton";
 import type { GlossaryEntry } from "@/lib/glossary";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { useAuthStatus } from "@/hooks/useDashboard";
+import { useLockedAnswers } from "@/hooks/useLockedAnswers";
+import { supabase } from "@/integrations/supabase/client";
+import { saveFirstTrainerAnswer } from "@/lib/firstTrainerAnswer";
+import type { Answer } from "@/lib/questionFormat";
 import { Link } from "@tanstack/react-router";
 import { isStudySourceUrl } from "@/lib/studySourceUrl";
 import { dashboardHref } from "@/lib/internalNavigation";
@@ -262,14 +267,92 @@ function saveAnswer(uid: string, key: string, value: SavedAnswer | null) {
   } catch { /* armazenamento indisponível */ }
 }
 
-function InteractiveQuestion({
+type BankAnswer = {
+  selected: string | null;
+  busy: boolean;
+  message: string | null;
+  choose: (letter: string) => void;
+};
+
+const BANK_MARKER = /^\[\[bank:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\]\]\s*/i;
+
+function InteractiveQuestion(props: {
+  prompt: string;
+  answer: string;
+  render: (text: string, key: string) => ReactNode;
+  renderPlain?: (text: string, key: string) => ReactNode;
+}) {
+  const marker = BANK_MARKER.exec(props.prompt);
+  return marker
+    ? <BankLinkedQuestion {...props} prompt={props.prompt.slice(marker[0].length)} bankId={marker[1]!.toLowerCase()} />
+    : <QuestionForm {...props} />;
+}
+
+/** Usa a mesma identidade física e o mesmo histórico do Treinador e do Painel. */
+function BankLinkedQuestion({ bankId, ...props }: {
+  bankId: string;
+  prompt: string;
+  answer: string;
+  render: (text: string, key: string) => ReactNode;
+  renderPlain?: (text: string, key: string) => ReactNode;
+}) {
+  const { user } = useAuthStatus();
+  const userId = user?.id;
+  const real = !!userId && userId !== "demo-user";
+  const { locked, loading, error, markLocked, reload } = useLockedAnswers(userId, real);
+  const past = locked.get("board_exam_questions:" + bankId);
+  const previousLocal = real && userId ? readAnswers(userId)[questionKey(props.prompt)]?.s : undefined;
+  const needsSync = !past && !!previousLocal && /^[A-E]$/.test(previousLocal);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+  const choose = async (letter: string) => {
+    if (!real || !userId || loading || error || past || saving || !/^[A-E]$/.test(letter)) return;
+    setSaving(true);
+    setMessage(null);
+    try {
+      const { data: q, error: readError } = await supabase.from("board_exam_questions")
+        .select("id,contest_name,subject,tested_topic,official_answer,content_status")
+        .eq("id", bankId).eq("content_status", "active").single();
+      if (readError || !q || !/^[A-E]$/.test(q.official_answer)) throw readError ?? new Error("Questão indisponível");
+      const isCorrect = letter === q.official_answer;
+      const result = await saveFirstTrainerAnswer({
+        id: crypto.randomUUID(), user_id: userId, question_id: bankId,
+        question_source: "official", question_table: "board_exam_questions",
+        contest_name: q.contest_name, subject: q.subject, topic: q.tested_topic ?? null,
+        selected_answer: letter as Answer, official_answer: q.official_answer,
+        is_correct: isCorrect, asked_for_help: false, response_seconds: 0,
+      });
+      markLocked({ id: bankId, source: "official", table: "board_exam_questions" }, { selected: result.selected, isCorrect: result.isCorrect });
+    } catch {
+      setMessage("Não foi possível confirmar a gravação. Confira sua conexão e tente novamente.");
+      void reload();
+    } finally { setSaving(false); }
+  };
+  const bank: BankAnswer = {
+    selected: past?.selected ?? null,
+    busy: !real || loading || saving || !!error || needsSync,
+    message: !real ? "Entre na sua conta para registrar esta questão." : error ?? message,
+    choose: (letter) => { void choose(letter); },
+  };
+  return <>
+    {needsSync && !loading && <p role="status">
+      Há uma marcação anterior neste aparelho.{" "}
+      <button type="button" disabled={saving || !!error} onClick={() => { void choose(previousLocal!); }}>Registrar resposta anterior</button>
+    </p>}
+    <QuestionForm {...props} bank={bank} />
+  </>;
+}
+
+function QuestionForm({
   prompt,
   answer,
   render,
   renderPlain,
+  bank,
 }: {
   prompt: string;
   answer: string;
+  bank?: BankAnswer;
   render: (text: string, key: string) => ReactNode;
   /** Enunciado e alternativas sem grifo de glossário: botão dentro de botão e poluição na prova. */
   renderPlain?: (text: string, key: string) => ReactNode;
@@ -279,16 +362,19 @@ function InteractiveQuestion({
   const feedback = parseAlternativeFeedback(answer);
   const uid = currentUserId();
   const qkey = questionKey(prompt);
-  const [selected, setSelectedState] = useState<string | null>(null);
+  const [localSelected, setSelectedState] = useState<string | null>(null);
+  const selected = bank ? bank.selected : localSelected;
   const [struck, setStruck] = useState<string[]>([]);
   const [restored, setRestored] = useState(false);
   useEffect(() => {
+    if (bank) return;
     const saved = readAnswers(uid)[qkey];
     setSelectedState(saved?.s ?? null);
     setStruck(saved?.x ?? []);
     setRestored(Boolean(saved?.s));
-  }, [uid, qkey]);
+  }, [uid, qkey, !!bank]);
   const setSelected = (letter: string | null) => {
+    if (bank) { if (letter && !bank.busy) bank.choose(letter); return; }
     setSelectedState(letter);
     setRestored(false);
     saveAnswer(uid, qkey, { s: letter ?? undefined, x: letter ? struck : [] });
@@ -298,7 +384,7 @@ function InteractiveQuestion({
     const now = readAnswers(uid)[qkey]?.x ?? struck;
     const next = now.includes(letter) ? now.filter((l) => l !== letter) : [...now, letter];
     setStruck(next);
-    saveAnswer(uid, qkey, { s: selected ?? undefined, x: next });
+    if (!bank) saveAnswer(uid, qkey, { s: selected ?? undefined, x: next });
   };
   if (!parsed) return <>{plain(prompt, "question-prompt")}{render(answer, "question-answer")}</>;
   const answered = selected !== null;
@@ -312,7 +398,8 @@ function InteractiveQuestion({
           ))}
         </div>
       )}
-      <p className="study-question-instruction">{restored ? "Sua resposta anterior está marcada abaixo." : "Escolha uma alternativa. Use a tesoura para descartar as que você eliminou."}</p>
+      {bank?.message && <p role="alert" className="study-question-instruction">{bank.message}</p>}
+      <p className="study-question-instruction">{bank && selected ? "Resposta registrada no seu histórico." : restored ? "Sua resposta anterior está marcada abaixo." : "Escolha uma alternativa. Use a tesoura para descartar as que você eliminou."}</p>
       <div className="study-question-options" role="group" aria-label="Alternativas da questão">
         {parsed.options.map((option) => {
           const isChosen = selected === option.letter;
@@ -329,7 +416,7 @@ function InteractiveQuestion({
               data-correct={isRight || undefined}
               data-incorrect={isWrongChoice || undefined}
               aria-pressed={isChosen}
-              disabled={answered}
+              disabled={answered || bank?.busy}
               title={isStruck ? "Descartada: " + option.text : undefined}
               onClick={() => (isStruck ? toggleStrike(option.letter) : setSelected(option.letter))}
             >
@@ -355,7 +442,7 @@ function InteractiveQuestion({
             <span> {answer.trim() ? "Abra a resolução para conferir." : "O gabarito deste exercício aparece na resolução comentada ao fim da aula."}</span>
           </div>
           {answer.trim() && <RevealAnswer answer={answer} render={render} />}
-          <button type="button" className="study-question-feedback__retry" onClick={() => setSelected(null)}>Responder de novo</button>
+          {!bank && <button type="button" className="study-question-feedback__retry" onClick={() => setSelected(null)}>Responder de novo</button>}
         </div>
       )}
       {answered && feedback.correct && (
@@ -387,7 +474,7 @@ function InteractiveQuestion({
               })}
             </div>
           </details>
-          <button type="button" className="study-question-feedback__retry" onClick={() => setSelected(null)}>Responder de novo</button>
+          {!bank && <button type="button" className="study-question-feedback__retry" onClick={() => setSelected(null)}>Responder de novo</button>}
         </div>
       )}
     </section>
