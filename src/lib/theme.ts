@@ -8,16 +8,23 @@ const CHANGE_EVENT = "norte:theme-change";
 const THEME_COLORS = { dark: "#0e171d", light: "#f3f5f8" } as const;
 
 // Reset before first paint, even when a previous visit saved the light theme.
+// Roda de novo ao voltar de bfcache (celular trocando de app/aba e retornando):
+// esse retorno não reexecuta o <head>, então sem isso a página ficava presa no
+// tema que estava ativo ao sair, inclusive um claro escolhido manualmente antes.
 export const THEME_INIT_SCRIPT = `(function(){
-  var dark=true;
-  try { localStorage.setItem('${STORAGE_KEY}','dark'); } catch(e) {}
-  var root=document.documentElement;
-  root.classList.toggle('dark',dark);
-  root.style.colorScheme=dark?'dark':'light';
-  var meta=document.querySelector('meta[name="theme-color"]')||document.createElement('meta');
-  meta.name='theme-color';
-  meta.content=dark?'${THEME_COLORS.dark}':'${THEME_COLORS.light}';
-  if(!meta.parentNode)document.head.appendChild(meta);
+  function forceDark(){
+    var dark=true;
+    try { localStorage.setItem('${STORAGE_KEY}','dark'); } catch(e) {}
+    var root=document.documentElement;
+    root.classList.toggle('dark',dark);
+    root.style.colorScheme=dark?'dark':'light';
+    var meta=document.querySelector('meta[name="theme-color"]')||document.createElement('meta');
+    meta.name='theme-color';
+    meta.content=dark?'${THEME_COLORS.dark}':'${THEME_COLORS.light}';
+    if(!meta.parentNode)document.head.appendChild(meta);
+  }
+  forceDark();
+  window.addEventListener('pageshow',function(e){ if(e.persisted) forceDark(); });
 })();`;
 
 export function getActiveTheme(): Theme {
