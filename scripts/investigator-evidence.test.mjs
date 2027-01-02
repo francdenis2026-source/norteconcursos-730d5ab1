@@ -189,3 +189,74 @@ test("A publicidade institucional do art. 37, § 1º, aparece no ponto de princ�
   assert.equal(matchesMaterialScope(q, { ...scope, topic: "Acumulação de cargos e teto" }), false);
   assert.equal(matchesMaterialScope({ ...q, id: "e586d483-cccc-4999-8001-07feed2602ee" }, scope), false);
 });
+
+import { historicalIncidence } from "../src/lib/investigatorPriority.ts";
+import { boardFilterGroup } from "../src/lib/subjects.ts";
+import { originOf } from "../src/lib/investigatorCatalog.ts";
+
+const cfTopics = {"cp_pod":"Separação dos Poderes","cp_int":"Relações internacionais","cd_prop":"Propriedade e função social","cd_trat":"Tratados de direitos humanos"};
+const cfLessons = { const_pf: "Princípios fundamentais (arts. 1º a 4º)", const_dir: "Direitos e garantias fundamentais e remédios" };
+const cfBatch = [
+  ["63dbfbef-6f6a-4390-a440-f767eb8b297b", "cp_pod", "E"],
+  ["9210706a-c36a-490b-aa6d-04aa2d21d2b8", "cp_pod", "B"],
+  ["f142ba6b-0c5e-4c7e-9ade-f9e28a77bcea", "cp_pod", "C"],
+  ["30a2c8fa-3802-4904-afba-eb0e34269ce1", "cp_int", "D"],
+  ["86080fee-a685-407b-a0c8-475c7a9c07ed", "cp_int", "A"],
+  ["fa11f93e-f063-4296-a5d4-bece1b199a05", "cp_int", "C"],
+  ["dac3055a-8fdb-4f88-940b-f43377a56aaa", "cd_prop", "B"],
+  ["df430f41-3592-4df1-8444-246afda1ebf0", "cd_prop", "E"],
+  ["765491fd-b590-4ea2-8866-1760892f57f8", "cd_prop", "A"],
+  ["4bc24182-418c-46ca-a278-dea2ed564760", "cd_trat", "D"],
+  ["36224ea4-bded-477f-9288-4985ca970623", "cd_trat", "B"],
+  ["36563346-240f-4ce9-b8b4-dcf53082ac98", "cd_trat", "A"],
+  ["cb55227d-c4d5-4308-9a56-c8c689bca6d5", "cd_prop", "D"],
+  ["14e60d75-b880-4b65-c38c-b45492eb5dcd", "cp_pod", "C", "Princípios fundamentais (arts. 1º a 4º)"],
+  ["d7dad2ce-71d9-4267-83bd-2d4ded8a7060", "cd_trat", "C", "Tratados de direitos humanos — hierarquia normativa"],
+  ["df740a4c-0d85-ebe0-8f73-7c06049192a6", "cp_int", "B", "Princípios fundamentais (arts. 1º a 4º)"],
+].map(([id, point, answer, testedTopic]) => {
+  const lesson = point.startsWith("cp_") ? "const_pf" : "const_dir";
+  const old = !!testedTopic;
+  const ma = old && point === "cd_trat";
+  return {
+    id, point, lesson, answer, testedTopic: testedTopic ?? cfTopics[point], subtopic: old ? null : cfLessons[lesson],
+    board: ma ? "CEBRASPE" : "AUTORAL", source: old ? "official" : "curated",
+    table: old ? "board_exam_questions" : "curated_question_catalog", isOriginal: !old,
+    subject: ma ? "Direitos Humanos" : "Direito Constitucional", syllabusTopicId: "f03fb59a-4ba9-483b-9d33-673fed427a26",
+    contest: ma ? "Polícia Civil do Maranhão" : old ? "PC-AC 2026 — questão autoral" : "Polícia Civil do Acre",
+    year: "2026", career: "Oficial Investigador", text: "Enunciado de teste " + id + "\nA) Um\nB) Dois\nC) Três\nD) Quatro\nE) Cinco"
+  };
+});
+
+test("PC-AC: cada ponto constitucional recupera quatro exercícios, sem cruzar pontos da mesma aula", () => {
+  const subject = "Direito Constitucional";
+  const indexed = indexCatalog(cfBatch, { const: subject }).get("const");
+  assert.equal(indexed.length, 16);
+  for (const q of cfBatch) {
+    const labels = [q.testedTopic, q.subtopic].filter(Boolean);
+    assert.equal(topicOfQuestion("const", q.id, labels), q.lesson);
+    assert.equal(pointOfQuestion(q.lesson, q.id, labels).id, q.point);
+    assert.equal(matchesMaterialScope(q, { subject, topic: cfLessons[q.lesson] }), true);
+  }
+  for (const [key, topic] of Object.entries(cfTopics)) {
+    const selected = materialPracticePool(cfBatch, { subject, topic });
+    assert.equal(selected.length, 4, topic);
+    assert.ok(selected.every(q => q.point === key));
+  }
+  const ma = cfBatch.find(q => q.board === "CEBRASPE");
+  assert.equal(matchesMaterialScope(ma, { subject, topic: cfTopics.cd_trat, contest: "Polícia Civil do Acre" }), false);
+  assert.equal(matchesMaterialScope({ ...ma, id: "d7dad2ce-1111-4111-8111-000000000000" }, { subject, topic: cfTopics.cd_trat }), false);
+  assert.equal(matchesMaterialScope({ ...ma, source: "personal" }, { subject, topic: cfTopics.cd_trat }), false);
+});
+
+test("PC-AC: a correção de autoria não transforma exercícios em provas da IDECAN", () => {
+  const old = cfBatch.filter(q => q.table === "board_exam_questions" && q.board === "AUTORAL");
+  assert.equal(old.length, 2);
+  for (const q of old) {
+    assert.equal(boardFilterGroup(q.board), "AUTORAL");
+    assert.equal(originOf(q), "authored");
+    assert.equal(originOf({ ...q, board: "IDECAN" }), "authored");
+  }
+  assert.deepEqual(historicalIncidence(old, 2027), { papers: 0, score: 0 });
+  assert.deepEqual(recentPoliceEvidence(cfBatch, 2027), { police: 1, idecan: 0 });
+  assert.equal(historicalIncidence(cfBatch, 2027).papers, 1);
+});

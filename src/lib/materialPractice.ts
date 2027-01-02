@@ -73,6 +73,22 @@ const lessonNames: Record<string, string> = {
   series: "Séries temporais e interpretação de dados",
   comb: "Análise combinatória e progressões",
 };
+// A leitura do enunciado distingue os pontos de um mesmo rótulo geral.
+const reviewedConstitution = new Map([
+  ["14e60d75-b880-4b65-c38c-b45492eb5dcd", { point: "cp_pod", lesson: "const_pf", board: "AUTORAL" }],
+  ["df740a4c-0d85-ebe0-8f73-7c06049192a6", { point: "cp_int", lesson: "const_pf", board: "AUTORAL" }],
+  ["d7dad2ce-71d9-4267-83bd-2d4ded8a7060", { point: "cd_trat", lesson: "const_dir", board: "CEBRASPE" }],
+]);
+function readConstitution(q: Question) {
+  if (q.table !== "board_exam_questions" || q.source !== "official" ||
+      !q.syllabusTopicId || pcacSyllabusSubjects[q.syllabusTopicId] !== "const") return undefined;
+  const row = reviewedConstitution.get(q.id);
+  if (!row || row.board !== q.board) return undefined;
+  const point = pointOfQuestion(row.lesson, q.id, [q.testedTopic ?? ""]);
+  if (point?.id !== row.point) return undefined;
+  return { point: point.nome, lesson: row.lesson === "const_pf"
+    ? "Princípios fundamentais (arts. 1º a 4º)" : "Direitos e garantias fundamentais e remédios" };
+}
 function readLesson(q: Question): string | undefined {
   if (q.source === "personal" || !(q.isOriginal || q.board === "AUTORAL")) return undefined;
   const lid = q.syllabusTopicId && pcacSyllabusSubjects[q.syllabusTopicId];
@@ -82,11 +98,13 @@ function readLesson(q: Question): string | undefined {
 }
 
 export function matchesMaterialScope(q: Question, scope: MaterialPracticeScope): boolean {
+  const constitutional = readConstitution(q);
   if (scope.subject && canonicalSubject(q.subject) !== canonicalSubject(scope.subject)) {
     const lid = q.syllabusTopicId && pcacSyllabusSubjects[q.syllabusTopicId];
     const expected = normalize(scope.subject);
     const actual = normalize(q.subject);
-    const linked = (lid === "acre" && expected === "realidade do acre" && actual === "realidade do estado do acre")
+    const linked = (!!constitutional && expected === "direito constitucional" && actual === "direitos humanos")
+      || (lid === "acre" && expected === "realidade do acre" && actual === "realidade do estado do acre")
       || (lid === "penal" && expected === "direito penal e processual penal" &&
           ["nocoes de direito penal e processual penal", "direito penal", "direito processual penal"].includes(actual));
     if (!linked) return false;
@@ -113,6 +131,10 @@ export function matchesMaterialScope(q: Question, scope: MaterialPracticeScope):
   } else if (scope.article) return false;
   if (scope.topic) {
     const requested = normalize(scope.topic);
+    if (constitutional) {
+      return requested === normalize(constitutional.point) || requested === normalize(constitutional.lesson) ||
+        requested === normalize(q.testedTopic ?? "");
+    }
     const reviewed = reviewedPcacQuestion(q);
     if (reviewed) {
       const lesson = reviewedLessonTitles[reviewed.topic] ?? reviewed.topic.slice(1);
