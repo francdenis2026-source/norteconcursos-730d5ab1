@@ -25,6 +25,20 @@ export function historicalIncidence(questions: Question[], referenceYear = new D
   return { papers: papers.size, score: [...papers.values()].reduce((sum, p) => sum + Math.min(3, p.count) * p.weight, 0) };
 }
 
+/** Cadernos policiais recentes identificados na amostra. */
+export function recentPoliceEvidence(questions: Question[], referenceYear = new Date().getFullYear()) {
+  const police = new Set<string>(), idecan = new Set<string>();
+  for (const q of questions) {
+    const origin = originOf(q), year = Number(q.year);
+    if (q.source !== "official" || (origin !== "pc" && origin !== "police") ||
+        !Number.isInteger(year) || year < referenceYear - 5 || year > referenceYear) continue;
+    const key = [fold(q.board), fold(q.contest), fold(q.career), year].join("|");
+    police.add(key);
+    if (/\bidecan\b/i.test(q.board)) idecan.add(key);
+  }
+  return { police: police.size, idecan: idecan.size };
+}
+
 /** Prioridade de revisão combina importância disponível e erro observado.
  * Sem respostas, não presume dificuldade individual.
  */

@@ -1,3 +1,4 @@
+import { matchesReviewedStudyLesson } from "./investigatorStudyAliases";
 import { matchesDidacticReview, matchesManualReview, matchesPracticeReview } from "./materialPracticeReview";
 import { normalizeDifficulty } from "./questionFormat";
 import type { Question } from "./questionFormat";
@@ -75,7 +76,8 @@ export function matchesMaterialScope(q: Question, scope: MaterialPracticeScope):
     const labels = explicit.length
       ? explicit
       : [classifyTopic(q.subject, q.text)].filter((v): v is string => !!v);
-    if (!labels.some((label) => normalize(label) === requested)) return false;
+    if (!labels.some((label) => normalize(label) === requested) &&
+        !matchesReviewedStudyLesson(q.subject, labels, scope.topic)) return false;
   }
   return true;
 }

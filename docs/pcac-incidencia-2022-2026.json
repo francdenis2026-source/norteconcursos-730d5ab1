@@ -1,0 +1,1850 @@
+[
+  {
+    "topic_key": "adm_ctrl",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "adm_dir",
+    "board": "IBADE",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "adm_funcoes",
+    "board": "IBADE",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "adm_funcoes",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "adm_org",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "adm_org",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "adm_plan",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "adm_qual",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "adm_qual",
+    "board": "IDECAN",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "arq_ciclo",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "arq_conc",
+    "board": "AOCP",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "arq_conc",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "arq_conc",
+    "board": "IDECAN",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "arq_dig",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "arq_gest",
+    "board": "AOCP",
+    "items": 5,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "arq_gest",
+    "board": "CEBRASPE",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "arq_pres",
+    "board": "AOCP",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "arq_pres",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "arq_pres",
+    "board": "IDECAN",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "binomial",
+    "board": "UECE-CEV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "con_amos",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "conceitos",
+    "board": "AOCP",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "conceitos",
+    "board": "CEBRASPE",
+    "items": 4,
+    "papers": 3,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "conceitos",
+    "board": "FUNDATEC",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "const_adm",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "const_adm",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "const_dir",
+    "board": "AOCP",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "const_dir",
+    "board": "CESGRANRIO",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "const_dir",
+    "board": "FUNDATEC",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "const_dir",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "const_dir",
+    "board": "IDECAN",
+    "items": 5,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "const_pf",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "const_pf",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "const_seg",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "const_seg",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "cont_conc",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "cont_conc",
+    "board": "CEBRASPE",
+    "items": 6,
+    "papers": 3,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "cont_conc",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "cont_conc",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "cont_conc",
+    "board": "IDECAN",
+    "items": 3,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "cont_conc",
+    "board": "UECE-CEV",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "cont_contas",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "cont_contas",
+    "board": "CEBRASPE",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "cont_contas",
+    "board": "FGV",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "cont_contas",
+    "board": "FUNDATEC",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "cont_contas",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "cont_contas",
+    "board": "UECE-CEV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "cont_dem",
+    "board": "AOCP",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "cont_dem",
+    "board": "CEBRASPE",
+    "items": 4,
+    "papers": 2,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "cont_dem",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "cont_dem",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "cont_dem",
+    "board": "IDECAN",
+    "items": 6,
+    "papers": 3,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "cont_dem",
+    "board": "UECE-CEV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "cont_escrit",
+    "board": "AOCP",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "cont_escrit",
+    "board": "CEBRASPE",
+    "items": 4,
+    "papers": 3,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "cont_escrit",
+    "board": "CESGRANRIO",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "cont_escrit",
+    "board": "FUNDATEC",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "cont_escrit",
+    "board": "IBADE",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "cont_escrit",
+    "board": "IDECAN",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "cont_mf",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "cont_mf",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "cont_mf",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "cont_mov",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "cont_mov",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "cont_mov",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "cont_pericia",
+    "board": "IDECAN",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "correlacao",
+    "board": "FUNDATEC",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "dadm_imp",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "dadm_imp",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "dadm_imp",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "dadm_imp",
+    "board": "IDECAN",
+    "items": 3,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "dadm_org",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "dadm_org",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "dadm_pod",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "dadm_princ",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "dadm_resp",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "dis_var",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "dispersao",
+    "board": "AOCP",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "dispersao",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "fre_graf",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "frequencias",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "frequencias",
+    "board": "FUNDATEC",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_excel",
+    "board": "AOCP",
+    "items": 3,
+    "papers": 2,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "info_excel",
+    "board": "CEBRASPE",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "info_excel",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_excel",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "info_excel",
+    "board": "FUNDATEC",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_excel",
+    "board": "IBADE",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_excel",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "info_excel",
+    "board": "UECE-CEV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_net",
+    "board": "AOCP",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "info_net",
+    "board": "CEBRASPE",
+    "items": 4,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "info_net",
+    "board": "CESGRANRIO",
+    "items": 4,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_net",
+    "board": "FUNDATEC",
+    "items": 5,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_net",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_net",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "info_net",
+    "board": "UECE-CEV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_seg",
+    "board": "AOCP",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "info_seg",
+    "board": "CEBRASPE",
+    "items": 4,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "info_seg",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_seg",
+    "board": "FUNDATEC",
+    "items": 5,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_seg",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_seg",
+    "board": "IDECAN",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "info_win",
+    "board": "AOCP",
+    "items": 4,
+    "papers": 2,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "info_win",
+    "board": "CEBRASPE",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "info_win",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "info_win",
+    "board": "FUNDATEC",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_win",
+    "board": "IBADE",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_win",
+    "board": "UECE-CEV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_word",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "info_word",
+    "board": "CEBRASPE",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "info_word",
+    "board": "CESGRANRIO",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_word",
+    "board": "FGV",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "info_word",
+    "board": "FUNDATEC",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_word",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "info_word",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "leginst_lon",
+    "board": "IDECAN",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "penal_crime",
+    "board": "AOCP",
+    "items": 6,
+    "papers": 2,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "penal_crime",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "penal_crime",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "penal_crime",
+    "board": "FUNDATEC",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "penal_crime",
+    "board": "IBADE",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "penal_crime",
+    "board": "IDECAN",
+    "items": 11,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "penal_esp",
+    "board": "AOCP",
+    "items": 3,
+    "papers": 2,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "penal_esp",
+    "board": "CEBRASPE",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "penal_esp",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "penal_esp",
+    "board": "IDECAN",
+    "items": 5,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "penal_func",
+    "board": "AOCP",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "penal_func",
+    "board": "FUNDATEC",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "penal_func",
+    "board": "IDECAN",
+    "items": 3,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "penal_ip",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "penal_ip",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "penal_ip",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "penal_leis",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "penal_leis",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "penal_pris",
+    "board": "AOCP",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "penal_pris",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "penal_pris",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "penal_pris",
+    "board": "IDECAN",
+    "items": 6,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "penal_prova",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "penal_prova",
+    "board": "CESGRANRIO",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "penal_prova",
+    "board": "IDECAN",
+    "items": 4,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "poisson",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "poisson",
+    "board": "UECE-CEV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_coesao",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "port_coesao",
+    "board": "CEBRASPE",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "port_coesao",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_coesao",
+    "board": "FGV",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "port_coesao",
+    "board": "FUNDATEC",
+    "items": 5,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_coesao",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_coesao",
+    "board": "IDECAN",
+    "items": 4,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "port_coloc",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_coloc",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "port_conc",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_conc",
+    "board": "FGV",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "port_conc",
+    "board": "IDECAN",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "port_conc",
+    "board": "UECE-CEV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_figuras",
+    "board": "FGV",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "port_figuras",
+    "board": "IBADE",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_interp",
+    "board": "AOCP",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "port_interp",
+    "board": "CEBRASPE",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "port_interp",
+    "board": "CESGRANRIO",
+    "items": 4,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_interp",
+    "board": "FGV",
+    "items": 16,
+    "papers": 2,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "port_interp",
+    "board": "FUNDATEC",
+    "items": 6,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_interp",
+    "board": "IBADE",
+    "items": 4,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_interp",
+    "board": "IDECAN",
+    "items": 7,
+    "papers": 3,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "port_pont",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "port_pont",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "port_pont",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_pont",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "port_pont",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_pont",
+    "board": "IDECAN",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "port_red",
+    "board": "IDECAN",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "port_reg",
+    "board": "FGV",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "port_reg",
+    "board": "FUNDATEC",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_reg",
+    "board": "IDECAN",
+    "items": 5,
+    "papers": 3,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "port_sem",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "port_sem",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "port_sem",
+    "board": "FGV",
+    "items": 3,
+    "papers": 2,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "port_sem",
+    "board": "FUNDATEC",
+    "items": 7,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_sem",
+    "board": "IBADE",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_sem",
+    "board": "IDECAN",
+    "items": 7,
+    "papers": 5,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "port_sint",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "port_sint",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "port_sint",
+    "board": "FGV",
+    "items": 4,
+    "papers": 3,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "port_sint",
+    "board": "FUNDATEC",
+    "items": 8,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_sint",
+    "board": "IBADE",
+    "items": 5,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_sint",
+    "board": "IDECAN",
+    "items": 14,
+    "papers": 3,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "port_tempos",
+    "board": "FGV",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "port_tempos",
+    "board": "FUNDATEC",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "port_tempos",
+    "board": "IDECAN",
+    "items": 3,
+    "papers": 3,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "pos_box",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "probabilidade",
+    "board": "AOCP",
+    "items": 6,
+    "papers": 2,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "probabilidade",
+    "board": "FUNDATEC",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "probabilidade",
+    "board": "IDECAN",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "rl_comb",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "rl_comb",
+    "board": "CEBRASPE",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "rl_comb",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_comb",
+    "board": "FGV",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "rl_comb",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_comb",
+    "board": "IDECAN",
+    "items": 6,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "rl_comb",
+    "board": "UECE-CEV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_cond",
+    "board": "AOCP",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "rl_cond",
+    "board": "CESGRANRIO",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_cond",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "rl_cond",
+    "board": "FUNDATEC",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_cond",
+    "board": "IBADE",
+    "items": 4,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_cond",
+    "board": "IDECAN",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "rl_conj",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "rl_conj",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_conj",
+    "board": "FUNDATEC",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_conj",
+    "board": "IDECAN",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "rl_conj",
+    "board": "UECE-CEV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_pct",
+    "board": "AOCP",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "rl_pct",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "rl_pct",
+    "board": "CESGRANRIO",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_pct",
+    "board": "FGV",
+    "items": 4,
+    "papers": 2,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "rl_pct",
+    "board": "IBADE",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_pct",
+    "board": "IDECAN",
+    "items": 3,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "rl_pct",
+    "board": "UECE-CEV",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_prop",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "rl_prop",
+    "board": "CEBRASPE",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "rl_prop",
+    "board": "CESGRANRIO",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_prop",
+    "board": "FUNDATEC",
+    "items": 7,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_prop",
+    "board": "IBADE",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_prop",
+    "board": "IDECAN",
+    "items": 8,
+    "papers": 5,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "rl_prop",
+    "board": "UECE-CEV",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_seq",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "rl_seq",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "rl_seq",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "rl_seq",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "rl_seq",
+    "board": "IDECAN",
+    "items": 4,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "rl_seq",
+    "board": "UECE-CEV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "series",
+    "board": "AOCP",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "ten_mediana",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "tendencia",
+    "board": "AOCP",
+    "items": 5,
+    "papers": 2,
+    "board_papers": 3
+  },
+  {
+    "topic_key": "tendencia",
+    "board": "FUNDATEC",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "ti_conc",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "ti_conc",
+    "board": "IDECAN",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "ti_cripto",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "ti_cripto",
+    "board": "FGV",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "ti_cripto",
+    "board": "IDECAN",
+    "items": 12,
+    "papers": 3,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "ti_cripto",
+    "board": "UECE-CEV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "ti_ia",
+    "board": "FGV",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "ti_ia",
+    "board": "IDECAN",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "ti_leis",
+    "board": "FGV",
+    "items": 8,
+    "papers": 2,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "ti_leis",
+    "board": "IDECAN",
+    "items": 4,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "ti_meta",
+    "board": "FGV",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "ti_meta",
+    "board": "IDECAN",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "ti_redes",
+    "board": "CEBRASPE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "ti_redes",
+    "board": "CESGRANRIO",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "ti_redes",
+    "board": "FGV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "ti_redes",
+    "board": "IBADE",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "ti_redes",
+    "board": "IDECAN",
+    "items": 8,
+    "papers": 2,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "ti_redes",
+    "board": "UECE-CEV",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "ti_seg",
+    "board": "CEBRASPE",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 4
+  },
+  {
+    "topic_key": "ti_seg",
+    "board": "CESGRANRIO",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "ti_seg",
+    "board": "FGV",
+    "items": 13,
+    "papers": 3,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "ti_seg",
+    "board": "IBADE",
+    "items": 3,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "ti_seg",
+    "board": "IDECAN",
+    "items": 9,
+    "papers": 3,
+    "board_papers": 7
+  },
+  {
+    "topic_key": "ti_seg",
+    "board": "UECE-CEV",
+    "items": 2,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "ti_so",
+    "board": "FGV",
+    "items": 4,
+    "papers": 2,
+    "board_papers": 5
+  },
+  {
+    "topic_key": "ti_so",
+    "board": "IBADE",
+    "items": 1,
+    "papers": 1,
+    "board_papers": 1
+  },
+  {
+    "topic_key": "ti_so",
+    "board": "IDECAN",
+    "items": 2,
+    "papers": 2,
+    "board_papers": 7
+  }
+]

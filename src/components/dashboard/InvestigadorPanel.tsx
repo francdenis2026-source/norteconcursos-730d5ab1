@@ -1,6 +1,7 @@
-import { historicalIncidence } from "@/lib/investigatorPriority";
+import { reviewedStudyTopic } from "@/lib/investigatorStudyAliases";
+import { historicalIncidence, recentPoliceEvidence } from "@/lib/investigatorPriority";
 import { errorsSearch, examNote } from "@/lib/lessonSupport";
-import { ARQ_ORDEM, ARQ_PRIORIDADE, ARQ_ROTULO, isArqTopic } from "@/data/arquivologiaCobranca";
+import { ARQ_PRIORIDADE, ARQ_ROTULO, isArqTopic } from "@/data/arquivologiaCobranca";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
 import { TRAINER_ANSWER_SAVED } from "@/lib/trainerAnswerQueue";
 import { PanelTools } from "@/components/dashboard/PanelTools";
@@ -260,6 +261,7 @@ function TopicStudy({ entry, row, tierLabel, stats, disc, subject, origin, userI
               <div><dt>de acerto</dt><dd>{stats.done ? `${Math.round((100 * (stats.right ?? 0)) / stats.done)}%` : "–"}</dd></div>
               <div><dt>provas de origem</dt><dd>{num(row.provas)}</dd></div>
             </dl>
+            {row.recent > 0 && <p>Na amostra desde {new Date().getFullYear() - 5}, este assunto aparece em {num(row.recent)} cadernos policiais identificados, sendo {num(row.recentIdecan)} da IDECAN. A contagem depende das provas disponíveis.</p>}
             <div className="lx-acts">
               {!!row.items.length && <Link className="lx-go" to="/dashboard/painel-investigador" search={{ ...search, v: "treino" } as never}><ListChecks aria-hidden="true" /> Iniciar treino</Link>}
               <Link to="/dashboard/painel-investigador" search={{ d: disc.id } as never}><ArrowLeft aria-hidden="true" /> Todos os conteúdos</Link>
@@ -297,14 +299,14 @@ const labelsOf = (q: Question): string[] => {
   return c ? [c] : [];
 };
 
-type Sub = { items: Question[]; id: string; text: string; lesson: Local | null; idecan: number; outras: number; autorais: number; provas: number; score: number; tier: Tier };
-const tierName = (r: Sub) => r.id.startsWith("+") ? "Complementar" : isArqTopic(r.id) ? ARQ_ROTULO[ARQ_PRIORIDADE[r.id]] : TIER[r.tier];
+type Sub = { items: Question[]; id: string; text: string; lesson: Local | null; idecan: number; outras: number; autorais: number; provas: number; score: number; recent: number; recentIdecan: number; tier: Tier };
+const tierName = (r: Sub) => r.id.startsWith("+") ? "Complementar" : r.score > 0 ? TIER[r.tier] : isArqTopic(r.id) ? ARQ_ROTULO[ARQ_PRIORIDADE[r.id]] + " · orientação editorial" : TIER[r.tier] + (r.tier === "sem" ? "" : " · orientação editorial");
 type DiscData = { subs: Sub[]; idecan: number; outras: number; autorais: number };
 
 function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   const subject = TREINO[lid] ?? lid;
   // Disciplina já dividida em pontos: a leitura e o nome do tema dizem o assunto.
-  const place = new Map(pool.map(q => [q, topicOfQuestion(lid, q.id, labelsOf(q), q.panelTopic) ?? q.panelTopic]));
+  const place = new Map(pool.map(q => [q, topicOfQuestion(lid, q.id, labelsOf(q), q.panelTopic) ?? q.panelTopic ?? reviewedStudyTopic(lid, labelsOf(q))]));
   const extras = Array.from(new Set([...place.values()]
     .filter((key): key is string => !!key?.startsWith("+")))).sort();
   const lessons: Local[] = [...localTopics(lid), ...extras.map(key => ({
@@ -327,20 +329,15 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   const subs: Sub[] = groups.map(({ lesson, qs }) => {
     const { idecan, outras, autorais } = totals(qs);
     const { papers: provas, score } = historicalIncidence(qs);
-    return { items: qs, id: lesson.id, text: lesson.titulo ?? lesson.nome, lesson, idecan, outras, autorais, provas, score, tier: "sem" as Tier };
+    const recent = recentPoliceEvidence(qs);
+    return { items: qs, id: lesson.id, text: lesson.titulo ?? lesson.nome, lesson, idecan, outras, autorais, provas, score, recent: recent.police, recentIdecan: recent.idecan, tier: "sem" as Tier };
   });
   const ranked = subs.filter((r) => r.score > 0 && !r.id.endsWith("_pending") && !r.id.startsWith("+")).sort((a, b) => b.score - a.score);
   for (const r of subs) {
     const i = ranked.indexOf(r);
     r.tier = i >= 0 ? (i / ranked.length < 0.15 ? "maxima" : i / ranked.length < 0.4 ? "alta" : i / ranked.length < 0.7 ? "media" : "baixa") : PRIO_TIER[r.lesson?.prio ?? ""] ?? "sem";
   }
-  // Arquivologia segue a contagem feita nas provas de 2025 e 2026, não o tamanho do banco de questões.
-  if (lid === "arquivologia") {
-    const place = (id: string) => (isArqTopic(id) ? ARQ_ORDEM.indexOf(id) : ARQ_ORDEM.length);
-    for (const r of subs) if (isArqTopic(r.id)) r.tier = ARQ_PRIORIDADE[r.id];
-    subs.sort((a, b) => place(a.id) - place(b.id) || b.score - a.score);
-    return { subs, ...totals(pool) };
-  }
+  // A evidência histórica orienta todas as disciplinas; sem amostra, usa-se a prioridade editorial.
   subs.sort((a, b) => b.score - a.score || (a.lesson?.nome ?? "").localeCompare(b.lesson?.nome ?? "", "pt-BR"));
   return { subs, ...totals(pool) };
 }
@@ -544,7 +541,7 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
     const whole = topicId === ALL_TOPICS;
     const at = topicId && !hub ? rows.findIndex((r) => r.id === topicId) : -1;
     const row: Sub | undefined = whole && training
-      ? { items: rows.flatMap((r) => r.items), id: ALL_TOPICS, text: `Todas as questões de ${disc.name}`, lesson: null, idecan: disc.idecan, outras: disc.outras, autorais: disc.autorais, provas: 0, score: 0, tier: "sem" }
+      ? { items: rows.flatMap((r) => r.items), id: ALL_TOPICS, text: `Todas as questões de ${disc.name}`, lesson: null, idecan: disc.idecan, outras: disc.outras, autorais: disc.autorais, provas: 0, score: 0, recent: 0, recentIdecan: 0, tier: "sem" }
       : rows[at];
     const linkedPart = pieceId && row?.lesson ? drawingPart(pieceId, partLabels(row.lesson)) : -1;
     const block = desk.find((b) => b.key === disc.block.key)!;
