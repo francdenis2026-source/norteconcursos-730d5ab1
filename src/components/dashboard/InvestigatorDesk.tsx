@@ -1,3 +1,4 @@
+import { reviewNeed } from "@/lib/investigatorPriority";
 import { RailHead, useRail } from "@/components/library/RailHead";
 import { INVESTIGATOR_LOCAL_IDS } from "@/lib/investigatorStudyRoutes";
 import { lazy, Suspense, useCallback, useMemo, useRef, useState, type ReactNode } from "react";
@@ -37,9 +38,13 @@ const total = (d: DeskDiscipline) => d.history + d.authored;
 const weightOf = (b: DeskBlock) => (b.weight2 ? 2 : 1);
 const examQuestions = (b: DeskBlock) => b.points / weightOf(b);
 
-/** A próxima disciplina: a que mais pesa na prova entre as menos avançadas. */
+/** Usa o peso do bloco e a necessidade de revisão observada no aluno. */
 function nextDiscipline(blocks: DeskBlock[]) {
-  const left = blocks.flatMap((b) => b.discs.map((d) => ({ d, worth: (b.points / Math.max(1, b.discs.length)) * (1 - (d.done ?? 0) / Math.max(1, total(d))) }))).filter((x) => x.d.done !== null && total(x.d) > 0);
+  const left = blocks.flatMap((b) => b.discs.map((d) => {
+    const progress = Math.min(1, (d.done ?? 0) / Math.max(1, total(d)));
+    const need = reviewNeed(d.done, d.right);
+    return { d, need, worth: weightOf(b) * (1 - progress + 2 * need) };
+  })).filter((x) => x.d.done !== null && total(x.d) > 0);
   return left.sort((a, b) => b.worth - a.worth)[0]?.d ?? null;
 }
 
@@ -88,7 +93,7 @@ export function InvestigatorDesk({ blocks, originFilter, syncing }: { blocks: De
               {b.key === "especificos" && !term && (
                 <li className="lx-scene iv-scene">
                   <div>
-                    <p>{next ? <>{next.done ? "Continue por" : "Comece por"} {next.name}, que pesa mais na sua nota.</> : "Treine com as provas que a banca já aplicou."}</p>
+                    <p>{next ? <>{next.done ? "Continue por" : "Comece por"} {next.name}, considerando o peso do bloco e seu desempenho.</> : "Treine com as provas que a banca já aplicou."}</p>
                     {next && <Link to="/dashboard/painel-investigador" search={{ d: next.id } as never}>Estudar agora <ArrowRight aria-hidden="true" /></Link>}
                     <Link to="/dashboard/question-bank" search={{ area: "policia-civil" }} className="idk-police-exams">
                       <FileText aria-hidden="true" /> Provas da Polícia Civil
@@ -154,7 +159,9 @@ function nextTopic(topics: DeskTopic[]): DeskTopic | null {
 function nextOpen(topics: DeskTopic[]): DeskTopic | null {
   for (const stage of STAGES) {
     const open = topics.filter((t) => stage.has(t) && t.questions && (t.done ?? 0) < t.questions);
-    const pick = open.find((t) => !t.done)
+    const pick = open.filter((t) => (t.done ?? 0) >= 5 && pct(t.right ?? 0, t.done ?? 0) < GOAL)
+        .sort((a, b) => reviewNeed(b.done, b.right) - reviewNeed(a.done, a.right))[0]
+      ?? open.find((t) => !t.done)
       ?? open.filter((t) => pct(t.right ?? 0, t.done ?? 0) < GOAL).sort((a, b) => pct(a.right ?? 0, a.done ?? 0) - pct(b.right ?? 0, b.done ?? 0))[0]
       ?? [...open].sort((a, b) => (a.done ?? 0) / a.questions - (b.done ?? 0) / b.questions)[0];
     if (pick) return pick;

@@ -64,7 +64,7 @@ export function indexCatalog(catalog: Question[], subjects: Record<string, strin
     if (q.table !== "board_exam_questions" || q.source === "personal") return false;
     const mapping = mappings.get(q.id);
     if (mapping?.topic_key.startsWith("!")) return false;
-    return !/\\bidecan\\b/i.test(q.board) || !!mapping || !!(q.syllabusTopicId && pcacSyllabusSubjects[q.syllabusTopicId]);
+    return !/\bidecan\b/i.test(q.board) || !!mapping || !!(q.syllabusTopicId && pcacSyllabusSubjects[q.syllabusTopicId]);
   }).map(q => q.id));
   const ids = new Map<string, string>();
   const groups = new Map<string, { q: MappedQuestion; origin: Bucket }[]>();

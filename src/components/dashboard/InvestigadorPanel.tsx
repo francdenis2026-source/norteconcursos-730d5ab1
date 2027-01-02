@@ -1,3 +1,4 @@
+import { historicalIncidence } from "@/lib/investigatorPriority";
 import { errorsSearch, examNote } from "@/lib/lessonSupport";
 import { ARQ_ORDEM, ARQ_PRIORIDADE, ARQ_ROTULO, isArqTopic } from "@/data/arquivologiaCobranca";
 import { SmartBackLink } from "@/components/dashboard/SmartBackLink";
@@ -325,8 +326,7 @@ function buildDiscipline(pool: MappedQuestion[], lid: string): DiscData {
   if (unmatched.length) groups.push({ lesson: { id: lid + "_pending", nome: "Revisão geral da disciplina" }, qs: unmatched });
   const subs: Sub[] = groups.map(({ lesson, qs }) => {
     const { idecan, outras, autorais } = totals(qs);
-    const provas = new Set(qs.filter((q) => originOf(q) !== "authored").map((q) => q.contest)).size;
-    const score = 2 * idecan + outras + 0.5 * autorais + (idecan + outras ? 3 * provas : 0);
+    const { papers: provas, score } = historicalIncidence(qs);
     return { items: qs, id: lesson.id, text: lesson.titulo ?? lesson.nome, lesson, idecan, outras, autorais, provas, score, tier: "sem" as Tier };
   });
   const ranked = subs.filter((r) => r.score > 0 && !r.id.endsWith("_pending") && !r.id.startsWith("+")).sort((a, b) => b.score - a.score);
@@ -438,7 +438,8 @@ export function InvestigadorPanel({ userId, disciplineId, topicId, training = fa
     const discs = b.disciplines.map((d) => {
       const lid = LOCAL_ID[d.id] ?? d.id;
       const dd = data.get(lid);
-      const qs = (QUESTOES[lid] ?? Math.round(60 / b.disciplines.length));
+      // O edital informa apenas o total do bloco específico, sem repartir por disciplina.
+      const qs = QUESTOES[lid] ?? 0;
       return { id: d.id, lid, name: d.name, qs, idecan: dd?.idecan ?? 0, outras: dd?.outras ?? 0, autorais: dd?.autorais ?? 0,
         top: dd?.subs.filter((r) => r.tier === "maxima").length ?? 0, count: localTopics(lid).length };
     }).sort((a, b) => b.qs - a.qs || b.idecan + b.outras - (a.idecan + a.outras));
