@@ -6,7 +6,7 @@ import {
   questions as mockQuestions,
   disciplines as mockDisciplines,
 } from "../data/mock";
-import {
+import type {
   Contest,
   Question,
   UserResponse,
