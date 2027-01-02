@@ -10,6 +10,8 @@ import {
   Brain,
   CheckCircle2,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   CircleSlash2,
   ExternalLink,
   FileStack,
@@ -926,6 +928,50 @@ function Timeline({
   selectedKey: string;
   onSelect: (key: string) => void;
 }) {
+  const trackRef = React.useRef<HTMLDivElement>(null);
+  const [canScrollLeft, setCanScrollLeft] = React.useState(false);
+  const [canScrollRight, setCanScrollRight] = React.useState(false);
+  const drag = React.useRef<{ x: number; scrollLeft: number } | null>(null);
+
+  const updateScrollState = React.useCallback(() => {
+    const el = trackRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+  }, []);
+
+  React.useEffect(() => {
+    updateScrollState();
+    const el = trackRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(updateScrollState);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [updateScrollState, groups.length]);
+
+  const scrollBy = (direction: 1 | -1) => {
+    trackRef.current?.scrollBy({ left: direction * 320, behavior: "smooth" });
+  };
+
+  // Navegadores de mesa não têm gesto nativo de arrastar para o lado com o mouse
+  // (só trackpad/touch) — sem isso, quem não sabe de Shift+roda fica sem ver as
+  // outras provas cadastradas na linha do tempo.
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    const el = trackRef.current;
+    if (!el || event.pointerType === "touch") return;
+    drag.current = { x: event.clientX, scrollLeft: el.scrollLeft };
+    el.setPointerCapture(event.pointerId);
+  };
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const el = trackRef.current;
+    if (!el || !drag.current) return;
+    el.scrollLeft = drag.current.scrollLeft - (event.clientX - drag.current.x);
+  };
+  const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (drag.current) trackRef.current?.releasePointerCapture(event.pointerId);
+    drag.current = null;
+  };
+
   return (
     <Card className="overflow-hidden border-slate-200 shadow-sm">
       <CardHeader>
@@ -934,74 +980,108 @@ function Timeline({
         </CardTitle>
         <CardDescription>
           Cada círculo é uma prova. Verde: 70% ou mais · amarelo: 50% a 69% · vermelho: abaixo de
-          50%. Compare provas de bancas diferentes com cautela.
+          50%. Compare provas de bancas diferentes com cautela. Arraste para o lado ou use as setas
+          para ver as demais provas.
         </CardDescription>
       </CardHeader>
-      <CardContent className="overflow-x-auto pb-6">
-        <div className="flex min-w-max items-start gap-0">
-          {groups.map((group, index) => {
-            const graded = group.correct + group.wrong + group.blank > 0;
-            const accuracy = graded ? examAccuracy(group) : null;
-            const previousGraded = groups
-              .slice(0, index)
-              .reverse()
-              .find((item) => item.correct + item.wrong + item.blank > 0);
-            const delta =
-              accuracy === null || !previousGraded ? null : accuracy - examAccuracy(previousGraded);
-            return (
-              <button
-                key={group.key}
-                type="button"
-                onClick={() => onSelect(group.key)}
-                aria-pressed={selectedKey === group.key}
-                className={cn(
-                  "relative w-44 rounded-2xl px-3 pb-3 text-center transition",
-                  selectedKey === group.key
-                    ? "bg-emerald-50 ring-2 ring-emerald-400 dark:bg-emerald-950/30"
-                    : "hover:bg-slate-50 dark:hover:bg-slate-900/30",
-                )}
-              >
-                <div className="absolute left-0 right-0 top-5 h-0.5 bg-slate-200" />
-                <div
+      <CardContent className="relative pb-6">
+        {canScrollLeft && (
+          <button
+            type="button"
+            onClick={() => scrollBy(-1)}
+            aria-label="Ver provas anteriores"
+            className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border bg-background shadow-md transition hover:bg-slate-50 dark:hover:bg-slate-900"
+          >
+            <ChevronLeft className="h-5 w-5" />
+          </button>
+        )}
+        {canScrollRight && (
+          <button
+            type="button"
+            onClick={() => scrollBy(1)}
+            aria-label="Ver próximas provas"
+            className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border bg-background shadow-md transition hover:bg-slate-50 dark:hover:bg-slate-900"
+          >
+            <ChevronRight className="h-5 w-5" />
+          </button>
+        )}
+        <div
+          ref={trackRef}
+          onScroll={updateScrollState}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerLeave={endDrag}
+          className="touch-pan-x select-none overflow-x-auto overscroll-x-contain"
+          style={{ cursor: drag.current ? "grabbing" : "grab" }}
+        >
+          <div className="flex min-w-max items-start gap-0">
+            {groups.map((group, index) => {
+              const graded = group.correct + group.wrong + group.blank > 0;
+              const accuracy = graded ? examAccuracy(group) : null;
+              const previousGraded = groups
+                .slice(0, index)
+                .reverse()
+                .find((item) => item.correct + item.wrong + item.blank > 0);
+              const delta =
+                accuracy === null || !previousGraded
+                  ? null
+                  : accuracy - examAccuracy(previousGraded);
+              return (
+                <button
+                  key={group.key}
+                  type="button"
+                  onClick={() => onSelect(group.key)}
+                  aria-pressed={selectedKey === group.key}
                   className={cn(
-                    "relative mx-auto flex h-11 w-11 items-center justify-center rounded-full border-4 border-background text-xs font-black text-white",
-                    accuracy === null
-                      ? "bg-slate-400"
-                      : accuracy >= 70
-                        ? "bg-emerald-500"
-                        : accuracy >= 50
-                          ? "bg-amber-500"
-                          : "bg-rose-500",
+                    "relative w-44 rounded-2xl px-3 pb-3 text-center transition",
+                    selectedKey === group.key
+                      ? "bg-emerald-50 ring-2 ring-emerald-400 dark:bg-emerald-950/30"
+                      : "hover:bg-slate-50 dark:hover:bg-slate-900/30",
                   )}
                 >
-                  {accuracy === null ? "—" : `${accuracy}%`}
-                </div>
-                <p className="mt-3 text-sm font-black">{group.year}</p>
-                <p className="mt-1 line-clamp-2 text-[11px] text-muted-foreground">
-                  {group.contest}
-                </p>
-                {accuracy === null && (
-                  <Badge variant="outline" className="mt-2 text-[11px] text-muted-foreground">
-                    sem resultado
-                  </Badge>
-                )}
-                {delta !== null && (
-                  <Badge
-                    variant="outline"
+                  <div className="absolute left-0 right-0 top-5 h-0.5 bg-slate-200" />
+                  <div
                     className={cn(
-                      "mt-2 text-[11px]",
-                      delta >= 0
-                        ? "text-emerald-700 dark:text-emerald-400"
-                        : "text-rose-700 dark:text-rose-400",
+                      "relative mx-auto flex h-11 w-11 items-center justify-center rounded-full border-4 border-background text-xs font-black text-white",
+                      accuracy === null
+                        ? "bg-slate-400"
+                        : accuracy >= 70
+                          ? "bg-emerald-500"
+                          : accuracy >= 50
+                            ? "bg-amber-500"
+                            : "bg-rose-500",
                     )}
                   >
-                    {delta >= 0 ? "+" : ""}
-                    {delta} p.p.
-                  </Badge>
-                )}
-              </button>
-            );
-          })}
+                    {accuracy === null ? "—" : `${accuracy}%`}
+                  </div>
+                  <p className="mt-3 text-sm font-black">{group.year}</p>
+                  <p className="mt-1 line-clamp-2 text-[11px] text-muted-foreground">
+                    {group.contest}
+                  </p>
+                  {accuracy === null && (
+                    <Badge variant="outline" className="mt-2 text-[11px] text-muted-foreground">
+                      sem resultado
+                    </Badge>
+                  )}
+                  {delta !== null && (
+                    <Badge
+                      variant="outline"
+                      className={cn(
+                        "mt-2 text-[11px]",
+                        delta >= 0
+                          ? "text-emerald-700 dark:text-emerald-400"
+                          : "text-rose-700 dark:text-rose-400",
+                      )}
+                    >
+                      {delta >= 0 ? "+" : ""}
+                      {delta} p.p.
+                    </Badge>
+                  )}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </CardContent>
     </Card>
@@ -1444,7 +1524,9 @@ function MetricCard({
   return (
     <Card className={cn("metric-tile border-0 shadow-sm", styles[tone])}>
       <CardContent className="flex items-start gap-3 p-3">
-        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-current/10"><Icon className="h-4 w-4 opacity-90" /></span>
+        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-current/10">
+          <Icon className="h-4 w-4 opacity-90" />
+        </span>
         <span className="min-w-0">
           <span className="block text-xs font-semibold opacity-75">{label}</span>
           <span className="block text-xl font-bold leading-tight tabular-nums">{value}</span>
@@ -1474,14 +1556,25 @@ function MiniMetric({
 }
 function LoadingState() {
   return (
-    <div className="space-y-5"><PageHero image="exam-hall" kicker="Provas" title={<>Provas realizadas <em>e diagnóstico</em></>} description="Histórico de concursos que você já fez. Para treinar na plataforma, use Simulados." />
-    <div className="flex min-h-[30vh] flex-col items-center justify-center gap-3 text-center">
-      <RefreshCw className="h-8 w-8 animate-spin text-emerald-600" />
-      <p className="text-sm font-bold">Calculando seu histórico de desempenho…</p>
-      <p className="text-xs text-muted-foreground">
-        Provas, disciplinas e questões estão sendo organizadas.
-      </p>
-    </div></div>
+    <div className="space-y-5">
+      <PageHero
+        image="exam-hall"
+        kicker="Provas"
+        title={
+          <>
+            Provas realizadas <em>e diagnóstico</em>
+          </>
+        }
+        description="Histórico de concursos que você já fez. Para treinar na plataforma, use Simulados."
+      />
+      <div className="flex min-h-[30vh] flex-col items-center justify-center gap-3 text-center">
+        <RefreshCw className="h-8 w-8 animate-spin text-emerald-600" />
+        <p className="text-sm font-bold">Calculando seu histórico de desempenho…</p>
+        <p className="text-xs text-muted-foreground">
+          Provas, disciplinas e questões estão sendo organizadas.
+        </p>
+      </div>
+    </div>
   );
 }
 function EmptyState({
@@ -1494,13 +1587,24 @@ function EmptyState({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="space-y-5"><PageHero image="exam-hall" kicker="Provas" title={<>Provas realizadas <em>e diagnóstico</em></>} description="Histórico de concursos que você já fez. Para treinar na plataforma, use Simulados." />
-    <div className="flex min-h-[30vh] flex-col items-center justify-center gap-4 text-center">
-      <FileStack className="h-14 w-14 text-muted-foreground/30" />
-      <h2 className="text-xl font-black">{title}</h2>
-      <p className="max-w-md text-sm text-muted-foreground">{description}</p>
-      {children}
-    </div></div>
+    <div className="space-y-5">
+      <PageHero
+        image="exam-hall"
+        kicker="Provas"
+        title={
+          <>
+            Provas realizadas <em>e diagnóstico</em>
+          </>
+        }
+        description="Histórico de concursos que você já fez. Para treinar na plataforma, use Simulados."
+      />
+      <div className="flex min-h-[30vh] flex-col items-center justify-center gap-4 text-center">
+        <FileStack className="h-14 w-14 text-muted-foreground/30" />
+        <h2 className="text-xl font-black">{title}</h2>
+        <p className="max-w-md text-sm text-muted-foreground">{description}</p>
+        {children}
+      </div>
+    </div>
   );
 }
 function ExamRouteError({ reset }: ErrorComponentProps) {
