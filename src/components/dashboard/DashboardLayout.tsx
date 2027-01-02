@@ -144,6 +144,7 @@ import "@/styles/workspace-topbar.css";
 import "@/styles/topbar-v3.css";
 import "@/styles/nextvita-areas.css";
 import "@/styles/workspace-fullscreen.css";
+import "@/styles/tv-mode.css";
 import "@/styles/student-mobile-menu.css";
 import { useWorkspaceFullscreen } from "@/hooks/useWorkspaceFullscreen";
 import { createAchievementMonitor } from "@/lib/achievementMonitor";
@@ -155,6 +156,8 @@ import { PlatformBack } from "./PlatformBack";
 import { ReadingSizeControl } from "@/components/accessibility/ReadingSizeControl";
 import { PanelTextScale } from "./PanelTextScale";
 import { TvButton, TvRemote } from "@/components/tv/TvRemote";
+import { useTvMode } from "@/lib/tvMode";
+import { useWakeLock } from "@/hooks/useWakeLock";
 import { openTv } from "@/lib/tvLink";
 import { showsReadingControl } from "@/lib/readingScale";
 import { Link, useLocation, useNavigate, useRouter } from "@tanstack/react-router";
@@ -276,6 +279,7 @@ import {
   Sparkles,
   Sun,
   Tv as TvIcon,
+  MonitorPlay,
   Target,
   Timer,
   Trophy,
@@ -714,6 +718,14 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   // Study documents and workspace code load on navigation, never through a background sweep.
   const [isCollapsed, setIsCollapsed] = React.useState(false);
   const fullscreen = useWorkspaceFullscreen();
+  const tvMode = useTvMode();
+  const tvWakeLock = useWakeLock();
+  // Centralizado aqui (não na própria tela do Modo TV) pra não soltar a tela sempre acesa quando
+  // o aluno navega pro Treinador ou pra Videoteca a partir do Modo TV.
+  React.useEffect(() => {
+    if (tvMode.active) void tvWakeLock.request();
+    else tvWakeLock.release();
+  }, [tvMode.active, tvWakeLock.request, tvWakeLock.release]);
   const isQuestionTrainerArea =
     location.pathname.replace(/[/]+$/, "") === "/dashboard/question-trainer";
 
@@ -1152,6 +1164,17 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                       <span>Buscar área da plataforma</span>
                     </button>
                     {!isAdmin && (
+                      <Link
+                        to="/dashboard/modo-tv"
+                        className="workspace-focus-entry"
+                        aria-label="Modo TV"
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        <MonitorPlay aria-hidden="true" />
+                        <span>Modo TV</span>
+                      </Link>
+                    )}
+                    {!isAdmin && (
                       <button
                         type="button"
                         className="workspace-focus-entry"
@@ -1246,6 +1269,18 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               <PanelTextScale />
               {!isAdmin && <TvButton />}
               {!isAdmin && (
+                <Hint content="Modo TV: tela cheia, letras grandes e tela sempre acesa para espelhar no televisor">
+                  <Link
+                    to="/dashboard/modo-tv"
+                    className="app-top-btn"
+                    aria-label="Modo TV"
+                    data-active={tvMode.active || undefined}
+                  >
+                    <MonitorPlay aria-hidden="true" />
+                  </Link>
+                </Hint>
+              )}
+              {!isAdmin && (
                 <Hint content={fullscreen.active ? "Restaurar visualização (Esc)" : "Maximizar painel"}>
                   <button
                     type="button"
@@ -1304,9 +1339,34 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             >
               <ThemeSwitchButton variant="focus" />
               {showsReadingControl(location.pathname) && <ReadingSizeControl />}
+              {tvMode.active && (
+                <Hint content="Sair do Modo TV">
+                  <button type="button" onClick={tvMode.exit} aria-label="Sair do Modo TV">
+                    <MonitorPlay aria-hidden="true" />
+                  </button>
+                </Hint>
+              )}
               <Hint content="Restaurar visualização (Esc)">
-                <button type="button" onClick={fullscreen.exit} aria-label="Restaurar visualização">
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    fullscreen.exit(event.nativeEvent);
+                    tvMode.exit();
+                  }}
+                  aria-label="Restaurar visualização"
+                >
                   <Minimize aria-hidden="true" />
+                </button>
+              </Hint>
+            </div>
+          )}
+
+          {tvMode.active && !fullscreen.active && (
+            <div className="tv-mode-controls no-print" role="toolbar" aria-label="Controles do Modo TV">
+              <Hint content="Sair do Modo TV">
+                <button type="button" onClick={tvMode.exit} aria-label="Sair do Modo TV">
+                  <MonitorPlay aria-hidden="true" />
+                  <span>Sair do Modo TV</span>
                 </button>
               </Hint>
             </div>
