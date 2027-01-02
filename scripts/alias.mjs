@@ -23,6 +23,21 @@ registerHooks({
     return next(spec, ctx);
   },
   load(url, ctx, next) {
+    if (url.endsWith(".css")) return { format: "module", source: "export {};", shortCircuit: true };
+    if (url.endsWith("/integrations/supabase/client.ts")) {
+      const source = readFileSync(fileURLToPath(url), "utf8").replaceAll("import.meta.env", "({})");
+      return { format: "module", source: ts.transpileModule(source, {
+        compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 }
+      }).outputText, shortCircuit: true };
+    }
+    if (url.endsWith(".ts")) {
+      const source = readFileSync(fileURLToPath(url), "utf8");
+      if (/from\s+["'](?:\.\.\/)+types(?:\/index)?["']/.test(source)) {
+        return { format: "module", source: ts.transpileModule(source, {
+          compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 }
+        }).outputText, shortCircuit: true };
+      }
+    }
     if (url.endsWith(".tsx")) {
       const source = readFileSync(fileURLToPath(url), "utf8");
       return { format: "module", source: ts.transpileModule(source, {
