@@ -1,6 +1,7 @@
-/* Mapa de questões: azul = certa, âmbar = errada, violeta tracejado = pulada, claro = questão aberta. */
-.tpn { --ok: #1d5fd1; --erro: #a85d00; --skip: #7c3aed; }
-html.dark .tpn { --ok: #6ea8fe; --erro: #f5b14c; --skip: #b9a3ff; }
+/* Mapa de questões: verde = certa, vermelho = errada, violeta tracejado = pulada, claro = questão aberta. */
+/* Mesmas cores da legenda (.tpn-legend em topic-panel.css) — antes divergiam por importar depois dela. */
+.tpn { --ok: #16a36a; --erro: #dc4545; --skip: #9670d0; }
+html.dark .tpn { --ok: #34d399; --erro: #f87171; --skip: #b9a3ff; }
 
 .tpn-legend [data-k="ok"]::before { background: var(--ok); }
 .tpn-legend [data-k="erro"]::before { background: var(--erro); }
